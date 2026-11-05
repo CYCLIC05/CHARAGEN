@@ -1,0 +1,1512 @@
+1
+00:00:00,000 --> 00:00:05,200
+ 3 days ago, a brand new channel uploaded this video and it got 2.5 million views,
+
+2
+00:00:05,200 --> 00:00:11,360
+ almost 10,000 subscribers from a single upload. And right now, every YouTube automation channel
+
+3
+00:00:11,360 --> 00:00:16,720
+ wants this exact style. And this is what I made with CreateRise. And this. And this. And this.
+
+4
+00:00:17,360 --> 00:00:22,640
+ And also this one. All made today for $0. Because it runs on your already existing
+
+5
+00:00:22,640 --> 00:00:28,480
+ Cloudco subscription, locally on your own computer. It even finds the real photos, the archive footage,
+
+6
+00:00:28,480 --> 00:00:34,240
+ and the real places for you. And it pulls in 3 3D models for the real planes, ships,
+
+7
+00:00:34,240 --> 00:00:39,280
+ machines, and any kind of 3DS that you might need. So in this video, I'm going to walk you through
+
+8
+00:00:39,280 --> 00:00:45,600
+ step by step on how to make a 3D reconstruction documentary from one topic to a fully finished
+
+9
+00:00:45,600 --> 00:00:49,200
+ upload with packaging. And stick around till the end because I'm going to show you the craziest
+
+10
+00:00:49,200 --> 00:00:55,840
+ feature which is routines. It lets you post videos like this every single day on full autopilot.
+
+11
+00:00:55,840 --> 00:01:02,000
+ From ideation to research to voiceover to directing the full video and even making you your thumbnails
+
+12
+00:01:02,000 --> 00:01:06,160
+ and doing your uploads. CreateRise is the first link in the description, subscribe, and let's
+
+13
+00:01:06,160 --> 00:01:10,240
+ jump in. This might just be the most valuable video that you are going to watch today. All right,
+
+14
+00:01:10,240 --> 00:01:15,440
+ guys, we are inside CreateRise and I'm going to walk you through step by step how to create this
+
+15
+00:01:15,440 --> 00:01:21,200
+ exact 3D reconstruction style right now. And as you can see, I have one of the example projects
+
+16
+00:01:21,200 --> 00:01:25,760
+ pulled up right here, which you also saw in the intro of this video. And this is the quality
+
+17
+00:01:25,760 --> 00:01:30,000
+ standard that you can get. And by the way, what you're seeing right now is not rendered.
+
+18
+00:01:30,000 --> 00:01:34,880
+ This is running a real time preview as I'm scrubbing the timeline, which is absolutely mind-blowing.
+
+19
+00:01:34,880 --> 00:01:39,760
+ This is another project that I made to showcase the style. And as you can see, we have real 3D
+
+20
+00:01:39,760 --> 00:01:45,760
+ models loaded into the videos along with real archival images and forages. And every single
+
+21
+00:01:45,760 --> 00:01:51,600
+ element is animated and it looks professional and high-end. Let's get into why this style works
+
+22
+00:01:51,600 --> 00:01:58,400
+ so well right now. So 3D documentaries always had a certain quality standard and that made people
+
+23
+00:01:58,400 --> 00:02:03,520
+ stay for longer durations. And since these videos usually have a real story attached to it,
+
+24
+00:02:03,520 --> 00:02:07,760
+ people just keep watching just because of the stories. And so far, achieving a quality
+
+25
+00:02:07,760 --> 00:02:12,400
+ standard like this was not possible if you were on your own. And even if you were on your own,
+
+26
+00:02:12,400 --> 00:02:17,680
+ it took weeks or even months to create an animation like this. But this channel that I'm showing
+
+27
+00:02:17,680 --> 00:02:24,400
+ you right here reconstructed made a video like this completely with AI. And I got 2.6 million views
+
+28
+00:02:24,400 --> 00:02:30,320
+ in just three days and 10,000 views in total. And of course, the packaging is part of it that
+
+29
+00:02:30,320 --> 00:02:35,440
+ got the clicks. But right now, I'm going to show you step by step how I'm building a 15 minute
+
+30
+00:02:35,440 --> 00:02:40,800
+ documentary just like this inside of Create Rise. So let's jump in. First, we need some kind of
+
+31
+00:02:40,800 --> 00:02:46,560
+ idea. And I want to tie it to a real event. Because at the end of this video, I'm even going to upload
+
+32
+00:02:46,560 --> 00:02:51,760
+ this to one of my dead YouTube channels to see if we can maybe revive it. So now I'm going to say
+
+33
+00:02:51,760 --> 00:02:56,720
+ something like this to Claude. Let's see what kind of topics it can come up with. I said give me a
+
+34
+00:02:56,720 --> 00:03:01,200
+ recent real life event or tragedy that is well documented with lots of resources and make it one
+
+35
+00:03:01,200 --> 00:03:06,400
+ of the greatest and most interesting 3D reconstruction documentaries for a 15 minute YouTube video.
+
+36
+00:03:06,400 --> 00:03:10,480
+ Again, as I said at the beginning, the reason why these videos work so well is because they
+
+37
+00:03:10,480 --> 00:03:15,760
+ have a real story behind them and the reconstruction just helps consume that content. It makes it
+
+38
+00:03:15,760 --> 00:03:21,920
+ more accessible for viewers to watch your videos. So Claude gave us this idea, the Francis Bridge
+
+39
+00:03:21,920 --> 00:03:26,720
+ Collapse. And if I search for it on YouTube, I can already see that there are some videos and
+
+40
+00:03:26,720 --> 00:03:30,960
+ they got really good views. I think we can do a really good job at turning this into a 3D
+
+41
+00:03:30,960 --> 00:03:36,480
+ reconstruction documentary. If I scroll enough, we can also say a video that has a similar style,
+
+42
+00:03:36,480 --> 00:03:42,240
+ but it was made 2 years ago and 2 years ago it was not possible to use AI for anything like this.
+
+43
+00:03:42,240 --> 00:03:48,160
+ So I bet this took a long long time. So let's see how fast you can create a documentary like this.
+
+44
+00:03:48,160 --> 00:03:53,040
+ So now I'm going back into Create Arise, Into Projects and then I go into New Project,
+
+45
+00:03:53,040 --> 00:03:57,280
+ give the title of my video, which is going to be what really happened to the Baltimore Bridge.
+
+46
+00:03:57,280 --> 00:04:00,880
+ For channel, I'm not going to select anything here because I don't have that old channel that
+
+47
+00:04:00,880 --> 00:04:06,240
+ I mentioned connected yet. We are going to add the voice over later. For the look, I'm going to
+
+48
+00:04:06,240 --> 00:04:11,680
+ select 3D reconstruction. Cool feature of Create Arise is that we already have multiple styles
+
+49
+00:04:11,680 --> 00:04:16,480
+ built in which are really high quality and really sore after. You can just simply hover your mouse
+
+50
+00:04:16,480 --> 00:04:20,720
+ over those styles and it's going to show you how they look like. And we have a high quality
+
+51
+00:04:20,720 --> 00:04:25,120
+ standard for all of these styles because I hand build them, which you also have the ability to
+
+52
+00:04:25,120 --> 00:04:30,320
+ train and build your own styles. But right now, these are the five main styles that are supported.
+
+53
+00:04:30,320 --> 00:04:35,600
+ So I'm going to select 3D reconstruction. Now for the length, 15 minutes is fine. That's the original
+
+54
+00:04:35,600 --> 00:04:40,800
+ video's length. So let's see how fast we can be with this. For the story, I'm going to paste the
+
+55
+00:04:40,800 --> 00:04:46,560
+ same thing, which is the title. And then I'm just going to press Create Project. Now this is the part
+
+56
+00:04:46,560 --> 00:04:52,160
+ where cloud automatically starts to research and write the script and it's going to do a deep
+
+57
+00:04:52,160 --> 00:04:56,960
+ research in this. So it's going to cross reference multiple sources, multiple blocks, and it's going
+
+58
+00:04:56,960 --> 00:05:01,920
+ to find the most accurate and factual information about the whole thing. And then there's another
+
+59
+00:05:01,920 --> 00:05:07,120
+ region that's going to proofread it, make sure that the sources check out and that the whole video
+
+60
+00:05:07,120 --> 00:05:12,000
+ is factually correct. And at the end, it applies a humanizer layer, so you never have to variable
+
+61
+00:05:12,000 --> 00:05:16,800
+ to your scripts sounding like AI slope. It took roughly four minutes to have this research done.
+
+62
+00:05:16,800 --> 00:05:20,960
+ And don't be worried about this dollar cost. It's just the API of equivalent. If you would have
+
+63
+00:05:20,960 --> 00:05:25,120
+ used the API, but since we connected cloud to create arise is using your already existing
+
+64
+00:05:25,120 --> 00:05:31,440
+ cloud subscriptions. So it's going to be super efficient. Right now I use roughly 75% of my weekly
+
+65
+00:05:31,440 --> 00:05:36,720
+ usage limits on the 20 X mocks plan. So let's see how much this is going to climb by the end of
+
+66
+00:05:36,720 --> 00:05:42,000
+ the video when we have the full 3D reconstruction ready. So I can just simply go to script written
+
+67
+00:05:42,000 --> 00:05:46,480
+ and open it. I can read anything here or change if I don't like something. I can either make a
+
+68
+00:05:46,480 --> 00:05:51,680
+ voice over directly here. So we actually have 11 labs API integration along with official
+
+69
+00:05:51,680 --> 00:05:56,720
+ the integration along with local voice integration. So you can keep your costs to bare minimum. But
+
+70
+00:05:56,720 --> 00:06:01,200
+ you can also add your own recording, which is what I'm going to do right now. Because here's a nicely
+
+71
+00:06:01,200 --> 00:06:05,760
+ little trick that you can try to save costs on audio generation. You can just simply copy your
+
+72
+00:06:05,760 --> 00:06:12,320
+ text to speech, then go to Google AI studio selected Gemini 3.8 flesh. Click create new dialogue. And
+
+73
+00:06:12,320 --> 00:06:17,360
+ here you have more than 2000 voices to choose from. So I'm going to do something like English,
+
+74
+00:06:17,360 --> 00:06:23,600
+ masculine, medium pitch. And I'm going to use this first voice. Then I can just simply paste my script
+
+75
+00:06:23,600 --> 00:06:27,680
+ and click run. And the best thing about this is that it's completely free. You literally don't have
+
+76
+00:06:27,680 --> 00:06:32,320
+ to pay for anything when you're making voice over with Google AI studio. And they are pretty
+
+77
+00:06:32,320 --> 00:06:36,720
+ good. Actually, they have nice emotions. They don't struggle with difficult words and text.
+
+78
+00:06:36,720 --> 00:06:41,120
+ So I'm just really encouraging you to try this out for yourself. All right, so the audio is done.
+
+79
+00:06:41,120 --> 00:06:46,320
+ It's 30 minutes and 39 seconds. That's why I recommend you to usually choose a longer duration for your
+
+80
+00:06:46,320 --> 00:06:50,640
+ videos because the text to speech sometimes is faster. It's not really a problem right now.
+
+81
+00:06:50,640 --> 00:06:55,520
+ We are over 8 minutes. We can get that sweet mid-roll ad revenue. But let's just use this audio for now.
+
+82
+00:06:55,520 --> 00:07:01,760
+ I go back to creators, select voice over edit, click my recording, upload my audio. And then I say
+
+83
+00:07:01,760 --> 00:07:06,400
+ use this recording. Then it's going to clean the audio by itself. And then it's going to run a
+
+84
+00:07:06,400 --> 00:07:11,600
+ transcription layer on it to time the words exactly. And this is also pretty cool because it uses a
+
+85
+00:07:11,600 --> 00:07:16,320
+ local transcription model that fits into your system is fast and accurate. So you really don't
+
+86
+00:07:16,320 --> 00:07:21,600
+ have to pay for any kind of cloud services here just to transcribe your audio. Okay, that took roughly
+
+87
+00:07:21,600 --> 00:07:26,880
+ 30 seconds and it's already done. So now comes the fun part which is building the scenes. So I'm
+
+88
+00:07:26,880 --> 00:07:33,600
+ going to press build and here you can add different directions for cloud. By default, I made the style
+
+89
+00:07:33,600 --> 00:07:38,720
+ ready to be used out of this of the chef, which means that if you don't give any directions for
+
+90
+00:07:38,720 --> 00:07:42,800
+ this build and you don't take any of these boxes which I'm going to talk about in a minute,
+
+91
+00:07:42,800 --> 00:07:46,960
+ then you're still going to get a video that is fully usable and it's ready to be posted.
+
+92
+00:07:46,960 --> 00:07:52,400
+ So let me explain what the extras are. So you can select extra depth and props, which means
+
+93
+00:07:52,400 --> 00:07:58,400
+ is going to build and use and find more assets, more 3D models and build more scenes. So I'm going
+
+94
+00:07:58,400 --> 00:08:03,360
+ to take this. We're going to go all out on this build. I want to really show you how crazy documentaries
+
+95
+00:08:03,360 --> 00:08:08,240
+ you can make with create rise. Then I'm going to select higher attention to detail and animation
+
+96
+00:08:08,240 --> 00:08:13,360
+ and also extra verification layer. Now that's all that I'm going to select. I'm not going to say
+
+97
+00:08:13,360 --> 00:08:19,760
+ a direction for this. Let's just see what cloud can make with this. So I'm going to hit start build.
+
+98
+00:08:19,760 --> 00:08:24,960
+ Now this is where you can grab your coffee, go out for a walk, watch a movie or anything really
+
+99
+00:08:24,960 --> 00:08:29,360
+ because you can't really do much at this point. The only thing that we are going to do though is
+
+100
+00:08:29,360 --> 00:08:34,240
+ do the thumbnail in advance while the video is being built. Then if you have a little more time,
+
+101
+00:08:34,240 --> 00:08:38,720
+ I'm going to show you the routine step, which is the sickest feature of create rise that I released
+
+102
+00:08:38,720 --> 00:08:43,200
+ yet. Okay, let's do the thumbnail real quick. So if you open the sidebar here, you can see that inside
+
+103
+00:08:43,200 --> 00:08:48,000
+ the workspace, we have the thumbnails tab. Now when you go to the thumbnails, you have multiple
+
+104
+00:08:48,000 --> 00:08:52,880
+ boards, you have one master board and you have a board for each video. So I'm going to select the
+
+105
+00:08:52,880 --> 00:08:58,320
+ video that you are currently making as a board. Now here you can add text prompt nodes and also
+
+106
+00:08:58,320 --> 00:09:02,800
+ reference images which you can just simply upload or drag and drop into the infinite canvas. If you
+
+107
+00:09:02,800 --> 00:09:07,440
+ don't like this layout, you can just simply go to the prompt section and it's a way simpler layout.
+
+108
+00:09:07,440 --> 00:09:12,240
+ For this one, of course, you have to connect a API key. So you only pay for the generations that
+
+109
+00:09:12,240 --> 00:09:17,280
+ you make. I like using Hixfield API is the cheapest. Currently they have great discounts. I don't have
+
+110
+00:09:17,280 --> 00:09:21,360
+ any affiliations with them. By the way, I just like how easy they made this whole thing to hook up
+
+111
+00:09:21,360 --> 00:09:25,760
+ your APIs and it just works. So yeah, let's make a banger thumbnail for this video. I'm going to go
+
+112
+00:09:25,760 --> 00:09:30,400
+ back to canvas because I want to collect some references here and I think reconstructed thumbnail
+
+113
+00:09:30,400 --> 00:09:35,440
+ is going to be enough for this. So I'm going to copy the link of this video search for YouTube
+
+114
+00:09:35,440 --> 00:09:40,560
+ thumbnail, click on the first link, paste that URL, get the thumbnails and save this one.
+
+115
+00:09:40,560 --> 00:09:45,200
+ Then I'm simply going to drag and drop this into creator eyes and now we can see this on the canvas.
+
+116
+00:09:45,200 --> 00:09:50,720
+ Then I'm going to add a prompt node and now we need to think for a minute. So we can do multiple
+
+117
+00:09:50,720 --> 00:09:55,760
+ things here. You can either manually prompt it or you can use Claude to help you with prompting.
+
+118
+00:09:55,760 --> 00:09:59,840
+ So what I'm going to do is make a new chat with Claude, upload the thumbnail and ask something
+
+119
+00:09:59,840 --> 00:10:04,080
+ like this. Understand this visual style for YouTube thumbnails. What's the aesthetic? How would you
+
+120
+00:10:04,080 --> 00:10:08,880
+ whip up a global style key for text to image prompting that can be attached at the end?
+
+121
+00:10:08,880 --> 00:10:13,760
+ How would you go about prompting this style for any topic? And then it's going to tell us this
+
+122
+00:10:13,760 --> 00:10:18,560
+ clay render carway diorama looks like a blender scene with textures switched off where color is
+
+123
+00:10:18,560 --> 00:10:23,680
+ reserved for the story. Then we have the layers environment, carway figures, color code, camera
+
+124
+00:10:23,680 --> 00:10:27,600
+ light, background story. So it's going to deconstruct you everything then give you a global
+
+125
+00:10:27,600 --> 00:10:32,320
+ cycle. This is really crucial. I like doing this with every single one of my thumbnails because
+
+126
+00:10:32,320 --> 00:10:37,600
+ you just simply paste it at the end and before it you're going to prompt how you want your thumbnail
+
+127
+00:10:37,600 --> 00:10:42,640
+ to look like. This big block is going to make sure that we have that exact aesthetic and before it
+
+128
+00:10:42,640 --> 00:10:46,720
+ we can prompt anything for the scene and it's going to look nice. So let's see if we can wash
+
+129
+00:10:46,720 --> 00:10:51,200
+ out this thumbnail. Now I'm going to say something like this give me three prompts without the global
+
+130
+00:10:51,200 --> 00:10:56,000
+ style key for the topic. What really happened to the Baltimore bridge and then send it and just a
+
+131
+00:10:56,000 --> 00:11:00,800
+ little heads up about the routines feature that you are going to check out later. This whole process
+
+132
+00:11:00,800 --> 00:11:05,120
+ is completely taken care of by routines. So it's going to learn from the channels that you gave it
+
+133
+00:11:05,120 --> 00:11:10,000
+ as a reference. It's going to reverse engineer the styles of the copy of the thumbnails and it's
+
+134
+00:11:10,000 --> 00:11:15,440
+ even going to make you the thumbnails by itself. It's going to find real reference images and use
+
+135
+00:11:15,440 --> 00:11:20,400
+ them and make your thumbnails and produce your whole video end-to-end more on that later. And if you
+
+136
+00:11:20,400 --> 00:11:24,240
+ are enjoying this video so far and you have learned something and you want to try out create a rise
+
+137
+00:11:24,240 --> 00:11:29,840
+ for yourself is the first link in the description. You can try out the standard version for $37 a
+
+138
+00:11:29,840 --> 00:11:36,240
+ month or get the premium version which has all the features, routines, 4k export, unlimited videos
+
+139
+00:11:36,240 --> 00:11:43,040
+ for $67 a month only. When we reach 150 members, which I believe is like only 25 members away,
+
+140
+00:11:43,040 --> 00:11:48,080
+ the price is going to increase to $97 a month. So make sure to lock in your spot right now
+
+141
+00:11:48,080 --> 00:11:53,280
+ for lifetime. Now back to the video, Claude gave us a couple of prompts. So let's test them.
+
+142
+00:11:53,280 --> 00:11:57,840
+ I'm going to paste the first and run it. I did the same thing for the second and the third.
+
+143
+00:11:57,840 --> 00:12:03,360
+ We have some crazy good thumbnails. Oh my days, look at that. That looks cool. I think this is one
+
+144
+00:12:03,360 --> 00:12:10,160
+ of the best ones yet. This is interesting as well but the visual consistency is kind of hard to
+
+145
+00:12:10,160 --> 00:12:14,320
+ understand what you're looking at. Second and first, these are really good men. Honestly,
+
+146
+00:12:14,320 --> 00:12:18,800
+ I'm thinking between the first and the second. You can just simply run a thumbnail test. I'm not
+
+147
+00:12:18,800 --> 00:12:22,000
+ a big fan of them. I think you shouldn't run thumbnails test because they are going to
+
+148
+00:12:22,000 --> 00:12:25,920
+ ruin your impressions. If your video doesn't have a good click through rate, you should just simply
+
+149
+00:12:25,920 --> 00:12:31,280
+ switch between them. I like that the second one has the bridge already collapsed, but it's really
+
+150
+00:12:31,280 --> 00:12:36,640
+ kind of hard for the eye and the brain to process what you're seeing here. So I think I will use the
+
+151
+00:12:36,640 --> 00:12:40,560
+ first one for the upload and then if the click through rate doesn't hold up, I'm going to just
+
+152
+00:12:40,560 --> 00:12:44,320
+ switch them. So you can just click this use a thumbnail button and then your project is
+
+153
+00:12:44,320 --> 00:12:49,280
+ automatically going to update to have the thumbnail. Okay, that's nice. We're done with the thumbnail.
+
+154
+00:12:49,280 --> 00:12:53,360
+ The only thing we need right now is the video. So let's check on the editor. As you can see,
+
+155
+00:12:53,360 --> 00:12:59,360
+ as I'm scrolling up, it found a ton of assets and resources. It's been only 11 minutes,
+
+156
+00:12:59,360 --> 00:13:03,120
+ so we need to give it a little bit more time. But I'm going to report back to you. All right,
+
+157
+00:13:03,120 --> 00:13:09,920
+ so it's been 32 minutes since we started this build. And so far, we have the whole video done for
+
+158
+00:13:09,920 --> 00:13:14,960
+ two minutes and 30 seconds. As you can see, it's going in scenes and visually verifying all of them.
+
+159
+00:13:14,960 --> 00:13:20,080
+ We didn't have the additional verification passes yet. This is just the first build.
+
+160
+00:13:20,080 --> 00:13:24,400
+ And so far, if I scrubbed the timeline just a little bit between different scenes,
+
+161
+00:13:24,400 --> 00:13:29,040
+ you can see that it already looks quite good. We have the maps. We have the ship. We have some
+
+162
+00:13:29,040 --> 00:13:33,840
+ crazy details. So overall, this already looks pretty good. I can't wait to see how the final
+
+163
+00:13:33,840 --> 00:13:37,680
+ version looks like. And it's pretty cool, actually, that you can already visually check how it looks
+
+164
+00:13:37,680 --> 00:13:44,080
+ before the whole thing is done. Now you can use Opus 5.5 and also Sonnet 5.5 as well. If you want
+
+165
+00:13:44,080 --> 00:13:49,520
+ to save costs, but I prefer Opus because it has a much better visual understanding and spatial
+
+166
+00:13:49,520 --> 00:13:54,560
+ awareness. But for a little comparison, we can see this video that was made two years ago,
+
+167
+00:13:54,560 --> 00:14:00,480
+ animated by humans. And as you can see, this is the style that they managed to make. And I think
+
+168
+00:14:00,480 --> 00:14:06,400
+ our video is pretty close so far, honestly. If you switch back to our current build, I would
+
+169
+00:14:06,400 --> 00:14:12,720
+ say we even have more details. And that's huge. Like imagine that you can make a full-on documentary
+
+170
+00:14:12,720 --> 00:14:18,160
+ that humans two years ago couldn't get to this level of quality. And right now we take
+
+171
+00:14:18,160 --> 00:14:22,880
+ the click of a button. You can have the whole video scripted, researched, animated, visually
+
+172
+00:14:22,880 --> 00:14:28,320
+ verified. It's honestly just beyond any level of human comprehension. It just looks so good.
+
+173
+00:14:28,320 --> 00:14:32,560
+ As the new scenes are being built, you can see that it's already visually verifying its work.
+
+174
+00:14:32,560 --> 00:14:38,000
+ And we have some really detailed reconstructions right here, as you can see, which looks sick.
+
+175
+00:14:38,000 --> 00:14:43,760
+ Honestly, this video is going to be crazy good. Now until we wait for the full 13 minutes to finish,
+
+176
+00:14:43,760 --> 00:14:48,880
+ I'm going to show you routines. So if you go into routines, you can set up your own routines
+
+177
+00:14:48,880 --> 00:14:54,320
+ for any kind of video or channel. You can have multiple of them. And this is a node-based system.
+
+178
+00:14:54,320 --> 00:14:59,520
+ Now you can also use Cloud to build routines for them, but I like having manual control
+
+179
+00:14:59,520 --> 00:15:03,680
+ over building out the first routine for yourself, for which you can also use templates so it's a
+
+180
+00:15:03,680 --> 00:15:09,120
+ simple, straightforward process. You build it once and then it runs on autopilot. So we have
+
+181
+00:15:09,120 --> 00:15:13,280
+ this scheduled node, right? I'm going to zoom on this just so you can see it a little bit better.
+
+182
+00:15:13,280 --> 00:15:18,800
+ If the schedule node is turned on, you can select when to run this on autopilot. So it can run every
+
+183
+00:15:18,800 --> 00:15:25,680
+ day at a certain time or just on certain days of the week or every few hours even, which is crazy.
+
+184
+00:15:25,680 --> 00:15:31,440
+ Then we have these nodes, which essentially act as steps in the pipeline. So first is the topic
+
+185
+00:15:31,440 --> 00:15:36,800
+ finder. And this is using AI. So you can link any channel to study. You can link your own channels,
+
+186
+00:15:36,800 --> 00:15:40,800
+ you can link someone else's channel. It's going to study their style, the thumbnails,
+
+187
+00:15:40,800 --> 00:15:45,360
+ the topics, the titles. It's going to look at their public videos and then it's going to do
+
+188
+00:15:45,360 --> 00:15:50,640
+ research online and find a topic that they didn't made a video on just yet. After that, it's going
+
+189
+00:15:50,640 --> 00:15:55,440
+ to create a project. And this is where you can set up the style and set the channel as well.
+
+190
+00:15:55,440 --> 00:15:59,200
+ So for example, you have the five built-in styles or even more. If you build your own
+
+191
+00:15:59,200 --> 00:16:03,360
+ style with custom styles, you can select that look. You can fine-tune these settings,
+
+192
+00:16:03,360 --> 00:16:07,760
+ set the preferred length, the language, and give additional informations, like if you want real
+
+193
+00:16:07,760 --> 00:16:13,520
+ photos and footages to be used, and also the frequency of those up to four images per minute,
+
+194
+00:16:13,520 --> 00:16:17,760
+ which is going to add a whole other layer to your production quality. Then we also have
+
+195
+00:16:17,760 --> 00:16:23,280
+ use 3D models from the web and use real maps of the places. These options are available when you
+
+196
+00:16:23,280 --> 00:16:28,880
+ choose 3D reconstruction. Each style has different parameters, which you can customize. Then comes
+
+197
+00:16:28,880 --> 00:16:34,160
+ writing the script node. So this is where you can fine-tune the writing style. You can also train
+
+198
+00:16:34,160 --> 00:16:38,080
+ it. If you have already some workflows that you run may be in cloud code and you spend a lot of
+
+199
+00:16:38,080 --> 00:16:42,880
+ time in it, just because nothing's streamlined, you can simply just come here, set it up once,
+
+200
+00:16:42,880 --> 00:16:48,240
+ and everything's going to work just fine. Here we have some built-in styles. We have balanced, deep
+
+201
+00:16:48,240 --> 00:16:53,440
+ research, fact-checked. We have fast-drawed and also human and conversational. The next part is just a
+
+202
+00:16:53,440 --> 00:16:57,840
+ simple verification step, so you don't have to worry too much about it. Now here comes the voice
+
+203
+00:16:57,840 --> 00:17:02,880
+ aware for this one. You can select either 11-labs API. You can set it up in the settings or official
+
+204
+00:17:02,880 --> 00:17:08,640
+ of the API, or you can use local voices as well to minimize all of your expenses. Then comes the
+
+205
+00:17:08,640 --> 00:17:14,000
+ most exciting node, which is the build video node. So here again you have the ability to turn on
+
+206
+00:17:14,000 --> 00:17:18,640
+ different settings, have extra verification layers, and fine-tune your videos. Now if you turn on
+
+207
+00:17:18,640 --> 00:17:23,120
+ everything, they are going to make your build more expensive, but of course the quality of the video
+
+208
+00:17:23,120 --> 00:17:27,520
+ is going to be much higher. If you turn everything off, it's going to make your videos faster,
+
+209
+00:17:27,520 --> 00:17:32,400
+ with little bit lower quality, it's still usable, and it's going to save you a ton of credits. The
+
+210
+00:17:32,400 --> 00:17:37,360
+ default build. Then we have another quality check pass to make sure that everything's perfect and
+
+211
+00:17:37,360 --> 00:17:41,920
+ flawless. We have a sound design node, which is going to make the sound design for the video.
+
+212
+00:17:41,920 --> 00:17:46,320
+ Then we have the render node, along with the thumbnail and title. So why the render is going
+
+213
+00:17:46,320 --> 00:17:50,880
+ is going to make you your thumbnail based on your comparator or the style that you store it.
+
+214
+00:17:50,880 --> 00:17:56,400
+ So for example, here you can select AI picture designed by Claude, or AI picture from a prompt
+
+215
+00:17:56,400 --> 00:18:00,720
+ template that you built beforehand, just so you have all the control that you want. I don't recommend
+
+216
+00:18:00,720 --> 00:18:06,000
+ a frame from a video. It can look good in some cases, but packaging is really important, so I
+
+217
+00:18:06,000 --> 00:18:11,040
+ advise you to use a diffusion based model to make your thumbnails. And then we have the title and
+
+218
+00:18:11,040 --> 00:18:14,960
+ description, which is essentially reverse engineered from the channel that you set up at the topic
+
+219
+00:18:14,960 --> 00:18:19,520
+ finder. And then the last step is your approval. So when everything's ready, it's going to open
+
+220
+00:18:19,520 --> 00:18:23,920
+ a folder for you. You can look at your title, you can look at your thumbnail and the video,
+
+221
+00:18:23,920 --> 00:18:28,480
+ and if there's something that's not right, you can just simply go to the editor. So for example,
+
+222
+00:18:28,480 --> 00:18:33,120
+ yesterday, one of my routines made this video for my second channel as killed, which we successfully
+
+223
+00:18:33,120 --> 00:18:37,200
+ revived and documented the whole thing on this channel. If you watched my previous videos,
+
+224
+00:18:37,200 --> 00:18:42,080
+ when this video was done, I wanted to look through it real quick in the editor. So I just simply
+
+225
+00:18:42,080 --> 00:18:46,400
+ clicked on this and it opened up my editor, so I can scratch through it. Look at any visual
+
+226
+00:18:46,400 --> 00:18:50,480
+ inconsistencies. I like the whole video, but if there's something that I don't like, I can just
+
+227
+00:18:50,480 --> 00:18:55,600
+ simply point my mouse, click and select. It's going to perfectly reference it. And you can fix that
+
+228
+00:18:55,600 --> 00:19:00,480
+ issue. Now, if it's a recording issue, you can select either shot or whole video and fix the whole
+
+229
+00:19:00,480 --> 00:19:05,120
+ thing for your whole video, which is a pretty little feature. And if you don't want that issue
+
+230
+00:19:05,120 --> 00:19:11,120
+ to happen anytime for you, then you can add it to your memory as a new rule for either one project
+
+231
+00:19:11,120 --> 00:19:15,600
+ or all videos. And the next time, cloud is not going to make that mistake again. And essentially,
+
+232
+00:19:15,600 --> 00:19:20,080
+ that's all you just set up your routines. Once you have creatorized running the background,
+
+233
+00:19:20,080 --> 00:19:24,800
+ this is a really cost efficient way for production. Let's say if you have Mac Mini's,
+
+234
+00:19:24,800 --> 00:19:29,920
+ they are like 600, 700 bucks a piece, you set up a wreck, you have cloud subscriptions running
+
+235
+00:19:29,920 --> 00:19:35,040
+ on all of them. Realistically, 20x plan is enough to run like five to 10 YouTube channels with daily
+
+236
+00:19:35,040 --> 00:19:39,920
+ uploads. But honestly, you just turn on the schedule, you have creatorized running and it's going to
+
+237
+00:19:39,920 --> 00:19:45,520
+ pump out videos for you ready to upload everything taken care of. But the thing is, our main video
+
+238
+00:19:45,520 --> 00:19:50,400
+ is already six minutes into the build and I'm bored. So honestly, I'm just going to go ahead
+
+239
+00:19:50,400 --> 00:19:54,640
+ and set up a routine for this style, because I want to push this on a secondary channel that I
+
+240
+00:19:54,640 --> 00:20:01,840
+ have. Now the channel that I'm talking about has roughly 630 subscribers. I used to post here about
+
+241
+00:20:01,840 --> 00:20:08,080
+ space related content. Now I got a couple of views, watch time was alright, subscribers almost hit a
+
+242
+00:20:08,080 --> 00:20:13,360
+ thousand. So I'm going to be curious if I can revive this channel, as you can see, I tried a bunch
+
+243
+00:20:13,360 --> 00:20:18,720
+ of stuff on this. But hey, it's a channel that's been around for months, more than half a year
+
+244
+00:20:18,720 --> 00:20:23,840
+ early. So I'm just going to upload it and keep you updated on how it goes. So let's build the
+
+245
+00:20:23,840 --> 00:20:29,120
+ routine together until I wait for this video to be finished. So for that, I'm going to select
+
+246
+00:20:29,120 --> 00:20:33,920
+ this at the bottom full channel autopilot. It's honestly the most useful template that I have.
+
+247
+00:20:33,920 --> 00:20:38,800
+ It sets up everything for you. And now I'm going to walk you through step by step how I go about
+
+248
+00:20:38,800 --> 00:20:44,960
+ this 3D reconstruction style as a routine. So I'm going to zoom into this right now. I'm going to
+
+249
+00:20:44,960 --> 00:20:49,120
+ turn on the schedule not just for now. And then let's start at the beginning. So we have the topic
+
+250
+00:20:49,120 --> 00:20:54,480
+ finder and I have to add a channel here. So for the topic finder, I'm going to use the reconstructed
+
+251
+00:20:54,480 --> 00:20:59,760
+ channel. Of course, I'm going to copy the URL, add it right here, click on add and then boom,
+
+252
+00:20:59,760 --> 00:21:05,200
+ it pulled its videos. And it also picked up the shorts, which is not a big deal. We can select all
+
+253
+00:21:05,200 --> 00:21:10,160
+ of its public videos or just some of the latest ones. I will keep videos go to channel none for
+
+254
+00:21:10,160 --> 00:21:15,840
+ this. I will connect my other channel later, new topics per run one. That's enough. Now for extra
+
+255
+00:21:15,840 --> 00:21:20,960
+ notes, I'm going to add something like this. This is the same problem that I gave cloud when I
+
+256
+00:21:20,960 --> 00:21:26,640
+ did my ideation. So you can see how the automation actually works real time. You manually find out
+
+257
+00:21:26,640 --> 00:21:31,440
+ the best way and most efficient way to make your videos. Then you turn the whole thing into a workflow
+
+258
+00:21:31,440 --> 00:21:36,320
+ a routine and automation which runs on autopilot. So recent real life event or strategy that is
+
+259
+00:21:36,320 --> 00:21:40,480
+ well documented with lots of resources and would make one of the greatest and most interesting 3D
+
+260
+00:21:40,480 --> 00:21:46,400
+ reconstruction documentaries for a 15 minute YouTube video. That's the main topic of the channel.
+
+261
+00:21:46,400 --> 00:21:51,600
+ Then at the next node, I'm simply going to select the 3D reconstruction style studio
+
+262
+00:21:51,600 --> 00:21:55,280
+ why it is fine. And for the length, I'm going to keep this at two minutes,
+
+263
+00:21:55,280 --> 00:21:59,200
+ just so I can show you real time how this works. Actually, let's do one minute because I want
+
+264
+00:21:59,200 --> 00:22:04,640
+ to be real quick with this. Use real photos and fridges turned on. I'm going to crank this up to
+
+265
+00:22:04,640 --> 00:22:10,000
+ four. So for the whole one minute video, we can see at least four images, three 3D models from the
+
+266
+00:22:10,000 --> 00:22:15,040
+ web is on and real apps of the places is on. So that's perfectly fine. We don't have to touch
+
+267
+00:22:15,040 --> 00:22:19,840
+ anything on the writer's script. For the voice software, I'm going to keep it on automatic because
+
+268
+00:22:19,840 --> 00:22:25,200
+ I already have 11 labs integration set up for other projects. So it's going to know what to use.
+
+269
+00:22:25,200 --> 00:22:30,240
+ Singles for the voice and every other setting. Then we have the build video node. For this one,
+
+270
+00:22:30,240 --> 00:22:35,040
+ now I won't click any of the extra depth higher attention to detail or extra verification layer
+
+271
+00:22:35,040 --> 00:22:39,280
+ because I won't take quick build just to showcase you the routines. But of course, if you do this
+
+272
+00:22:39,280 --> 00:22:43,360
+ long term for long form videos, then you want to click all of these to get the best quality.
+
+273
+00:22:43,360 --> 00:22:47,680
+ Quality check. We don't do anything about it. I don't want sun design for this particular one.
+
+274
+00:22:47,680 --> 00:22:54,000
+ Render can stay at full HD. For the thumbnail, I want to do AI picture from my prompt template.
+
+275
+00:22:54,000 --> 00:22:59,280
+ And here I can add my global style key that I made before. So you can either do this or
+
+276
+00:22:59,280 --> 00:23:04,320
+ keep it AI picture designed by class. We don't even have to tinker it beforehand. I highly recommend
+
+277
+00:23:04,320 --> 00:23:08,800
+ you do that, by the way. You most definitely are going to get better results. But just for the
+
+278
+00:23:08,800 --> 00:23:13,360
+ sake of pushing this to the limits, I'm going to set this AI picture designed by Claude completely
+
+279
+00:23:13,360 --> 00:23:18,480
+ and load reconstructed here as well. Then title and description should be the same. So the last step
+
+280
+00:23:18,480 --> 00:23:22,720
+ is approval. Then the last steps are uploading to YouTube. I'm going to turn this off. I don't
+
+281
+00:23:22,720 --> 00:23:27,440
+ want to upload this yet. And then it's automatically going to move it from stage to stage. So if you
+
+282
+00:23:27,440 --> 00:23:31,760
+ don't know, we have this channels tab and inside the channels tab, you can store all of your YouTube
+
+283
+00:23:31,760 --> 00:23:36,960
+ automation channels right here, select them, and you have a full workflow tab where you can see
+
+284
+00:23:36,960 --> 00:23:41,760
+ your videos that are published that are scheduled, where each of them are in the productions. Honestly,
+
+285
+00:23:41,760 --> 00:23:46,000
+ just a really nice little feature just to know where your headset, especially when you're running
+
+286
+00:23:46,000 --> 00:23:51,040
+ like 10, 15 channels, you need a feature like this for organization. Okay, back to routines.
+
+287
+00:23:51,040 --> 00:23:56,000
+ Now everything seems to be ready. Okay, now we have everything set up. So I'm just going to press
+
+288
+00:23:56,000 --> 00:24:01,120
+ around. And as you can see, the workflow has been started. And you can see usually that this node
+
+289
+00:24:01,120 --> 00:24:06,400
+ is working right now. It's glowing. It is at the topic finder section. And then as every node
+
+290
+00:24:06,400 --> 00:24:09,840
+ finishes is going to go to the next one, and you can just visually see that. But honestly,
+
+291
+00:24:09,840 --> 00:24:13,600
+ you won't be looking at this too much, because you're just going to live your life probably and
+
+292
+00:24:13,600 --> 00:24:18,240
+ do something else. And yes, you can have multiple projects being built at the same time. The only
+
+293
+00:24:18,240 --> 00:24:23,840
+ thing is that if you have a weaker hardware, it's better to separate multiple builds and schedule
+
+294
+00:24:23,840 --> 00:24:29,920
+ them out so that your machine won't die. But if you have a more powerful machine, sure, you can have
+
+295
+00:24:29,920 --> 00:24:35,040
+ multiple routines running at once you can have a main video being in the editor tab. So as you can
+
+296
+00:24:35,040 --> 00:24:39,840
+ see, we have the first two nodes done. We have the topic finder. It found a really good topic,
+
+297
+00:24:39,840 --> 00:24:45,040
+ which is why didn't this Boeing 767 stop? The Miami runway crash that killed five on the road.
+
+298
+00:24:45,040 --> 00:24:50,080
+ This is a topic that it has chosen. And later is going to format the title and the description
+
+299
+00:24:50,080 --> 00:24:55,360
+ and make the thumbnail in a way that it's authentic to the original channel when we got our ideas from.
+
+300
+00:24:55,360 --> 00:24:59,360
+ Right now it's doing the script writing process. So we're just going to give this some time and
+
+301
+00:24:59,360 --> 00:25:05,280
+ then review the result. Let's quickly check on the main read is being 57 minutes so far and nine
+
+302
+00:25:05,280 --> 00:25:11,200
+ minutes is done from the video. And as you can see, we already have real life images built into the
+
+303
+00:25:11,200 --> 00:25:15,840
+ whole thing. Wow, that's that scene looks good. I like the closeups and the different scenes at
+
+304
+00:25:15,840 --> 00:25:21,200
+ the bridge. Okay, we have some really interesting scenes actually. And we just run into some errors.
+
+305
+00:25:21,200 --> 00:25:26,560
+ So let's go and check out what's up. Okay, we have a voiceover error. And that's because it can use
+
+306
+00:25:26,560 --> 00:25:32,880
+ cloned voices yet. And that's an 11 labs problem actually. So I'm just going to set this up manually
+
+307
+00:25:32,880 --> 00:25:38,240
+ real quick. So we don't run into this issue again. Let's click on retry. Yep, it should be good.
+
+308
+00:25:38,240 --> 00:25:42,960
+ So if you run into any kind of errors, you just fix it once and then it's going to be fine. It's
+
+309
+00:25:42,960 --> 00:25:47,600
+ actually nice that I had that error live on video because now you can see why it's important to
+
+310
+00:25:47,600 --> 00:25:52,000
+ manually set it up and try it out. But as you can see, the voiceover person right now is building
+
+311
+00:25:52,000 --> 00:25:57,440
+ the video. So we are completely fine. Let's go back to the editor. We are done until minute 10 and
+
+312
+00:25:57,440 --> 00:26:03,600
+ 30. Honestly, these scenes look good so far. Can't wait to have the final verification pass. Man,
+
+313
+00:26:03,600 --> 00:26:10,400
+ this is going to be a fire video. Okay, so it took 82 minutes to make a full 30 minute 3D
+
+314
+00:26:10,400 --> 00:26:16,480
+ documentary reconstruction with real images. Now, honestly, I'm super excited. So I will let you
+
+315
+00:26:16,480 --> 00:26:21,360
+ check out the full video for yourself is going to be at the front of my school page. But now,
+
+316
+00:26:21,360 --> 00:26:26,320
+ let's watch the first two minutes of the video. I'm super excited. At 29 minutes past one in the
+
+317
+00:26:26,320 --> 00:26:31,760
+ morning, a ship, the length of three football fields drifted into a pier in Baltimore and a
+
+318
+00:26:31,760 --> 00:26:38,880
+ bridge that it stood for 47 years fell into the river in seconds. Six men died. And after 20 months
+
+319
+00:26:38,880 --> 00:26:44,880
+ of investigation, the official answer to why came down to one wire thinner than a pencil that had
+
+320
+00:26:44,880 --> 00:26:49,600
+ never been pushed all the way in. But a single loose wire should not be able to bring down a
+
+321
+00:26:49,600 --> 00:26:55,200
+ bridge. For that, a lot of other things had to go wrong first. Honestly, I'm really surprised.
+
+322
+00:26:55,200 --> 00:26:59,760
+ There's one little thing that I'm not the happiest about and there is at this scene. So if we zoom
+
+323
+00:26:59,760 --> 00:27:04,320
+ into the timeline and check this collapse animation, it's not the most detailed. We don't have the
+
+324
+00:27:04,320 --> 00:27:10,000
+ breeze. And it's right at the beginning of this video. So what I would do is select the scene and
+
+325
+00:27:10,000 --> 00:27:14,960
+ then say to make this part more visually engaging and interesting. So I'm just going to do that right
+
+326
+00:27:14,960 --> 00:27:19,120
+ now. So I'm going to say something like this, make the part where the bridge collapses and the ship
+
+327
+00:27:19,120 --> 00:27:23,600
+ meets more interesting, what particles, more effects and make it look high and also fix the
+
+328
+00:27:23,600 --> 00:27:28,720
+ collision issues with the ship and the bridge visually verify. And I have shot one selected for
+
+329
+00:27:28,720 --> 00:27:33,440
+ this and I'm just going to send this. So right now you can see real time how it looks to fix a part
+
+330
+00:27:33,440 --> 00:27:38,400
+ in your video that you don't like. Until we wait for that fix, I want to scrub the timeline a little
+
+331
+00:27:38,400 --> 00:27:43,200
+ more and see what else we have. I really like these reconstructions, but let's take a look at them.
+
+332
+00:27:43,200 --> 00:27:46,800
+ Honestly, it looks really good and I'm going to tell this to close. So I'm going to say something
+
+333
+00:27:46,800 --> 00:27:51,360
+ like the water pipelines are not connected properly. They are floating above the water pumps visually
+
+334
+00:27:51,360 --> 00:27:56,640
+ verifying fix across all shots. So it's going to fix this on the whole video. And these are small
+
+335
+00:27:56,640 --> 00:28:01,840
+ little inconsistencies that you can catch manually, instruct it once, save it to memory and then you
+
+336
+00:28:01,840 --> 00:28:06,400
+ don't have to worry about it again. Now due to the nature of these videos, there are various
+
+337
+00:28:06,400 --> 00:28:11,920
+ different topics that you can cover and these are quite hard builds. Even if you turn on the extra
+
+338
+00:28:11,920 --> 00:28:16,640
+ detail and visual verifications, you can still have small problems like this. But honestly, it's not a
+
+339
+00:28:16,640 --> 00:28:21,200
+ big deal. You just run your generation, your video is done in 90 minutes, you review it in 10 minutes,
+
+340
+00:28:21,200 --> 00:28:26,080
+ fix any inconsistencies and you're ready to upload. It just can't get easier than this.
+
+341
+00:28:26,080 --> 00:28:31,520
+ Okay, so the previous fix is wired in. Let's check it out together. At 29 minutes past one in the
+
+342
+00:28:31,520 --> 00:28:37,280
+ morning, a ship, the length of three football fields drifted into a pier in Baltimore and a bridge
+
+343
+00:28:37,280 --> 00:28:42,880
+ that it stood for. Okay, honestly, that looks crazy. Look, on the impact we have visual effects,
+
+344
+00:28:42,880 --> 00:28:48,240
+ particles, the whole thing just looks so much better than the before we had. So that's the true
+
+345
+00:28:48,240 --> 00:28:53,600
+ power of creator eyes, right? It's going to edit the whole video for you. And then you go scene by
+
+346
+00:28:53,600 --> 00:28:58,800
+ scene, say anything that you don't like and make it even better, because you already have the scenes
+
+347
+00:28:58,800 --> 00:29:03,840
+ you just need to talk cloud specific directions on how to make certain things better. So honestly,
+
+348
+00:29:03,840 --> 00:29:08,640
+ with as little as two hours a day, you do this, you make your videos even higher quality by
+
+349
+00:29:08,640 --> 00:29:13,120
+ mainly verifying it, telling it what to fix. Dude, it's crazy. Honestly, I'm so excited for this
+
+350
+00:29:13,120 --> 00:29:18,640
+ style. Now I'm going to send this little inconsistency, see how long it takes to fix it. Okay, cloud is
+
+351
+00:29:18,640 --> 00:29:23,440
+ still working. But would you look at that the visual inconsistency is solved. The pipes are now
+
+352
+00:29:23,440 --> 00:29:29,360
+ correctly connected. This is so cool. Like you're actually directing a full 3D documentary. Look,
+
+353
+00:29:29,360 --> 00:29:34,640
+ and we even have a nice before and after. Dude, that's crazy. And I feel like the whole video is
+
+354
+00:29:34,640 --> 00:29:40,560
+ ready to be posted. Now, if I press export and simply export the whole video, we can check out
+
+355
+00:29:40,560 --> 00:29:46,000
+ how fast the actual export is. So right now it says 18 minutes left. And keep in mind that I have
+
+356
+00:29:46,000 --> 00:29:50,560
+ another build going with the routines. I'm recording this video and I have a bunch of stuff going on
+
+357
+00:29:50,560 --> 00:29:55,200
+ in the background. And the video will be done in like 18 minutes, honestly, it's pretty efficient.
+
+358
+00:29:55,200 --> 00:30:00,240
+ Okay, last thing before we go, let's check out the routine video. As you can see, it's not finished
+
+359
+00:30:00,240 --> 00:30:05,920
+ yet. And that's because a couple of minutes ago, the cloud codes application got a new update.
+
+360
+00:30:05,920 --> 00:30:10,880
+ And when your cloud gets an update, Creatorize is going to relaunch. Sadly, or builds can get
+
+361
+00:30:10,880 --> 00:30:15,200
+ interrupted. But as soon as Creatorize starts up again, it's going to continue from very well
+
+362
+00:30:15,200 --> 00:30:19,760
+ left off. And we can check the current progress by clicking on that little edit button. And as you
+
+363
+00:30:19,760 --> 00:30:25,120
+ can see, the video is being built currently. And it's almost ready to use. We can scrub the time
+
+364
+00:30:25,120 --> 00:30:30,640
+ line, check out the visuals. Honestly, so far, this looks really good as well. And if you remember,
+
+365
+00:30:30,640 --> 00:30:37,040
+ I didn't turn on any of the extra effects. So this was done on complete autopilot. Now, if you
+
+366
+00:30:37,040 --> 00:30:41,840
+ have enjoyed this video and learned something and want to try out Creatorize for yourself to be able
+
+367
+00:30:41,840 --> 00:30:48,160
+ to make 3D Explainer documentary videos for your Facebook channel at such an effortless way,
+
+368
+00:30:48,160 --> 00:30:52,320
+ just like either in this video, check out the first link in the description. It's going to give you
+
+369
+00:30:52,320 --> 00:30:57,440
+ access to Creatorize. Not only that, but I'm going to personally reply to each one of your messages.
+
+370
+00:30:57,440 --> 00:31:02,320
+ If you have any issues, I'm going to reply on that exact same day. You can also request new styles,
+
+371
+00:31:02,320 --> 00:31:06,320
+ new features, and I build them into the app as soon as possible. Right now, you can try
+
+372
+00:31:06,320 --> 00:31:11,840
+ out Creatorize for $37 a month only. That gives you roughly 4 exports for the whole month.
+
+373
+00:31:11,840 --> 00:31:16,880
+ And the premium version of Creatorize is going to give you unlimited exports, 4k resolution,
+
+374
+00:31:16,880 --> 00:31:21,280
+ custom style, so you can build your own styles along with the best feature, which is routines,
+
+375
+00:31:21,280 --> 00:31:27,600
+ which you can see working right here. Right now, I'm running a sale for $67 only for the premium version.
+
+376
+00:31:27,600 --> 00:31:33,440
+ When we reach 150 members, I'm going to switch the premium to $97 a month, so make sure to get in
+
+377
+00:31:33,440 --> 00:31:38,080
+ before the price increase. Thank you for watching. I can't wait to see what you make with Creatorize.
+
+378
+00:31:38,080 --> 00:31:39,040
+ See you inside.
+

@@ -1,0 +1,22 @@
+{
+  "id": "scp",
+  "name": "SCP stories",
+  "kit": "scp",
+  "styleVersion": "1.0",
+  "status": "implemented: own pipeline electron/scp.cjs (chunked planning), renderer src/scp/engine.ts",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "script": {
+    "wordsPerSecond": 2.5
+  },
+  "files": {
+    "rules": "STYLE.md",
+    "guide": "../../docs/styles/scp.md"
+  },
+  "look": {
+    "captions": "optional, bottom"
+  }
+}

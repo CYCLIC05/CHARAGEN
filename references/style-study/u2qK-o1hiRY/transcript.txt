@@ -1,0 +1,1056 @@
+All of these viral Roblox style YouTube shorts were made completely by AI.
+Cloud Otus 5 made these videos inside creator eyes in just 20 minutes.
+And so in today's video, I want to show you exactly step-by-step how you can make your videos
+from scratch in one of the most viral styles on YouTube shorts.
+And the best part is it's using your already existing Cloudco subscription.
+So literally don't have to pay for any kind of external APIs.
+And you don't even need any kind of animation knowledge because Cloud is going to build a whole thing for you.
+So if you want to make a thoughtless YouTube shorts, stick around till the end.
+Creatorizes the first link in the description. Subscribe and let's jump in.
+Every one of these shorts is built on the same formula.
+And once you see it, you see it everywhere.
+One, the room goes in sentence one.
+In this world, if you touch water, you turn into a fish.
+That's the hook.
+Your brain instantly asks, "Wait, what about rain?"
+And the only way to find out is to keep watching.
+Two, you size it.
+In one or two short lines.
+A little splash does a little.
+A whole bath does a lot more.
+Three, the gags.
+Three to five lines of the world calmly dealing with the rule.
+From small to completely absurd.
+And every line is a brand new picture.
+Four, the hero.
+He always has a name and an age.
+And he's the extreme case of the rule.
+Five, the turn.
+Then one day.
+That's the line that tells you the word is set up.
+And now the story starts with a bit of short dialogue.
+And six, the last line.
+Two to seven words, deadpan, and nothing after it.
+No moral, no question.
+The short just ends and loops.
+So for the first one, all I have is that rule.
+In this world, if you touch water, you turn into a fish.
+And look how much that one line already gives you.
+Everybody touches water every single day.
+Washing your hands, a glass of water, the rain.
+And the fish is something you can actually see
+on a blocky Roblox character.
+That's the test for any idea.
+And every day act and the cost you can see.
+If your rule passes that, the gags almost write themselves.
+Because every normal thing in that world turns into a problem.
+And here's the part that makes this fast.
+I don't write any of it myself.
+In creatorize, I type the rule and Claude writes the whole story in that formula
+with a short note under every line.
+Then the voice, the build, the sound, and the export.
+Today I'm making five of these from scratch.
+The first one in full detail.
+Then four more, faster.
+And each one teaches you one new thing.
+Guys, now let's make the first one from scratch.
+So the first thing I'm going to do is click on new project, then the style.
+Roblox story shorts, vertical, nine by sixteen.
+For the story, Claude writes it.
+And all I give it is the rule in one line.
+In this world, if you touch water, you turn into a fish.
+Narrated story.
+Now the length, and this one matters.
+Last time I left it on automatic and Claude wrote me almost two minutes.
+So this time I picked 45 seconds, about 195 words, and the name.
+If you touch water, you turn into a fish.
+Create project.
+And Claude is already on it.
+This is Claude Code, on your own Claude subscription, working right inside the app.
+It's writing the whole story in that formula.
+The rule, the gags, the hero with the name and an age, then one day and one short line to end it.
+And under every line, a shot note.
+So the build knows what to show.
+You don't have to do anything here.
+You just wait.
+Done.
+In about a minute.
+And it even tells me the twist.
+Bubbles the goldfish is Max's dad.
+Let me open the script.
+The rule, in sentence one.
+If you touch water, even one drop, you turn into a fish until you dry off.
+Then the size, one drop, a goldfish, a full bath, a shark, then the gags.
+213 words, about 50 seconds.
+I keep it.
+Further down, the hero, 12 year old Max, then one Monday, and the last line.
+He never got the milk.
+Now the voice.
+Voice over.
+Add.
+It's on fish audio.
+With the style zone voice, Roblox rent.
+And the model, drama three, the most expressive one.
+About 50 seconds.
+And I leave this on.
+Clean the audio and time the words, because every cut lands on a ward.
+Make the voice over.
+It makes the voice, cleans it and times every ward.
+Under 18 seconds.
+The raw voice was almost 72 seconds.
+Done.
+After the clean and the tighten, it ends just under 54 seconds.
+And now the build.
+And this is the direction for Claude.
+Here's what I typed.
+A rainy street.
+A school hallway with ceiling sprinklers.
+Max's bedroom with a goldfish tank.
+And the inside of that tank.
+Those are the sets.
+Max in a bright yellow raincoat under an umbrella.
+Bubbles.
+An orange goldfish wearing dead, tiny glasses.
+So you know them in every shot.
+A zoom and a vine boom on the three big moments.
+And the last shot.
+I want bubbles close up, dead pan, next to Max as a fish, glaring at him.
+That's the payoff.
+Standard quality.
+30 minute limit.
+And start build.
+So here it builds live.
+My direction at the top with the 30 minute limit.
+And now Claude does what an editor would do.
+It reads the timed words.
+Every word of the voice with its exact time.
+Then it plans the storyboard.
+One line, one picture and every cut lands on a ward.
+Then the sets and the cast.
+Look at the panel.
+Writing the scene in one go.
+The shot list is still empty.
+The preview is a blue card.
+You don't have to do anything here.
+Just watch it or go do something else.
+And while that builds real quick.
+The story, the voice and this build all happen in one app.
+On your own Claude code.
+If you want to make Roblox story shorts like this one.
+Creatorizes the first link in the description.
+Now back to the build.
+And this part is sped up for a bit over five minutes.
+The shot list stays empty.
+Then all 37 shots show up at once.
+That's when Claude writes the scene for the first time.
+And the preview shows the first shot.
+Now look at the panel.
+Rendering frames at 0.8 seconds.
+3.2.
+4.6.
+The man in the top hat.
+The shark in the bathtub.
+The umbrellas on the couch.
+The rain alert on the news.
+Claude renders a steal of every shot.
+And it actually looks at them.
+Is the facing view?
+Does the picture match the line?
+Is anything in the way?
+Then it tells me what it did.
+Every fish keeps its own face.
+On a fish body in their shirt color.
+Seven vine booms in all.
+But one thing it doesn't mention.
+And I'll show you in a minute.
+The numbers.
+About 11 minutes.
+37 shots.
+53.5 seconds.
+Zero errors in the preview.
+Now I check it.
+Shot by shot.
+A few seconds of play.
+Then I click through.
+Shot 3.
+Dry off.
+The man in the top hat.
+Now a fish.
+Shot 5.
+A full bath.
+A grey shark in the tub.
+Deadpan.
+Shot 24.
+I'm busy being dry.
+Max.
+Not impressed.
+Shot 29.
+One drop hit his nose.
+His face fills the frame.
+Shot 34.
+It was that bubbles.
+The glasses more like a black bar.
+And that smug face.
+Shot 35.
+You went out for milk.
+Max as a fish.
+Angry.
+A face on every line.
+And here it is at half speed.
+The way I go through it.
+In this world.
+A man in a top hat.
+Walks down the street.
+Even one drop.
+And he's a fish.
+With big round eyes.
+One drop.
+A little goldfish.
+A full bath.
+The grey shark.
+The family on the couch.
+Holding umbrellas indoors.
+The news anchor.
+With the rain alert.
+The lifeguard.
+At a pool full of fish.
+The janitor in grey.
+Then Max.
+Yellow raincoat.
+Completely deadpan.
+Never touched water.
+Not once.
+And a little smirk.
+He washed with sand.
+Like a chicken.
+His best friend.
+Bubbles.
+In the tank on his desk.
+Dad heading out for milk.
+Six years ago.
+Then one Monday.
+Max in the hallway.
+Smiling.
+The sprinklers go off.
+And the whole hallway turns into fish.
+The teacher in the red barre.
+The principal with the mustache.
+And the janitor drops his dryer.
+And he's a fish too.
+That's the shot I had to fix.
+And I'll show you how in a second.
+Max.
+The only one with an umbrella.
+Max.
+The hairdryer.
+I'm busy being dry.
+And the fish.
+Crying.
+I'm dying.
+Max grabs the dryer.
+And he drives 31 kids.
+Then the umbrella slips.
+One drop on his nose.
+And his face fills the frame.
+Max is a goldfish.
+And what happens next?
+You'll see in full.
+So here's the fix.
+In the stills of all 37 shots.
+One was wrong.
+Shot 21.
+Even the janitor.
+It still is one solid blue frame.
+No janitor at all.
+So I don't start over.
+I set the scope to this shot.
+And I type what's wrong.
+And what I want.
+Show his hairdryer falling.
+Then the janitor as a fish.
+Close on his shocked face with a vine boom.
+Apply.
+Claude works on just that one shot.
+And renders frames of it to check.
+Done.
+In under two minutes.
+And here it is.
+His shocked fish face.
+Gray cap.
+Round eyes.
+Perfect.
+Now the sound.
+I click mix.
+Under four seconds.
+28 cues.
+None missing.
+At minus 14 lofts.
+Then export.
+1080 by 1920.
+30 frames a second.
+The mixed soundtrack.
+And the captions saved.
+Export the whole short.
+Not just the selected shot.
+Done in about eight seconds.
+One line of an idea.
+And a finished short.
+Here it is.
+In full.
+In this world if you touch water.
+Even one drop.
+You turn into a fish.
+Until you dry off.
+One drop a goldfish.
+A shark.
+Everyone carries an umbrella.
+Even indoors.
+Rain is on the news like a tornado.
+Pools are just fish tanks with a lifeguard.
+Every school has a janitor who just holds a hairdryer.
+12 year old Max had never touched water.
+Not once.
+He washed with sand.
+Like a chicken.
+His best friend was a goldfish named Bubbles.
+He got Bubbles the day his dad went out for milk.
+Six years ago.
+Then one Monday the school sprinklers went off.
+The whole hallway turned into fish.
+The teachers.
+The principal.
+Even the janitor.
+Max was the only one with an umbrella.
+A fish said.
+Max the hairdryer.
+Max said.
+I'm busy being dropped.
+The fish said.
+I'm dying.
+And the principal.
+Then the umbrella slipped.
+One drop hit his nose.
+That was a goldfish.
+The janitor carried him home in a bucket.
+He dropped him in Bubbles tank.
+Bubbles swam over and said.
+Hey buddy it was dad.
+Max said.
+You went out for milk.
+Dad said it was raining.
+He never got the milk.
+And real quick.
+If you're enjoying this video so far and you want to make shorts like these yourself.
+Creatorize is the first link in the description.
+You get the Roblox Story Style plus every other style I show on this channel and it all runs
+on your own cloud subscription.
+One down.
+Four to go.
+Film two.
+Same steps as before.
+New project.
+The style.
+Roblox Story Shorts.
+Claude writes it.
+And the rule in one line.
+In this world every time you lie your nose grows one foot.
+45 seconds again.
+And the name every lie makes your nose grow.
+Project.
+And Claude writes it.
+About a minute and a quarter.
+The hero is Eli.
+Eleven.
+Who has never told a single lie.
+Then his sister's cat gets stuck on the roof 20 feet up.
+209 words.
+About 49 seconds.
+I keep it.
+The voice.
+Same as before.
+Around.
+Drama three.
+Clean.
+And time on.
+Make the voice over.
+About 20 seconds.
+78 seconds of raw voice.
+And after the clean.
+And the Titan.
+57.
+Now the build.
+And this time I want to show you how I ride the direction.
+It's always five parts.
+In the same order.
+And I'll read you every one while it builds.
+Standard.
+30 minutes.
+Start build.
+Live now.
+My direction at the top.
+Part one.
+The sets.
+A sunny street with two houses side by side.
+Eli's front yard under a roof with a gutter 20 feet up.
+A living room.
+A kitchen.
+A car lot.
+And a fire station.
+The script only names places loosely.
+So I list them.
+And Claude makes exactly those.
+And the two houses and that gutter set up both payoffs before anything else.
+Part two.
+The look.
+Eli.
+Eleven.
+Short black hair.
+Blue hoodie.
+And the tiny button nose.
+One fixed look keeps in the same in every shot.
+And that tiny nose is where the whole joke grows from.
+And this part is sped up.
+Part three.
+The gag.
+Every lie must read in a face.
+The liar's eyes go wide as the nose shoots out and a foot counter on screen.
+The face sells the joke.
+And the counter makes the climb readable on a phone.
+Part four.
+Where the punches go.
+A zoom and a vine boom on three lines.
+Nice haircut.
+I love broccoli.
+And the nose touching the gutter.
+So the booms land on the laughs, not everywhere.
+And part five.
+The last shot.
+Written as a picture.
+Eli close up.
+That pan.
+His nose through the neighbor's window.
+Because the last shot is the one a build most often gets wrong.
+Just under 10 minutes.
+43 shots.
+57 seconds.
+Zero errors.
+Now the check.
+The man in yellow.
+Eyes wide.
+Nose out.
+Mia.
+Crying.
+Eli's training.
+One foot.
+Mom.
+Heart eyes.
+And Eli with the long nose.
+Every lie reads in a face.
+And at half speed here's part three paying off.
+I've never seen a cut before.
+And that nose is huge.
+Mia stops crying and starts counting.
+17 feet.
+19.
+And 20.
+The nose touches the gutter with the vine boom.
+The cat walks down it like a bridge.
+But the last shot, the one I wrote out, was wrong.
+Claude even said no single angle fits Eli's face and the window.
+So shot 43.
+Scope.
+This shot.
+I type what I see.
+The camera slides across a blank wall right when the vine boom hits.
+Make it a hard cut instead.
+The neighbor shocked on the boom.
+Then Eli close up.
+Held to the end.
+Apply.
+So minute and a half.
+Two cuts now.
+The boom lands on a face.
+Eli is seen from above.
+So the smile only half reads.
+But it's way better than a wall.
+Sound.
+Mix.
+Three and a half seconds.
+26 cues.
+None missing.
+Minus 14.
+Export.
+The whole short.
+Go.
+About nine seconds.
+Here it is in full.
+In this world, every time you tell a lie, your nose grows exactly one foot.
+Small lie.
+One foot.
+Big liar.
+You need a wheelbarrow.
+So every doorway here is twice as wide.
+Saying nice haircut can break a window.
+Star salesman parked their noses next door and firefighters lie on purpose.
+Their noses are the ladders.
+Eli was 11 and had never told a single lie.
+His nose was the size of a button.
+Grandma knit him a sweater and he said it's itchy and ugly.
+She was not happy.
+And mom said maybe lie a little.
+Eli said it can't.
+Then on Saturday, his little sister's cat climbed onto the roof 20 feet up.
+The fire truck was 40 minutes away.
+Mia started crying.
+Eli looked at the roof.
+Then at his nose.
+He took a deep breath and said I love broccoli.
+I'm a great dancer.
+I did my homework.
+Grandma's sweater is beautiful.
+Mom's meatloaf is perfect.
+I've never seen a cat before.
+Mia stopped crying and started counting 18, 20.
+He's not touched the gutter.
+The cat walked down in like a bridge.
+Mia hugged the cat.
+Mom asked are you okay?
+Eli said I'm totally fine.
+It went through the neighbor's window.
+Team three.
+Same steps.
+So let's go fast.
+New project.
+The style.
+Roblox story shorts.
+Claude writes it.
+The rule in one line.
+In this world, if you are late by even one minute, you age one year.
+45 seconds and the name late by one minute.
+You age one year.
+Create project.
+He writes it.
+About a minute and a half.
+The hero is Max 12, who looks 74 from always being late.
+206 words.
+About 49 seconds.
+I keep it.
+The voice.
+Same as before.
+Roblox rant.
+Drama tree.
+Clean and timer.
+Make the voice over.
+About 18 seconds.
+71 seconds of raw voice.
+And after the clean and the titan.
+About 54.
+Now the build.
+The direction.
+The same five parts as the nose one with the last shot written as a picture.
+Max smiling in a row of classmates with long gray beards.
+Standard.
+30 minutes.
+Start build.
+Now.
+And while it builds.
+The new part.
+Checking the shots.
+Fast.
+Both builds so far had zero errors.
+And both still had one shot to fix.
+Zero errors means it plays.
+Not that every shot works.
+So I check and it takes me about three minutes.
+The build leaves a steal of every shot.
+I put them all on one sheet, each with its time and its words.
+Real quick.
+This short number three and everyone so far started as a single sentence.
+If you want to make yours the same way, Create Rise is the first link in the description.
+It runs right on your own cloth code.
+Now back to the build.
+And that sheet.
+And this part is sped up.
+I read that sheet once.
+Top left to bottom right.
+And I ask every shot four questions.
+One, does the face read?
+Eyes, mouth and the look the line needs.
+Two, is the caption clear of the face.
+The white words up top can land right on the eyes.
+Three, is the gag visible.
+The number, the label.
+And four, only for the last three shots.
+Does the hero act his own line?
+And can I see the payoff?
+Those three, I look at bigger.
+Done.
+In about nine minutes.
+39 shots, 54 seconds, zero errors.
+Now the check.
+A little play.
+Then shot by shot.
+Shot two.
+Eyes wide.
+The beard.
+8-0-1.
+It reads.
+Here's what the questions found at half speed.
+Shot seven.
+People cry at red lights.
+His arm hides his face, so the tears barely show.
+Weak, but it's one second in a run of gags, so I leave it.
+Shot ten.
+The bus driver is 140.
+The number reads, but the caption sits on his eyes.
+Minor.
+Then he looked 74.
+Dead pen.
+Strong.
+Then the goose on the sidewalk.
+And the crossing guard.
+Small in a wide.
+But that's fine for a wide.
+At 8-0-1 the beard grows an inch.
+And again at 8-0-2.
+The gag reads right on his face.
+And the driver.
+Dead pen.
+Sir.
+This bus is for kids.
+And Max.
+I'm 12.
+Furious.
+And close.
+Every other shot passed all four.
+Except the last one.
+Question four.
+Shot 39.
+Max finally fit in.
+He acts his line, but the camera pushes in.
+And for the last two seconds, only Max is in frame.
+The bearded classmates.
+The whole joke.
+Are gone.
+Scope.
+This shot.
+And I turn it around.
+Start close on Max's smile.
+Then pull back to the bearded row on Keynes, held wide to the end.
+Apply.
+About a minute and a half.
+Now it ends wide on the bearded row.
+The joke reads.
+But that wide is very wide.
+And on a phone the faces are tiny.
+A half fix.
+And I'll take it.
+Sound.
+Mix.
+About 4 seconds.
+18 cues.
+None missing.
+Minus 14 LU.
+Export.
+The whole short.
+Go.
+12 seconds.
+Here it is.
+In full.
+In this world.
+If you're late by even 1 minute.
+You age 1 whole year.
+10 minutes.
+Your grandpa.
+So every room has 3 clocks.
+Alarm clocks come in packs of 10.
+People cry at red lights.
+Weddings start 2 hours early.
+Just in case.
+And nobody takes the bus.
+The bus driver is 140.
+Max with the latest kid in town.
+He was 12.
+He looked 74.
+He had a cane.
+A gray beard and a skateboard.
+His mom set 14 alarms.
+He slept through all of them.
+Then one Friday.
+His class went on a trip to the water park.
+The bus left at 8 sharp.
+Max woke up at 758.
+He ran outside in his pajamas.
+A goose blocked the sidewalk.
+The crossing guard waved him across.
+Very slowly.
+At 801.
+His beard grew in.
+He reached the bus at 802.
+Sir.
+Big boxes for kids.
+Max said in 12.
+The driver said sir.
+The door is closed.
+Max walked home alone.
+The bus hit traffic.
+It got to the water park 50 minutes late.
+20 kids came back with gray beards.
+Mr. Patel needed a walker.
+Max finally fit in.
+Film 4.
+And this one is about the voice.
+New project.
+The style.
+Roblox story shorts.
+Cloudwrights it.
+The rule.
+In this world.
+Dinosaurs come back for exactly one day every year.
+45 seconds.
+And the main.
+Dinosaurs come back for one day.
+Good project.
+Cloudwrights it.
+About a minute.
+The hero is Eli.
+10.
+Who leaves a peanut butter sandwich on the porch every year.
+199 words.
+About 47 seconds.
+Remember that number.
+Now the voice slower this time.
+Four ways to get one.
+Your own recording.
+11 labs.
+Fish audio.
+Or a free voice on your computer.
+I use fish.
+The style's voice.
+Roblox rant.
+Drama 3.
+Then the estimate.
+47 seconds.
+199 words and the cost before you click.
+And this switch.
+Clean the audio and time the words.
+Always on.
+Make the voice over.
+Three steps in one go.
+Fish makes the voice.
+About 14 seconds.
+Most of the wait.
+The clean.
+Half a second.
+Timing every word.
+About 7.
+22 seconds in all.
+Now look.
+The box says 1 minute 6.
+The player says 56.
+That gap is the trick.
+Now the build.
+Action. 5 parts. 1 new line.
+The T-Rex's big head comes right down close to Eli's face.
+Remember that one too.
+Standard.
+30 minutes.
+Start build.
+Now.
+So.
+The gap.
+The estimate said 47 seconds.
+Fish came back with 73.
+Raw.
+With pauses between the lines.
+The clean cut.
+18 of those pauses.
+6 seconds.
+That's the 1 minute 6.
+Then the style's tighten squeezes every gap between words.
+Down to almost nothing.
+10 more seconds gone.
+That's the 56.
+And this part is sped up.
+Raw to tight.
+16 seconds cut.
+Over a fifth of the take.
+All dead air.
+And it happens before the build.
+Because Claude plans all 40 shots on those word times.
+In all four films, the voice came out 3 to 10 seconds over the estimate.
+So for under a minute, keep the estimate under 50.
+Done.
+In about 11 minutes.
+40 shots.
+56 seconds.
+Zero errors.
+Check.
+A little play.
+Then shot by shot.
+Shot 2.
+Eyes wide.
+At half speed.
+Mr. Patel in the bin.
+Just his eyes.
+Then the T-Rex looked at Eli and roared.
+And honestly, no T-Rex in that shot.
+Most of its shots show just its body or its legs.
+It scaled up so big, the head ends up out of frame.
+So with a big monster, ask for the head in frame in every shot.
+Eli.
+40 feet tall and fine.
+Claude flagged the last shot itself.
+Shot 40.
+This time with jelly.
+Eli's smaller the side.
+The Rex's head cut off.
+Scope.
+This shot.
+Make it close.
+Left.
+The jelly sandwich in front.
+The Rex's hole head beside him.
+Chomping it.
+Vine boom on jelly.
+Apply.
+3 and a half minutes.
+Now the Rex chomps the sandwich and Eli is smug.
+The back of its skull runs off the edge but the payoff reads.
+Sound.
+Mix.
+4 seconds.
+21 cues.
+Minus 14 loves.
+Export.
+Go.
+Under 9 seconds.
+Here it is.
+In full.
+In this world, dinosaurs come back for exactly one day every year.
+On June 9th.
+At 6am they appear.
+At midnight they're gone.
+So nobody goes to school that day.
+Till men deliver everything on June 8th.
+Pizza places close.
+Because a T-Rex.
+Once ate a delivery scooter.
+Just the scooter.
+And the mayor gives his speech from inside a fridge.
+10 year old Eli loved dinosaurs more than anything.
+He had 340 dinosaur toys.
+Every year his mom locked him in the basement for the day.
+And every year he left a peanut butter sandwich on the porch.
+By midnight it was always gone.
+Then on June 9th the basement lock broke.
+Eli ran outside in his pajamas.
+A T-Rex was standing in the middle of his street.
+The neighbors screamed.
+Mr. Patel hid in his recycling bin.
+The T-Rex looked at Eli and roared.
+Mom yelled Eli.
+Get inside.
+Eli said he's fine.
+Mom said he's 40 feet tall.
+Eli said he's 40 feet tall.
+And fine.
+The T-Rex walked to the porch.
+It lowered its giant head.
+It dropped seven empty plates at his feet.
+Eli made it a sandwich.
+This time with Jim.
+That's four.
+Each one started as one line.
+And the story, the voice and the build all came out of one app.
+Want to make your own?
+Creatorizes the first link in the description.
+On the crowd code subscription you already have.
+Now the last one.
+Here I'm five.
+The last one.
+This one is about the end.
+The sound, the export and what to do with the short.
+New project.
+The style.
+Roblox story shorts.
+Claude writes it.
+The rule.
+In this world every time you sing it starts raining right above you.
+45 seconds and the name every time you sing it rains.
+Create project.
+Claude writes it.
+About a minute.
+The hero is Max 12.
+The worst singer in town.
+There's a drought.
+The farms are dry.
+And the last line is just two words.
+Mostly farms.
+205 words.
+About 48 seconds.
+The voice same as before.
+Roblox rant.
+Drama three.
+Clean and time out.
+Make the voice over.
+About 24 seconds.
+57 seconds.
+Nine over the estimate.
+Now the build.
+The direction.
+The same five parts.
+One new line.
+Whenever anyone sings the rain cloud hangs right above their head in the frame.
+Because that cloud is the whole rule.
+Standard 30 minutes.
+Start build.
+Now.
+And while it builds the new part.
+First the sound.
+Mix puts the voice, the music and every vine boom into one track.
+And three numbers tell you it worked.
+The loudness.
+Minus 14 LUFS.
+That's about the level YouTube plays everything at.
+So your short doesn't get turned down.
+The peak.
+Just under zero.
+So nothing crackers on a phone.
+And the cues.
+Every sound effect.
+None missing.
+And this part is sped up.
+So what do you do with it?
+It's nine by sixteen and under a minute.
+So the same file works as a YouTube short.
+A reel.
+And a TikTok.
+Use the rule as the title.
+It even wrote one.
+If you sing it rains.
+And post it exactly as it ends.
+Nothing after mostly farms.
+So it loops straight back into in this world.
+I can't promise you views.
+Done.
+In under nine minutes.
+The fastest of the five.
+39 shots.
+57 seconds.
+Zero errors.
+The check.
+A little play.
+Then the shots I care about.
+Shot five.
+The choir kids in yellow raincoats.
+All that pen.
+Strong.
+Shot 25.
+Mia.
+The best singer in school.
+Close.
+Strong.
+And the last one.
+Mostly farms.
+Max's face is half under his cloud.
+And there's no farm.
+No farmers.
+No cow.
+The punchline.
+Doesn't read.
+Claude flagged it to.
+Shot 39.
+Scope.
+This shot.
+Make it close.
+Max's face below the cloud.
+Singing on a little stage in a farm field.
+Farmers in raincoats.
+And a cow in frame.
+Boom on farms.
+Apply.
+About two minutes.
+Now there's a red barn.
+Farmers cheering on both sides.
+A cow in front.
+And the boom lands right on farms.
+The farm reads.
+But honestly, Max's face is still small right under the rim of the cloud.
+The joke lands.
+So I keep it.
+Now the sound.
+For real.
+Mix.
+4 seconds.
+Minus 14.
+21 cues.
+Non-missing.
+Export.
+Save captions on.
+That's a subtitles file for YouTube.
+The rest.
+Off.
+Go.
+9 seconds.
+And here's the last one.
+In full.
+In this world.
+Every time you sing.
+A rain cloud pops up right above your head.
+Sing well.
+You get a drizzle.
+Sing badly.
+You get a thunderstorm.
+The songs put out the candle.
+The karaoke bars have a drain in the floor.
+And the weather lady reads out who's singing today.
+Max was 12.
+And the worst singer in town.
+When he was sick.
+He sang one note in the bathtub.
+The kitchen downstairs flooded.
+He had his song in six years.
+Not even happy birthday.
+Then one summer.
+It didn't rain for 41 days.
+The lawns turned brown.
+Grandma's tomatoes shrank to the size of peas.
+The whole town met in the park.
+Mia.
+The best singer in school.
+Sang for an hour.
+She got a light drizzle.
+Everyone turned to Max.
+Max said no.
+Grandma said think about my tomatoes.
+Max said you've never heard me sing.
+Mom said they have.
+That's why we're here.
+Max opened his mouth and sang one note.
+The sky went black.
+Lightning hit the swing set.
+It rained on the whole town for three days.
+Grandma's tomatoes grew back.
+The mayor gave Max a microphone.
+He's on tour now.
+Mostly far.
+So here they are.
+All five side by side.
+Touch water and you turn into a fish.
+Every lie your nose grows one foot.
+Late by even one minute and you age one year.
+Dinosaurs come back for exactly one day every year.
+And every time you sing it rains right above you.
+Five brand new stories made from scratch in creator eyes.
+From one line of an idea to a finished short.
+Same formula every time.
+A rule in the first sentence gags that get bigger, a hero with a name, then one day and
+one deadpan line at the end.
+The rule is everything.
+An everyday act and a cost you can see.
+Get that one line right and the rest follows.
+And that's the video.
+Five ideas, five finished shorts and all it took to start each one was a rule.
+If you want to make videos like this, creator eyes is the first link in the description.
+Make sure to subscribe and I'll see you in the next one.

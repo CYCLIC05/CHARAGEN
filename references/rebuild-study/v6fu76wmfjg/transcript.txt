@@ -1,0 +1,227 @@
+Look at these two videos, the one on the left is a cartoon short, and it has over 11 million views.
+And it's not a one-off, that channel's shorts have hundreds of millions of views.
+The other one, that's ours, we made it in CreateRise.
+And no, this didn't come out of an AI video generator.
+It's a real 3D scene rendered in Blender, every single frame of it.
+In this video, I'll show you exactly why this style works so well, how I made this one in CreateRise.
+Step-by-step, including the one line in the build direction that matters most, and how you can make one too.
+Alright, let's get into it.
+So, what is this style?
+It's big-headed cartoon characters with drawn faces, acting out a short, dark little story, inside real 3D sets.
+About a minute long, with a twist at the end, and there are three reasons it works so well with viewers.
+The hook, the faces, and the look.
+First, the hook.
+The very first line is a problem you need solved, a man gets buried alive, with a bell on his finger.
+You want to know what happens when that bell rings.
+Then every line pushes it further.
+The bell rings at 2 in the morning.
+The whole street argues about who goes to check.
+The doctor swears he's dead, and the wife just sits there by the door with a shovel.
+Second, the faces.
+The heads are big, the eyes are big, and the faces are drawn, so you read the feeling in a split second.
+This film has 49 different expressions to pick from.
+And here's the thing, the faces change right on the words.
+When the voice says scared of waking up in a coffin, his eyes go huge, and the mouths move with the voice the whole way through.
+Third, the look.
+Every place is a real set.
+Act with props, with turn shading and ink outlines around everything.
+This one has four places.
+The town street with the cemetery, the grave cut open underground, the doctor's bedroom, and the wife's front room.
+And the light tells the story.
+Blue violet moonlight for the night, a warm candle for the flashback, and gold for the sunrise.
+So the color tells you where you are.
+Here's the same moment in both videos.
+The doctor swearing he signed the paper.
+Same story beat, same second.
+Two very different looks.
+And the second one you can make inside creator eyes.
+And the best part, nobody has to be on camera.
+It's one voiceover and a cartoon, so it's a format you can post again and again.
+So let's make one.
+Alright guys, we are inside creator eyes.
+So the first thing I'm going to do is click on new project.
+Unname it exactly like the short.
+What the grave bell really meant.
+Then I drop in the voiceover.
+Now the style.
+I'm going to choose 3D cartoon shorts.
+Big headed characters with expressive faces.
+It's a short, so vertical, 9x16.
+And for the engine, I'm switching to blender.
+It's already set up on this computer.
+Then the quality.
+I'm going all the way up to ultra edit.
+And blender renders every frame for real.
+So the export takes a little longer.
+Here's the look, tool shading, ink outlines, drawn faces.
+For the story, Claude can write it, but I have a script.
+So I paste in the exact words of the voiceover.
+So the timing matches word for word.
+And I click create project.
+And this is the editor, where the whole video comes together.
+The first step in the editor is the voiceover.
+Mine is already in, but if you don't have a recording, that's fine.
+You can use your own, make one with 11 labs, with visual view, or use a free local voice.
+I'm keeping the one I have.
+Then I click clean and time.
+It cleans up the audio, and then it times every single word, right here on your computer.
+And this step matters a lot for this style.
+Remember, the faces change on the words, and the mouths move with the voice.
+None of that works without a time on every word.
+And done.
+Now the fun part.
+The next step is the build.
+I click build.
+Here you give Claude a direction.
+It's optional, and it doesn't have to be long.
+I'm just describing what I want to see, in plain words.
+The kind of story, and where it happens, an old town at night.
+Who's in it, with one detail each, so you can tell them apart.
+A sly wife in a teal dress, a nosy neighbor in a nightcap, a grumpy doctor.
+Then the grave cut open, so we see him lying in the coffin.
+And this is the line that matters most.
+The bell has to ring right on the words, and the faces have to change on every word.
+And a warm candle lit flash back for the twist.
+The quality is what I picked before.
+I'll try it.
+No time limit, it takes what it needs.
+And start build.
+And from here, it runs by itself.
+Like it said in the build window, it writes the storyboard first.
+Then it builds every shot to the narration, and it checks each one against rendered frames.
+So here's the tip.
+Give every character one thing you can spot from across the room.
+A color, a hat, a candle.
+Now the shots show up on the left, and down on the timeline, as Claude builds them.
+One after the other, each one timed to its lines.
+Eleven shots in total, with 33 framings inside them.
+And real quick, if you're enjoying this video so far, and you want to make videos like this yourself,
+create a rise is the first link in the description.
+It runs on the Claude Code subscription you already have, so you don't have to pay for any kind of external APIs.
+Now, let's get back to it.
+Once the shots are in, I check every single one, and I'm only looking for three things.
+One, does every face change on its word?
+Like the doctor here.
+He grins right when he says he signed the paper himself.
+Or the neighbor.
+He steps out with his candle and a board face, right as the voice says it's probably the wind.
+And the street.
+The porches fill up, lanterns and all, and everybody wants somebody else to go check.
+Two, does the bell ring on its words?
+Here it is on the word rings.
+And three short, one long, has to be three short rings, and one long one.
+And the background plays along too.
+When the voice says graves came with a little bell, you see a bell post on every grave.
+And three, is anything blocking the face that the shot is about?
+A lamp?
+A door?
+A hand?
+In this shot, it's all about the wife's face, so nothing sits in front of it.
+And this is the flashback.
+All warm candlelight.
+Right when the voice says wait, practice, and then sunrise.
+The bell goes quiet, and the house is all hers.
+Now compare that with the original.
+Here's the bell in both videos, at the same second.
+Same line, same timing.
+The voice over does the work, and the picture lands right on it.
+And while you check, watch the camera too.
+It never just sits there.
+Inside the shot, it flies through the set from one framing to the next.
+And it only cuts when the story jumps to a new place.
+That's how 11 shots turn into 33 framings.
+And one more thing about the twist.
+Watch the wife's face when the voice says she knows that ring.
+She already knows, and you can see it before anyone tells you.
+That's the faces doing the storytelling.
+And it's what makes a second watch worth it.
+So here's the tip for checking.
+Watch it once with the sound on, and once with the sound off.
+With the sound off, every face should still tell you what's going on.
+If one doesn't, that's the shot to look at first.
+And on this one, every face reads.
+Before we do the sound, four things that make or break this format.
+And none of them are technical.
+One, the voice over.
+Write it as a setup, a turn, and a twist.
+You get the setup in one line.
+The turn is where you find out what's really going on.
+And the twist lands right before the end.
+Two, keep it short.
+This one is 59 and a half seconds.
+And there isn't a second in it that's just waiting.
+Three, the first two seconds.
+Put your strangest picture right at the start.
+Here it's a man in a coffin underground, with a string running up to a bell.
+And four, every line needs a picture.
+If you can't say what we see on a line, rewrite that line.
+And two mistakes to avoid with this format.
+One, too many characters.
+Every new face costs the viewer a second to figure out who that is.
+Here there are only a few, and each one has its own look.
+Two, a twist that shows up too early.
+If people can guess the ending half way through, they're gone.
+Here you only find out what she's really doing in the last few seconds.
+So the picture is done.
+Now the sound.
+Knacking the editor, sound design is next.
+I click mix, and it builds the final soundtrack around the voice over.
+You can follow every step it takes right here in this window.
+It reads where every shot starts and ends.
+So the sound follows the picture.
+This part takes a little while, so I've sped it up.
+And if you want to fine tune it later in your own editor, the export can also give you the voice, the music, and the effects as separate tracks.
+And then export.
+1080 by 1920, with the mixed sound and the captions saved right next to it.
+And export.
+So that's every step.
+A voice over, a style, a direction in plain words, a check, the sound, and the export.
+And all of it runs right here on your own computer.
+So here it is, the whole short start to finish.
+They buried a man alive with a bell tied to his finger.
+You see, people were so scared of waking up in a coffin that graves came with a little bell on top, tied by a string to the body's finger.
+Except when his bell starts ringing at two in the morning, the guy next door decides it's probably the wind.
+Then it rings faster.
+And now the whole street is out on their porches, going, "You go check!"
+"No, you go check!"
+Somebody drags the doctor out of bed and he goes, "Buddy's Twitch.
+He's dead.
+I signed the paper myself."
+But his wife isn't on her porch.
+She's sitting in the dark with a shovel by the door, because she knows that ring.
+Three short, one long.
+The exact signal they practiced.
+Wait, practiced?
+Well, he was never dead.
+He owed money to half the town, so he faked his death.
+And the second that bell rang, she was supposed to grab the shovel, dig him up and skip town with him.
+Instead, she just sits there all night, listening to it ring fast, then slow, then once every few minutes.
+Until sunrise, when it finally stops.
+You see, with him in the ground, every dead got buried right along with him.
+And the house was all hers.
+And that's the short.
+That's what one voiceover and a few clicks turn into.
+If you want to make shorts like this, it's all in the community.
+And the link is in the description.
+This is Creatorize, AI Video Mastery.
+It's the community and it's also where you get the Creatorize app.
+Everything you just saw, you do in there.
+Inside, you get the Creatorize Suite on Windows and Mac.
+Where your own cloud builds the video.
+Every project file, the skills, the prompts, the agents.
+And workflows, with feedback on your own work.
+So when you click join, you get two plans.
+Standard gives you the app and every style, except ultra edit.
+Premium is everything in standard plus routines, so full videos get made while you sleep.
+You also get ultra edit, the setting I used for this short, plus custom styles and your own characters.
+You get 4K export, more than 30 languages and Creatorize learns from your retention, your analytics and your comments.
+And most importantly, unlimited exports.
+On standard, it's up to 12 video exports a month.
+On premium, you can export as many as you want.
+And here's why it runs on your own cloud.
+If this was a website, I'd have to charge you for every video and the more you make, the more you pay.
+It runs on your own computer with the cloud code subscription you already have.
+So your costs don't go up when you make more videos.
+And whichever plan you pick, I reply to each post and DM personally, every day.
+Creatorize is the first link in the description.
+Make sure to subscribe and I'll see you in the next one.

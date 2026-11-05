@@ -1,0 +1,116 @@
+1
+00:00:00,000 --> 00:00:02,880
+ Why can't streamers stop playing this horrible casino game?
+
+2
+00:00:06,240 --> 00:00:10,480
+ In Plinko, you bet money on a ball, which is then dropped into a pass-scale triangle.
+
+3
+00:00:10,480 --> 00:00:13,760
+ After bouncing around, it lands on one of these multipliers.
+
+4
+00:00:13,760 --> 00:00:16,240
+ The farther from the center, the bigger is your payout.
+
+5
+00:00:16,240 --> 00:00:20,240
+ It may look fair until you realize how the odds are stacked against you.
+
+6
+00:00:20,240 --> 00:00:24,480
+ At every peg, the ball has a 50/50 chance to go left or right,
+
+7
+00:00:24,480 --> 00:00:28,560
+ meaning that there are about 65,000 possible paths the ball could go.
+
+8
+00:00:28,560 --> 00:00:32,320
+ And nearly 80% of them lead straight to the 0.2 multipliers,
+
+9
+00:00:32,320 --> 00:00:34,080
+ giving you just the 5th of your money back.
+
+10
+00:00:34,080 --> 00:00:36,560
+ Only 32 routes hit the 130x.
+
+11
+00:00:36,560 --> 00:00:40,240
+ And since there are just two ways to reach the 1000, statistically,
+
+12
+00:00:40,240 --> 00:00:45,280
+ you will have to drop about 32,000 balls before just one of them hits the jackpot.
+
+13
+00:00:45,280 --> 00:00:48,960
+ So this must be the worst casino game ever, right?
+
+14
+00:00:48,960 --> 00:00:52,800
+ Well, that's what I thought, but when I did the math, I was surprised.
+
+15
+00:00:52,800 --> 00:00:56,560
+ You see, this is a game of extremely high risk and high reward.
+
+16
+00:00:56,560 --> 00:01:01,120
+ It's super rare for you to hit the big numbers, but if you do, they pay crazy.
+
+17
+00:01:01,120 --> 00:01:06,800
+ Adding up all the Plinko multipliers actually gives you unexpected value of roughly 0.99,
+
+18
+00:01:06,800 --> 00:01:11,040
+ meaning, for every $100 you bet, you will lose about a dollar on average,
+
+19
+00:01:11,040 --> 00:01:14,160
+ which is, of course, stupid entry to do with your guarantee to lose money
+
+20
+00:01:14,160 --> 00:01:18,560
+ over the long term, but compared to other casino games, like true latter slots,
+
+21
+00:01:18,560 --> 00:01:20,880
+ it's one of the fairest casino games out there.
+
+22
+00:01:20,880 --> 00:01:24,080
+ However, don't think that the casinos are doing charity work here.
+
+23
+00:01:24,080 --> 00:01:26,800
+ This is completely by design because in Plinko,
+
+24
+00:01:26,800 --> 00:01:29,600
+ you don't have to wait for a wheel to spit or cards to do.
+
+25
+00:01:29,600 --> 00:01:31,920
+ You can just drop balls one after another.
+
+26
+00:01:31,920 --> 00:01:35,040
+ So they can afford to have you lose less per bet,
+
+27
+00:01:35,040 --> 00:01:38,160
+ if that means that you will make way more bets overall.
+
+28
+00:01:38,160 --> 00:01:41,840
+ So, are these streamers secret experts in probability theory,
+
+29
+00:01:41,840 --> 00:01:45,280
+ or are they just addicted to flashing hide-open stimuli?
+

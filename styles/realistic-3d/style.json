@@ -1,0 +1,25 @@
+{
+  "id": "realistic-3d",
+  "name": "3D informational",
+  "kit": "build3d",
+  "styleVersion": "1.0",
+  "status": "implemented (three.js prototype): own pipeline electron/build3d.cjs, renderer src/build3d/engine.ts; Blender EEVEE is the long-term engine",
+  "format": {
+    "vertical": [
+      1080,
+      1920
+    ],
+    "wide": [
+      1280,
+      720
+    ],
+    "fps": 30
+  },
+  "script": {
+    "wordsPerSecond": 2.6
+  },
+  "files": {
+    "rules": "STYLE.md",
+    "guide": "../../docs/styles/realistic-3d.md"
+  }
+}

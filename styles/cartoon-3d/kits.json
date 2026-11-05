@@ -1,0 +1,1360 @@
+{
+ "_about": "Flat explainer 3 sets. Shared by electron/flat3.cjs (marks, slots, occluders, camera bounds) and src/flat/kit3.ts (geometry). Units are metres; +z points toward the camera side; characters face +z by default.",
+ "kits": {
+  "town-street": {
+   "label": "small-town street with porch houses, lamps and a far skyline",
+   "base": "street3",
+   "interior": false,
+   "lights": [
+    "night",
+    "golden",
+    "sunrise",
+    "noon",
+    "overcast"
+   ],
+   "bounds": {
+    "x": [
+     -14,
+     14
+    ],
+    "y": [
+     0.4,
+     9
+    ],
+    "z": [
+     -3,
+     16
+    ]
+   },
+   "establish": {
+    "position": [
+     0,
+     4.2,
+     11.5
+    ],
+    "target": [
+     0,
+     2.2,
+     -4
+    ]
+   },
+   "marks": {
+    "porch-left": [
+     -4.6,
+     -5,
+     0
+    ],
+    "porch-right": [
+     4.6,
+     -5,
+     0
+    ],
+    "porch-center": [
+     0,
+     -5,
+     0
+    ],
+    "street-left": [
+     -2.2,
+     0,
+     0.4
+    ],
+    "street-center": [
+     0,
+     0.5,
+     0
+    ],
+    "street-right": [
+     2.2,
+     0,
+     -0.4
+    ],
+    "sidewalk-left": [
+     -3.5,
+     -2.6,
+     0.3
+    ],
+    "sidewalk-right": [
+     3.5,
+     -2.6,
+     -0.3
+    ]
+   },
+   "slots": {
+    "post": [
+     -1.4,
+     1.4,
+     -2.9
+    ],
+    "door": [
+     0,
+     1.6,
+     -5.5
+    ],
+    "window": [
+     4.6,
+     2,
+     -5.6
+    ],
+    "ground-front": [
+     0.8,
+     0.35,
+     1.6
+    ],
+    "sign": [
+     5.3,
+     2.2,
+     -3.3
+    ]
+   },
+   "props": [
+    {
+     "id": "house-l",
+     "type": "porch-house",
+     "position": [
+      -4.6,
+      0,
+      -7.6
+     ],
+     "seed": 1
+    },
+    {
+     "id": "house-c",
+     "type": "porch-house",
+     "position": [
+      0,
+      0,
+      -7.9
+     ],
+     "seed": 2
+    },
+    {
+     "id": "house-r",
+     "type": "porch-house",
+     "position": [
+      4.6,
+      0,
+      -7.6
+     ],
+     "seed": 3
+    },
+    {
+     "id": "house-ll",
+     "type": "porch-house",
+     "position": [
+      -9.4,
+      0,
+      -7.4
+     ],
+     "seed": 4
+    },
+    {
+     "id": "house-rr",
+     "type": "porch-house",
+     "position": [
+      9.4,
+      0,
+      -7.4
+     ],
+     "seed": 5
+    },
+    {
+     "id": "house-o1",
+     "type": "porch-house",
+     "position": [
+      -5,
+      0,
+      15
+     ],
+     "rotation": [
+      0,
+      3.1416,
+      0
+     ],
+     "seed": 6
+    },
+    {
+     "id": "house-o2",
+     "type": "porch-house",
+     "position": [
+      0.5,
+      0,
+      15.3
+     ],
+     "rotation": [
+      0,
+      3.1416,
+      0
+     ],
+     "seed": 7
+    },
+    {
+     "id": "house-o3",
+     "type": "porch-house",
+     "position": [
+      6,
+      0,
+      15
+     ],
+     "rotation": [
+      0,
+      3.1416,
+      0
+     ],
+     "seed": 8
+    },
+    {
+     "id": "lamp-l",
+     "type": "street-lamp",
+     "position": [
+      -6.9,
+      0,
+      -3.1
+     ]
+    },
+    {
+     "id": "lamp-r",
+     "type": "street-lamp",
+     "position": [
+      6.9,
+      0,
+      -3.1
+     ]
+    },
+    {
+     "id": "lamp-o",
+     "type": "street-lamp",
+     "position": [
+      -1.5,
+      0,
+      10.4
+     ]
+    },
+    {
+     "id": "fence-l",
+     "type": "picket-fence",
+     "position": [
+      -4.6,
+      0,
+      -3.4
+     ]
+    },
+    {
+     "id": "fence-r",
+     "type": "picket-fence",
+     "position": [
+      4.6,
+      0,
+      -3.4
+     ]
+    },
+    {
+     "id": "tree-l",
+     "type": "round-tree",
+     "position": [
+      -12.2,
+      0,
+      -5.6
+     ]
+    },
+    {
+     "id": "tree-r",
+     "type": "round-tree",
+     "position": [
+      12.4,
+      0,
+      -5.2
+     ]
+    },
+    {
+     "id": "mailbox",
+     "type": "mailbox",
+     "position": [
+      2.3,
+      0,
+      -3.1
+     ]
+    },
+    {
+     "id": "bush-1",
+     "type": "hedge",
+     "position": [
+      -7.2,
+      0,
+      -5.2
+     ]
+    },
+    {
+     "id": "bush-2",
+     "type": "hedge",
+     "position": [
+      7.3,
+      0,
+      -5.4
+     ]
+    }
+   ]
+  },
+  "house-bedroom": {
+   "label": "cosy bedroom with a bed, window with curtains, wardrobe and rug",
+   "base": "room3",
+   "interior": true,
+   "wall": "#3a4f96",
+   "wainscot": "#26346a",
+   "floor": "planks",
+   "lights": [
+    "night",
+    "candle",
+    "interior",
+    "sunrise",
+    "noon"
+   ],
+   "bounds": {
+    "x": [
+     -4.6,
+     4.6
+    ],
+    "y": [
+     0.4,
+     3.4
+    ],
+    "z": [
+     -3.6,
+     7.5
+    ]
+   },
+   "establish": {
+    "position": [
+     1.2,
+     2.5,
+     6.8
+    ],
+    "target": [
+     -0.3,
+     1.2,
+     -2.2
+    ]
+   },
+   "marks": {
+    "bed": [
+     -2.7,
+     -2.6,
+     0.6
+    ],
+    "bedside": [
+     -1.2,
+     -1.6,
+     0.5
+    ],
+    "window": [
+     1.4,
+     -3.3,
+     0
+    ],
+    "door": [
+     3.6,
+     -1,
+     -0.8
+    ],
+    "center": [
+     0,
+     -0.6,
+     0
+    ],
+    "front-left": [
+     -1.2,
+     0.8,
+     0.4
+    ],
+    "front-right": [
+     1.2,
+     0.8,
+     -0.4
+    ]
+   },
+   "slots": {
+    "wall-left": [
+     -1,
+     2.2,
+     -4.35
+    ],
+    "nightstand": [
+     -1.25,
+     0.78,
+     -3.7
+    ],
+    "wall-right": [
+     3,
+     2.2,
+     -4.35
+    ],
+    "floor-front": [
+     0.6,
+     0.02,
+     1.4
+    ],
+    "window": [
+     1.4,
+     2,
+     -4.3
+    ]
+   },
+   "props": [
+    {
+     "id": "bed",
+     "type": "bed3",
+     "position": [
+      -2.9,
+      0,
+      -3.1
+     ],
+     "color": "#d9534f"
+    },
+    {
+     "id": "nightstand",
+     "type": "nightstand",
+     "position": [
+      -1.25,
+      0,
+      -3.95
+     ]
+    },
+    {
+     "id": "table-lamp",
+     "type": "table-lamp",
+     "position": [
+      -1.35,
+      0.62,
+      -3.95
+     ]
+    },
+    {
+     "id": "window",
+     "type": "window3",
+     "position": [
+      1.4,
+      2,
+      -4.38
+     ],
+     "color": "#c94f4f"
+    },
+    {
+     "id": "wardrobe",
+     "type": "wardrobe",
+     "position": [
+      3.7,
+      0,
+      -3.8
+     ]
+    },
+    {
+     "id": "rug",
+     "type": "round-rug",
+     "position": [
+      0,
+      0,
+      -1.2
+     ],
+     "color": "#7a9a4a"
+    },
+    {
+     "id": "rocker",
+     "type": "rocking-chair",
+     "position": [
+      1.9,
+      0,
+      -2.6
+     ],
+     "rotation": [
+      0,
+      -0.5,
+      0
+     ]
+    },
+    {
+     "id": "frame-1",
+     "type": "frame",
+     "position": [
+      -1,
+      2.25,
+      -4.42
+     ]
+    },
+    {
+     "id": "frame-2",
+     "type": "frame",
+     "position": [
+      -3.2,
+      2.35,
+      -4.42
+     ],
+     "seed": 2
+    },
+    {
+     "id": "shelf",
+     "type": "wall-shelf",
+     "position": [
+      3,
+      2.4,
+      -4.38
+     ]
+    },
+    {
+     "id": "plant",
+     "type": "plant",
+     "position": [
+      -4.2,
+      0,
+      -1.4
+     ]
+    },
+    {
+     "id": "door",
+     "type": "door3",
+     "position": [
+      4.95,
+      0,
+      -1
+     ],
+     "rotation": [
+      0,
+      -1.5708,
+      0
+     ]
+    }
+   ]
+  },
+  "front-room": {
+   "label": "front parlour with fireplace, armchair, dresser of plates, clock and a front door",
+   "base": "room3",
+   "interior": true,
+   "wall": "#c9a46b",
+   "wainscot": "#7a4a2a",
+   "floor": "planks",
+   "lights": [
+    "candle",
+    "interior",
+    "night",
+    "golden",
+    "noon"
+   ],
+   "bounds": {
+    "x": [
+     -4.6,
+     4.6
+    ],
+    "y": [
+     0.4,
+     3.4
+    ],
+    "z": [
+     -3.6,
+     7.5
+    ]
+   },
+   "establish": {
+    "position": [
+     -1,
+     2.4,
+     6.8
+    ],
+    "target": [
+     0.3,
+     1.2,
+     -2.2
+    ]
+   },
+   "marks": {
+    "armchair": [
+     -2.6,
+     -2.45,
+     0.5
+    ],
+    "fireplace": [
+     0.2,
+     -2.9,
+     0
+    ],
+    "door": [
+     3.9,
+     -1.2,
+     -0.9
+    ],
+    "table": [
+     2.6,
+     -1.3,
+     -0.5
+    ],
+    "center": [
+     0,
+     -0.4,
+     0
+    ],
+    "front-left": [
+     -1.2,
+     0.9,
+     0.4
+    ],
+    "front-right": [
+     1.2,
+     0.9,
+     -0.4
+    ]
+   },
+   "slots": {
+    "mantel": [
+     0.2,
+     1.62,
+     -4.1
+    ],
+    "table": [
+     1.6,
+     0.86,
+     -1.6
+    ],
+    "wall-left": [
+     -2.8,
+     2.3,
+     -4.35
+    ],
+    "wall-right": [
+     2.6,
+     2.4,
+     -4.35
+    ],
+    "floor-front": [
+     -0.6,
+     0.02,
+     1.4
+    ],
+    "door": [
+     4.9,
+     1.2,
+     -1
+    ]
+   },
+   "props": [
+    {
+     "id": "fireplace",
+     "type": "fireplace3",
+     "position": [
+      0.2,
+      0,
+      -4.15
+     ]
+    },
+    {
+     "id": "armchair",
+     "type": "armchair",
+     "position": [
+      -2.6,
+      0,
+      -2.6
+     ],
+     "rotation": [
+      0,
+      0.5,
+      0
+     ],
+     "color": "#6a8f3a"
+    },
+    {
+     "id": "dresser",
+     "type": "plate-dresser",
+     "position": [
+      -3.9,
+      0,
+      -4
+     ]
+    },
+    {
+     "id": "clock",
+     "type": "grandfather-clock",
+     "position": [
+      3.1,
+      0,
+      -4.05
+     ]
+    },
+    {
+     "id": "table",
+     "type": "round-table",
+     "position": [
+      1.6,
+      0,
+      -1.6
+     ],
+     "color": "#c94f4f"
+    },
+    {
+     "id": "rug",
+     "type": "round-rug",
+     "position": [
+      0,
+      0,
+      -1
+     ],
+     "color": "#b24a3a"
+    },
+    {
+     "id": "candle",
+     "type": "candle",
+     "position": [
+      1.45,
+      0.86,
+      -1.5
+     ]
+    },
+    {
+     "id": "window",
+     "type": "window3",
+     "position": [
+      -1.9,
+      2,
+      -4.38
+     ],
+     "color": "#3f6f8f"
+    },
+    {
+     "id": "frame-1",
+     "type": "frame",
+     "position": [
+      2,
+      2.45,
+      -4.42
+     ],
+     "seed": 3
+    },
+    {
+     "id": "door",
+     "type": "door3",
+     "position": [
+      4.95,
+      0,
+      -1
+     ],
+     "rotation": [
+      0,
+      -1.5708,
+      0
+     ]
+    },
+    {
+     "id": "plant",
+     "type": "plant",
+     "position": [
+      4.2,
+      0,
+      -3
+     ]
+    }
+   ]
+  },
+  "office": {
+   "label": "old-fashioned office with a desk, filing cabinets, blinds window, clock and papers",
+   "base": "room3",
+   "interior": true,
+   "wall": "#7f9a86",
+   "wainscot": "#4f5f52",
+   "floor": "planks",
+   "lights": [
+    "interior",
+    "noon",
+    "golden",
+    "night",
+    "overcast"
+   ],
+   "bounds": {
+    "x": [
+     -4.6,
+     4.6
+    ],
+    "y": [
+     0.4,
+     3.4
+    ],
+    "z": [
+     -3.6,
+     7.5
+    ]
+   },
+   "establish": {
+    "position": [
+     1.4,
+     2.6,
+     6.8
+    ],
+    "target": [
+     0,
+     1.2,
+     -2.2
+    ]
+   },
+   "marks": {
+    "desk": [
+     -0.35,
+     -3.2,
+     0.2
+    ],
+    "visitor": [
+     0.2,
+     -1.2,
+     3.1416
+    ],
+    "cabinet": [
+     -3.2,
+     -2.6,
+     0.4
+    ],
+    "window": [
+     2.6,
+     -3.2,
+     -0.3
+    ],
+    "door": [
+     -3.9,
+     -0.8,
+     0.9
+    ],
+    "center": [
+     0,
+     -0.4,
+     0
+    ],
+    "front-left": [
+     -1.2,
+     0.9,
+     0.4
+    ],
+    "front-right": [
+     1.2,
+     0.9,
+     -0.4
+    ]
+   },
+   "slots": {
+    "desk": [
+     0.6,
+     0.9,
+     -2
+    ],
+    "wall-left": [
+     -1.6,
+     2.3,
+     -4.35
+    ],
+    "wall-right": [
+     1.4,
+     2.6,
+     -4.35
+    ],
+    "floor-front": [
+     0.8,
+     0.02,
+     1.4
+    ],
+    "window": [
+     2.8,
+     2,
+     -4.3
+    ]
+   },
+   "props": [
+    {
+     "id": "desk",
+     "type": "office-desk",
+     "position": [
+      0,
+      0,
+      -2.4
+     ]
+    },
+    {
+     "id": "chair",
+     "type": "office-chair",
+     "position": [
+      0,
+      0,
+      -3.35
+     ]
+    },
+    {
+     "id": "desk-lamp",
+     "type": "desk-lamp",
+     "position": [
+      -0.7,
+      0.86,
+      -2.55
+     ]
+    },
+    {
+     "id": "phone",
+     "type": "phone",
+     "position": [
+      0.75,
+      0.86,
+      -2.5
+     ]
+    },
+    {
+     "id": "papers",
+     "type": "paper-stack",
+     "position": [
+      0.1,
+      0.86,
+      -2.3
+     ]
+    },
+    {
+     "id": "cabinet-1",
+     "type": "filing-cabinet",
+     "position": [
+      -3.4,
+      0,
+      -4
+     ]
+    },
+    {
+     "id": "cabinet-2",
+     "type": "filing-cabinet",
+     "position": [
+      -2.6,
+      0,
+      -4
+     ]
+    },
+    {
+     "id": "window",
+     "type": "window3",
+     "position": [
+      2.8,
+      2,
+      -4.38
+     ],
+     "color": "#d9c27a",
+     "text": "blinds"
+    },
+    {
+     "id": "clock",
+     "type": "wall-clock",
+     "position": [
+      -0.2,
+      2.75,
+      -4.42
+     ]
+    },
+    {
+     "id": "frame-1",
+     "type": "frame",
+     "position": [
+      -1.6,
+      2.2,
+      -4.42
+     ],
+     "seed": 4
+    },
+    {
+     "id": "plant",
+     "type": "plant",
+     "position": [
+      4.2,
+      0,
+      -3.6
+     ]
+    },
+    {
+     "id": "coat-stand",
+     "type": "coat-stand",
+     "position": [
+      4.1,
+      0,
+      -1.6
+     ]
+    },
+    {
+     "id": "door",
+     "type": "door3",
+     "position": [
+      -4.95,
+      0,
+      -0.8
+     ],
+     "rotation": [
+      0,
+      1.5708,
+      0
+     ]
+    }
+   ]
+  },
+  "forge": {
+   "base": "room3",
+   "interior": true,
+   "floor": "planks",
+   "bounds": {
+    "x": [
+     -4.6,
+     4.6
+    ],
+    "y": [
+     0.4,
+     3.4
+    ],
+    "z": [
+     -3.6,
+     7.5
+    ]
+   },
+   "establish": {
+    "position": [
+     1.4,
+     2.6,
+     6.8
+    ],
+    "target": [
+     0,
+     1.2,
+     -2.2
+    ]
+   },
+   "label": "cosy blacksmith's forge with a glowing furnace, an anvil, barrels and a rack of spears",
+   "wall": "#8f7f6a",
+   "wainscot": "#5a4a3a",
+   "lights": [
+    "candle",
+    "interior",
+    "night",
+    "golden"
+   ],
+   "marks": {
+    "smith": [
+     0,
+     -2.6,
+     0
+    ],
+    "furnace": [
+     -1.7,
+     -2.9,
+     0.6
+    ],
+    "rack": [
+     1.8,
+     -3.3,
+     -0.3
+    ],
+    "door": [
+     -3.9,
+     -0.8,
+     0.9
+    ],
+    "center": [
+     0,
+     -0.6,
+     0
+    ],
+    "front-left": [
+     -1.2,
+     0.9,
+     0.4
+    ],
+    "front-right": [
+     1.2,
+     0.9,
+     -0.4
+    ]
+   },
+   "slots": {
+    "anvil": [
+     0,
+     0.63,
+     -1.8
+    ],
+    "wall-left": [
+     -1.2,
+     2.4,
+     -4.35
+    ],
+    "wall-right": [
+     3.2,
+     2.4,
+     -4.35
+    ],
+    "floor-front": [
+     0.8,
+     0.02,
+     1.4
+    ],
+    "sign": [
+     0,
+     2.6,
+     -4.35
+    ]
+   },
+   "props": [
+    {
+     "id": "furnace",
+     "type": "furnace",
+     "position": [
+      -2.8,
+      0,
+      -3.9
+     ]
+    },
+    {
+     "id": "anvil",
+     "type": "anvil",
+     "position": [
+      0,
+      0,
+      -1.8
+     ]
+    },
+    {
+     "id": "barrel-1",
+     "type": "barrel",
+     "position": [
+      3.3,
+      0,
+      -3.8
+     ]
+    },
+    {
+     "id": "barrel-2",
+     "type": "barrel",
+     "position": [
+      3.9,
+      0,
+      -3.1
+     ]
+    },
+    {
+     "id": "rack",
+     "type": "weapon-rack",
+     "position": [
+      1.8,
+      0,
+      -4.3
+     ]
+    },
+    {
+     "id": "door",
+     "type": "door3",
+     "position": [
+      -4.95,
+      0,
+      -0.8
+     ],
+     "rotation": [
+      0,
+      1.5708,
+      0
+     ]
+    },
+    {
+     "id": "shelf",
+     "type": "wall-shelf",
+     "position": [
+      0.2,
+      2.2,
+      -4.4
+     ]
+    }
+   ]
+  },
+  "throne-room": {
+   "base": "room3",
+   "interior": true,
+   "floor": "planks",
+   "bounds": {
+    "x": [
+     -4.6,
+     4.6
+    ],
+    "y": [
+     0.4,
+     3.4
+    ],
+    "z": [
+     -3.6,
+     7.5
+    ]
+   },
+   "establish": {
+    "position": [
+     1.4,
+     2.6,
+     6.8
+    ],
+    "target": [
+     0,
+     1.2,
+     -2.2
+    ]
+   },
+   "label": "royal throne room and war room: a red throne, banners, pillars and a war table with a map",
+   "wall": "#d6c39a",
+   "wainscot": "#7a3a2a",
+   "lights": [
+    "interior",
+    "golden",
+    "candle",
+    "night"
+   ],
+   "marks": {
+    "throne": [
+     0,
+     -3.75,
+     0
+    ],
+    "table-left": [
+     -1.5,
+     0.3,
+     0.9
+    ],
+    "table-right": [
+     1.5,
+     0.3,
+     -0.9
+    ],
+    "table-back": [
+     0,
+     -0.75,
+     0
+    ],
+    "center": [
+     0,
+     -1.9,
+     0
+    ],
+    "door": [
+     -3.9,
+     -0.8,
+     0.9
+    ],
+    "front-left": [
+     -1.2,
+     2.4,
+     0.4
+    ],
+    "front-right": [
+     1.2,
+     2.4,
+     -0.4
+    ]
+   },
+   "slots": {
+    "table": [
+     0,
+     0.92,
+     0.2
+    ],
+    "wall-left": [
+     -3,
+     2.4,
+     -4.35
+    ],
+    "wall-right": [
+     3,
+     2.4,
+     -4.35
+    ],
+    "floor-front": [
+     0.8,
+     0.02,
+     2.2
+    ]
+   },
+   "props": [
+    {
+     "id": "throne",
+     "type": "throne",
+     "position": [
+      0,
+      0,
+      -3.95
+     ]
+    },
+    {
+     "id": "banner-l",
+     "type": "banner",
+     "position": [
+      -2.2,
+      3.3,
+      -4.4
+     ],
+     "color": "#c8362d"
+    },
+    {
+     "id": "banner-r",
+     "type": "banner",
+     "position": [
+      2.2,
+      3.3,
+      -4.4
+     ],
+     "color": "#2c3e7a"
+    },
+    {
+     "id": "pillar-1",
+     "type": "pillar",
+     "position": [
+      -4.1,
+      0,
+      -3.6
+     ]
+    },
+    {
+     "id": "pillar-2",
+     "type": "pillar",
+     "position": [
+      4.1,
+      0,
+      -3.6
+     ]
+    },
+    {
+     "id": "pillar-3",
+     "type": "pillar",
+     "position": [
+      -4.1,
+      0,
+      1.2
+     ]
+    },
+    {
+     "id": "pillar-4",
+     "type": "pillar",
+     "position": [
+      4.1,
+      0,
+      1.2
+     ]
+    },
+    {
+     "id": "war-table",
+     "type": "war-table",
+     "position": [
+      0,
+      0,
+      0.2
+     ],
+     "text": " "
+    },
+    {
+     "id": "door",
+     "type": "door3",
+     "position": [
+      -4.95,
+      0,
+      -0.8
+     ],
+     "rotation": [
+      0,
+      1.5708,
+      0
+     ]
+    }
+   ]
+  }
+ }
+}

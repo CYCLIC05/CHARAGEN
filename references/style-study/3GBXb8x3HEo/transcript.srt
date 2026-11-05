@@ -1,0 +1,1156 @@
+1
+00:00:00,000 --> 00:00:03,540
+ This viral 3D cartoon short style blew up insanely.
+
+2
+00:00:03,540 --> 00:00:06,700
+ In a couple of weeks ago, I made a tutorial on how you can achieve this look, but the
+
+3
+00:00:06,700 --> 00:00:08,560
+ results were not the best.
+
+4
+00:00:08,560 --> 00:00:12,760
+ People were calling me how, oh it's not looking anything like it, so I decided to update the
+
+5
+00:00:12,760 --> 00:00:13,760
+ style.
+
+6
+00:00:13,760 --> 00:00:14,760
+ I made it look insanely good.
+
+7
+00:00:14,760 --> 00:00:16,720
+ And now you can make videos in this quality.
+
+8
+00:00:16,720 --> 00:00:20,360
+ Now the thing is, people inside my community are already crushing it, getting millions of
+
+9
+00:00:20,360 --> 00:00:22,880
+ views on a daily basis and making thousands of dollars.
+
+10
+00:00:22,880 --> 00:00:25,900
+ Now I'm not saying that you're going to get the same results, but what I'm saying is
+
+11
+00:00:25,900 --> 00:00:27,640
+ that now you have a shot at the game.
+
+12
+00:00:27,640 --> 00:00:32,720
+ My goal with Create Rise is to make creating YouTube videos, long form or shorts as effortless
+
+13
+00:00:32,720 --> 00:00:33,720
+ as possible.
+
+14
+00:00:33,720 --> 00:00:36,960
+ You can literally just press a button and you have your video ready to post on the same
+
+15
+00:00:36,960 --> 00:00:37,960
+ day.
+
+16
+00:00:37,960 --> 00:00:41,000
+ And the best part is that it runs on your already existing Cloudco subscription, so literally
+
+17
+00:00:41,000 --> 00:00:42,880
+ you don't have to pay for any kind of external APIs.
+
+18
+00:00:42,880 --> 00:00:47,180
+ So in this video, I'm going to walk you through again step by step from the start, how to
+
+19
+00:00:47,180 --> 00:00:51,640
+ make a 3D cartoon short like this, and today we had a really important update because right
+
+20
+00:00:51,640 --> 00:00:56,040
+ now you have professional audio mastering and sound effects incorporated and done fully
+
+21
+00:00:56,040 --> 00:00:57,560
+ automatically for you.
+
+22
+00:00:57,560 --> 00:01:00,440
+ Create Rise is the first link in the description, subscribe and let's jump in.
+
+23
+00:01:00,440 --> 00:01:05,080
+ Alright guys, so in today's video, we are going to make a new viral 3D cartoon short style
+
+24
+00:01:05,080 --> 00:01:06,080
+ video.
+
+25
+00:01:06,080 --> 00:01:07,080
+ You know, the rek-slip style.
+
+26
+00:01:07,080 --> 00:01:09,800
+ People have been obsessed with YouTube with this style lately.
+
+27
+00:01:09,800 --> 00:01:14,880
+ And so we got a new update to Create Rise, which brings you finally some nice high quality
+
+28
+00:01:14,880 --> 00:01:15,880
+ sound effects.
+
+29
+00:01:15,880 --> 00:01:20,480
+ What I have on the screen right now is an example from a different style, but the point is on
+
+30
+00:01:20,480 --> 00:01:24,320
+ the sound effects and we have a completely reworked timeline as well.
+
+31
+00:01:24,320 --> 00:01:27,400
+ So in today's video, this is the main feature that I wanna bring to test, you already know
+
+32
+00:01:27,400 --> 00:01:31,240
+ how the rek-slip style looks, but we are going to do a new video from scratch.
+
+33
+00:01:31,240 --> 00:01:35,040
+ And I'm just going to scroll here a little bit so you can see the sound design or hear
+
+34
+00:01:35,040 --> 00:01:40,240
+ it actually.
+
+35
+00:01:40,240 --> 00:01:52,600
+ I think it's so good, I'm so happy with this, people in my community have been going crazy
+
+36
+00:01:52,600 --> 00:01:56,680
+ about the sound effect, which I understand, so finally we have something usable.
+
+37
+00:01:56,680 --> 00:02:01,600
+ It does the mixing for you, it finds all the audio that you need, it finds all the sound
+
+38
+00:02:01,600 --> 00:02:03,720
+ effects that you need, and it places them properly.
+
+39
+00:02:03,720 --> 00:02:08,320
+ We still have the legacy sound effect mode, where you can have your own sound effects
+
+40
+00:02:08,320 --> 00:02:11,200
+ loaded in, but if you keep it in automatic, then it's going to do everything for you.
+
+41
+00:02:11,200 --> 00:02:15,720
+ And if you wanna adjust the timing, you can do that now, and you can cut the clips.
+
+42
+00:02:15,720 --> 00:02:19,200
+ So it's nice, but let's make a new rek-slip style video.
+
+43
+00:02:19,200 --> 00:02:22,800
+ But before we get into that, I just wanna shout out this absolute beast in our community.
+
+44
+00:02:22,800 --> 00:02:27,480
+ Kwan, I know I'm not pronouncing your name correctly, but these dudes have been posting
+
+45
+00:02:27,480 --> 00:02:29,480
+ with CreateRise for two weeks.
+
+46
+00:02:29,480 --> 00:02:32,040
+ On YouTube, he already did 8 million views.
+
+47
+00:02:32,040 --> 00:02:36,400
+ I guess this is like Snapchat, but 10 million views, $1,000 made.
+
+48
+00:02:36,400 --> 00:02:39,680
+ This looks like Instagram, 26 million views.
+
+49
+00:02:39,680 --> 00:02:43,280
+ Dude has been doing this for two weeks, absolutely hilarious.
+
+50
+00:02:43,280 --> 00:02:47,240
+ This level of progress is insane, he's not the only one.
+
+51
+00:02:47,240 --> 00:02:48,600
+ People are crushing it with CreateRise.
+
+52
+00:02:48,600 --> 00:02:52,800
+ I'm really happy for my guys here, but more importantly, for this video, that's relevant
+
+53
+00:02:52,800 --> 00:02:53,800
+ to you.
+
+54
+00:02:53,800 --> 00:02:58,800
+ I'm going to use the script of "Loaded Dices" latest video, now I wanna clarify something
+
+55
+00:02:58,800 --> 00:02:59,800
+ here.
+
+56
+00:02:59,800 --> 00:03:04,800
+ I don't encourage anyone to just bluntly go and steal stuff like script word for word.
+
+57
+00:03:04,800 --> 00:03:10,640
+ What I'm trying to do here in these videos is teach you how to get good at making videos
+
+58
+00:03:10,640 --> 00:03:11,640
+ for yourself.
+
+59
+00:03:11,640 --> 00:03:15,800
+ For now, you should only focus on figuring out your own style, what your preferences
+
+60
+00:03:15,800 --> 00:03:19,400
+ are and making them inside CreateRise, there's a big learning curve.
+
+61
+00:03:19,400 --> 00:03:24,120
+ Yes, with one click of a button, you can get a short done, and you can upload it the same
+
+62
+00:03:24,120 --> 00:03:25,120
+ day.
+
+63
+00:03:25,120 --> 00:03:28,400
+ But the guys who have been truly pushing CreateRise to its limits, getting monetized and getting
+
+64
+00:03:28,400 --> 00:03:32,720
+ millions of views, they are doing the actual work, they are trying to figure out their
+
+65
+00:03:32,720 --> 00:03:37,360
+ own signature style based on the built-in styles, and that's honestly what it takes.
+
+66
+00:03:37,360 --> 00:03:42,720
+ So when you see me taking someone video or script, I do that to showcase a feature, I
+
+67
+00:03:42,720 --> 00:03:44,400
+ do that for learning purposes.
+
+68
+00:03:44,400 --> 00:03:48,120
+ I'm not uploading those videos, I'm not making money off of them, I'm trying to teach you
+
+69
+00:03:48,120 --> 00:03:52,520
+ how to think, because how you think and how your approach, YouTube automation, is going
+
+70
+00:03:52,520 --> 00:03:54,360
+ to determine your success.
+
+71
+00:03:54,360 --> 00:03:58,920
+ So if you wanna focus on scripting, then you spend time with scripting and figuring out
+
+72
+00:03:58,920 --> 00:04:00,400
+ that part individually.
+
+73
+00:04:00,400 --> 00:04:05,280
+ Inside CreateRise, you can add your own scripting skills, if you have developed them.
+
+74
+00:04:05,280 --> 00:04:07,040
+ You can do that in the settings right here.
+
+75
+00:04:07,040 --> 00:04:10,040
+ By default, CreateRise is going to give you a nice blank slate, what is going to write
+
+76
+00:04:10,040 --> 00:04:14,280
+ you the scripts, but you personally have to figure out, okay, why does this work?
+
+77
+00:04:14,280 --> 00:04:17,880
+ How do I turn this into a script, how do I turn this into a repeatable formula, that
+
+78
+00:04:17,880 --> 00:04:21,800
+ I can have as a .md file, bring it into CreateRise, then boom.
+
+79
+00:04:21,800 --> 00:04:24,120
+ From here on out, I don't have to worry about my scripts.
+
+80
+00:04:24,120 --> 00:04:27,600
+ For this particular example, this video that we are going to do today, I wanna take this
+
+81
+00:04:27,600 --> 00:04:31,040
+ script, because it's already done, I don't have to worry about the script, I know that
+
+82
+00:04:31,040 --> 00:04:32,400
+ the base material is good.
+
+83
+00:04:32,400 --> 00:04:36,400
+ So if you are still learning, YouTube automation and how to approach these things, this is what
+
+84
+00:04:36,400 --> 00:04:40,760
+ I recommend you to do, don't post this, because that's straight up stealing, we are trying
+
+85
+00:04:40,760 --> 00:04:42,920
+ to educate ourselves, we are trying to learn.
+
+86
+00:04:42,920 --> 00:04:47,280
+ So I'm going to copy the link of this, go to youtube.transcript.com, paste it, get the
+
+87
+00:04:47,280 --> 00:04:49,920
+ transcript, and now I have two options.
+
+88
+00:04:49,920 --> 00:04:54,760
+ I can either make a voiceover right here inside CreateRise, because we have 11 labs integration
+
+89
+00:04:54,760 --> 00:04:58,440
+ and also for show-down integration, or you can bring your own voiceover, which is what
+
+90
+00:04:58,440 --> 00:05:01,920
+ I wanna do, because I really like this style from Google AI studio.
+
+91
+00:05:01,920 --> 00:05:05,800
+ And this is actually a nice trick, if you don't wanna spend money on text to speech,
+
+92
+00:05:05,800 --> 00:05:11,020
+ go to Google AI studio, select germany 3.8 flash, text to speech, and when you go to create
+
+93
+00:05:11,020 --> 00:05:15,800
+ new dialogue, you can just paste your script, and here you can select the speaker.
+
+94
+00:05:15,800 --> 00:05:19,800
+ There is a particular voice, which I really like this one, and now I'm just simply going
+
+95
+00:05:19,800 --> 00:05:20,800
+ to press run.
+
+96
+00:05:20,800 --> 00:05:25,880
+ I think this voice sounds amazing, it's really good for YouTube shorts, it's emotative,
+
+97
+00:05:25,880 --> 00:05:29,880
+ and it's completely free, and you can do really, really long voiceovers with this as well,
+
+98
+00:05:29,880 --> 00:05:31,760
+ like 20, 30 minutes long without an issue.
+
+99
+00:05:31,760 --> 00:05:34,840
+ This one turned out to be one minute and five seconds, let's go ahead and download it.
+
+100
+00:05:34,840 --> 00:05:37,280
+ And then inside create, I'm just going to drag and drop it.
+
+101
+00:05:37,280 --> 00:05:42,280
+ Now for the style, we have so many styles already, 3D cartoon shorts, length, it's gonna
+
+102
+00:05:42,280 --> 00:05:43,280
+ be automatic.
+
+103
+00:05:43,280 --> 00:05:46,320
+ I wanna choose blender, because that's going to give you the best quality, I'm going to
+
+104
+00:05:46,320 --> 00:05:51,320
+ name my project, and then under more settings, I wanna select the ultra edit quality.
+
+105
+00:05:51,320 --> 00:05:56,200
+ For the model, let's do opus 5.5 at medium settings, and that's all I need for now.
+
+106
+00:05:56,200 --> 00:06:01,320
+ As soon as I click on create project, we can clean and time the audio, so let's do it.
+
+107
+00:06:01,320 --> 00:06:05,720
+ Now what I wanna do is, since we already have the audio timed, I wanna trim the silences.
+
+108
+00:06:05,720 --> 00:06:10,400
+ This is really important for shorts especially, because, for example, this exact trimming
+
+109
+00:06:10,400 --> 00:06:12,880
+ is going to save us five seconds.
+
+110
+00:06:12,880 --> 00:06:16,520
+ Five seconds in a short can be make or break, whether it goes viral or not.
+
+111
+00:06:16,520 --> 00:06:18,760
+ You don't wanna leave any air gaps.
+
+112
+00:06:18,760 --> 00:06:24,680
+ So I think removing 65% is pretty good, anything under 40 decibels, let's dial it back just
+
+113
+00:06:24,680 --> 00:06:29,160
+ a little, because you also don't wanna cut into the words or out of the word endings.
+
+114
+00:06:29,160 --> 00:06:30,160
+ I think that's good.
+
+115
+00:06:30,160 --> 00:06:31,160
+ Let's apply it.
+
+116
+00:06:31,160 --> 00:06:35,280
+ If you ever look up on a moon with the urge to play this, you know, yeah, there'll be
+
+117
+00:06:35,280 --> 00:06:36,280
+ a nightmare.
+
+118
+00:06:36,280 --> 00:06:37,280
+ That sounds good to me.
+
+119
+00:06:37,280 --> 00:06:42,040
+ Now, you can get warnings like this and this, because you don't have the video built out
+
+120
+00:06:42,040 --> 00:06:45,000
+ yet, so just ignore it, because we are going through that right now.
+
+121
+00:06:45,000 --> 00:06:50,240
+ Let's click build, and now I can give cloud references or direction for the build, none
+
+122
+00:06:50,240 --> 00:06:54,720
+ of which is necessary, but you are going to see the best results if you start uploading
+
+123
+00:06:54,720 --> 00:06:58,960
+ your own references here, and if you tell cloud what to do.
+
+124
+00:06:58,960 --> 00:07:03,600
+ It's smart enough to figure it out on its own, because it's using the create right documentation,
+
+125
+00:07:03,600 --> 00:07:09,360
+ but I highly encourage everyone to start at standard quality and try out different directions
+
+126
+00:07:09,360 --> 00:07:10,360
+ for their builds.
+
+127
+00:07:10,360 --> 00:07:14,920
+ For now, I'm just going to leave this at ultra edit, and for the direction I won't say anything.
+
+128
+00:07:14,920 --> 00:07:17,960
+ For the time limit, I'm going to do 60 minutes flat.
+
+129
+00:07:17,960 --> 00:07:22,720
+ Now, you're going to get the best results if you use unlimited, because then it can
+
+130
+00:07:22,720 --> 00:07:26,200
+ just go berserk, but it can take up to three hours to make the videos.
+
+131
+00:07:26,200 --> 00:07:30,200
+ It's up to you to decide whether that extra quality bump is worth it for you.
+
+132
+00:07:30,200 --> 00:07:33,520
+ If you limit the time, it's still going to use ultra edit, but it's going to cut some
+
+133
+00:07:33,520 --> 00:07:37,320
+ corners, and it's not going to run as many visual verification layers.
+
+134
+00:07:37,320 --> 00:07:39,720
+ It's going to save you a ton of credits as well.
+
+135
+00:07:39,720 --> 00:07:43,440
+ It can save up to two tons as many credits as you would burn if you run this on unlimited,
+
+136
+00:07:43,440 --> 00:07:45,080
+ and this can be up to four times faster.
+
+137
+00:07:45,080 --> 00:07:48,240
+ I'm happy with these settings, I'm going to press start build.
+
+138
+00:07:48,240 --> 00:07:51,080
+ Now, we just wait, and we'll come back when the video is done.
+
+139
+00:07:57,200 --> 00:08:04,000
+ So, the actual build took 32 minutes, as you can see on the sidebar, but I only stopped
+
+140
+00:08:04,000 --> 00:08:08,600
+ it after 111 minutes because I wasn't around, but that's besides the point.
+
+141
+00:08:08,600 --> 00:08:14,920
+ We have our short done, so now we can run the sound design mix if we want on the automatic
+
+142
+00:08:14,920 --> 00:08:15,920
+ mode.
+
+143
+00:08:15,920 --> 00:08:20,120
+ But I want to tell you a couple of things about this styling specific, so I like other styles.
+
+144
+00:08:20,120 --> 00:08:24,240
+ This is extremely demanding because it's using blender under the hood.
+
+145
+00:08:24,240 --> 00:08:28,600
+ The reason why that makes a demanding is because blender can't do real time rendering.
+
+146
+00:08:28,600 --> 00:08:32,760
+ It has the EV rendering engine, which is what we use, by the way, but it's still not real
+
+147
+00:08:32,760 --> 00:08:33,760
+ time.
+
+148
+00:08:33,760 --> 00:08:37,240
+ It's fast for individual frames, but for real time playback, it's not going to cut it.
+
+149
+00:08:37,240 --> 00:08:38,240
+ So we have two modes.
+
+150
+00:08:38,240 --> 00:08:40,200
+ We have the solid, and we have the look.
+
+151
+00:08:40,200 --> 00:08:44,560
+ Now in solid mode, you can scroll on the timeline, if the clip is cached.
+
+152
+00:08:44,560 --> 00:08:48,720
+ As soon as you get to the next clip, you have to wait until the cache is built, and then
+
+153
+00:08:48,720 --> 00:08:49,720
+ you can scroll.
+
+154
+00:08:49,720 --> 00:08:54,080
+ Now, if you switch to look, it's going to render the exact...
+
+155
+00:08:54,080 --> 00:08:56,080
+ frame that your play has its own.
+
+156
+00:08:56,080 --> 00:08:59,920
+ And if you scroll, it's going to switch back to solid, you stop, and it's going to render
+
+157
+00:08:59,920 --> 00:09:00,920
+ the look.
+
+158
+00:09:00,920 --> 00:09:04,720
+ That's the only workaround I could find, so that you can actually preview your renders
+
+159
+00:09:04,720 --> 00:09:08,040
+ because, man, blender is taxing.
+
+160
+00:09:08,040 --> 00:09:12,040
+ Scrolling through the whole thing to find some inconsistencies, we can come across a few
+
+161
+00:09:12,040 --> 00:09:13,760
+ and that's because we set a time limit.
+
+162
+00:09:13,760 --> 00:09:18,160
+ If you don't set a time limit, and you use opus 5.5 at high, for example, you don't see
+
+163
+00:09:18,160 --> 00:09:20,760
+ these kinds of inconsistencies in the background.
+
+164
+00:09:20,760 --> 00:09:24,680
+ I want to select this shot, and I just want to change a couple of things manually real
+
+165
+00:09:24,680 --> 00:09:25,680
+ quick.
+
+166
+00:09:25,680 --> 00:09:30,640
+ I can say something as simple as the window is clipping "interpol" of the shelf, fix it.
+
+167
+00:09:30,640 --> 00:09:36,360
+ And since I have selected this particular shot, Claude knows exactly where to take a picture,
+
+168
+00:09:36,360 --> 00:09:39,400
+ it's going to move it out of the way, and change it for us.
+
+169
+00:09:39,400 --> 00:09:44,360
+ As you can see, we have a nice before and after, so now we have that issue fixed.
+
+170
+00:09:44,360 --> 00:09:50,240
+ I think we had another issue here at this section, Claude is clipped into the pole of
+
+171
+00:09:50,240 --> 00:09:51,240
+ the shelf.
+
+172
+00:09:51,240 --> 00:09:52,240
+ Same thing.
+
+173
+00:09:52,240 --> 00:09:55,960
+ Now, it might be like, oh, that's not convenient, and it's so bad, like, why can't it do it
+
+174
+00:09:55,960 --> 00:09:56,960
+ on one shot?
+
+175
+00:09:56,960 --> 00:09:57,960
+ It can.
+
+176
+00:09:57,960 --> 00:09:59,760
+ I have multiple videos on it on YouTube.
+
+177
+00:09:59,760 --> 00:10:04,200
+ This is for the people who want to save costs, because this is going to save you so much
+
+178
+00:10:04,200 --> 00:10:09,120
+ credits if you run your builds on a time limit, and you can just start manually iterating.
+
+179
+00:10:09,120 --> 00:10:13,120
+ Manual iteration, little fixes like this, can be done in a couple of seconds, as you can
+
+180
+00:10:13,120 --> 00:10:16,840
+ see, the clock is now out of the way, and it's going to save you so much tokens that
+
+181
+00:10:16,840 --> 00:10:17,840
+ it's unreal.
+
+182
+00:10:17,840 --> 00:10:22,640
+ If you want to run it fully unattended, sure, bump the quality up, set no time limit.
+
+183
+00:10:22,640 --> 00:10:25,120
+ This is so for only 30 million tokens.
+
+184
+00:10:25,120 --> 00:10:26,120
+ That's not too much.
+
+185
+00:10:26,120 --> 00:10:28,760
+ Let's check the next scene, let's switch to look.
+
+186
+00:10:28,760 --> 00:10:33,960
+ This looks quite good, it's not super detailed, so let's just ask for it.
+
+187
+00:10:33,960 --> 00:10:37,720
+ As you can see, we have a nice little before and after, more details, so that's pretty
+
+188
+00:10:37,720 --> 00:10:38,720
+ much appreciated.
+
+189
+00:10:38,720 --> 00:10:43,200
+ Let's just say one more thing, I just fixed the sign right there.
+
+190
+00:10:43,200 --> 00:10:44,200
+ You got the point.
+
+191
+00:10:44,200 --> 00:10:48,720
+ You do some manual iteration, you fix some inconsistencies, you save a bunch of credits,
+
+192
+00:10:48,720 --> 00:10:49,720
+ and you're happy.
+
+193
+00:10:49,720 --> 00:10:50,720
+ But now we can do the sound design.
+
+194
+00:10:50,720 --> 00:10:54,360
+ Now for the sound design, it's interesting, because I actually had to find the workaround,
+
+195
+00:10:54,360 --> 00:10:58,400
+ because since you don't have real time playback, listening to the audio is kind of junky.
+
+196
+00:10:58,400 --> 00:11:02,520
+ So once you're happy with your visuals, you can just export your video, and a pretty cool
+
+197
+00:11:02,520 --> 00:11:08,400
+ new feature is that when you try to export things, it's going to run a tuning for the
+
+198
+00:11:08,400 --> 00:11:09,400
+ renderer.
+
+199
+00:11:09,400 --> 00:11:13,080
+ So it's actually going to optimize the scenes for your computer to make sure that you're
+
+200
+00:11:13,080 --> 00:11:16,880
+ not spending days' renderings, because a couple of guys in my community had the issue
+
+201
+00:11:16,880 --> 00:11:22,280
+ that they don't have the most powerful computer, and it took five to six hours to render one
+
+202
+00:11:22,280 --> 00:11:25,360
+ minute short, which is a real struggle, and I don't want you to have that.
+
+203
+00:11:25,360 --> 00:11:30,640
+ It is the price of the quality, but thanks to Cloud, we can pre-optimize our scenes,
+
+204
+00:11:30,640 --> 00:11:34,760
+ and if it's pre-optimized, then the rendering can run a lot more faster.
+
+205
+00:11:34,760 --> 00:11:38,920
+ And as I said, the workaround works in a way where we export the video, and once the exported
+
+206
+00:11:38,920 --> 00:11:42,920
+ video is done, it's going to do the sound design that way, because then it can have all the
+
+207
+00:11:42,920 --> 00:11:45,800
+ real frames and the cues to align the sound to.
+
+208
+00:11:45,800 --> 00:11:49,200
+ You're going to see that in a minute, right now the export is running, and it's designing
+
+209
+00:11:49,200 --> 00:11:52,880
+ the sound on the go, and then we can review it in the timeline, and see if you want to
+
+210
+00:11:52,880 --> 00:11:53,880
+ change something.
+
+211
+00:11:53,880 --> 00:11:57,480
+ Then as you can see, we have the sound design loaded right here, can switch to render view,
+
+212
+00:11:57,480 --> 00:12:01,520
+ and now the trick case that you have a live preview, because we rendered it.
+
+213
+00:12:01,520 --> 00:12:05,600
+ So now, we can safely just scroll, look at stuff, listen to the audio, and listen to
+
+214
+00:12:05,600 --> 00:12:07,000
+ the whole thing in general.
+
+215
+00:12:07,000 --> 00:12:08,080
+ Let's take a listen.
+
+216
+00:12:08,080 --> 00:12:12,040
+ If you ever woke up on the moon with the urge to play at the casino, gambling there would
+
+217
+00:12:12,040 --> 00:12:13,040
+ be a nightmare.
+
+218
+00:12:13,040 --> 00:12:17,800
+ Let's look at the whole video in its totality, and something that we might be missing is
+
+219
+00:12:17,800 --> 00:12:19,360
+ some kind of ambient music.
+
+220
+00:12:19,360 --> 00:12:23,600
+ So if you search for Zachary Films Music on YouTube, you're going to find a couple of
+
+221
+00:12:23,600 --> 00:12:28,000
+ playlists, which has the audio that Zachary Films himself use, and these are completely
+
+222
+00:12:28,000 --> 00:12:29,000
+ monetizable.
+
+223
+00:12:29,000 --> 00:12:33,200
+ I'm going to take this first one, and now I'm going to double click here at the music,
+
+224
+00:12:33,200 --> 00:12:34,200
+ click on add files.
+
+225
+00:12:34,200 --> 00:12:38,640
+ I'm going to add my audio, and now it's going to be part of my library forever, so I don't
+
+226
+00:12:38,640 --> 00:12:40,600
+ have to edit it again next time.
+
+227
+00:12:40,600 --> 00:12:41,600
+ It's just that.
+
+228
+00:12:41,600 --> 00:12:45,480
+ I can click on add, and now we have the music added as well, I'm going to move this back
+
+229
+00:12:45,480 --> 00:12:46,480
+ to the beginning.
+
+230
+00:12:46,480 --> 00:12:50,240
+ Some of the thing is that this is way too loud, so what you can do is lower the decibel next
+
+231
+00:12:50,240 --> 00:12:52,080
+ to it, and now it's perfect.
+
+232
+00:12:52,080 --> 00:12:56,000
+ If you ever woke up on the moon with the urge to play at the casino, gambling there would
+
+233
+00:12:56,000 --> 00:12:57,160
+ be a nightmare.
+
+234
+00:12:57,160 --> 00:13:00,920
+ Every roulette spin would take absurdly long, since lunar gravity is six times weaker than
+
+235
+00:13:00,920 --> 00:13:01,920
+ on Earth.
+
+236
+00:13:01,920 --> 00:13:05,520
+ The wheel bearing would experience much less gravitational loading and almost no air resistance
+
+237
+00:13:05,520 --> 00:13:08,920
+ slowing the wheel down, so a normal roll that would last ten seconds on Earth could take
+
+238
+00:13:08,920 --> 00:13:10,320
+ up to a minute on the moon.
+
+239
+00:13:10,320 --> 00:13:13,840
+ You might think that something like a coin flip would be a simpler game in that environment,
+
+240
+00:13:13,840 --> 00:13:14,840
+ but no.
+
+241
+00:13:14,840 --> 00:13:18,280
+ Using your coin toss muscle memory from Earth will send that coin flying multiple stories
+
+242
+00:13:18,280 --> 00:13:21,360
+ high, and you'd have to wait around seven seconds just to get it back.
+
+243
+00:13:21,360 --> 00:13:24,800
+ And if you like dice games, well, you're out of luck, because craps would be the most
+
+244
+00:13:24,800 --> 00:13:27,760
+ cursed one, because if you threw the dice with the same force that you do at home, it
+
+245
+00:13:27,760 --> 00:13:32,000
+ could travel 15 meters before bouncing, so the table would have to be incredibly long.
+
+246
+00:13:32,000 --> 00:13:35,360
+ And even then, after the dice hit the wall, since there's no air drag, they could go
+
+247
+00:13:35,360 --> 00:13:36,840
+ flying almost anywhere.
+
+248
+00:13:36,840 --> 00:13:41,000
+ But the worst part would probably be protecting your chips from the clean lit guys that are
+
+249
+00:13:41,000 --> 00:13:44,240
+ known to cheat and take your money out of your pocket.
+
+250
+00:13:44,240 --> 00:13:49,680
+ Honestly, guys, you can be the judge of the quality if you like, this level of ease for
+
+251
+00:13:49,680 --> 00:13:54,000
+ making videos, YouTube shorts, and the ability to just create whatever you want with just
+
+252
+00:13:54,000 --> 00:13:55,120
+ a couple of clicks.
+
+253
+00:13:55,120 --> 00:13:57,820
+ Make sure to check out Create Rise is the first link in the description.
+
+254
+00:13:57,820 --> 00:14:01,680
+ Currently, the standard version gives you access to all the styles, but ultra edit is
+
+255
+00:14:01,680 --> 00:14:04,920
+ not included, and does the feature where I like running all of my builds, because that's
+
+256
+00:14:04,920 --> 00:14:06,800
+ going to give you the biggest quality bump.
+
+257
+00:14:06,800 --> 00:14:09,120
+ It also gives you 12 exports a month.
+
+258
+00:14:09,120 --> 00:14:13,200
+ From premium, you get everything in standard along with routines, so you can literally make
+
+259
+00:14:13,200 --> 00:14:16,000
+ videos while you're sleeping, end to end.
+
+260
+00:14:16,000 --> 00:14:19,960
+ You also get ultra edit, the ability to create and train your own custom styles and your
+
+261
+00:14:19,960 --> 00:14:20,960
+ own characters.
+
+262
+00:14:20,960 --> 00:14:25,360
+ You also get 4k export, access to 30+ languages, and Create Rise can connect to your YouTube
+
+263
+00:14:25,360 --> 00:14:29,120
+ channel through the YouTube Data API, learn from your retention, your analytics, and the
+
+264
+00:14:29,120 --> 00:14:31,600
+ comments to make your videos even better.
+
+265
+00:14:31,600 --> 00:14:34,680
+ And most importantly, you get unlimited exports.
+
+266
+00:14:34,680 --> 00:14:36,320
+ That's the most crucial thing about the whole thing.
+
+267
+00:14:36,320 --> 00:14:41,120
+ I firmly believe in that you should have the ability to scale without your costs going up.
+
+268
+00:14:41,120 --> 00:14:46,040
+ That's the reason why I don't run Create Rise as a website, as a cloud-based access, because
+
+269
+00:14:46,040 --> 00:14:48,960
+ then I would have to charge you API credits.
+
+270
+00:14:48,960 --> 00:14:52,680
+ And there's no fun in that, because the longer videos you make, the more you have to pay.
+
+271
+00:14:52,680 --> 00:14:55,440
+ The more videos you want to make, again, the more you have to pay.
+
+272
+00:14:55,440 --> 00:15:00,240
+ And it's really bad, because if I would do that, then you couldn't use your own cloud
+
+273
+00:15:00,240 --> 00:15:01,240
+ for it.
+
+274
+00:15:01,240 --> 00:15:04,800
+ We all would need to use the official API pricing, which is kind of expensive, because
+
+275
+00:15:04,800 --> 00:15:11,800
+ right now if you get a 20x plan, the ultra pen, now they call it, you can burn up to $2,500
+
+276
+00:15:11,800 --> 00:15:14,800
+ worth of API credits, and you only spend $200.
+
+277
+00:15:14,800 --> 00:15:16,000
+ That's an insane value.
+
+278
+00:15:16,000 --> 00:15:19,720
+ And so this is what I believe in, this is my mission, that's the reason why I went local
+
+279
+00:15:19,720 --> 00:15:22,360
+ with the whole thing, and so I hope you can appreciate that.
+
+280
+00:15:22,360 --> 00:15:27,400
+ Now, whether you choose the $67 pen or the $97 plan, it doesn't matter if you get direct
+
+281
+00:15:27,400 --> 00:15:31,400
+ to one-on-onex system, I personally reply to each message and community post where you
+
+282
+00:15:31,400 --> 00:15:32,720
+ tag me on a daily basis.
+
+283
+00:15:32,720 --> 00:15:36,100
+ And not just me, but my guys inside the community are happy to help you out with any questions
+
+284
+00:15:36,100 --> 00:15:39,960
+ you have about YouTube automation in general, monetizing channels, and we provide you with
+
+285
+00:15:39,960 --> 00:15:41,520
+ constant feedback and support.
+
+286
+00:15:41,520 --> 00:15:44,760
+ So really, you're not just paying for the app, but you're paying for the community and the
+
+287
+00:15:44,760 --> 00:15:47,680
+ intuition of the people who have already worked the path.
+
+288
+00:15:47,680 --> 00:15:50,880
+ Now with that being said, I can't wait to see what you make with Creatorize.
+
+289
+00:15:50,880 --> 00:15:51,540
+ See you inside.
+

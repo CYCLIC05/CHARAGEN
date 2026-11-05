@@ -1,0 +1,1084 @@
+1
+00:00:00,000 --> 00:00:05,200
+ Look at these two videos. This one has 29 million views and it's not a one-off.
+
+2
+00:00:05,200 --> 00:00:10,720
+ That channel is brand new and its last 80 shorts got over 200 million views.
+
+3
+00:00:10,720 --> 00:00:15,120
+ The other one? That's mine. And no, it didn't come out of an AI video generator.
+
+4
+00:00:15,120 --> 00:00:18,960
+ Claude built it in 3D with code every single frame.
+
+5
+00:00:18,960 --> 00:00:22,640
+ In this video, I'll show you exactly how I made this animated short,
+
+6
+00:00:22,640 --> 00:00:27,760
+ how I trained Claude on this style frame by frame, what went wrong and how I fixed it
+
+7
+00:00:27,760 --> 00:00:32,880
+ and how you can get it too. You're going to get all of that for completely free.
+
+8
+00:00:32,880 --> 00:00:36,640
+ Alright, let's get into it. If you've never seen this type of short, it's this.
+
+9
+00:00:36,640 --> 00:00:40,320
+ The characters are 2D, but the world around them is 3D.
+
+10
+00:00:40,320 --> 00:00:45,200
+ So how do you train Claude to make this? First, you need references. A lot of them.
+
+11
+00:00:45,200 --> 00:00:49,120
+ I went to the channel and had Claude download the last 20 shorts in this style.
+
+12
+00:00:49,120 --> 00:00:51,520
+ The ones that look this good. Now, here's the thing.
+
+13
+00:00:51,520 --> 00:00:55,360
+ If you just tell Claude to analyze a video, it won't look at every frame.
+
+14
+00:00:55,360 --> 00:00:59,600
+ It grabs a few here and there. But a normal video runs at 30 frames per second.
+
+15
+00:00:59,600 --> 00:01:02,240
+ And you've probably seen this style all over your feed.
+
+16
+00:01:02,240 --> 00:01:05,760
+ Most of those look trash. The reason is the tiny stuff.
+
+17
+00:01:05,760 --> 00:01:09,760
+ Micro animations. A little camera move, a little shading, a little light.
+
+18
+00:01:09,760 --> 00:01:14,000
+ That's what makes it feel real. And you only catch that at 30 frames per second.
+
+19
+00:01:14,000 --> 00:01:17,680
+ Every single frame, every camera move, every little change in the light.
+
+20
+00:01:17,680 --> 00:01:22,240
+ So that's the main thing I told Claude. Watch all of them at 30 frames per second.
+
+21
+00:01:22,240 --> 00:01:26,480
+ And check everything. The lighting, the contrast, the shadows, the movement,
+
+22
+00:01:26,480 --> 00:01:31,120
+ the effects, the cuts, everything. 20 shorts. About 18 minutes of video.
+
+23
+00:01:31,120 --> 00:01:35,120
+ Over 32,000 frames. And it came back with a rule book.
+
+24
+00:01:35,120 --> 00:01:38,080
+ So what's the actual workflow behind these shorts?
+
+25
+00:01:38,080 --> 00:01:41,280
+ It comes down to three layers. How the script is engineered.
+
+26
+00:01:41,280 --> 00:01:44,800
+ How the visuals are constructed. And how Claude measured all of it.
+
+27
+00:01:44,800 --> 00:01:48,160
+ First, the script. To decode it, Claude needed the audio.
+
+28
+00:01:48,160 --> 00:01:51,120
+ And the first time, YouTube handed it the German dub.
+
+29
+00:01:51,120 --> 00:01:56,160
+ Classic. So it pulled the original English track and transcribed all 20 itself.
+
+30
+00:01:56,160 --> 00:01:58,720
+ And every single one opens like this.
+
+31
+00:01:58,720 --> 00:02:01,600
+ They buried a man alive with a bell tied to his finger.
+
+32
+00:02:01,600 --> 00:02:04,720
+ He bet his life savings on the slowest horse in the race.
+
+33
+00:02:04,720 --> 00:02:07,920
+ A knight paid a priest to forgive a crime he hadn't committed yet.
+
+34
+00:02:07,920 --> 00:02:11,440
+ There's a button in the middle of town and nobody's allowed to press it.
+
+35
+00:02:11,440 --> 00:02:15,680
+ A paradox. In the very first sentence. No intro, no setup.
+
+36
+00:02:15,680 --> 00:02:19,600
+ Then it escalates. Then comes the pivot where the real reason comes out.
+
+37
+00:02:19,600 --> 00:02:23,040
+ Then the payoff. One last line and the twist lands.
+
+38
+00:02:23,040 --> 00:02:29,200
+ And there's a signature move. 14 of the 20 flip into the explanation with the exact same two words.
+
+39
+00:02:29,200 --> 00:02:32,000
+ You see, you see, you see, you see, you see.
+
+40
+00:02:32,000 --> 00:02:37,280
+ And the delivery is relentless. Almost four words a second with basically zero dead air.
+
+41
+00:02:37,280 --> 00:02:40,640
+ Second, the visuals. The characters are flat, two-dimensional.
+
+42
+00:02:40,640 --> 00:02:43,440
+ But they're lit like they physically exist in that world.
+
+43
+00:02:43,440 --> 00:02:46,240
+ They catch the key light and they cast real shadows.
+
+44
+00:02:46,240 --> 00:02:50,960
+ The world is real 3D geometry traced with black ink outlines like a comic book.
+
+45
+00:02:50,960 --> 00:02:55,040
+ The colors are heavily saturated. Warm highlights, cool blue shadows.
+
+46
+00:02:55,040 --> 00:02:58,720
+ And the lighting follows the story. Warm and bright while it sets things up.
+
+47
+00:02:58,720 --> 00:03:01,840
+ Then a deep night blue right as the explanation begins.
+
+48
+00:03:01,840 --> 00:03:06,800
+ And the camera almost never cuts. 12 of the 20 have one hard cut or none at all.
+
+49
+00:03:06,800 --> 00:03:10,080
+ Instead, the camera physically travels into the next moment.
+
+50
+00:03:10,080 --> 00:03:14,000
+ Third, and this is the real secret. How Claude analyzed all of it.
+
+51
+00:03:14,000 --> 00:03:17,040
+ It didn't just eyeball it, it wrote its own measuring tool.
+
+52
+00:03:17,040 --> 00:03:20,080
+ Every two seconds of video became one contact sheet.
+
+53
+00:03:20,080 --> 00:03:23,600
+ 60 frames on a single image. 549 of them.
+
+54
+00:03:23,600 --> 00:03:26,080
+ Then it tracked the camera with phase correlation.
+
+55
+00:03:26,080 --> 00:03:28,880
+ Measuring how far the image shifts, frame by frame.
+
+56
+00:03:28,880 --> 00:03:30,560
+ It flagged every hard cut.
+
+57
+00:03:30,560 --> 00:03:34,720
+ And it measured the brightness, the contrast, and the saturation of every short.
+
+58
+00:03:34,720 --> 00:03:37,440
+ That's how it found that in about 80% of the frames,
+
+59
+00:03:37,440 --> 00:03:40,960
+ the camera is almost perfectly still. Just tiny drifts.
+
+60
+00:03:40,960 --> 00:03:44,160
+ So here's the tip. Don't ask Claude what it thinks of a video.
+
+61
+00:03:44,160 --> 00:03:48,400
+ Make it measure. You can't recreate an opinion, you can recreate a number.
+
+62
+00:03:48,400 --> 00:03:51,680
+ So now I had the whole blueprint. Now, the story.
+
+63
+00:03:51,680 --> 00:03:54,800
+ We made the same type of short, but with our own story.
+
+64
+00:03:54,800 --> 00:04:00,080
+ Same lighting, same camera, same cuts, same script formula, just our own characters.
+
+65
+00:04:00,080 --> 00:04:04,080
+ My first topic was why time seems to slow down when you're in danger.
+
+66
+00:04:04,080 --> 00:04:09,360
+ But while Claude studied the 20, it noticed one of them already covered the exact same experiment.
+
+67
+00:04:09,360 --> 00:04:11,840
+ With 5.7 million views.
+
+68
+00:04:11,840 --> 00:04:14,160
+ So we threw it out and picked a new story.
+
+69
+00:04:14,160 --> 00:04:17,040
+ One the channel had never told. 1831.
+
+70
+00:04:17,040 --> 00:04:20,640
+ 74 soldiers march across an iron bridge, all in step.
+
+71
+00:04:20,640 --> 00:04:22,960
+ And one end of the bridge drops into the river.
+
+72
+00:04:22,960 --> 00:04:26,240
+ Before writing a single word, Claude checked every fact.
+
+73
+00:04:26,240 --> 00:04:29,840
+ The date, the number of soldiers, even how deep the river was.
+
+74
+00:04:29,840 --> 00:04:33,120
+ Two feet. And that turned into the best joke in the whole short.
+
+75
+00:04:33,840 --> 00:04:36,480
+ Luckily, the river was only two feet deep.
+
+76
+00:04:36,480 --> 00:04:39,840
+ Unluckily, the river was only two feet deep.
+
+77
+00:04:39,840 --> 00:04:42,880
+ Then it wrote the script with the exact formula from the 20.
+
+78
+00:04:42,880 --> 00:04:45,200
+ A paradox in the very first line.
+
+79
+00:04:45,200 --> 00:04:49,520
+ 74 soldiers knock down an iron bridge just by walking across it.
+
+80
+00:04:49,520 --> 00:04:53,280
+ It's then it builds up, then you see, then the twist.
+
+81
+00:04:53,280 --> 00:04:55,440
+ After that, Claude started building.
+
+82
+00:04:55,440 --> 00:04:58,880
+ At first, it used blender. Same as my very first test.
+
+83
+00:04:58,880 --> 00:05:02,640
+ Before any of this, I asked Claude for a quick five second test.
+
+84
+00:05:02,640 --> 00:05:05,440
+ Just to see the look, Claude designed its own character.
+
+85
+00:05:05,440 --> 00:05:06,400
+ A little courier.
+
+86
+00:05:06,400 --> 00:05:09,920
+ It grabbed free 3D buildings, made flat cartoon clouds,
+
+87
+00:05:09,920 --> 00:05:12,480
+ and matched the camera timing from the channel's frames.
+
+88
+00:05:12,480 --> 00:05:14,000
+ There was just one problem.
+
+89
+00:05:14,000 --> 00:05:17,520
+ On the third camera push, the camera flew right past the character.
+
+90
+00:05:17,520 --> 00:05:20,240
+ So for the bridge, Claude started in blender again.
+
+91
+00:05:20,240 --> 00:05:23,680
+ It tested the ink lines there and drew the whole cast in code.
+
+92
+00:05:23,680 --> 00:05:27,760
+ Soldiers, an officer, people from the town, a kid, and a parent.
+
+93
+00:05:27,760 --> 00:05:29,120
+ Then I had a hunch.
+
+94
+00:05:29,120 --> 00:05:31,440
+ Maybe these shorts are made with 3JS.
+
+95
+00:05:31,440 --> 00:05:34,480
+ That's 3D built with code right in the browser.
+
+96
+00:05:34,480 --> 00:05:35,840
+ Claude checked the frames.
+
+97
+00:05:35,840 --> 00:05:38,720
+ Flat characters standing in a real 3D world.
+
+98
+00:05:38,720 --> 00:05:40,720
+ 3JS can do exactly that.
+
+99
+00:05:40,720 --> 00:05:42,400
+ So it moved everything over.
+
+100
+00:05:42,400 --> 00:05:45,600
+ And remotion turns it into a video, frame by frame.
+
+101
+00:05:45,600 --> 00:05:47,120
+ Then it built the world.
+
+102
+00:05:47,120 --> 00:05:49,200
+ 37 free 3D models.
+
+103
+00:05:49,200 --> 00:05:53,840
+ Trees, rocks, flowers, market stalls, a cart, even a windmill.
+
+104
+00:05:53,840 --> 00:05:57,440
+ And every texture, the grass, the cobblestones, the roofs,
+
+105
+00:05:57,440 --> 00:05:59,360
+ the water was painted by code.
+
+106
+00:05:59,360 --> 00:06:01,840
+ The characters got 14 different faces.
+
+107
+00:06:01,840 --> 00:06:04,640
+ Laughing, whistling, nervous, shocked.
+
+108
+00:06:04,640 --> 00:06:05,680
+ Then the bridge.
+
+109
+00:06:05,680 --> 00:06:09,280
+ Two towers, iron chains, and a deck five meters wide.
+
+110
+00:06:09,280 --> 00:06:12,640
+ 74 soldiers march across it, four side by side.
+
+111
+00:06:12,640 --> 00:06:14,320
+ Every step makes it bounce.
+
+112
+00:06:14,320 --> 00:06:16,800
+ And the bounce keeps growing until it snaps.
+
+113
+00:06:16,800 --> 00:06:19,280
+ For the ink lines, Claude wrote its own effect.
+
+114
+00:06:19,280 --> 00:06:22,720
+ It finds the edges in the 3D world and draws a black line on them.
+
+115
+00:06:22,720 --> 00:06:26,160
+ About an hour after the switch, all 15 shots were working.
+
+116
+00:06:26,160 --> 00:06:28,000
+ 2,025 frames.
+
+117
+00:06:28,000 --> 00:06:31,280
+ But before rendering any video, Claude checked still frames.
+
+118
+00:06:31,280 --> 00:06:32,240
+ Good thing it did.
+
+119
+00:06:32,240 --> 00:06:35,280
+ In 3 shots, the camera was stuck inside a house.
+
+120
+00:06:35,280 --> 00:06:36,560
+ The trees were teal.
+
+121
+00:06:36,560 --> 00:06:39,120
+ And a chain was right in front of everyone's faces.
+
+122
+00:06:39,120 --> 00:06:42,720
+ While Claude was fixing that, I put one of our frames next to the original.
+
+123
+00:06:42,720 --> 00:06:44,160
+ And it looked cheap.
+
+124
+00:06:44,160 --> 00:06:45,600
+ Here's what I told Claude.
+
+125
+00:06:45,600 --> 00:06:47,360
+ The original is colorful.
+
+126
+00:06:47,360 --> 00:06:48,400
+ High contrast.
+
+127
+00:06:48,400 --> 00:06:49,600
+ It looks premium.
+
+128
+00:06:49,600 --> 00:06:50,880
+ Ours looks dull.
+
+129
+00:06:50,880 --> 00:06:53,120
+ So go analyze it, frame by frame.
+
+130
+00:06:53,120 --> 00:06:54,080
+ Take your time.
+
+131
+00:06:54,080 --> 00:06:55,840
+ Use 10 agents if you have to.
+
+132
+00:06:55,840 --> 00:06:58,480
+ Just make it as close as you possibly can.
+
+133
+00:06:58,480 --> 00:06:59,600
+ And Claude agreed.
+
+134
+00:06:59,600 --> 00:07:00,880
+ Ours looked cheap.
+
+135
+00:07:00,880 --> 00:07:02,800
+ Then it broke down exactly why.
+
+136
+00:07:02,800 --> 00:07:06,240
+ The original has black ink lines on the whole 3D world.
+
+137
+00:07:06,240 --> 00:07:07,760
+ Ours had almost none.
+
+138
+00:07:07,760 --> 00:07:11,600
+ Their colors are bold with long blue shadows and deep darks.
+
+139
+00:07:11,600 --> 00:07:13,440
+ Ours were pastel and flat.
+
+140
+00:07:13,440 --> 00:07:15,600
+ Their wood and stone look hand painted.
+
+141
+00:07:15,600 --> 00:07:18,640
+ You can see the grain and the dark gaps between the planks.
+
+142
+00:07:18,640 --> 00:07:19,760
+ Ours were plain.
+
+143
+00:07:19,760 --> 00:07:23,040
+ Their backgrounds are blurry, so your eye goes straight to the character.
+
+144
+00:07:23,040 --> 00:07:24,480
+ Ours were mostly sharp.
+
+145
+00:07:24,480 --> 00:07:25,440
+ And the characters.
+
+146
+00:07:25,440 --> 00:07:28,240
+ Theirs have egg-shaped heads and thin little limbs.
+
+147
+00:07:28,240 --> 00:07:31,200
+ Ours had perfect circle heads and chunky bodies.
+
+148
+00:07:31,200 --> 00:07:33,200
+ They look like clip art pasted on top.
+
+149
+00:07:33,200 --> 00:07:35,280
+ And this is where it gets interesting.
+
+150
+00:07:35,280 --> 00:07:36,960
+ I asked for 10 agents.
+
+151
+00:07:36,960 --> 00:07:38,400
+ Claude used 12.
+
+152
+00:07:38,400 --> 00:07:40,400
+ And it didn't just throw them at the problem.
+
+153
+00:07:40,400 --> 00:07:41,600
+ It built a team.
+
+154
+00:07:41,600 --> 00:07:43,360
+ Seven agents to study the gap.
+
+155
+00:07:43,360 --> 00:07:44,320
+ One for color.
+
+156
+00:07:44,320 --> 00:07:45,760
+ One for the ink lines.
+
+157
+00:07:45,760 --> 00:07:47,360
+ One for light and shadows.
+
+158
+00:07:47,360 --> 00:07:48,400
+ One for textures.
+
+159
+00:07:48,400 --> 00:07:49,520
+ One for the characters.
+
+160
+00:07:49,520 --> 00:07:51,120
+ One for depth and framing.
+
+161
+00:07:51,120 --> 00:07:52,240
+ And one for motion.
+
+162
+00:07:52,240 --> 00:07:53,840
+ The camera and the characters.
+
+163
+00:07:53,840 --> 00:07:56,560
+ Each one put the original frames next to ours.
+
+164
+00:07:56,560 --> 00:07:57,920
+ And measured the difference.
+
+165
+00:07:57,920 --> 00:07:58,800
+ No guessing.
+
+166
+00:07:58,800 --> 00:07:59,600
+ Real numbers.
+
+167
+00:07:59,600 --> 00:08:01,600
+ An eighth agent worked on the sound.
+
+168
+00:08:01,600 --> 00:08:04,240
+ Then four more agents to rebuild everything.
+
+169
+00:08:04,240 --> 00:08:05,360
+ One for the camera.
+
+170
+00:08:05,360 --> 00:08:06,320
+ One for the world.
+
+171
+00:08:06,320 --> 00:08:07,520
+ One for the characters.
+
+172
+00:08:07,520 --> 00:08:09,040
+ And one for the final look.
+
+173
+00:08:09,040 --> 00:08:10,240
+ But here's the problem.
+
+174
+00:08:10,240 --> 00:08:13,840
+ Four agents working on the same project can break each other's work.
+
+175
+00:08:13,840 --> 00:08:17,280
+ So Claude gave each one its own copy of the project.
+
+176
+00:08:17,280 --> 00:08:19,680
+ And each agent owned its own files.
+
+177
+00:08:19,680 --> 00:08:21,040
+ Nobody else could touch them.
+
+178
+00:08:21,040 --> 00:08:23,760
+ When they were done, Claude merged everything back.
+
+179
+00:08:23,760 --> 00:08:24,800
+ File by file.
+
+180
+00:08:24,800 --> 00:08:25,760
+ So here's the tip.
+
+181
+00:08:25,760 --> 00:08:27,280
+ When you use a lot of agents.
+
+182
+00:08:27,280 --> 00:08:28,800
+ Don't just split the jobs.
+
+183
+00:08:28,800 --> 00:08:30,080
+ Split the files.
+
+184
+00:08:30,080 --> 00:08:32,160
+ Then I gave Claude 10 hours.
+
+185
+00:08:32,160 --> 00:08:35,440
+ 10 hours to learn this style and make the finished video.
+
+186
+00:08:35,440 --> 00:08:37,280
+ Here's what the seven agents found.
+
+187
+00:08:37,280 --> 00:08:38,880
+ First, the ink lines.
+
+188
+00:08:38,880 --> 00:08:42,640
+ The original has black lines on almost three out of four edges.
+
+189
+00:08:42,640 --> 00:08:44,720
+ On ours, the agent found zero.
+
+190
+00:08:44,720 --> 00:08:45,920
+ The ink effect was there.
+
+191
+00:08:45,920 --> 00:08:48,960
+ But the blur effect ran in the same step and wiped it out.
+
+192
+00:08:48,960 --> 00:08:52,480
+ And the blur itself, it was so weak you couldn't see it anywhere.
+
+193
+00:08:52,480 --> 00:08:53,760
+ Next, the camera.
+
+194
+00:08:53,760 --> 00:08:57,040
+ Hours snapped from one spot to the next in three frames.
+
+195
+00:08:57,040 --> 00:09:00,320
+ The original glides over about 23 frames.
+
+196
+00:09:00,320 --> 00:09:01,840
+ Slow in, slow out.
+
+197
+00:09:01,840 --> 00:09:02,640
+ Then the color.
+
+198
+00:09:02,640 --> 00:09:05,200
+ The original has no pure black anywhere.
+
+199
+00:09:05,200 --> 00:09:06,720
+ Hours went almost black.
+
+200
+00:09:06,720 --> 00:09:08,880
+ And at sunset, their shadows are purple.
+
+201
+00:09:08,880 --> 00:09:10,000
+ Hours were brown.
+
+202
+00:09:10,000 --> 00:09:10,960
+ And the characters.
+
+203
+00:09:10,960 --> 00:09:13,360
+ Their bodies are three and a half heads tall.
+
+204
+00:09:13,360 --> 00:09:14,800
+ Hours were under three.
+
+205
+00:09:14,800 --> 00:09:17,440
+ And our arms and legs were five times too thick.
+
+206
+00:09:17,440 --> 00:09:20,160
+ But the agents also found something I didn't expect.
+
+207
+00:09:20,160 --> 00:09:21,840
+ Some of our own notes were wrong.
+
+208
+00:09:21,840 --> 00:09:23,280
+ Remember the egg shaped heads?
+
+209
+00:09:23,280 --> 00:09:25,280
+ The agent measured 38 of them.
+
+210
+00:09:25,280 --> 00:09:27,440
+ Their heads are actually rounder than ours.
+
+211
+00:09:27,440 --> 00:09:28,960
+ Hours were the egg shaped ones.
+
+212
+00:09:28,960 --> 00:09:30,960
+ And remember the measuring tool from the start?
+
+213
+00:09:30,960 --> 00:09:34,160
+ It said the camera is almost still 80% of the time.
+
+214
+00:09:34,160 --> 00:09:34,800
+ It's not.
+
+215
+00:09:34,800 --> 00:09:39,120
+ The camera is moving in 65% of the frames, slowly pushing in.
+
+216
+00:09:39,120 --> 00:09:41,440
+ The tool just couldn't see moves that slow.
+
+217
+00:09:41,440 --> 00:09:44,640
+ And this is exactly the part other tutorials skip.
+
+218
+00:09:44,640 --> 00:09:47,440
+ I found only two other tutorials on this style.
+
+219
+00:09:47,440 --> 00:09:49,200
+ One sells it inside an app.
+
+220
+00:09:49,200 --> 00:09:50,880
+ $67 a month.
+
+221
+00:09:50,880 --> 00:09:53,040
+ Or $97 for everything.
+
+222
+00:09:53,040 --> 00:09:54,880
+ The other one gives you a few prompts.
+
+223
+00:09:55,280 --> 00:09:58,400
+ And it says your first results might not look as clean.
+
+224
+00:09:58,400 --> 00:10:00,000
+ So here's how you can get mine.
+
+225
+00:10:00,000 --> 00:10:01,440
+ Everything from this video.
+
+226
+00:10:01,440 --> 00:10:05,360
+ Every rule and every fix I save as one skill for Claude.
+
+227
+00:10:05,360 --> 00:10:06,480
+ And I'm giving it away.
+
+228
+00:10:06,480 --> 00:10:08,240
+ Fully free on my GitHub.
+
+229
+00:10:08,240 --> 00:10:11,920
+ You get the whole repository with 5,000 reference images.
+
+230
+00:10:11,920 --> 00:10:13,360
+ The link is in the description.
+
+231
+00:10:13,360 --> 00:10:15,040
+ So you don't have to do anything.
+
+232
+00:10:15,040 --> 00:10:17,360
+ Just install it and start making videos.
+
+233
+00:10:17,360 --> 00:10:18,880
+ Everything is already set up.
+
+234
+00:10:18,880 --> 00:10:21,680
+ So the output should be as polished as it gets.
+
+235
+00:10:21,680 --> 00:10:23,920
+ And I'm going to keep uploading new things there.
+
+236
+00:10:23,920 --> 00:10:25,920
+ I'll keep updating it and making it better.
+
+237
+00:10:25,920 --> 00:10:27,840
+ And you get all of that for free.
+
+238
+00:10:27,840 --> 00:10:28,960
+ And here's one more thing.
+
+239
+00:10:28,960 --> 00:10:30,800
+ I'm making a video on it tomorrow.
+
+240
+00:10:30,800 --> 00:10:32,720
+ This realistic 3D video.
+
+241
+00:10:32,720 --> 00:10:34,160
+ As you can see, I made it.
+
+242
+00:10:34,160 --> 00:10:35,440
+ That's my name on it.
+
+243
+00:10:35,440 --> 00:10:36,720
+ Here's something wild.
+
+244
+00:10:36,720 --> 00:10:38,960
+ Pull every blood vessel out of your body.
+
+245
+00:10:38,960 --> 00:10:40,960
+ And lay them in one straight line.
+
+246
+00:10:40,960 --> 00:10:43,680
+ Most people guess it would reach across a football field.
+
+247
+00:10:43,680 --> 00:10:45,040
+ Not even close.
+
+248
+00:10:45,040 --> 00:10:48,000
+ Your body hides billions of microscopic tubes.
+
+249
+00:10:48,000 --> 00:10:51,680
+ Branching through every muscle, every organ, even your bones.
+
+250
+00:10:51,680 --> 00:10:54,080
+ Lay them all out, and the line would leave your city,
+
+251
+00:10:54,080 --> 00:10:58,320
+ cross entire countries, stretch over oceans, and keep ongoing.
+
+252
+00:10:58,320 --> 00:11:01,360
+ Scientists estimate about 100,000 kilometers.
+
+253
+00:11:01,360 --> 00:11:05,200
+ That's enough to wrap around the whole earth roughly two and a half times.
+
+254
+00:11:05,200 --> 00:11:08,880
+ Just so you know, I've never seen anything like this made with AI.
+
+255
+00:11:08,880 --> 00:11:10,880
+ Other people have made this style with Claude.
+
+256
+00:11:10,880 --> 00:11:12,160
+ But not like this.
+
+257
+00:11:12,160 --> 00:11:16,000
+ I looked and I couldn't find a single tutorial that gets this close.
+
+258
+00:11:16,000 --> 00:11:19,280
+ If this showed up on your feed, you'd never guess AI touched it.
+
+259
+00:11:19,280 --> 00:11:22,000
+ In that video, I'll show you exactly how I made it.
+
+260
+00:11:22,000 --> 00:11:25,600
+ How to animate a realistic face with an open source AI model.
+
+261
+00:11:25,600 --> 00:11:28,400
+ How to rig the character for free on your own computer.
+
+262
+00:11:28,400 --> 00:11:30,160
+ How to make the world look real.
+
+263
+00:11:30,160 --> 00:11:33,600
+ How to cut the render from seven and a half hours to one hour.
+
+264
+00:11:33,600 --> 00:11:38,240
+ And how to render it smaller, then upscale it so it renders as fast as it gets.
+
+265
+00:11:38,240 --> 00:11:40,800
+ You can find the skill and everything in the description.
+
+266
+00:11:40,800 --> 00:11:43,360
+ The link to the GitHub repository is right there.
+
+267
+00:11:43,360 --> 00:11:44,400
+ Completely free.
+
+268
+00:11:44,400 --> 00:11:45,280
+ That's all for today.
+
+269
+00:11:45,280 --> 00:11:46,960
+ Make sure to subscribe and like.
+
+270
+00:11:46,960 --> 00:11:50,720
+ And with this type of workflow, you can pretty much clone any style.
+
+271
+00:11:50,720 --> 00:11:51,120
+ Bye.
+

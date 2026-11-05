@@ -1,0 +1,11 @@
+{
+  "id": "roblox-shorts",
+  "name": "Roblox story shorts",
+  "kit": "roblox",
+  "styleVersion": "0.1",
+  "status": "first build: blocky rig, bright plastic look, formula script; sets reuse the Flat explainer 3 kits for now",
+  "format": { "width": 1080, "height": 1920, "fps": 30, "targetSeconds": [40, 58] },
+  "script": { "wordsPerSecond": 3.7, "maxCharacters": 5, "formula": "rule in sentence one; size it in 1-2 lines; 3-5 escalating gags; hero with name and age; 'Then one day'; short dialogue; 2-7 word deadpan last line" },
+  "files": { "rules": "STYLE.md", "study": "../../docs/styles/roblox.md" },
+  "captions": "white bold, black outline, near the top of the frame"
+}

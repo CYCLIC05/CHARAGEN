@@ -1,0 +1,1596 @@
+1
+00:00:00,000 --> 00:00:10,160
+ A few days ago a new channel popped up with this exact style, 11 shorts, over 26 million views, and 7 of them crossed a million, and 1 hit 6.9 million views.
+
+2
+00:00:10,160 --> 00:00:17,880
+ And these 10 shorts that you can see on your screen right now, were all one-shotted by Claude in a single day, and they look insanely good.
+
+3
+00:00:17,880 --> 00:00:22,560
+ Now, you can make this exact style using creator eyes, and hope on this niche before anyone else.
+
+4
+00:00:22,560 --> 00:00:29,120
+ And the best part is, it runs on your already existing Claudeco subscription, so you literally don't have to pay for any kind of external APIs.
+
+5
+00:00:29,120 --> 00:00:31,520
+ And everything runs locally on your own computer.
+
+6
+00:00:31,520 --> 00:00:36,760
+ So, in this video I'm going to show you, step by step, how to make these shorts from start to finish.
+
+7
+00:00:36,760 --> 00:00:41,360
+ And make sure to stick around till the end, because I'm going to reveal all 10 finished shorts.
+
+8
+00:00:41,360 --> 00:00:49,120
+ There are timestamps in the video description, so if you wanna skip the first 10 minutes, which is quite technical and jump straight to the build, or you just wanna look at the results, you can do that.
+
+9
+00:00:49,120 --> 00:00:52,480
+ Creatorize is the first link in the description, subscribe, and let's jump in.
+
+10
+00:00:52,480 --> 00:00:53,840
+ So here's the plan for today.
+
+11
+00:00:53,840 --> 00:00:57,080
+ First, how we studied this style, frame by frame.
+
+12
+00:00:57,080 --> 00:01:01,240
+ Then, how we built it inside Creatorize, with a whole team of Claude Agents.
+
+13
+00:01:01,240 --> 00:01:02,840
+ And then, the fun part.
+
+14
+00:01:02,840 --> 00:01:07,000
+ I'm going to make 3 shorts with you, start to finish right here on camera.
+
+15
+00:01:07,000 --> 00:01:10,760
+ Then the other 7, the sound, and all 10 results at the end.
+
+16
+00:01:10,760 --> 00:01:15,160
+ So this one is long, but it's genuinely everything you need to make these yourself.
+
+17
+00:01:15,160 --> 00:01:21,800
+ And the best part? It runs on your already existing Claudeco subscription, so you don't have to pay for any kind of external APIs.
+
+18
+00:01:21,800 --> 00:01:25,880
+ Now, if you're new here, Creatorize is a desktop app that I built for YouTube automation.
+
+19
+00:01:25,880 --> 00:01:31,680
+ You bring the voiceover, and Claude builds the whole video for you, shot by shot, synced to every single word.
+
+20
+00:01:31,680 --> 00:01:37,240
+ Then you can edit anything, just by clicking on it in the preview, and telling Claude what you want, in plain words.
+
+21
+00:01:37,240 --> 00:01:44,680
+ You don't touch any code, and everything runs locally on your own computer, with your own Claude subscription, so you own the whole infrastructure.
+
+22
+00:01:44,680 --> 00:01:49,000
+ So let's start with the style itself, because this is the one you guys have asked me for the most.
+
+23
+00:01:49,000 --> 00:01:55,600
+ Fast Cartoon Explainer Shorts, where a big headed character leaves the whole story, and something new happens on screen every few words.
+
+24
+00:01:55,600 --> 00:01:59,080
+ In Creatorize, it's called 3D Cartoon Shorts.
+
+25
+00:01:59,080 --> 00:02:10,640
+ Our own cast of characters, with painted faces that change expression on the word, dense little 3D sets full of props, soft tune shading with ink outlines, warm light, depth of field and glow.
+
+26
+00:02:10,640 --> 00:02:15,320
+ One close of the narration is one shot, and the camera is always moving.
+
+27
+00:02:15,320 --> 00:02:17,840
+ And these shorts look simple, but they're really not.
+
+28
+00:02:17,840 --> 00:02:22,240
+ The characters are just a ball for a head, a bean for a body, and thin stick limbs.
+
+29
+00:02:22,240 --> 00:02:29,840
+ The hard part is the motion, how fast the gesture lands, the exact frame of face changes, how the camera gets from one shot to the next.
+
+30
+00:02:29,840 --> 00:02:31,920
+ Get that wrong, and it looks cheap.
+
+31
+00:02:31,920 --> 00:02:36,880
+ So before we wrote a single line of the engine, I wanted to know exactly how the good ones do it.
+
+32
+00:02:36,880 --> 00:02:46,200
+ So the first thing we did was study 7 reference shorts in this style, all from one channel, between 31 and 68 seconds long, and this is the important part.
+
+33
+00:02:46,200 --> 00:02:49,360
+ Most people would look at one frame every second.
+
+34
+00:02:49,360 --> 00:02:55,160
+ That's useless for motion, because in these videos a whole gesture takes 5 or 6 frames.
+
+35
+00:02:55,160 --> 00:03:03,560
+ So we pulled out every single frame, at the full 30 frames a second, that's 9140 frames.
+
+36
+00:03:03,560 --> 00:03:13,560
+ Then Claude made tile sheets of every motion, every face change and every transition, 433 of them, and read them frame by frame.
+
+37
+00:03:13,560 --> 00:03:25,280
+ And it didn't just eyeball them, every reference was cut into its shots, the camera's zoom and pan were measured on every frame, and the narration was transcribed locally, with word timings to about 20 milliseconds.
+
+38
+00:03:25,280 --> 00:03:30,640
+ So for every face change and every gesture, we know exactly how many frames it lands before its word.
+
+39
+00:03:30,640 --> 00:03:36,520
+ A Claude agent studied each reference, with frame numbers for every claim, so anything can be checked again.
+
+40
+00:03:36,520 --> 00:03:41,160
+ And then one page merged all 7 into a single set of rules.
+
+41
+00:03:41,160 --> 00:03:46,800
+ We even measured the sound, the references talk at about 215 words a minute, wall to wall.
+
+42
+00:03:46,800 --> 00:03:53,080
+ The voice feels more than 90% of every short, and the pause after a sentence is about a fifth of a second.
+
+43
+00:03:53,080 --> 00:03:58,200
+ And the music sits about 18 loudness units under the voice, and it never ducks.
+
+44
+00:03:58,200 --> 00:04:03,000
+ Keep those numbers in mind, because we used every single one of them later.
+
+45
+00:04:03,000 --> 00:04:05,520
+ So what did all those frames actually teach us?
+
+46
+00:04:05,520 --> 00:04:07,040
+ First, the holds.
+
+47
+00:04:07,040 --> 00:04:12,400
+ When a character stops, it's dead still, no breathing, no swaying, nothing.
+
+48
+00:04:12,400 --> 00:04:16,760
+ We measured holds, where the head moves less than half a pixel of frame.
+
+49
+00:04:16,760 --> 00:04:22,400
+ All the life comes from somewhere else, the camera, the blinks, the faces, and the props.
+
+50
+00:04:22,400 --> 00:04:27,520
+ So the little idle bounce most of us would add, that's exactly the wrong move here.
+
+51
+00:04:27,520 --> 00:04:29,800
+ Second, gestures land before the word.
+
+52
+00:04:29,800 --> 00:04:34,800
+ A shrug takes about 5 frames, and it's finished 3 to 5 frames before the word it belongs to.
+
+53
+00:04:34,800 --> 00:04:39,280
+ So by the time you hear the word, the pause is already there, and the body follows the hand.
+
+54
+00:04:39,280 --> 00:04:43,000
+ The head keeps turning for 2 to 4 frames after the hand has stopped.
+
+55
+00:04:43,000 --> 00:04:46,960
+ That tiny delay is what makes it feel alive instead of robotic.
+
+56
+00:04:46,960 --> 00:04:48,200
+ Third, the faces.
+
+57
+00:04:48,200 --> 00:04:50,800
+ They never morph from one expression into another.
+
+58
+00:04:50,800 --> 00:04:53,160
+ They swap, and they swap through a blink.
+
+59
+00:04:53,160 --> 00:04:59,760
+ One half closed frame, one closed frame, and then the new face is there, about 2 frames before the stressed word.
+
+60
+00:04:59,760 --> 00:05:03,880
+ The main character gets a new face about every 1.2 seconds.
+
+61
+00:05:03,880 --> 00:05:05,920
+ And the mouths don't lip sync at all.
+
+62
+00:05:05,920 --> 00:05:08,640
+ The face does the acting, not the mouth.
+
+63
+00:05:08,640 --> 00:05:10,680
+ Fourth, the camera never stops.
+
+64
+00:05:10,680 --> 00:05:14,840
+ In one of the references, the camera is moving in about 90% of the frames.
+
+65
+00:05:14,840 --> 00:05:20,080
+ Between moves it creeps in, about 5% a second, then it speeds up into every transition,
+
+66
+00:05:20,080 --> 00:05:25,000
+ and it arrives in the next shot already moving, and there's no handheld shake, ever.
+
+67
+00:05:25,000 --> 00:05:28,360
+ Every move is smooth, and it starts on a word.
+
+68
+00:05:28,360 --> 00:05:29,760
+ Fifth, the transitions.
+
+69
+00:05:29,760 --> 00:05:31,680
+ There are almost no hard cuts.
+
+70
+00:05:31,680 --> 00:05:37,200
+ Shots joined with a 6 frame dissolve, that's a fifth of a second, starting right on the first word of the new sentence,
+
+71
+00:05:37,200 --> 00:05:39,080
+ while both shots keep moving.
+
+72
+00:05:39,080 --> 00:05:42,600
+ Two of the seven references don't have a single hard cut.
+
+73
+00:05:42,600 --> 00:05:47,400
+ And then there are the special ones, flying through a door, or zooming right into an eye.
+
+74
+00:05:47,400 --> 00:05:50,480
+ And sixth, my favorite one, facts are objects.
+
+75
+00:05:50,480 --> 00:05:53,040
+ When the narrator says a number, it's not a text overlay.
+
+76
+00:05:53,040 --> 00:05:59,600
+ It's an LED counter that rolls up and lands exactly on the word, a button panel that lights up as each number is spoken,
+
+77
+00:05:59,600 --> 00:06:02,600
+ or a bar chart made of real stacked objects.
+
+78
+00:06:02,600 --> 00:06:07,240
+ We catalogued 38 of these devices across the seven shorts, and the rule is simple.
+
+79
+00:06:07,240 --> 00:06:11,480
+ Every spoken number gets a physical event on its exact frame.
+
+80
+00:06:11,480 --> 00:06:17,440
+ And all of that adds up to the pace, a new picture about every 1.1 seconds, roughly every four words.
+
+81
+00:06:17,440 --> 00:06:23,520
+ The hook pays off in the first two or three seconds, and most of them loop, so the last line runs straight back into the first.
+
+82
+00:06:23,520 --> 00:06:26,080
+ That's the pace we built the engine to hit.
+
+83
+00:06:26,080 --> 00:06:30,160
+ Now this part matters a lot, we learn the technique, and we never copy the content.
+
+84
+00:06:30,160 --> 00:06:36,760
+ The timing, the camera grammar, the lighting, how a face changes, how a fact becomes an object, that's what we took.
+
+85
+00:06:36,760 --> 00:06:42,280
+ Every character, every set, every sign, and every joke in this style is our own.
+
+86
+00:06:42,280 --> 00:06:48,640
+ Even the brand names in the shorts are made up, like the Speedlink 56K modem, or the Brickbox 8 console.
+
+87
+00:06:48,640 --> 00:06:54,320
+ And the reference videos were study copies only, they're never shown anywhere, including in this video.
+
+88
+00:06:54,320 --> 00:06:56,080
+ That's everything we learn from the frames.
+
+89
+00:06:56,080 --> 00:07:02,360
+ If you want to make shorts like this for your own channel, the style comes with CreateRise, and CreateRise is the first link in the description.
+
+90
+00:07:02,360 --> 00:07:03,360
+ Go check it out.
+
+91
+00:07:03,360 --> 00:07:09,440
+ So then we built it, as a brand new built-in style inside CreateRise, and this wasn't one cloud doing everything.
+
+92
+00:07:09,440 --> 00:07:18,560
+ A team of cloud agents worked at the same time, each one owning its own files, the props, the effects, the signs and screens, the faces and the places.
+
+93
+00:07:18,560 --> 00:07:23,960
+ And every one of them had to render its own work and look at it, like a viewer would, before it could call it done.
+
+94
+00:07:23,960 --> 00:07:29,400
+ And all of it, from the first frame of the study to the first finished short, happened in one day.
+
+95
+00:07:29,400 --> 00:07:31,520
+ And here's what's inside the style now.
+
+96
+00:07:31,520 --> 00:07:39,800
+ 317 original props, all made in code, from arcade cabinets and game consoles, to submarines and rockets.
+
+97
+00:07:39,800 --> 00:07:48,760
+ 29 fully dressed places, like a 90s living room, a retro diner, mission control, the deep sea and the museum hall.
+
+98
+00:07:48,760 --> 00:08:03,080
+ 30 kinds of effects, rain, fire, bubbles, lightning and X-ray scans, 28 kinds of in-world information, and 10 light rigs, from a warm interior to neon, underwater and space.
+
+99
+00:08:03,080 --> 00:08:06,760
+ So a set never starts from an empty gray floor.
+
+100
+00:08:06,760 --> 00:08:17,680
+ And the information is the sixth rule, the facts as objects, an LED counter that rolls and lands exactly on its number, a gauge whose needle swings with a little overshoot and stops right on the value.
+
+101
+00:08:17,680 --> 00:08:28,440
+ A calendar whose pages flip, a clock whose hands sweep forward, a newspaper that spins in, and a magnifying glass that slides over a document to the exact line the narrator is reading.
+
+102
+00:08:28,440 --> 00:08:31,560
+ Every single one of them is timed to a word.
+
+103
+00:08:31,560 --> 00:08:38,360
+ Then the cast, 20 original characters, in six different body types, from little kids to grandparents.
+
+104
+00:08:38,360 --> 00:08:48,840
+ Milo the everyman, Juno, Dax the scientist, be the kid, Otis the big guy, Nana Rose and Walt, all the way to Zed, the shady guy.
+
+105
+00:08:48,840 --> 00:08:56,400
+ 12 outfits on top, like astronaut, diver, hazmat, knight and pharaoh, and one of them is always you.
+
+106
+00:08:56,400 --> 00:09:02,000
+ The narration talks to you, so the main character of every short is you, leaving the story.
+
+107
+00:09:02,000 --> 00:09:10,960
+ And the faces, which are honestly the heart of this style, we drew 43 expressions with Google Flow, from neutral and smug to panic, dizzy and starstruck.
+
+108
+00:09:10,960 --> 00:09:15,320
+ Plus 8 extras, like sweat drops, tears and an anger vein.
+
+109
+00:09:15,320 --> 00:09:20,280
+ Every sheet was drawn from the same master sheet, so they all look like one family.
+
+110
+00:09:20,280 --> 00:09:27,520
+ Then a script keyed them down to just the brows, the eyes and the mouth, and they're painted onto the 3D head like a decal.
+
+111
+00:09:27,520 --> 00:09:35,000
+ And every open eye knows where it's lid and it's pupil are, so the faces can blink and look at whatever the character touches.
+
+112
+00:09:35,000 --> 00:09:42,640
+ Then the motion, the hardest part. Every move was rebuilt in the engine and then measured on our own renders, frame by frame, against the references.
+
+113
+00:09:42,640 --> 00:09:48,400
+ The brisk walk lands a step every 5 or 6 frames and the body bobs about 7% of a head.
+
+114
+00:09:48,400 --> 00:09:54,480
+ The sit down dips for 3 frames, rises for 5, comes down over 11 and bounces back on contact.
+
+115
+00:09:54,480 --> 00:10:04,560
+ The jolt shoots the body up almost half a head in 2 frames and the camera's pushing to a transition is fastest right on the cut, it's all numbers and that's why it looks smooth.
+
+116
+00:10:04,560 --> 00:10:14,040
+ And we check the things that break cartoon motion, 54 poses, tested on 8 different bodies, so that no hand ever goes through a head or a body, 0 issues.
+
+117
+00:10:14,040 --> 00:10:18,560
+ Feeds stay planted while walking, they slide less than half a millimeter of frame.
+
+118
+00:10:18,560 --> 00:10:26,680
+ And every frame is a pure function of time, so you can jump to any moment and you get exactly the same picture every single time.
+
+119
+00:10:26,680 --> 00:10:32,800
+ And the white faces, I asked for those myself. If you open the look on any cartoon project, you have the main character.
+
+120
+00:10:32,800 --> 00:10:41,360
+ You can switch it to anyone in the cast, anytime, and the whole video changes without a single scene being edited, and then this setting faces.
+
+121
+00:10:41,360 --> 00:10:49,600
+ Skin tones, where every character has their own skin color. Or white, the classic look, where every head and every hand is clean white.
+
+122
+00:10:49,600 --> 00:10:55,360
+ Let me show you, I'm going to click preview, and now you get the exact same frame side by side.
+
+123
+00:10:55,360 --> 00:11:02,480
+ The face, the hair, and the clothes stay exactly the same. I'm just going to close this without applying anything.
+
+124
+00:11:02,480 --> 00:11:09,440
+ And the white isn't just white paint, under scene light a white ball turns gray, we measured it, so the white heads get their own lift.
+
+125
+00:11:09,440 --> 00:11:17,640
+ They stay white under a lamp without blowing out. They still take the color of neon or water at night, and the shadow side stays a readable cool gray.
+
+126
+00:11:17,640 --> 00:11:23,320
+ And for these 10 shorts, I did 5 with white faces and 5 with skin tones, so you can see both.
+
+127
+00:11:23,320 --> 00:11:27,520
+ And real quick, if you're enjoying this video so far, and you want to make videos like this yourself,
+
+128
+00:11:27,520 --> 00:11:34,720
+ Creatorize is the first link in the description. You get the new 3D cartoon short style, the crew builds, and every other style that I'm showing on this channel.
+
+129
+00:11:34,720 --> 00:11:39,760
+ Now let's get back to it. So the style was ready, and now it was time to make the 10 shorts.
+
+130
+00:11:39,760 --> 00:11:41,480
+ First, the scripts.
+
+131
+00:11:41,480 --> 00:11:49,720
+ Claude researched and wrote 10 of them, across retro tech, accidents, space, the deep ocean, history, and one expedition gone wrong.
+
+132
+00:11:49,720 --> 00:11:56,480
+ Everyone is about 165 words, roughly 50 seconds, and they all follow the formula from the references.
+
+133
+00:11:56,480 --> 00:12:09,240
+ A hook to you in the first sentence, the story told as your own experience, a "here's the weird part" turn, an everyday analogy built as a literal picture, and a last line that loops back into the first.
+
+134
+00:12:09,240 --> 00:12:14,680
+ Every script comes with its sources, claim by claim. And when the sources don't agree, the script says so.
+
+135
+00:12:14,680 --> 00:12:23,000
+ Nobody agrees how tall the molasses wave in Boston was. The sources say 15, 25, or 40 feet, so the script says "as tall as a house".
+
+136
+00:12:23,000 --> 00:12:29,560
+ And the leaning tower came back somewhere between 38 and 48 centimeters, so the script says about 18 inches.
+
+137
+00:12:29,560 --> 00:12:33,080
+ That's how you make shorts that don't get torn apart in the comments.
+
+138
+00:12:33,080 --> 00:12:38,120
+ Then, the voiceovers. I made these with 11 laps, and here's a trick that matters a lot for this style.
+
+139
+00:12:38,120 --> 00:12:44,280
+ A text-to-speech voice leaves little pauses everywhere, and these shorts live and die on pace.
+
+140
+00:12:44,280 --> 00:12:51,520
+ So every voiceover gets its pauses tightened to what we measured, about a fifth of a second after a sentence, and never more than about a third.
+
+141
+00:12:51,520 --> 00:12:57,000
+ The dial-up short came back at 60.8 seconds, and after tightening, it's 49.
+
+142
+00:12:57,000 --> 00:13:01,200
+ Same words, same voice. Almost 12 seconds of pause is gone.
+
+143
+00:13:01,200 --> 00:13:04,600
+ Guys, we are inside Creatorize, so let's make the first one together.
+
+144
+00:13:04,600 --> 00:13:11,840
+ The first thing I'm going to do is click on "New Project". I'm going to name it exactly like the short, the deadly wave of molasses that hit Boston.
+
+145
+00:13:11,840 --> 00:13:15,280
+ Then I'm going to upload my voiceover from 11 laps.
+
+146
+00:13:15,280 --> 00:13:21,240
+ As you can see, it shows the file right here, and every single shot is going to be timed to this voiceover.
+
+147
+00:13:21,240 --> 00:13:25,080
+ Now for the style, I'm going to select the new one, 3D cartoon shorts.
+
+148
+00:13:25,080 --> 00:13:33,320
+ For the look, you have two options. Cinema with soft rim light, strong depth of field, warm glow, and film grain, basically the animated film look.
+
+149
+00:13:33,320 --> 00:13:39,040
+ Or clean, brighter and flatter, for explainers that live on diagrams, maps, and labels.
+
+150
+00:13:39,040 --> 00:13:45,680
+ I'm going with cinema, and for the format, vertical, 9x16, for shorts, reels, and TikTok.
+
+151
+00:13:45,680 --> 00:13:51,360
+ Wide 16x9 works too. For the length, 50 seconds, because that's how long my voiceover is.
+
+152
+00:13:51,360 --> 00:13:55,760
+ Now for the story, you can let Claude write it from just a topic, or you can bring your own.
+
+153
+00:13:55,760 --> 00:14:02,080
+ Since I already have mine, I'm going to select "I have a script" and just paste it in, and down here, the direction for Claude.
+
+154
+00:14:02,080 --> 00:14:10,000
+ I'm going to say "a history short for my channel". Told to you, every number shown as a real object, faces that change on the words.
+
+155
+00:14:10,000 --> 00:14:17,000
+ Then I'm going to open this project's settings. For the model, I'm going to select "Opus 5.5", and I'm leaving the effort on my global setting.
+
+156
+00:14:17,000 --> 00:14:20,000
+ And that's it. Let's go ahead and create the project. Perfect.
+
+157
+00:14:20,000 --> 00:14:23,400
+ Now as you can see, our voiceover is not cleaned and timed just yet.
+
+158
+00:14:23,400 --> 00:14:29,600
+ And for this style, that matters more than ever, because every gesture, every face change, and every number lands on a word.
+
+159
+00:14:29,600 --> 00:14:33,800
+ So I'm just going to click "clean" and "time". This runs locally on your own computer.
+
+160
+00:14:33,800 --> 00:14:39,000
+ It transcribes the voiceover and times every single word, so it doesn't cost you anything. And there we go.
+
+161
+00:14:39,000 --> 00:14:43,000
+ Less than half a minute for a 50 second short, and every word is timed.
+
+162
+00:14:43,000 --> 00:14:45,400
+ So everything is ready, and now comes the fun part.
+
+163
+00:14:45,400 --> 00:14:50,400
+ Then we can go ahead to the build scenes part. So here you can give Claude a direction, and you don't need a long one.
+
+164
+00:14:50,400 --> 00:14:54,800
+ I'm going to say "white faces", "Boston, January 1919".
+
+165
+00:14:54,800 --> 00:15:01,800
+ A calm lunchtime street under the elevated railway, then the tank bursts, and a brown wave as tall as a house rolls through it.
+
+166
+00:15:01,800 --> 00:15:04,600
+ Every number lands as a real object on its word.
+
+167
+00:15:04,600 --> 00:15:08,800
+ I'm just telling Claude what I want to see, and it finds everything else in the project by itself.
+
+168
+00:15:08,800 --> 00:15:12,800
+ And for the quality, I'm going to drag it all the way up to Ultra Edit.
+
+169
+00:15:12,800 --> 00:15:18,800
+ Every level adds instructions to the build. More depth dresses every set, even more densely.
+
+170
+00:15:18,800 --> 00:15:23,800
+ Polished is all about the acting, every gesture landing just before its word.
+
+171
+00:15:23,800 --> 00:15:27,800
+ Verified adds a second full review of every shot.
+
+172
+00:15:27,800 --> 00:15:35,800
+ And Ultra Edit adds a pass after the build, where Opus goes through every shot, looks at the stills, and fixes them boldly.
+
+173
+00:15:35,800 --> 00:15:40,800
+ So let's start the build. And as you can see, Claude starts working on its own right here in the Claude panel.
+
+174
+00:15:40,800 --> 00:15:49,800
+ And it works like a director first. It reads the skill, it reads the timing of every single word, it searches the library for anything it can reuse, and then it writes the storyboard.
+
+175
+00:15:49,800 --> 00:15:57,800
+ Every single shot, with its words, where it shows who does what on which word, the face, the camera move, and the object for every number.
+
+176
+00:15:57,800 --> 00:16:01,800
+ And down here you can see how long it has been working and on which model.
+
+177
+00:16:01,800 --> 00:16:05,800
+ So here's how the crew actually works. The director is the build's own Claude.
+
+178
+00:16:05,800 --> 00:16:11,800
+ For a short, it plans every single shot, because in this style the mapping from words to pictures is the whole craft.
+
+179
+00:16:11,800 --> 00:16:16,800
+ A 50 second short is about 25 to 30 shots, one for every clause.
+
+180
+00:16:16,800 --> 00:16:23,800
+ Then it splits them into parts of about 8 to 12 shots each, and the crew takes over, in a very specific order.
+
+181
+00:16:23,800 --> 00:16:30,800
+ The director launches the whole crew at once. The set designer builds every place that comes back in the video exactly once,
+
+182
+00:16:30,800 --> 00:16:40,800
+ starting from one of the 29 best places, with this story's own props, its lights, and the spots where the characters stand, and it announces each place the moment it's ready.
+
+183
+00:16:40,800 --> 00:16:48,800
+ At the same time, the scene builders, 2 to 6 of them, start on the timing, the acting, and the camera, and they move into each finished place as soon as it's announced,
+
+184
+00:16:48,800 --> 00:16:54,800
+ each one on its own run of shots, in its own file, one writer per file, so nobody overwrites anybody.
+
+185
+00:16:54,800 --> 00:17:04,800
+ At ultra edit, a shot polisher goes over every part at the end. And then the director looks at the contact sheet of the whole short, and fixes or sends back whatever is off.
+
+186
+00:17:04,800 --> 00:17:12,800
+ So this is the build sped up. First, the director reads the script and the sources, times every word, and writes the storyboard shot by shot.
+
+187
+00:17:12,800 --> 00:17:17,800
+ Here the director finishes the storyboard, and launches the set designer and the scene builders together.
+
+188
+00:17:17,800 --> 00:17:26,800
+ The places come in one by one, each checked on its own frames, while the builders' shots start coming in, with the frames they render to check their own work right under them.
+
+189
+00:17:26,800 --> 00:17:39,800
+ And this part is really cool, they don't just look at still frames. On every walk, every gesture, every seat, and every fall, they render several frames one-thirtieth of a second apart, because that's exactly where cartoon motion breaks.
+
+190
+00:17:39,800 --> 00:17:53,800
+ A hand passing through a head, a foot sliding, a face changing on the wrong frame, they look, they fix, and they look again, like an animator scrubbing through their own shot, and it runs completely unattended, so you can close the editor and work on something else.
+
+191
+00:17:53,800 --> 00:18:09,800
+ And here are the numbers for this one. The whole build took 81 minutes at ultra edit, 28 shots for a 50 second shot, 4 scene builders working at the same time, and a polisher on every part. All of that from one voiceover, one script, and a 3 sentence direction.
+
+192
+00:18:09,800 --> 00:18:22,800
+ So this is the finished project. Every step of the pipeline is checked, from the script to the sound design. On the left you have every single shot, with where it starts, so let's play it. And this is not rendered out, this is the live preview, right inside the app.
+
+193
+00:18:22,800 --> 00:18:36,800
+ To check it, I go through it shot by shot, I click a shot, and it jumps right there. I pause on the frames that matter, the moment a face changes or a number lands, and in the cloud panel, you can scroll back and see every frame the crew rendered to check its own work.
+
+194
+00:18:36,800 --> 00:18:50,800
+ And when I watch it, I look for 5 things. Does every shot show what the words are saying, right when they say it? Is the face of whoever the shot is about readable, lit, and out of the captions? Is anything floating, sliding, or passing through something else?
+
+195
+00:18:50,800 --> 00:19:03,800
+ Does every number land as an object on its word? And does the set feel lived in, or is there an empty corner somewhere? If a shot passes those 5, I move on. If not, I fix it in a couple of clicks.
+
+196
+00:19:03,800 --> 00:19:11,800
+ So let's do one. In this shot the calendar says Tuesday the 14th, but the flood happened on Wednesday the 15th, so I'm just going to click on it right in the preview.
+
+197
+00:19:11,800 --> 00:19:22,800
+ And as you can see, creatorized knows exactly what I clicked on. Then I tell Claude what I want, in plain words, and click apply. And there we go. Wednesday the 15th, in about half a minute.
+
+198
+00:19:22,800 --> 00:19:29,800
+ Claude changed only that one thing, and the rest of the short stays exactly the same. And when I'm happy, I just click export.
+
+199
+00:19:29,800 --> 00:19:41,800
+ It renders the short at 1080 by 1920, with the sound design mixed in. You can also make a 4K version, and save the captions as a file next to the video. Export. And there we go, done in 37 seconds.
+
+200
+00:19:41,800 --> 00:19:49,800
+ That's short number one, made start to finish. So that's the whole workflow for one short, and you just watched every single click.
+
+201
+00:19:49,800 --> 00:19:58,800
+ If you want to make cartoon shorts like this for your own channel, creatorized is the first link in the description. Grab it, set up your first project, and you can have your first short building tonight.
+
+202
+00:19:58,800 --> 00:20:07,800
+ Alright, let's make the next two. Now the second one, a little faster, because you already know the steps, what happens when you cry in space, and this time with skin tones.
+
+203
+00:20:07,800 --> 00:20:19,800
+ New project, the title, the voiceover, 3D cartoon shorts, cinema, vertical. I have a script, pasted in, Opus 5.5, and create. Clean and time, one click, and every word is timed.
+
+204
+00:20:19,800 --> 00:20:29,800
+ And here's a tip about the pauses. If your voiceover isn't tightened yet, open trim silences, right here in the pipeline. You see the whole waveform, and in red, the parts of the pauses it's going to cut.
+
+205
+00:20:29,800 --> 00:20:33,800
+ And you choose how much to remove, mine is already tight, so I'm just going to close it.
+
+206
+00:20:33,800 --> 00:20:45,800
+ For the direction this time, skin tones, a space walk you can almost feel, the earth below, the tear growing into a wobbly ball on the eye, the helmet glass, everything floating, every number lands as a real object on its word.
+
+207
+00:20:45,800 --> 00:20:59,800
+ And I'm leaving the quality on standard, so we can compare the two. Start build. This is the whole build, sped up, same crew, the director plans every shot, then the set designer and three scene builders all work at the same time.
+
+208
+00:20:59,800 --> 00:21:07,800
+ And in the panel you can see these shorts places coming in, the space walk above the earth, the helmet close ups, and the inside of the station.
+
+209
+00:21:07,800 --> 00:21:16,800
+ It took 33 minutes on standard for 24 shots. Now let's talk about checking, because this is what separates a short that looks AI made from one that looks finished.
+
+210
+00:21:16,800 --> 00:21:30,800
+ Every builder has to pass a layout check before it hands its shots back. It catches a face behind the captions, the subject of screen or its head cut off, characters passing through each other or through props, feet floating above the floor, and frames that are too dark or too empty.
+
+211
+00:21:30,800 --> 00:21:49,800
+ The captions seat at about 70% of the height, so the faces have to stay out of that band. So let's check this one. I play it once like a viewer would, and then I go to the shots that matter, the eye slamming shot, right on its word, the tear piling up into a wobbly ball, the water balloon for a contact lens, and the ball creeping across the nose into the other eye.
+
+212
+00:21:49,800 --> 00:22:03,800
+ On each one I pause where the face changes, and I check that it's readable and out of the captions. And here's one I'd fix. This red ball doesn't really read as a water balloon. This time I want the change on the whole shot, so I'm going to select shot down here and tell Claude what to change.
+
+213
+00:22:03,800 --> 00:22:23,800
+ And there we go, a see-through water balloon sloshing on his eye in about a minute and a half, and every edit shows up right here in the Claude panel, with a before and after and the files it touched, and you can revert any edit with one click. And if you're not sure why something looks the way it does, click the question mark, and you can just ask Claude about it without changing anything.
+
+214
+00:22:23,800 --> 00:22:36,800
+ Export, one click, and short number two is done. And the third one, Apollo 13's square peg in a round hole, with white faces again, new project, the voiceover, the style, the script, create. Clean and time, done.
+
+215
+00:22:36,800 --> 00:22:52,800
+ And the direction, white faces. Three astronauts squeezed into a lander built for two, cold and dark, their breath fogging up, a square filter next to a round hole, and the adapter built step by step from bags, cardboard, hoses, and tape.
+
+216
+00:22:52,800 --> 00:22:57,800
+ This time I'm putting the quality on polished, right in the middle, and start the build.
+
+217
+00:22:57,800 --> 00:23:08,800
+ This one is a fun one for the style, because the whole story is objects, a square filter, a round hole, plastic bags, cardboard from a flight plan, spacesuit hoses, and grey duct tape.
+
+218
+00:23:08,800 --> 00:23:28,800
+ And remember the rule, every number becomes an object. Build for two people for two days, and you need it to keep three alive for four. That has to land as something you can see, right on its word. This build took about an hour and a half for 29 shots, and part of that was just waiting, because it ran into my plan's five hour limit.
+
+219
+00:23:28,800 --> 00:23:42,800
+ And one more fix, the plastic bag doesn't really read as a bag. I'm going to click on it, type what I want, and apply. And there we go, a clear plastic bag with a tight top, pulled down over the filter right on its word, in about two minutes.
+
+220
+00:23:42,800 --> 00:23:54,800
+ And if a whole shot feels a bit flat, you can select it and click Ultra Edit, and Opus upgrades only that shot with more detail and depth. Export, and that's three shorts made start to finish right in front of you.
+
+221
+00:23:54,800 --> 00:24:04,800
+ So let's compare the three. The molasses one on Ultra Edit took 81 minutes for 28 shots. Crying in space on standard took 33 minutes for 24 shots.
+
+222
+00:24:04,800 --> 00:24:13,800
+ And the Apollo 13 unpolished took about an hour and a half for 29 shots, but part of that was my plan's limit pausing it. And honestly, the standard one already holds up.
+
+223
+00:24:13,800 --> 00:24:23,800
+ The higher levels add denser sets and more careful acting, and you can see it when you pause. So my advice, standard is great to test an idea, and for the ones you actually upload, go up.
+
+224
+00:24:23,800 --> 00:24:37,800
+ And the other seven were made exactly the same way, and a few of them at the same time, because the app can run several builds at once. This is the dial up one, sped up, new project, the voice over, the style, the script, create, clean, and time, timed.
+
+225
+00:24:37,800 --> 00:24:47,800
+ And the crew build sped up. The director wrote a storyboard, and at about three and a half minutes in, it launched a set designer to build the recurring sets and the two modem characters.
+
+226
+00:24:47,800 --> 00:24:54,800
+ Then the builders took over. 52 minutes, 28 shots. And here they all are, all 10 projects, right in the app.
+
+227
+00:24:54,800 --> 00:25:04,800
+ Every one of them is a normal, creatorized project. You can open any of them, play it, change the main character or the faces, fix a shot, and export it again. Nothing is locked in.
+
+228
+00:25:04,800 --> 00:25:16,800
+ And here's something I really want you to take from this. Every build taught the style something. After every short, I look at steals of every shot, and every problem goes into a log with its cause and its fix, in the style itself.
+
+229
+00:25:16,800 --> 00:25:25,800
+ So the next video never hits it again. Some frames had big black squares in them, because a few broken surfaces on some props got smeared across the frame by the glow.
+
+230
+00:25:25,800 --> 00:25:32,800
+ Now every shot repairs them before it renders. Characters set inside armchairs. So now sitting measures the seats front edge.
+
+231
+00:25:32,800 --> 00:25:41,800
+ And one character was completely hidden behind the TV cabinet, and the check still set clean. So now the check casts rays from the camera to the face.
+
+232
+00:25:41,800 --> 00:25:49,800
+ The very first short taught us three more. The builders put 69 sound effects into 47 seconds, and the reference is used 12 to 20 a minute.
+
+233
+00:25:49,800 --> 00:25:54,800
+ So the mix now keeps only the most important hits, and that short ended up with 19.
+
+234
+00:25:54,800 --> 00:26:01,800
+ Two close-ups cut the eyes off at the top of the frame, so now the check flags it. A close-up can cut the top of the head, never the eyes.
+
+235
+00:26:01,800 --> 00:26:07,800
+ And the set designer ran for about 30 minutes alone, while four builders waited. A time limit in the instructions didn't fix it.
+
+236
+00:26:07,800 --> 00:26:13,800
+ So now the set designer and the builders all start at the same time, and every set starts from a dressed place.
+
+237
+00:26:13,800 --> 00:26:27,800
+ That first build took 54 minutes, and it kept going. The next nine builds found about 20 more, like a depth counter that still read 29,000 on past 30,000 feet, and a calendar that set the 14th when the flood was on the 15th.
+
+238
+00:26:27,800 --> 00:26:32,800
+ Each one fixed in the style, so every short got a little better than the one before.
+
+239
+00:26:32,800 --> 00:26:38,800
+ Now, if you've made it this far, you've seen everything, from studying a style frame-by-frame to 10 finished shorts.
+
+240
+00:26:38,800 --> 00:26:43,800
+ If you want to build a shorts channel like this, creatorize is the first link in the description.
+
+241
+00:26:43,800 --> 00:26:48,800
+ Make sure to check it out, because this is honestly the easiest it has ever been to make cartoon shorts.
+
+242
+00:26:48,800 --> 00:26:50,800
+ Alright, let's talk about the sound.
+
+243
+00:26:50,800 --> 00:26:57,800
+ For this then, I did the final mix outside the app, on purpose, because I wanted the sound effects from my own library, and here's the smart part.
+
+244
+00:26:57,800 --> 00:27:06,800
+ The build already knows where every effect belongs, because every builder puts its effects on visible actions, a door, a landing, a counter that lands.
+
+245
+00:27:06,800 --> 00:27:18,800
+ So a small script takes those exact moments, picks the matching sound from my library, and sets it to the level we measured, impacts 10 loudness units under the voice, whooshes and pops 15, little ticks, then the music.
+
+246
+00:27:18,800 --> 00:27:28,800
+ The bed sits 18 loudness units under the voice, constant, no ducking, exactly like the references. The whole short is mastered to -14 LUFs.
+
+247
+00:27:28,800 --> 00:27:35,800
+ The first one came out at -14.2, with the music 17.7 under the voice, and 19 sound effects.
+
+248
+00:27:35,800 --> 00:27:41,800
+ And I get a separate voice, music and effects file for every short, so I can still change anything later.
+
+249
+00:27:41,800 --> 00:27:43,800
+ But you don't need any scripts for this.
+
+250
+00:27:43,800 --> 00:27:50,800
+ Inside the app, the sound design puts effects on the actions for you, and if you add your own sound effects library in the settings, it uses your sounds first.
+
+251
+00:27:50,800 --> 00:28:00,800
+ A folder called "Wooshes" fills the woosh, and in the editor, open music and effects, and you can place your own music and sounds on layers, and it mixes again in seconds, without cloud.
+
+252
+00:28:00,800 --> 00:28:03,800
+ And one tip, use music you actually have the license for.
+
+253
+00:28:03,800 --> 00:28:09,800
+ The track under my shorts is from Epidemic Sound, and that needs a license, otherwise you get a copyright claim.
+
+254
+00:28:09,800 --> 00:28:14,800
+ So here they are, all 10. 5 with white faces, 5 with skin tones.
+
+255
+00:28:14,800 --> 00:28:19,800
+ Let me walk you through the 7 you haven't seen finished yet, and then I'll play the 3 we made together, in full.
+
+256
+00:28:19,800 --> 00:28:23,800
+ The first one, blowing into game cartridges, never fix them.
+
+257
+00:28:23,800 --> 00:28:34,800
+ Your game won't start, so you blow into the cartridge, then we dive into the console slot, down to the springs and the copper pins, where the real fix is, and the twist, your breath slowly corrodes the pins.
+
+258
+00:28:34,800 --> 00:28:37,800
+ White faces, and the very first build of the style.
+
+259
+00:28:37,800 --> 00:28:48,800
+ The dial up one, that screech was 2 machines talking, the modems are characters, the echo blockers are guards inside the phone line, and the analogy is knocking on every pipe in a wall to find the clear ones.
+
+260
+00:28:48,800 --> 00:28:53,800
+ And it loops, mom picks up the kitchen phone, and hears exactly what you heard at the start.
+
+261
+00:28:53,800 --> 00:28:55,800
+ Skin tones.
+
+262
+00:28:55,800 --> 00:29:00,800
+ The explorers who miss their camp by 9 hours, your Robert Burke, and a tree tells you to dig.
+
+263
+00:29:00,800 --> 00:29:11,800
+ The weird part is the Nardu Cakes, a tiny thief draining your vitamin tank, and the script keeps the hedge about 9 hours, because the sources say 7 to 9.
+
+264
+00:29:11,800 --> 00:29:12,800
+ White faces.
+
+265
+00:29:12,800 --> 00:29:15,800
+ Why airplane windows have no sharp corners?
+
+266
+00:29:15,800 --> 00:29:20,800
+ You're a crash investigator in 1954, sinking a whole jet in a water tank.
+
+267
+00:29:20,800 --> 00:29:26,800
+ Stress flows around the window like water around the rock, and round corners let it slide past.
+
+268
+00:29:26,800 --> 00:29:28,800
+ Skin tones.
+
+269
+00:29:28,800 --> 00:29:31,800
+ The first trip to the deepest spot on earth.
+
+270
+00:29:31,800 --> 00:29:37,800
+ You're sealed in a steel ball about 7 feet wide, inside an underwater hot air balloon filled with gasoline.
+
+271
+00:29:37,800 --> 00:29:42,800
+ A window cracks, luckily not yours, and at the bottom Picard swears he sees a fish.
+
+272
+00:29:42,800 --> 00:29:43,800
+ Skin tones.
+
+273
+00:29:43,800 --> 00:29:46,800
+ Some male angler fish fuse to their mates for life.
+
+274
+00:29:46,800 --> 00:29:49,800
+ You're the male, sniffing your way through the dark to her glowing lure.
+
+275
+00:29:49,800 --> 00:29:54,800
+ You bite, you never let go, and your body shrinks away until you're basically part of her.
+
+276
+00:29:54,800 --> 00:29:56,800
+ White faces.
+
+277
+00:29:56,800 --> 00:29:59,800
+ And how a war probably saved the leaning tower of Pisa.
+
+278
+00:29:59,800 --> 00:30:05,800
+ The building stopped for almost 100 years, and the clay slowly got firmer, like sitting on a wet sponge for a century.
+
+279
+00:30:05,800 --> 00:30:06,800
+ Skin tones.
+
+280
+00:30:06,800 --> 00:30:10,800
+ So now let me show you the 3 shorts we made together in this video, in full.
+
+281
+00:30:10,800 --> 00:30:14,800
+ The molasses wave, crying in space, and Apollo 13.
+
+282
+00:30:14,800 --> 00:30:19,800
+ It's lunchtime in Boston, 1919, and a wave of molasses is rolling down your street.
+
+283
+00:30:19,800 --> 00:30:23,800
+ Above the docks stands a steel tank with 2.3 million gallons of the stuff.
+
+284
+00:30:23,800 --> 00:30:26,800
+ It leaks so much, the owners painted it brown.
+
+285
+00:30:26,800 --> 00:30:27,800
+ Today, it bursts.
+
+286
+00:30:27,800 --> 00:30:30,800
+ The wave is as tall as a house and moving about 35 miles an hour.
+
+287
+00:30:30,800 --> 00:30:32,800
+ You can't outrun it.
+
+288
+00:30:32,800 --> 00:30:35,800
+ It buckles the elevated railway and shoves buildings off their foundations.
+
+289
+00:30:35,800 --> 00:30:36,800
+ But here's the weird part.
+
+290
+00:30:36,800 --> 00:30:40,800
+ Molasses runs fast when it's warm, and today is oddly mild for January.
+
+291
+00:30:40,800 --> 00:30:42,800
+ Out in the winter air, it cools and thickens.
+
+292
+00:30:42,800 --> 00:30:45,800
+ Anyone caught in it gets stuck, like a boot in setting cement.
+
+293
+00:30:45,800 --> 00:30:47,800
+ Rescuers wade in up to their wastes.
+
+294
+00:30:47,800 --> 00:30:50,800
+ 21 people die, and about 150 are hurt.
+
+295
+00:30:50,800 --> 00:30:53,800
+ Fireboats hose the streets with salt water for weeks.
+
+296
+00:30:53,800 --> 00:30:55,800
+ The harbor, they say, stays brown until summer.
+
+297
+00:30:55,800 --> 00:31:00,800
+ And for decades, on hot days, locals swear the streets still smell sweet.
+
+298
+00:31:00,800 --> 00:31:04,800
+ You're floating outside the space station when your left eye slams shut.
+
+299
+00:31:04,800 --> 00:31:05,800
+ It's 2001.
+
+300
+00:31:05,800 --> 00:31:08,800
+ Your Chris Hadfield on your first spacewalk, and something in there stings.
+
+301
+00:31:08,800 --> 00:31:10,800
+ It's the antifog from your helmet visor.
+
+302
+00:31:10,800 --> 00:31:11,800
+ Basically soap.
+
+303
+00:31:11,800 --> 00:31:12,800
+ Your eye starts to water.
+
+304
+00:31:12,800 --> 00:31:13,800
+ But here's the weird part.
+
+305
+00:31:13,800 --> 00:31:15,800
+ In space, tears don't fall.
+
+306
+00:31:15,800 --> 00:31:18,800
+ With nothing pulling them down, they pile up on your eye in a wobbly ball.
+
+307
+00:31:18,800 --> 00:31:20,800
+ Like wearing a water balloon for a contact lens.
+
+308
+00:31:20,800 --> 00:31:23,800
+ The ball grows until it creeps across your nose, into your other eye.
+
+309
+00:31:23,800 --> 00:31:26,800
+ Now you're blind in both, outside a spaceship.
+
+310
+00:31:26,800 --> 00:31:30,800
+ You keep working, and keep crying, until the tears thin out the soap, and you can see again.
+
+311
+00:31:30,800 --> 00:31:34,800
+ Ten years later, astronaut Drew Feustel gets antifog soap in his eye, too.
+
+312
+00:31:34,800 --> 00:31:36,800
+ He rubs it out on a pad inside his helmet.
+
+313
+00:31:36,800 --> 00:31:39,800
+ In 2013, back on the station, you show the fix on camera.
+
+314
+00:31:39,800 --> 00:31:40,800
+ Dab the ball with a towel.
+
+315
+00:31:40,800 --> 00:31:43,800
+ Easy, unless you're floating outside, with no towel.
+
+316
+00:31:43,800 --> 00:31:47,800
+ You're on your way to the moon, and the air you're breathing is slowly turning toxic.
+
+317
+00:31:47,800 --> 00:31:51,800
+ It's 1970, and an oxygen tank on Apollo 13 just exploded.
+
+318
+00:31:51,800 --> 00:31:54,800
+ You crawl into the lunar lander, and use it as a lifeboat.
+
+319
+00:31:54,800 --> 00:31:56,800
+ It was built for two people for two days.
+
+320
+00:31:56,800 --> 00:31:58,800
+ You need it to keep three alive for four.
+
+321
+00:31:58,800 --> 00:32:01,800
+ Every breath out adds carbon dioxide, and the lander's filters can't keep up.
+
+322
+00:32:01,800 --> 00:32:03,800
+ The main ship has spare filters.
+
+323
+00:32:03,800 --> 00:32:04,800
+ But here's the weird part.
+
+324
+00:32:04,800 --> 00:32:05,800
+ They're square.
+
+325
+00:32:05,800 --> 00:32:06,800
+ The lander's holes are round.
+
+326
+00:32:06,800 --> 00:32:09,800
+ A literal square peg in a round hole.
+
+327
+00:32:09,800 --> 00:32:12,800
+ So, engineers on the ground build an adapter from things you have on board.
+
+328
+00:32:12,800 --> 00:32:16,800
+ Plastic bags, cardboard from a flight plan, space suit hoses, and grey duct tape.
+
+329
+00:32:16,800 --> 00:32:18,800
+ They read you the steps over the radio for about an hour.
+
+330
+00:32:18,800 --> 00:32:21,800
+ At one point, Houston says, "Cut off a piece of sock and stuff it in.
+
+331
+00:32:21,800 --> 00:32:22,800
+ You use a towel.
+
+332
+00:32:22,800 --> 00:32:23,800
+ It works.
+
+333
+00:32:23,800 --> 00:32:26,800
+ The carbon dioxide drops, and you breathe your way home."
+
+334
+00:32:26,800 --> 00:32:29,800
+ So, as you can see, this is the kind of quality you can get now.
+
+335
+00:32:29,800 --> 00:32:34,800
+ Characters that act on their words, faces that change through a blink, a camera that never stops,
+
+336
+00:32:34,800 --> 00:32:37,800
+ and every number as an object you can actually see.
+
+337
+00:32:37,800 --> 00:32:42,800
+ And all of it from a voiceover, a script, and a two or three sentence direction.
+
+338
+00:32:42,800 --> 00:32:44,800
+ So, what does a short like this actually cost?
+
+339
+00:32:44,800 --> 00:32:47,800
+ Creatorize runs on the cloud subscription that you already have.
+
+340
+00:32:47,800 --> 00:32:50,800
+ So, there are no API keys and no extra bills.
+
+341
+00:32:50,800 --> 00:32:53,800
+ I made ten of these in one day, with two or three building at the same time.
+
+342
+00:32:53,800 --> 00:32:56,800
+ And the only limit I ever ran into was the five hour one.
+
+343
+00:32:56,800 --> 00:32:58,800
+ Clean and time runs on your own computer.
+
+344
+00:32:58,800 --> 00:33:00,800
+ So, that part costs nothing.
+
+345
+00:33:00,800 --> 00:33:02,800
+ And the style draws everything itself.
+
+346
+00:33:02,800 --> 00:33:05,800
+ The characters, the sets, the props, and the faces.
+
+347
+00:33:05,800 --> 00:33:08,800
+ So, there are no stock pictures and no downloads in any of these shorts.
+
+348
+00:33:08,800 --> 00:33:11,800
+ So, you can keep your costs to a bare minimum.
+
+349
+00:33:11,800 --> 00:33:14,800
+ Now, here are my tips for this style, straight from these ten builds.
+
+350
+00:33:14,800 --> 00:33:16,800
+ First, write for the pace.
+
+351
+00:33:16,800 --> 00:33:19,800
+ About 165 words for 50 seconds.
+
+352
+00:33:19,800 --> 00:33:22,800
+ One idea per clause, because every clause becomes its own shot.
+
+353
+00:33:22,800 --> 00:33:24,800
+ Second, talk to the viewer.
+
+354
+00:33:24,800 --> 00:33:26,800
+ You click connect, you blow into the cartridge.
+
+355
+00:33:26,800 --> 00:33:28,800
+ The main character is you.
+
+356
+00:33:28,800 --> 00:33:34,800
+ Third, put real numbers in, and say them, because every number becomes an object on screen.
+
+357
+00:33:34,800 --> 00:33:36,800
+ And that's where this style really shines.
+
+358
+00:33:36,800 --> 00:33:39,800
+ And fourth, tighten your voiceover.
+
+359
+00:33:39,800 --> 00:33:42,800
+ If the voice drags, the whole short drags.
+
+360
+00:33:42,800 --> 00:33:45,800
+ Fifth, keep your direction short and visual.
+
+361
+00:33:45,800 --> 00:33:48,800
+ Two or three sentences about what you want to see.
+
+362
+00:33:48,800 --> 00:33:51,800
+ The place, the mood, the faces, the objects.
+
+363
+00:33:51,800 --> 00:33:54,800
+ Cloud finds everything else in your project by itself.
+
+364
+00:33:54,800 --> 00:33:58,800
+ Sixth, pick white faces or skin tones for your channel.
+
+365
+00:33:58,800 --> 00:34:01,800
+ And stick with it, so your shorts look like one series.
+
+366
+00:34:01,800 --> 00:34:04,800
+ And seventh, still watch every short yourself.
+
+367
+00:34:04,800 --> 00:34:07,800
+ Cause where face changes or a number lands.
+
+368
+00:34:07,800 --> 00:34:10,800
+ And fix the one or two things that look off.
+
+369
+00:34:10,800 --> 00:34:12,800
+ That's what makes it feel finished.
+
+370
+00:34:12,800 --> 00:34:15,800
+ Now a couple of questions that I always get.
+
+371
+00:34:15,800 --> 00:34:16,800
+ Do I need my own script?
+
+372
+00:34:16,800 --> 00:34:17,800
+ No.
+
+373
+00:34:17,800 --> 00:34:18,800
+ Pick cloud writes it.
+
+374
+00:34:18,800 --> 00:34:19,800
+ Give it a topic.
+
+375
+00:34:19,800 --> 00:34:20,800
+ And cloud writes the narration for you.
+
+376
+00:34:20,800 --> 00:34:22,800
+ Can I change the main character after the build?
+
+377
+00:34:22,800 --> 00:34:23,800
+ Yes.
+
+378
+00:34:23,800 --> 00:34:24,800
+ Open the look and pick another one.
+
+379
+00:34:24,800 --> 00:34:26,800
+ Can I make wide videos?
+
+380
+00:34:26,800 --> 00:34:27,800
+ Yes.
+
+381
+00:34:27,800 --> 00:34:28,800
+ 16 by 9 works too.
+
+382
+00:34:28,800 --> 00:34:30,800
+ And do I have to watch the build?
+
+383
+00:34:30,800 --> 00:34:31,800
+ Not at all.
+
+384
+00:34:31,800 --> 00:34:32,800
+ It runs unattended.
+
+385
+00:34:32,800 --> 00:34:35,800
+ So you can have a few building at the same time and keep working.
+
+386
+00:34:35,800 --> 00:34:37,800
+ So here's the whole workflow in one place.
+
+387
+00:34:37,800 --> 00:34:39,800
+ Let cloud research the script with its sources.
+
+388
+00:34:39,800 --> 00:34:41,800
+ Make the voiceover and tighten the poses.
+
+389
+00:34:41,800 --> 00:34:45,800
+ Create a project in 3D cartoon shorts and paste the script.
+
+390
+00:34:45,800 --> 00:34:46,800
+ Clean and time it.
+
+391
+00:34:46,800 --> 00:34:50,800
+ Write a two sentence direction, pick the quality and start the build.
+
+392
+00:34:50,800 --> 00:34:52,800
+ Then watch it, pause on the frames that matter.
+
+393
+00:34:52,800 --> 00:34:55,800
+ Click anything that looks off and tell cloud what you want.
+
+394
+00:34:55,800 --> 00:34:57,800
+ Add your sound, export and upload.
+
+395
+00:34:57,800 --> 00:34:58,800
+ And that's the video.
+
+396
+00:34:58,800 --> 00:35:02,800
+ A brand new style, studied frame by frame, built by a team of cloud agents.
+
+397
+00:35:02,800 --> 00:35:07,800
+ And 10 cartoon shorts made with it on the cloud code subscription that you already have.
+
+398
+00:35:07,800 --> 00:35:11,800
+ If you want to make videos like this, create a rise is the first link in the description.
+
+399
+00:35:11,800 --> 00:35:13,800
+ Make sure to subscribe and I'll see you in the next one.
+

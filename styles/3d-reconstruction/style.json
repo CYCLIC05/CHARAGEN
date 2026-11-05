@@ -1,0 +1,31 @@
+{
+  "id": "3d-reconstruction",
+  "name": "3D reconstruction",
+  "kit": "doc3d",
+  "styleVersion": "2.0",
+  "status": "implemented (three.js clay prototype): own pipeline electron/doc3d.cjs with chunked planning, build3d engine with look \"clay\" and photo/quote overlays",
+  "format": {
+    "wide": [
+      1280,
+      720
+    ],
+    "vertical": [
+      1080,
+      1920
+    ],
+    "fps": 30
+  },
+  "script": {
+    "wordsPerSecond": 2.5
+  },
+  "files": {
+    "rules": "STYLE.md",
+    "guide": "../../docs/styles/3d-documentaries.md"
+  },
+  "palette": [
+    "#ecebe7",
+    "#d6d2ca",
+    "#cfd2d6",
+    "#d8323a"
+  ]
+}

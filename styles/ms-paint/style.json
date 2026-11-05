@@ -1,0 +1,12 @@
+{
+  "id": "ms-paint",
+  "name": "MS Paint stick figures",
+  "kit": "paint",
+  "styleVersion": "1.0",
+  "status": "implemented: own pipeline electron/paint.cjs + 2D renderer src/paint/engine.ts",
+  "format": { "wide": [1920, 1080], "vertical": [1080, 1920], "fps": 30 },
+  "script": { "wordsPerSecond": 2.6 },
+  "files": { "rules": "STYLE.md", "guide": "../../docs/styles/ms-paint.md" },
+  "palette": ["#a6e4f7", "#ffffff", "#b9b9b9", "#e02020", "#ffe14d", "#141414"],
+  "look": { "ink": "#141414", "captions": "none on wide; 1-4 words bottom on vertical" }
+}

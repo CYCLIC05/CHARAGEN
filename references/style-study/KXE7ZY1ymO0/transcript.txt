@@ -1,0 +1,255 @@
+These are 3D cartoon shorts, one of the styles inside Creatorize, rendered in Blender, real light, depth of field, drone faces, and full sets packed with little details.
+And by the end of this video, you're going to know how to make one yourself.
+This one right here, about a spear and a shield, is the exact short that we're going to make together step by step.
+But first, I'm going to walk you through the whole app, so you know exactly where everything is.
+Here's the plan.
+First, what Creatorize actually is, in about a minute.
+Then getting started, the first things you set up, then the settings that actually matter for a faceless channel.
+Then every main page of the app, and then your first video, from the new project, to the build, to checking it, fixing it, and the export.
+So Creatorize is a desktop app for Windows and Mac, that makes faceless YouTube videos with your own cloud code.
+You bring a voiceover, or you let cloud write the script for you, and cloud builds the whole video, shot by shot, timed to every single word.
+Then you watch it right here in the preview, and if something looks off, you just click on it and tell cloud what you want, in plain words.
+And when you're happy, you export it, and it's ready to upload.
+Now there are three things you need to understand about how this works.
+First, it's your own cloud code.
+Creatorize drives the cloud code that you already have, with your own login, so it runs on your cloud subscription, not on API billing.
+Second, styles.
+A style is the look and the rules of a video.
+Pixel art, the Vox newspaper collage, flat explainers, 3D documentaries, stick-figure stories, low-poly shorts, and the 3D cartoon shorts that we're making today.
+Cloud follows the rules of the style, so every video in your channel looks consistent.
+And third, everything stays on your computer.
+Every project is a folder, and every single edit is saved in its history, so you can always go back.
+Guys, we are inside Creatorize.
+At the top left, you have two sides.
+Personal brand and faceless brand.
+Personal brand is for editing your own talking head videos.
+Today, we stay on the faceless brand side.
+That's where you make faceless videos.
+Now the first time you open the app, the home page shows you this "Getting Started" list, with six steps.
+First, you connect cloud.
+You just sign in with the same cloud account that you use for cloud code.
+Then the app checks your tools, Git, FFmpeg, and Python, and then it sets up transcription.
+Cloud looks at your computer and installs the best speech model for it, locally.
+So every voiceover gets timed word by word without sending your audio anywhere.
+And the last three steps, you tick off just by using the app, your first project, your first edit, and your first export.
+Down here, you can always see that cloud is connected and which plan you're on.
+And on the home page, you have your shortcuts, continue editing, new project, styles, and memory.
+And one tip, if you press Ctrl K or comma and K on a Mac, you get a search bar where you can jump to any page or any action in the app without clicking around.
+Now let's go to the settings and I'm only going to show you the parts that actually matter for a faceless channel.
+In general, you have the language of your videos, the length that new projects start with, and updates.
+New versions download in the background and install when you close the app.
+Then in AI engines, you can see that cloud is signed in with my cloud subscription.
+Here you can pick the model and the effort.
+If you leave it on account default, it just uses whatever your cloud code is set to, and every project can still pick its own.
+Then in media, you have the pictures.
+For the styles that need images, like Vox, automatic uses our Google flow integration first.
+So the pictures come out of your own flow credits for free.
+You only pay for a picture service if you decide to add one yourself.
+Then the voiceover.
+You can make your voiceovers right inside creator eyes, with 11 labs, with fish audio, or with a free local voice that runs on your own computer.
+And below that you have the sound effects library, so cloud uses your own sound effects in the sound design.
+In the YouTube tab, you can follow any channel for its public stats.
+When signing with Google to get the full analytics of your own channels, right inside the app, I'm not going to connect anything today, but it's right here when you need it.
+And in system, you have the system check and the graphic settings.
+If your preview ever looks wrong on an older computer, this is where you switch how the app draws.
+And that's honestly all you need to set up.
+You don't have to touch anything else to make your first video.
+Now let's go through the main pages.
+Projects is where all of your videos live.
+Every project is a card, with its length, the number of shots and its look, and you just click on it to open it, then channels.
+Every YouTube channel that you run gets its own board, with every video from the idea, to the script, the voiceover, the build, all the way to published.
+So if you run several faceless channels, you always know where every video is.
+Then styles.
+These are all the built-in styles of creator eyes.
+And if you hover over one, you get a little preview of what it looks like.
+This is the 3D reconstruction style, this is low-poly shorts, and if you click on a style, you see its looks.
+A look is the resolution, the colors, and the finish of a whole video, so the same style can come out bright or dark and cinematic.
+And under custom, you can even import your own styles.
+Then the library.
+This is everything Claude can reuse, instead of building it again.
+3D models, sounds, scene recipes, and the fixes it learned.
+Claude searches it before every build, so every video makes the next one faster.
+And memory.
+These are rules that Claude always follows, like a camera framing, or where the text goes.
+And the rule can be for all videos, one project, one style, or one channel.
+Then thumbnails, where you can make your thumbnails on a canvas, right inside the app.
+Routines is the part where you can literally make videos end-to-end on autopilot.
+You connect steps, like write the script, make the voiceover, build the video and export it, and it runs on a schedule.
+Renders is every video that you ever exported.
+And if you ever get stuck, you click on help.
+You can ask any question about the app right here.
+And if something's broken, you can report a problem in a couple of clicks.
+And real quick, if you're enjoying this video so far, and you want to make videos like this yourself,
+Creatorize is the first link in the description.
+You get the 3D cartoon shorts, the blender engine, and every other style that I'm showing you on this channel.
+Now let's get back to it and make your first video.
+So the first thing I'm going to do is click on new project.
+I'm just going to name this one an unstoppable spear versus an unbreakable shield.
+Then I'm going to upload my voiceover, it's about 46 seconds long, and every shot is going to be timed to it.
+For the style, I'm going to select 3D cartoon shorts.
+For the format, vertical 9x16, for shorts, reels, and TikTok.
+And for the engine, I'm going to pick blender.
+And as you can see, it says blender is ready on this computer.
+If you don't have it yet, Creatorize installs blender for you the first time you need it.
+You don't have to set anything up yourself.
+Now the quality is the most important choice here, so let me explain it.
+Standard is one closed session that builds and checks every shot.
+That's the fastest one, and the lightest on your cloud plan, so it's perfect for your first video.
+Verified is standard plus a second full review, where every shot is rendered at the start, the middle, and the end, and fixed.
+And ultra edit is the studio method.
+Several builders work at the same time, a critic reviews every single shot, and then a second round fixes everything it found.
+That one takes hours for a one minute short, and a big part of your weekly cloud limit.
+And one more thing, because blender renders every frame for real, the final export takes longer.
+About 15 to 50 minutes for a one minute short on a fast graphics card.
+For this short, I'm going to go with ultra edit, because I want the best possible result.
+And the look is tune shading with ink outlines, drone faces, soft light, depth of field, and motion blur.
+Then for the story, you can let cloud research the topic and write the narration for you.
+But I already have my script, so I'm just going to paste it in here.
+That way, cloud knows exactly what every line says.
+And that's it, let's go ahead and create the project.
+Perfect, now this is the editor.
+On the left, you have the pipeline, every step of the video.
+And if you didn't have a voiceover, this is where you would make it.
+You can use your own recording, 11 labs, fish audio, or the free local voice.
+But I already have mine, so I'm going to close this.
+Then I'm going to click clean and time.
+This cleans up the audio and times every single word locally on your own computer, so it doesn't cost you anything.
+As you can see, the audio is cleaned and every word is timed.
+So now we can go ahead and build the video.
+Here you can give cloud a direction for the build.
+I'm going to say, a blacksmith in a cozy forge and two kings at war.
+Ancient China, bright and colorful.
+And keep every character exactly the same in every shot.
+The quality is already on ultra edit, and here you can give the build a time limit.
+For ultra edit, I'm going to leave it on unlimited.
+So let's start the build.
+And now cloud starts working on its own, right here in the cloud panel.
+It reads the narration, plans the whole video like a director, and writes the storyboard shot by shot.
+So here's what happens during a build.
+First, cloud writes the storyboard, one shot for every sentence.
+Then it builds the sets, the characters, and the camera of every shot in Blender.
+Then it renders frames of its own work and looks at them, to catch anything that's off, like a character that walks through a table.
+On ultra edit, a critic reviews every single shot.
+And the second round fixes what it found.
+And the best part, you don't have to sit and watch it.
+You start it, you close the editor, and you go do something else.
+So this is the exact same short already built.
+This ultra edit build ran for about three hours while I was doing other things.
+As you can see on the left, the voiceover, the timing, the sound design, and the export are all done.
+And on the right side, you have the whole build in the cloud panel.
+Here's the storyboard that cloud wrote, and every step it took.
+And in history, you have every edit.
+And every single one can be reverted with one click.
+On the left, you have every shot of the video, 14 of them.
+If I click on this one, it jumps right to it.
+Now the preview has two modes.
+Solid is light and fast, so you can scrub through the video quickly.
+And look shows you the real light, exactly how the final video is going to look.
+So let's play it, and you can scrub through the timeline with the sound.
+And if I click on a character in the preview, it gets selected for cloud.
+So you can tell cloud exactly what to change about it.
+Now let me show you the cloud panel, because this is where you're going to spend most of your time.
+Here you have a couple of suggestions, like review the whole video and fix what looks wrong.
+Or check that every visual lands on its spoken word.
+You just click one and cloud does it.
+Down here, you pick what cloud is allowed to change.
+Only the thing you selected, the whole shot, or the whole video.
+With this button, you switch between changing the video and just asking a question.
+So cloud explains something without touching anything.
+And with the microphone, you can say you're changed out loud instead of typing it.
+It's turned into text on your own computer.
+And here you pick the model and the effort for this project.
+So before you export, you always want to check every shot on its words.
+The blacksmith in his forge, the war room, the two armies, the two messengers.
+And this is the last shot, the punchline of the whole story.
+The camera pulls back from the blacksmith pretty fast here.
+And I want to stay on his face a little longer.
+So that's what I'm going to change.
+So I'm going to select this shot, and I'm just going to tell cloud.
+Slow down the camera pull back in this shot.
+So we stay on the blacksmith's happy face a little longer.
+And I'm going to click apply.
+Now cloud edits only this shot and nothing else in the video.
+And it took cloud less than a minute.
+As you can see, it tells you exactly what it changed.
+Before his face was on screen for less than half a second.
+Now the camera holds on him for about a second.
+And then it pulls back twice as slowly.
+And you get the before and after right here in the panel with a revert button
+if you don't like it.
+And if you want to make videos like this for your own faceless channel,
+Creatorize is the first link in the description.
+It runs on the cloud code subscription that you already have.
+So you don't have to pay for any kind of external APIs.
+Now let's finish this video.
+Now the sound, Creatorize mixes the sound design for you.
+Here in music and effects, you can see every layer.
+The music, the sound effects and the ambiance, and you can change any of them.
+And when you're happy, you click export.
+Here you can also make a 4K version, save the captions,
+and even export every shot as a separate clip for Premiere, Da Vinci or CapCut.
+And every export gets checked before it's saved.
+The full length, not black, and with sound.
+So you never upload a broken file.
+Now let's talk about what this actually uses,
+because people ask me this all the time.
+There are no API keys and no extra builds.
+Every build uses a part of your cloud plans weekly limit.
+And that's it.
+And it really depends on the quality you pick.
+A standard build is the lightest on your plan.
+Verified uses a bit more, because every shot gets a second review.
+And UltraEdit uses a big part of your weekly limit,
+because several builders and the critic work on every shot for hours.
+So the pro plan is fine to start with.
+And for daily videos, I'd go with Max 5X.
+And here are 5 tips for your first video.
+First, start on standard.
+It's the fastest way to see how the style works,
+and you can always go higher later.
+Second, keep your voice over clean,
+because every shot is timed to your words.
+Third, write a short direction for the build.
+Who the main character is, where it happens,
+and what it should feel like.
+Two or three sentences are enough.
+Fourth, check every shot on its words before you export.
+And fix only what really matters.
+And fifth, plan your export time.
+In Blender, every frame is rendered for real.
+So the export takes a while.
+But shots that didn't change are never rendered again.
+So a small fix doesn't mean a full new render.
+So now let me show you the final video.
+This is what Creatorize made.
+Start to finish in the 3D cartoon short style
+on the Blender engine.
+A blacksmith sold a spear that could pierce anything to one king,
+and a shield that nothing could pierce to his worst enemy.
+The two kingdoms had been at war for 100 years,
+and now each king finally had the weapon to end it.
+So both armies marched to the same field,
+the spear at the front of one,
+and the shield at the front of the other.
+Then, nobody moved.
+A whole week went by, with 10,000 soldiers just staring at two pieces of metal.
+One night, each king secretly sent a messenger to the blacksmith with the same question.
+Which one is real?
+And to both of them, he gave the same answer.
+Attack and find out.
+You see, a spear that pierce is anything,
+and a shield nothing can pierce can't both exist.
+So the blacksmith made both out of plain old iron,
+knowing neither king would dare be the first to find out.
+And that's how he ended the war.
+So that's your first video.
+One voiceover, a couple of clicks, a short direction,
+and Claude built every shot in Blender.
+The sets, the characters, the camera, the light, and the sound.
+And if something is off, you just click on it and tell Claude what you want.
+And that's the flu tour of Create Rise.
+Now you know where everything is,
+and how to make your first video, step by step.
+If you want to make videos like this,
+Create Rise is the first link in the description.
+Make sure to subscribe, and I'll see you in the next one.

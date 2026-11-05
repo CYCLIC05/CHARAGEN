@@ -1,0 +1,23 @@
+{
+  "id": "low-poly",
+  "name": "Low poly shorts",
+  "kit": "lowpoly",
+  "styleVersion": "1.0",
+  "status": "implemented: own pipeline electron/lowpoly.cjs, renderer src/lowpoly/engine.ts",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "script": {
+    "wordsPerSecond": 2.6
+  },
+  "files": {
+    "rules": "STYLE.md",
+    "guide": "../../docs/styles/low-poly.md"
+  },
+  "look": {
+    "background": "#3f9c9a",
+    "captions": "1-4 words, white, lower middle"
+  }
+}

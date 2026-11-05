@@ -1,0 +1,378 @@
+3 days ago, a brand new channel uploaded this video and it got 2.5 million views,
+almost 10,000 subscribers from a single upload. And right now, every YouTube automation channel
+wants this exact style. And this is what I made with CreateRise. And this. And this. And this.
+And also this one. All made today for $0. Because it runs on your already existing
+Cloudco subscription, locally on your own computer. It even finds the real photos, the archive footage,
+and the real places for you. And it pulls in 3 3D models for the real planes, ships,
+machines, and any kind of 3DS that you might need. So in this video, I'm going to walk you through
+step by step on how to make a 3D reconstruction documentary from one topic to a fully finished
+upload with packaging. And stick around till the end because I'm going to show you the craziest
+feature which is routines. It lets you post videos like this every single day on full autopilot.
+From ideation to research to voiceover to directing the full video and even making you your thumbnails
+and doing your uploads. CreateRise is the first link in the description, subscribe, and let's
+jump in. This might just be the most valuable video that you are going to watch today. All right,
+guys, we are inside CreateRise and I'm going to walk you through step by step how to create this
+exact 3D reconstruction style right now. And as you can see, I have one of the example projects
+pulled up right here, which you also saw in the intro of this video. And this is the quality
+standard that you can get. And by the way, what you're seeing right now is not rendered.
+This is running a real time preview as I'm scrubbing the timeline, which is absolutely mind-blowing.
+This is another project that I made to showcase the style. And as you can see, we have real 3D
+models loaded into the videos along with real archival images and forages. And every single
+element is animated and it looks professional and high-end. Let's get into why this style works
+so well right now. So 3D documentaries always had a certain quality standard and that made people
+stay for longer durations. And since these videos usually have a real story attached to it,
+people just keep watching just because of the stories. And so far, achieving a quality
+standard like this was not possible if you were on your own. And even if you were on your own,
+it took weeks or even months to create an animation like this. But this channel that I'm showing
+you right here reconstructed made a video like this completely with AI. And I got 2.6 million views
+in just three days and 10,000 views in total. And of course, the packaging is part of it that
+got the clicks. But right now, I'm going to show you step by step how I'm building a 15 minute
+documentary just like this inside of Create Rise. So let's jump in. First, we need some kind of
+idea. And I want to tie it to a real event. Because at the end of this video, I'm even going to upload
+this to one of my dead YouTube channels to see if we can maybe revive it. So now I'm going to say
+something like this to Claude. Let's see what kind of topics it can come up with. I said give me a
+recent real life event or tragedy that is well documented with lots of resources and make it one
+of the greatest and most interesting 3D reconstruction documentaries for a 15 minute YouTube video.
+Again, as I said at the beginning, the reason why these videos work so well is because they
+have a real story behind them and the reconstruction just helps consume that content. It makes it
+more accessible for viewers to watch your videos. So Claude gave us this idea, the Francis Bridge
+Collapse. And if I search for it on YouTube, I can already see that there are some videos and
+they got really good views. I think we can do a really good job at turning this into a 3D
+reconstruction documentary. If I scroll enough, we can also say a video that has a similar style,
+but it was made 2 years ago and 2 years ago it was not possible to use AI for anything like this.
+So I bet this took a long long time. So let's see how fast you can create a documentary like this.
+So now I'm going back into Create Arise, Into Projects and then I go into New Project,
+give the title of my video, which is going to be what really happened to the Baltimore Bridge.
+For channel, I'm not going to select anything here because I don't have that old channel that
+I mentioned connected yet. We are going to add the voice over later. For the look, I'm going to
+select 3D reconstruction. Cool feature of Create Arise is that we already have multiple styles
+built in which are really high quality and really sore after. You can just simply hover your mouse
+over those styles and it's going to show you how they look like. And we have a high quality
+standard for all of these styles because I hand build them, which you also have the ability to
+train and build your own styles. But right now, these are the five main styles that are supported.
+So I'm going to select 3D reconstruction. Now for the length, 15 minutes is fine. That's the original
+video's length. So let's see how fast we can be with this. For the story, I'm going to paste the
+same thing, which is the title. And then I'm just going to press Create Project. Now this is the part
+where cloud automatically starts to research and write the script and it's going to do a deep
+research in this. So it's going to cross reference multiple sources, multiple blocks, and it's going
+to find the most accurate and factual information about the whole thing. And then there's another
+region that's going to proofread it, make sure that the sources check out and that the whole video
+is factually correct. And at the end, it applies a humanizer layer, so you never have to variable
+to your scripts sounding like AI slope. It took roughly four minutes to have this research done.
+And don't be worried about this dollar cost. It's just the API of equivalent. If you would have
+used the API, but since we connected cloud to create arise is using your already existing
+cloud subscriptions. So it's going to be super efficient. Right now I use roughly 75% of my weekly
+usage limits on the 20 X mocks plan. So let's see how much this is going to climb by the end of
+the video when we have the full 3D reconstruction ready. So I can just simply go to script written
+and open it. I can read anything here or change if I don't like something. I can either make a
+voice over directly here. So we actually have 11 labs API integration along with official
+the integration along with local voice integration. So you can keep your costs to bare minimum. But
+you can also add your own recording, which is what I'm going to do right now. Because here's a nicely
+little trick that you can try to save costs on audio generation. You can just simply copy your
+text to speech, then go to Google AI studio selected Gemini 3.8 flesh. Click create new dialogue. And
+here you have more than 2000 voices to choose from. So I'm going to do something like English,
+masculine, medium pitch. And I'm going to use this first voice. Then I can just simply paste my script
+and click run. And the best thing about this is that it's completely free. You literally don't have
+to pay for anything when you're making voice over with Google AI studio. And they are pretty
+good. Actually, they have nice emotions. They don't struggle with difficult words and text.
+So I'm just really encouraging you to try this out for yourself. All right, so the audio is done.
+It's 30 minutes and 39 seconds. That's why I recommend you to usually choose a longer duration for your
+videos because the text to speech sometimes is faster. It's not really a problem right now.
+We are over 8 minutes. We can get that sweet mid-roll ad revenue. But let's just use this audio for now.
+I go back to creators, select voice over edit, click my recording, upload my audio. And then I say
+use this recording. Then it's going to clean the audio by itself. And then it's going to run a
+transcription layer on it to time the words exactly. And this is also pretty cool because it uses a
+local transcription model that fits into your system is fast and accurate. So you really don't
+have to pay for any kind of cloud services here just to transcribe your audio. Okay, that took roughly
+30 seconds and it's already done. So now comes the fun part which is building the scenes. So I'm
+going to press build and here you can add different directions for cloud. By default, I made the style
+ready to be used out of this of the chef, which means that if you don't give any directions for
+this build and you don't take any of these boxes which I'm going to talk about in a minute,
+then you're still going to get a video that is fully usable and it's ready to be posted.
+So let me explain what the extras are. So you can select extra depth and props, which means
+is going to build and use and find more assets, more 3D models and build more scenes. So I'm going
+to take this. We're going to go all out on this build. I want to really show you how crazy documentaries
+you can make with create rise. Then I'm going to select higher attention to detail and animation
+and also extra verification layer. Now that's all that I'm going to select. I'm not going to say
+a direction for this. Let's just see what cloud can make with this. So I'm going to hit start build.
+Now this is where you can grab your coffee, go out for a walk, watch a movie or anything really
+because you can't really do much at this point. The only thing that we are going to do though is
+do the thumbnail in advance while the video is being built. Then if you have a little more time,
+I'm going to show you the routine step, which is the sickest feature of create rise that I released
+yet. Okay, let's do the thumbnail real quick. So if you open the sidebar here, you can see that inside
+the workspace, we have the thumbnails tab. Now when you go to the thumbnails, you have multiple
+boards, you have one master board and you have a board for each video. So I'm going to select the
+video that you are currently making as a board. Now here you can add text prompt nodes and also
+reference images which you can just simply upload or drag and drop into the infinite canvas. If you
+don't like this layout, you can just simply go to the prompt section and it's a way simpler layout.
+For this one, of course, you have to connect a API key. So you only pay for the generations that
+you make. I like using Hixfield API is the cheapest. Currently they have great discounts. I don't have
+any affiliations with them. By the way, I just like how easy they made this whole thing to hook up
+your APIs and it just works. So yeah, let's make a banger thumbnail for this video. I'm going to go
+back to canvas because I want to collect some references here and I think reconstructed thumbnail
+is going to be enough for this. So I'm going to copy the link of this video search for YouTube
+thumbnail, click on the first link, paste that URL, get the thumbnails and save this one.
+Then I'm simply going to drag and drop this into creator eyes and now we can see this on the canvas.
+Then I'm going to add a prompt node and now we need to think for a minute. So we can do multiple
+things here. You can either manually prompt it or you can use Claude to help you with prompting.
+So what I'm going to do is make a new chat with Claude, upload the thumbnail and ask something
+like this. Understand this visual style for YouTube thumbnails. What's the aesthetic? How would you
+whip up a global style key for text to image prompting that can be attached at the end?
+How would you go about prompting this style for any topic? And then it's going to tell us this
+clay render carway diorama looks like a blender scene with textures switched off where color is
+reserved for the story. Then we have the layers environment, carway figures, color code, camera
+light, background story. So it's going to deconstruct you everything then give you a global
+cycle. This is really crucial. I like doing this with every single one of my thumbnails because
+you just simply paste it at the end and before it you're going to prompt how you want your thumbnail
+to look like. This big block is going to make sure that we have that exact aesthetic and before it
+we can prompt anything for the scene and it's going to look nice. So let's see if we can wash
+out this thumbnail. Now I'm going to say something like this give me three prompts without the global
+style key for the topic. What really happened to the Baltimore bridge and then send it and just a
+little heads up about the routines feature that you are going to check out later. This whole process
+is completely taken care of by routines. So it's going to learn from the channels that you gave it
+as a reference. It's going to reverse engineer the styles of the copy of the thumbnails and it's
+even going to make you the thumbnails by itself. It's going to find real reference images and use
+them and make your thumbnails and produce your whole video end-to-end more on that later. And if you
+are enjoying this video so far and you have learned something and you want to try out create a rise
+for yourself is the first link in the description. You can try out the standard version for $37 a
+month or get the premium version which has all the features, routines, 4k export, unlimited videos
+for $67 a month only. When we reach 150 members, which I believe is like only 25 members away,
+the price is going to increase to $97 a month. So make sure to lock in your spot right now
+for lifetime. Now back to the video, Claude gave us a couple of prompts. So let's test them.
+I'm going to paste the first and run it. I did the same thing for the second and the third.
+We have some crazy good thumbnails. Oh my days, look at that. That looks cool. I think this is one
+of the best ones yet. This is interesting as well but the visual consistency is kind of hard to
+understand what you're looking at. Second and first, these are really good men. Honestly,
+I'm thinking between the first and the second. You can just simply run a thumbnail test. I'm not
+a big fan of them. I think you shouldn't run thumbnails test because they are going to
+ruin your impressions. If your video doesn't have a good click through rate, you should just simply
+switch between them. I like that the second one has the bridge already collapsed, but it's really
+kind of hard for the eye and the brain to process what you're seeing here. So I think I will use the
+first one for the upload and then if the click through rate doesn't hold up, I'm going to just
+switch them. So you can just click this use a thumbnail button and then your project is
+automatically going to update to have the thumbnail. Okay, that's nice. We're done with the thumbnail.
+The only thing we need right now is the video. So let's check on the editor. As you can see,
+as I'm scrolling up, it found a ton of assets and resources. It's been only 11 minutes,
+so we need to give it a little bit more time. But I'm going to report back to you. All right,
+so it's been 32 minutes since we started this build. And so far, we have the whole video done for
+two minutes and 30 seconds. As you can see, it's going in scenes and visually verifying all of them.
+We didn't have the additional verification passes yet. This is just the first build.
+And so far, if I scrubbed the timeline just a little bit between different scenes,
+you can see that it already looks quite good. We have the maps. We have the ship. We have some
+crazy details. So overall, this already looks pretty good. I can't wait to see how the final
+version looks like. And it's pretty cool, actually, that you can already visually check how it looks
+before the whole thing is done. Now you can use Opus 5.5 and also Sonnet 5.5 as well. If you want
+to save costs, but I prefer Opus because it has a much better visual understanding and spatial
+awareness. But for a little comparison, we can see this video that was made two years ago,
+animated by humans. And as you can see, this is the style that they managed to make. And I think
+our video is pretty close so far, honestly. If you switch back to our current build, I would
+say we even have more details. And that's huge. Like imagine that you can make a full-on documentary
+that humans two years ago couldn't get to this level of quality. And right now we take
+the click of a button. You can have the whole video scripted, researched, animated, visually
+verified. It's honestly just beyond any level of human comprehension. It just looks so good.
+As the new scenes are being built, you can see that it's already visually verifying its work.
+And we have some really detailed reconstructions right here, as you can see, which looks sick.
+Honestly, this video is going to be crazy good. Now until we wait for the full 13 minutes to finish,
+I'm going to show you routines. So if you go into routines, you can set up your own routines
+for any kind of video or channel. You can have multiple of them. And this is a node-based system.
+Now you can also use Cloud to build routines for them, but I like having manual control
+over building out the first routine for yourself, for which you can also use templates so it's a
+simple, straightforward process. You build it once and then it runs on autopilot. So we have
+this scheduled node, right? I'm going to zoom on this just so you can see it a little bit better.
+If the schedule node is turned on, you can select when to run this on autopilot. So it can run every
+day at a certain time or just on certain days of the week or every few hours even, which is crazy.
+Then we have these nodes, which essentially act as steps in the pipeline. So first is the topic
+finder. And this is using AI. So you can link any channel to study. You can link your own channels,
+you can link someone else's channel. It's going to study their style, the thumbnails,
+the topics, the titles. It's going to look at their public videos and then it's going to do
+research online and find a topic that they didn't made a video on just yet. After that, it's going
+to create a project. And this is where you can set up the style and set the channel as well.
+So for example, you have the five built-in styles or even more. If you build your own
+style with custom styles, you can select that look. You can fine-tune these settings,
+set the preferred length, the language, and give additional informations, like if you want real
+photos and footages to be used, and also the frequency of those up to four images per minute,
+which is going to add a whole other layer to your production quality. Then we also have
+use 3D models from the web and use real maps of the places. These options are available when you
+choose 3D reconstruction. Each style has different parameters, which you can customize. Then comes
+writing the script node. So this is where you can fine-tune the writing style. You can also train
+it. If you have already some workflows that you run may be in cloud code and you spend a lot of
+time in it, just because nothing's streamlined, you can simply just come here, set it up once,
+and everything's going to work just fine. Here we have some built-in styles. We have balanced, deep
+research, fact-checked. We have fast-drawed and also human and conversational. The next part is just a
+simple verification step, so you don't have to worry too much about it. Now here comes the voice
+aware for this one. You can select either 11-labs API. You can set it up in the settings or official
+of the API, or you can use local voices as well to minimize all of your expenses. Then comes the
+most exciting node, which is the build video node. So here again you have the ability to turn on
+different settings, have extra verification layers, and fine-tune your videos. Now if you turn on
+everything, they are going to make your build more expensive, but of course the quality of the video
+is going to be much higher. If you turn everything off, it's going to make your videos faster,
+with little bit lower quality, it's still usable, and it's going to save you a ton of credits. The
+default build. Then we have another quality check pass to make sure that everything's perfect and
+flawless. We have a sound design node, which is going to make the sound design for the video.
+Then we have the render node, along with the thumbnail and title. So why the render is going
+is going to make you your thumbnail based on your comparator or the style that you store it.
+So for example, here you can select AI picture designed by Claude, or AI picture from a prompt
+template that you built beforehand, just so you have all the control that you want. I don't recommend
+a frame from a video. It can look good in some cases, but packaging is really important, so I
+advise you to use a diffusion based model to make your thumbnails. And then we have the title and
+description, which is essentially reverse engineered from the channel that you set up at the topic
+finder. And then the last step is your approval. So when everything's ready, it's going to open
+a folder for you. You can look at your title, you can look at your thumbnail and the video,
+and if there's something that's not right, you can just simply go to the editor. So for example,
+yesterday, one of my routines made this video for my second channel as killed, which we successfully
+revived and documented the whole thing on this channel. If you watched my previous videos,
+when this video was done, I wanted to look through it real quick in the editor. So I just simply
+clicked on this and it opened up my editor, so I can scratch through it. Look at any visual
+inconsistencies. I like the whole video, but if there's something that I don't like, I can just
+simply point my mouse, click and select. It's going to perfectly reference it. And you can fix that
+issue. Now, if it's a recording issue, you can select either shot or whole video and fix the whole
+thing for your whole video, which is a pretty little feature. And if you don't want that issue
+to happen anytime for you, then you can add it to your memory as a new rule for either one project
+or all videos. And the next time, cloud is not going to make that mistake again. And essentially,
+that's all you just set up your routines. Once you have creatorized running the background,
+this is a really cost efficient way for production. Let's say if you have Mac Mini's,
+they are like 600, 700 bucks a piece, you set up a wreck, you have cloud subscriptions running
+on all of them. Realistically, 20x plan is enough to run like five to 10 YouTube channels with daily
+uploads. But honestly, you just turn on the schedule, you have creatorized running and it's going to
+pump out videos for you ready to upload everything taken care of. But the thing is, our main video
+is already six minutes into the build and I'm bored. So honestly, I'm just going to go ahead
+and set up a routine for this style, because I want to push this on a secondary channel that I
+have. Now the channel that I'm talking about has roughly 630 subscribers. I used to post here about
+space related content. Now I got a couple of views, watch time was alright, subscribers almost hit a
+thousand. So I'm going to be curious if I can revive this channel, as you can see, I tried a bunch
+of stuff on this. But hey, it's a channel that's been around for months, more than half a year
+early. So I'm just going to upload it and keep you updated on how it goes. So let's build the
+routine together until I wait for this video to be finished. So for that, I'm going to select
+this at the bottom full channel autopilot. It's honestly the most useful template that I have.
+It sets up everything for you. And now I'm going to walk you through step by step how I go about
+this 3D reconstruction style as a routine. So I'm going to zoom into this right now. I'm going to
+turn on the schedule not just for now. And then let's start at the beginning. So we have the topic
+finder and I have to add a channel here. So for the topic finder, I'm going to use the reconstructed
+channel. Of course, I'm going to copy the URL, add it right here, click on add and then boom,
+it pulled its videos. And it also picked up the shorts, which is not a big deal. We can select all
+of its public videos or just some of the latest ones. I will keep videos go to channel none for
+this. I will connect my other channel later, new topics per run one. That's enough. Now for extra
+notes, I'm going to add something like this. This is the same problem that I gave cloud when I
+did my ideation. So you can see how the automation actually works real time. You manually find out
+the best way and most efficient way to make your videos. Then you turn the whole thing into a workflow
+a routine and automation which runs on autopilot. So recent real life event or strategy that is
+well documented with lots of resources and would make one of the greatest and most interesting 3D
+reconstruction documentaries for a 15 minute YouTube video. That's the main topic of the channel.
+Then at the next node, I'm simply going to select the 3D reconstruction style studio
+why it is fine. And for the length, I'm going to keep this at two minutes,
+just so I can show you real time how this works. Actually, let's do one minute because I want
+to be real quick with this. Use real photos and fridges turned on. I'm going to crank this up to
+four. So for the whole one minute video, we can see at least four images, three 3D models from the
+web is on and real apps of the places is on. So that's perfectly fine. We don't have to touch
+anything on the writer's script. For the voice software, I'm going to keep it on automatic because
+I already have 11 labs integration set up for other projects. So it's going to know what to use.
+Singles for the voice and every other setting. Then we have the build video node. For this one,
+now I won't click any of the extra depth higher attention to detail or extra verification layer
+because I won't take quick build just to showcase you the routines. But of course, if you do this
+long term for long form videos, then you want to click all of these to get the best quality.
+Quality check. We don't do anything about it. I don't want sun design for this particular one.
+Render can stay at full HD. For the thumbnail, I want to do AI picture from my prompt template.
+And here I can add my global style key that I made before. So you can either do this or
+keep it AI picture designed by class. We don't even have to tinker it beforehand. I highly recommend
+you do that, by the way. You most definitely are going to get better results. But just for the
+sake of pushing this to the limits, I'm going to set this AI picture designed by Claude completely
+and load reconstructed here as well. Then title and description should be the same. So the last step
+is approval. Then the last steps are uploading to YouTube. I'm going to turn this off. I don't
+want to upload this yet. And then it's automatically going to move it from stage to stage. So if you
+don't know, we have this channels tab and inside the channels tab, you can store all of your YouTube
+automation channels right here, select them, and you have a full workflow tab where you can see
+your videos that are published that are scheduled, where each of them are in the productions. Honestly,
+just a really nice little feature just to know where your headset, especially when you're running
+like 10, 15 channels, you need a feature like this for organization. Okay, back to routines.
+Now everything seems to be ready. Okay, now we have everything set up. So I'm just going to press
+around. And as you can see, the workflow has been started. And you can see usually that this node
+is working right now. It's glowing. It is at the topic finder section. And then as every node
+finishes is going to go to the next one, and you can just visually see that. But honestly,
+you won't be looking at this too much, because you're just going to live your life probably and
+do something else. And yes, you can have multiple projects being built at the same time. The only
+thing is that if you have a weaker hardware, it's better to separate multiple builds and schedule
+them out so that your machine won't die. But if you have a more powerful machine, sure, you can have
+multiple routines running at once you can have a main video being in the editor tab. So as you can
+see, we have the first two nodes done. We have the topic finder. It found a really good topic,
+which is why didn't this Boeing 767 stop? The Miami runway crash that killed five on the road.
+This is a topic that it has chosen. And later is going to format the title and the description
+and make the thumbnail in a way that it's authentic to the original channel when we got our ideas from.
+Right now it's doing the script writing process. So we're just going to give this some time and
+then review the result. Let's quickly check on the main read is being 57 minutes so far and nine
+minutes is done from the video. And as you can see, we already have real life images built into the
+whole thing. Wow, that's that scene looks good. I like the closeups and the different scenes at
+the bridge. Okay, we have some really interesting scenes actually. And we just run into some errors.
+So let's go and check out what's up. Okay, we have a voiceover error. And that's because it can use
+cloned voices yet. And that's an 11 labs problem actually. So I'm just going to set this up manually
+real quick. So we don't run into this issue again. Let's click on retry. Yep, it should be good.
+So if you run into any kind of errors, you just fix it once and then it's going to be fine. It's
+actually nice that I had that error live on video because now you can see why it's important to
+manually set it up and try it out. But as you can see, the voiceover person right now is building
+the video. So we are completely fine. Let's go back to the editor. We are done until minute 10 and
+30. Honestly, these scenes look good so far. Can't wait to have the final verification pass. Man,
+this is going to be a fire video. Okay, so it took 82 minutes to make a full 30 minute 3D
+documentary reconstruction with real images. Now, honestly, I'm super excited. So I will let you
+check out the full video for yourself is going to be at the front of my school page. But now,
+let's watch the first two minutes of the video. I'm super excited. At 29 minutes past one in the
+morning, a ship, the length of three football fields drifted into a pier in Baltimore and a
+bridge that it stood for 47 years fell into the river in seconds. Six men died. And after 20 months
+of investigation, the official answer to why came down to one wire thinner than a pencil that had
+never been pushed all the way in. But a single loose wire should not be able to bring down a
+bridge. For that, a lot of other things had to go wrong first. Honestly, I'm really surprised.
+There's one little thing that I'm not the happiest about and there is at this scene. So if we zoom
+into the timeline and check this collapse animation, it's not the most detailed. We don't have the
+breeze. And it's right at the beginning of this video. So what I would do is select the scene and
+then say to make this part more visually engaging and interesting. So I'm just going to do that right
+now. So I'm going to say something like this, make the part where the bridge collapses and the ship
+meets more interesting, what particles, more effects and make it look high and also fix the
+collision issues with the ship and the bridge visually verify. And I have shot one selected for
+this and I'm just going to send this. So right now you can see real time how it looks to fix a part
+in your video that you don't like. Until we wait for that fix, I want to scrub the timeline a little
+more and see what else we have. I really like these reconstructions, but let's take a look at them.
+Honestly, it looks really good and I'm going to tell this to close. So I'm going to say something
+like the water pipelines are not connected properly. They are floating above the water pumps visually
+verifying fix across all shots. So it's going to fix this on the whole video. And these are small
+little inconsistencies that you can catch manually, instruct it once, save it to memory and then you
+don't have to worry about it again. Now due to the nature of these videos, there are various
+different topics that you can cover and these are quite hard builds. Even if you turn on the extra
+detail and visual verifications, you can still have small problems like this. But honestly, it's not a
+big deal. You just run your generation, your video is done in 90 minutes, you review it in 10 minutes,
+fix any inconsistencies and you're ready to upload. It just can't get easier than this.
+Okay, so the previous fix is wired in. Let's check it out together. At 29 minutes past one in the
+morning, a ship, the length of three football fields drifted into a pier in Baltimore and a bridge
+that it stood for. Okay, honestly, that looks crazy. Look, on the impact we have visual effects,
+particles, the whole thing just looks so much better than the before we had. So that's the true
+power of creator eyes, right? It's going to edit the whole video for you. And then you go scene by
+scene, say anything that you don't like and make it even better, because you already have the scenes
+you just need to talk cloud specific directions on how to make certain things better. So honestly,
+with as little as two hours a day, you do this, you make your videos even higher quality by
+mainly verifying it, telling it what to fix. Dude, it's crazy. Honestly, I'm so excited for this
+style. Now I'm going to send this little inconsistency, see how long it takes to fix it. Okay, cloud is
+still working. But would you look at that the visual inconsistency is solved. The pipes are now
+correctly connected. This is so cool. Like you're actually directing a full 3D documentary. Look,
+and we even have a nice before and after. Dude, that's crazy. And I feel like the whole video is
+ready to be posted. Now, if I press export and simply export the whole video, we can check out
+how fast the actual export is. So right now it says 18 minutes left. And keep in mind that I have
+another build going with the routines. I'm recording this video and I have a bunch of stuff going on
+in the background. And the video will be done in like 18 minutes, honestly, it's pretty efficient.
+Okay, last thing before we go, let's check out the routine video. As you can see, it's not finished
+yet. And that's because a couple of minutes ago, the cloud codes application got a new update.
+And when your cloud gets an update, Creatorize is going to relaunch. Sadly, or builds can get
+interrupted. But as soon as Creatorize starts up again, it's going to continue from very well
+left off. And we can check the current progress by clicking on that little edit button. And as you
+can see, the video is being built currently. And it's almost ready to use. We can scrub the time
+line, check out the visuals. Honestly, so far, this looks really good as well. And if you remember,
+I didn't turn on any of the extra effects. So this was done on complete autopilot. Now, if you
+have enjoyed this video and learned something and want to try out Creatorize for yourself to be able
+to make 3D Explainer documentary videos for your Facebook channel at such an effortless way,
+just like either in this video, check out the first link in the description. It's going to give you
+access to Creatorize. Not only that, but I'm going to personally reply to each one of your messages.
+If you have any issues, I'm going to reply on that exact same day. You can also request new styles,
+new features, and I build them into the app as soon as possible. Right now, you can try
+out Creatorize for $37 a month only. That gives you roughly 4 exports for the whole month.
+And the premium version of Creatorize is going to give you unlimited exports, 4k resolution,
+custom style, so you can build your own styles along with the best feature, which is routines,
+which you can see working right here. Right now, I'm running a sale for $67 only for the premium version.
+When we reach 150 members, I'm going to switch the premium to $97 a month, so make sure to get in
+before the price increase. Thank you for watching. I can't wait to see what you make with Creatorize.
+See you inside.

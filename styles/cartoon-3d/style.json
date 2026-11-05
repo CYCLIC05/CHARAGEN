@@ -1,0 +1,76 @@
+{
+  "id": "cartoon-3d",
+  "name": "3D cartoon shorts",
+  "kit": "cartoon3d",
+  "styleVersion": "1.0",
+  "status": "implemented: own pipeline electron/cartoon3d.cjs (fork of flat3), toon look in FlatEngine, forge and throne-room kits",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "targetSeconds": [
+      55,
+      62
+    ]
+  },
+  "script": {
+    "wordsPerSecond": 2.7,
+    "maxCharacters": 4,
+    "formula": "strange deal or contest, stakes with numbers, secret move, 'You see,' logic, short satisfying last line"
+  },
+  "files": {
+    "rules": "STYLE.md",
+    "sceneModel": "SCENE-MODEL.md"
+  },
+  "palette": {
+    "night": [
+      "#2b2a5c",
+      "#5b4fa0",
+      "#8f7fd6",
+      "#ffb35a"
+    ],
+    "candle": [
+      "#3a1f10",
+      "#a8521f",
+      "#ff9a3c",
+      "#ffd9a0"
+    ],
+    "sunrise": [
+      "#f6c26b",
+      "#f39a5a",
+      "#9fc4e8",
+      "#fff1d6"
+    ],
+    "noon": [
+      "#7fb8e6",
+      "#f2e6c9",
+      "#6aa36b",
+      "#c96b4a"
+    ],
+    "interior": [
+      "#2f4a8a",
+      "#c9a46b",
+      "#7a4a2a",
+      "#f3e2bd"
+    ],
+    "neon": [
+      "#14163a",
+      "#ff4fa3",
+      "#39d6ff",
+      "#ffd75a"
+    ]
+  },
+  "look": {
+    "toonBands": 3,
+    "ink": "#0a0a0a",
+    "headToBody": 0.4,
+    "bloom": "lamps, windows, sun",
+    "captions": "1-3 words, white bold, dark outline, lower middle"
+  },
+  "camera": {
+    "motion": "motivated, with readable holds",
+    "cutOn": "story change or unsafe travel",
+    "neverStill": false,
+    "faceCloseFill": 0.33
+  }
+}
