@@ -80,7 +80,7 @@ async function exportMp4(scene,dir,audio,onProgress=()=>{},fps=30,options={}){
   const duration=scene.shots.reduce((sum,shot)=>sum+Number(shot.duration||0),0);
   if(!duration)throw new Error('Scene duration must be positive.');
   // The flat kit renders natively at 9:16, so it is never cropped and is always saved as the main video.
-  const native=scene.kit==='flat'||scene.kit==='lowpoly'||(scene.kit==='build3d'&&scene.format!=='wide'),paintKit=scene.kit==='paint'||scene.kit==='scp'||(scene.kit==='build3d'&&scene.format==='wide');
+  const native=scene.kit==='flat'||scene.kit==='lowpoly'||scene.kit==='graphics'||(scene.kit==='build3d'&&scene.format!=='wide'),paintKit=scene.kit==='paint'||scene.kit==='scp'||(scene.kit==='build3d'&&scene.format==='wide');
   const file=path.join(dir,options.vertical&&!native&&!paintKit?'video-vertical.mp4':'video.mp4'),temp=path.join(dir,'video-exporting.mp4');
   const args=['-y','-loglevel','error','-f','image2pipe','-vcodec','mjpeg','-framerate',String(fps),'-i','pipe:0'];
   const hasVoice=!!(audio&&fs.existsSync(audio)),hasMusic=!!(options.music&&fs.existsSync(options.music)),hasSfx=!!(options.sfx&&fs.existsSync(options.sfx));

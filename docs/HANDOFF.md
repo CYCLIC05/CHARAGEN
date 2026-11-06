@@ -11,10 +11,13 @@
 - Packaged the updated installed application with `package-app.ps1`. Inspected screenshots of the Styles page, project dialog and open picker from the source app; the empty state and disabled Create button appeared as intended.
 - Added `scripts/reference_analysis.py` (FFmpeg, OpenCV and PySceneDetect), a developer command, and a synthetic-video test. Analyzed the supplied three-panel preview and inspected contact sheets. See `docs/THREE-STYLE-STUDY.md` for coverage, caveats and findings.
 - Registered three adapted tool-neutral research skills and preserved the supplied Markdown source notes under `references/supplied-notes/`. The 30-second preview is `references/three-styles-preview.mp4` locally and ignored by Git; its original source path and hash are in the study.
+- Began implementation: `electron/story-model.cjs` validates a versioned authored story with stable character/prop IDs and timed actions; its three tests pass. `src/intelligence/graphics.ts` adds an experimental seekable canvas renderer shared by preview and export for arcade/editorial specimens. `electron/local-roblox-specimen.cjs` and `electron/local-graphics-specimen.cjs` produce original test scenes.
 
 ## In progress
 
 - The supplied three styles need original implementations and visually inspected samples before they can be added to the picker. The available video is a combined 30-second preview; source notes describe other videos that were not supplied as video files.
+- Original test frames were rendered and inspected. Roblox now shows a character and a key insert, but lacks hand/prop attachment, story continuity and a finished short. Arcade shows an original pixel flower, not a general asset system; editorial shows a generic document card without sourced images. The graphics renderer is a specimen, not a script-to-video implementation. Test outputs are in ignored `.runtime-test/local-roblox/` and `.runtime-test/local-graphics/`.
+- No local director or app project creation path is connected to the new story model or graphics renderer. The picker remains empty. Do not mark any style complete or ship the prototypes as ready.
 - `scripts/reference_analysis.py` has no desktop UI yet; connect it to a click-based workflow with a reproducible Python environment before expecting the owner to use it directly. Current results cover cuts, image motion, luma and saturation, not pose, expression or camera tracking.
 
 ## Broken or blocked
@@ -26,9 +29,10 @@
 - Validation on 2026-11-06: `npm run typecheck` passed. `npm test` ran 73 tests: 67 passed, 5 failed and 1 skipped. Four failures read deleted style guides; one checks for a deleted furniture model. Do not restore those files to make the legacy tests pass.
 - The empty-style change passed `npm run typecheck` and `npm run build`; `npm test` still fails on the same deleted legacy files. New projects cannot be created until a new style is added.
 - `scripts/test_reference_analysis.py` passed on a synthetic two-shot video. Its measurements require human interpretation; the analyzer has not been validated against a broad set of real references.
+- `npm run build` and three new `story-model` tests passed. `npm test` still fails the same five legacy tests caused by intentionally deleted guides/models. No installed app update was made for the experimental renderer.
 
 ## Next three tasks
 
-1. Integrate reference analysis into a click-based desktop workflow and make environment setup reproducible without a terminal; keep the work local.
-2. Start the versioned scene format and character/motion system; build one original Roblox-style specimen and inspect frames and motion before enabling the style.
-3. Develop original arcade and editorial specimens, extending shared timeline, compositing and asset systems; add each only after visual validation.
+1. Connect `electron/story-model.cjs` to a real local scene planner and renderer adapters, reporting unsupported actions; implement Roblox prop attachment and a continuous original interaction, then inspect motion and frames.
+2. Replace hard-coded specimen drawings in `src/intelligence/graphics.ts` with composable story-specific arcade assets and editorial image/text layers, then implement timed input and complete original examples.
+3. Connect validated styles to app creation/preview/export, integrate reference analysis into a click-based workflow, run checks and only then package the installed app.

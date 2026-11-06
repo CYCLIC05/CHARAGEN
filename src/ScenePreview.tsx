@@ -8,6 +8,13 @@ import { PaintEngine, PAINT_SIZE, type PaintScene } from './paint/engine';
 import { LowPolyEngine, type LpScene } from './lowpoly/engine';
 import { ScpEngine, SCP_SIZE, type ScpScene } from './scp/engine';
 import { Build3dEngine, type BScene } from './build3d/engine';
+import { drawGraphics, type GraphicScene } from './intelligence/graphics';
+
+function GraphicsPreview({scene,time}:{scene:Scene;time:number}){
+  const canvas=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{const ctx=canvas.current?.getContext('2d');if(ctx)drawGraphics(ctx,scene as unknown as GraphicScene,time,720,1280);},[scene,time]);
+  return <div className="scene-preview" style={{display:'flex',alignItems:'center',justifyContent:'center',background:'#0b0b0f'}}><canvas ref={canvas} width={720} height={1280} style={{maxWidth:'100%',maxHeight:'100%',aspectRatio:'9 / 16'}}/></div>;
+}
 
 function Build3dPreview({scene,time}:{scene:Scene;time:number}){
   const host=useRef<HTMLDivElement>(null),timeRef=useRef(time);
@@ -124,6 +131,7 @@ function FlatPreview({scene,time}:{scene:Scene;time:number}){
 }
 
 export default function ScenePreview(props:{scene:Scene;time:number;onSelect?:(id:string)=>void;look?:RenderLook}){
+  if(props.scene.kit==='graphics'&&props.scene.shots.length)return <GraphicsPreview scene={props.scene} time={props.time}/>;
   if(props.scene.kit==='build3d'&&props.scene.shots.length)return <Build3dPreview scene={props.scene} time={props.time}/>;
   if(props.scene.kit==='scp'&&props.scene.shots.length)return <ScpPreview scene={props.scene} time={props.time}/>;
   if(props.scene.kit==='lowpoly'&&props.scene.shots.length)return <LowPolyPreview scene={props.scene} time={props.time}/>;

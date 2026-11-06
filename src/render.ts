@@ -8,6 +8,7 @@ import { PaintEngine, PAINT_SIZE, type PaintScene } from './paint/engine';
 import { LowPolyEngine, LP_SIZE, type LpScene } from './lowpoly/engine';
 import { ScpEngine, SCP_SIZE, type ScpScene } from './scp/engine';
 import { Build3dEngine, B3_SIZE, type BScene } from './build3d/engine';
+import { drawGraphics, type GraphicScene } from './intelligence/graphics';
 let b3:Build3dEngine|null=null,b3Active=false;
 let scp:ScpEngine|null=null,scpActive=false;
 let lp:LowPolyEngine|null=null,lpActive=false;
@@ -80,6 +81,7 @@ function paintFrame(time:number,format:string){
   return paintCanvas!.toDataURL(format==='png'?'image/png':'image/jpeg',.93);
 }
 window.setCreatorizeScene=(value:Scene)=>{scene=value;active=-1;
+  if(value.kit==='graphics'){paintActive=false;flatActive=false;flatScene=null;lpActive=false;b3Active=false;scpActive=false;return;}
   paintActive=(value as {kit?:string}).kit==='paint';
   lpActive=(value as {kit?:string}).kit==='lowpoly';
   scpActive=(value as {kit?:string}).kit==='scp';
@@ -99,6 +101,11 @@ window.measureCreatorizeFrame=()=>flatActive&&flat?flat.measure():null;
 window.setCreatorizeLook=(value:RenderLook)=>{look=value||{};active=-1;world.children.filter(child=>child!==keyLight&&child!==group).forEach(child=>world.remove(child));configureLook(world,renderer,keyLight,look);};
 window.setCreatorizeCaptions=(words,vertical=false)=>{captionWords=Array.isArray(words)?words:[];captionVertical=vertical;};
 window.renderCreatorizeFrame=(time:number,format='jpeg')=>{
+  if(scene.kit==='graphics'){
+    paintCanvas??=document.createElement('canvas');paintCanvas.width=720;paintCanvas.height=1280;
+    drawGraphics(paintCanvas.getContext('2d')!,scene as unknown as GraphicScene,time,720,1280);
+    return paintCanvas.toDataURL(format==='png'?'image/png':'image/jpeg',.93);
+  }
   if(paintActive&&paint)return paintFrame(time,format);
   if(b3Active&&b3){b3.renderFrame(time);if(captionWords.length)return flatCaptionFrame(time,format);return canvas.toDataURL(format==='png'?'image/png':'image/jpeg',.95);}
   if(lpActive&&lp){lp.renderFrame(time);if(captionWords.length)return flatCaptionFrame(time,format);return canvas.toDataURL(format==='png'?'image/png':'image/jpeg',.95);}
