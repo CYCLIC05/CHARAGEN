@@ -285,3 +285,61 @@ observed visual results and remaining work. Never mark a geometry pass as a visu
 - Until then, fix only what real videos reveal, in code, without extra AI calls.
 
 - **MS Paint long-form (2026-11-05):** paint.cjs now has `planChunks` (parts of about 380 words, sentence-aligned; the cast is passed on so people keep their look). Short videos are still one call. Test: long-video case in `electron/paint.test.cjs`. Still to do for long form: per-scene fix prompts (fixPrompt still sends the whole plan).
+
+## First real shorts made in the app (2026-11-05)
+Driven through the running app via `electron/app-drive.cjs` (Electron started with `--remote-debugging-port=9333`):
+- **Flat explainer 3:** "The Man Who Hiccuped for 68 Years" (68 s).
+- **Roblox:** "The Laughter Epidemic That Closed 14 Schools" (70 s). Researched online; true story told with Roblox
+  characters.
+Exports are in each project's `out/` folder. The test voice is Windows TTS; the owner will replace it.
+
+Fixes made while doing this:
+1. flat3.cjs: `unavailable` no longer stops the build (same as the other forks); the camera-motion test was updated.
+2. Captions now match the script word for word. `snapToScript` in media.cjs runs edit-distance alignment of the
+   Whisper words to the script words: misheard words take the script spelling, and leftover pieces are folded in.
+   The word count then equals the script. Tested on both real projects.
+3. `electron/retime-plan.cjs` re-times a project and shifts its saved plan's word indices, so it can be rebuilt
+   without an AI call.
+
+Engine issues seen (fixed by editing the plan, still open in code):
+- Roblox insert on a flat `map` object renders blank.
+- face-close on a character at the classroom `door` mark puts the camera in the wall.
+- track-walk / walk-to can carry a character out of frame.
+
+## Real 3D models + ambient occlusion (2026-11-05, test stage)
+- **CC0 models:** `node electron/fetch-models.cjs <PolyHaven ids...>` downloads glTF (1k textures) into
+  `public/models/polyhaven/<id>/`, which Vite copies into dist. Downloaded so far: ArmChair_01, Sofa_01,
+  CoffeeTable_01, Shelf_01, WoodenChair_01, ClassicNightstand_01 (about 4 MB).
+- **Props:** a kit prop with `type: "model:<id>"` and `height` (metres) loads the model (`src/flat/models.ts`), fits
+  it to the height, and sits it on its position. `FlatEngine.setScene` returns a promise that preloads models, and
+  export awaits it.
+- **AO:** an optional ambient occlusion in the ink pass (`post.ts`): 12 spiral depth samples, slope-corrected so
+  flat floors don't self-shadow. Set `scene.ao` (0-1) to enable it. It defaults to 0, so approved looks are
+  unchanged.
+- **Proof:** `out/models-test/BEFORE-AFTER.jpg` (A = code furniture; C = models + AO 0.8).
+- **Next (owner to choose):** switch kits to models per style, download more models (beds, desks, kitchen, school,
+  street props), and enable AO per style.
+
+## Post office rebuild (2026-11-05)
+- Rebuilt 'We Used to Mail Real Babies in the Post Office' from scratch in Flat explainer 3 with the same script and audio (fresh AI plan); output `out/we-used-to-mail-real-babies-v2.mp4`. The old build is kept as `scene-before-*.json`.
+- New kits: `post-office` (counter with brass grille, pigeonholes, parcel scale, mail bags, parcels) and `mail-car` (sorting racks). New story objects: `baby`, `chicks`. Real CC0 models are in front-room, bedroom, office and post-office. Flat explainer 3 now uses `look.ao` 0.6.
+- Bugs fixed: the cast limit was 4 and the place limit 6 (raised to 8 and 10), which had silently dropped characters and scenes; tilted table objects in wall slots now hang as posters; objects sharing a slot are spread out; story objects no longer count as blockers for inserts.
+- Note: a localOnly rebuild uses `scene.plan`, which is the sanitized plan. To recover the full AI plan, set status Building and rebuild (it reads `scene-plan.json`).
+
+## Living characters (2026-11-05)
+- Engine `livingYaw`: 3D figures in flat3, flat2, cartoon3d and roblox face whoever is speaking, or the nearest person, turned about 38% toward them (capped near 30 degrees) and blended toward the camera. They turn smoothly (0.35 s) when the speaker changes; alone, they drift slightly. The off-switch is `scene.livingFacing = false`.
+- Pipelines: automatic acting. Speakers gesture on key words (shrug on ?, hands-up on !, point on numbers and long words), and the focus character reacts to narration questions, exclamations and numbers. Gestures land about 0.13 s before the word and never override planned poses.
+- Rig: idle breathing bob, slow sway, and a nod while talking.
+- Output: `we-used-to-mail-real-babies-v3.mp4`.
+
+## Audio, life and phasing fixes (2026-11-05)
+- Exports were saved as 96 kHz mono AAC (loudnorm upsamples), and some players stayed silent. render.cjs now forces `-ar 48000 -ac 2`. Existing project exports were converted. export-check flags anything that isn't 48 kHz stereo.
+- Ambient life: `ambientLife(kit)` adds background extras per kit (walkers on the street and in the school hallway; people standing in the post office, office, mail car and classroom) as engine crowds, using EXTRAS cast entries.
+- No phasing: `clearOfProps` moves a standing character out of furniture boxes to the nearest clear spot.
+- A close-up never waits on an empty spot: an object's `appear` event moves up to the first insert that shows it.
+- Output: `we-used-to-mail-real-babies-v4.mp4`.
+
+## Ambient events (2026-11-05)
+- New continuous engine effects: `chimney`, `motes`, `leaves`, `birds` and `steam` (looping particles), plus `rock` (a gentle camera sway for moving vehicles).
+- `AMBIENT_FX` per kit in the flat3, flat2, cartoon3d and roblox pipelines: street (birds, chimney smoke, falling leaves), interiors (dust motes in the light), mail car (sway and motes), forge (warm embers).
+- Output: `we-used-to-mail-real-babies-v5.mp4`.

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { drawRoblox2Caption, type StoryCaption } from './flat/roblox2-captions';
 import type { Scene, Shot, Element3D } from './types';
 import { shotAt } from './ScenePreview';
 import { configureLook, renderPolished, cameraGlide, sceneFog, castable, type RenderLook } from './toon';
@@ -65,6 +66,7 @@ function flatCaptionFrame(time:number,format:string){
   captionFrame??=document.createElement('canvas');captionFrame.width=canvas.width;captionFrame.height=canvas.height;
   const ctx=captionFrame.getContext('2d')!;ctx.drawImage(canvas,0,0);
   const word=captionWords.find(item=>time>=item.start&&time<=item.end);
+  if(flatScene?.style==='roblox2'){drawRoblox2Caption(ctx,captionFrame.width,captionFrame.height,captionWords as StoryCaption[],time);return captionFrame.toDataURL(format==='png'?'image/png':'image/jpeg',.95);}
   if(word){const w=captionFrame.width,k=Math.min(w,captionFrame.height)*(w>captionFrame.height?.62:.86)/1024;ctx.font=`900 ${88*k}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=14*k;ctx.strokeStyle='#14121a';ctx.fillStyle='#ffffff';const y=captionFrame.height*(b3Active?(captionFrame.width>captionFrame.height?.9:.74):lpActive?.66:flatScene?.style==='roblox'?.17:flatScene?.style==='flat2'?.6:.7);ctx.strokeText(word.text,w/2,y,980*k);ctx.fillText(word.text,w/2,y,980*k);}
   return captionFrame.toDataURL(format==='png'?'image/png':'image/jpeg',.95);
 }
@@ -90,7 +92,7 @@ window.setCreatorizeScene=(value:Scene)=>{scene=value;active=-1;
   flatScene=flatActive?value as FlatScene:null;
   if(flatActive){
     flat??=new FlatEngine(renderer);
-    const size=FLAT_RENDER_SIZE.vertical;flat.setSize(size.width,size.height);flat.setScene(value as FlatScene);
+    const size=FLAT_RENDER_SIZE.vertical;flat.setSize(size.width,size.height);return flat.setScene(value as FlatScene);
   }else if(flat||lp||b3){renderer.setSize(1280,720,false);camera.aspect=1280/720;camera.updateProjectionMatrix();captionCamera.left=0;captionCamera.right=1280;captionCamera.top=720;captionCamera.bottom=0;captionCamera.updateProjectionMatrix();captionSprite.position.set(640,100,0);captionSprite.scale.set(1024,128,1);}
 };
 window.measureCreatorizeFrame=()=>flatActive&&flat?flat.measure():null;

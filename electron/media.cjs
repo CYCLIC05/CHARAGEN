@@ -69,6 +69,41 @@ function rejoinToScript(words, script) {
   }
   return out;
 }
+// Captions should read exactly like the script, even when Whisper mishears a word ("Heak" for "Hic", "Osborn" for
+// "Osborne", "16" for "sixteen"). Align Whisper's words to the script's words (edit distance over the two word lists)
+// and, where a word was substituted, keep Whisper's timing but take the script's spelling. Inserted or missing words
+// are left alone, so timing is never invented.
+function snapToScript(words, script) {
+  const norm = t => String(t || '').toLowerCase().replace(/[^a-z0-9']/g, '');
+  const target = String(script || '').split(/\s+/).filter(t => norm(t));
+  if (!target.length || !words.length || target.length > 6000 || words.length > 6000) return words;
+  const n = words.length, m = target.length, a = words.map(w => norm(w.text)), b = target.map(norm);
+  // Swap cost: 0 for the same word, under 1 for a likely mishearing (same start or end, or digits for a number word),
+  // and more than a gap (2.2) for unrelated words, so a missed word is never replaced by its neighbour.
+  const near = (x, y) => { if (x === y) return 0; if (/^[0-9]+$/.test(x) !== /^[0-9]+$/.test(y)) return 0.9; if (x[0] === y[0] || x.slice(-2) === y.slice(-2) || y.endsWith(x) || x.endsWith(y) || (x.length >= 4 && y.includes(x.slice(0, 4))) || (y.length >= 4 && x.includes(y.slice(0, 4)))) return 0.8; return 2.2; };
+  const W = m + 1, cost = new Float32Array((n + 1) * W);
+  for (let i = 0; i <= n; i++) cost[i * W] = i;
+  for (let j = 0; j <= m; j++) cost[j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) cost[i * W + j] = Math.min(cost[(i - 1) * W + j] + 1, cost[i * W + j - 1] + 1, cost[(i - 1) * W + j - 1] + near(a[i - 1], b[j - 1]));
+  const out = words.map(w => ({ ...w })), extra = new Array(n).fill(false), fixed = new Array(n).fill(false);
+  let i = n, j = m;
+  while (i > 0 && j > 0) {
+    const here = cost[i * W + j], diag = cost[(i - 1) * W + j - 1] + near(a[i - 1], b[j - 1]);
+    if (Math.abs(here - diag) < 1e-6) { if (a[i - 1] !== b[j - 1]) { out[i - 1].text = target[j - 1]; fixed[i - 1] = true; } i--; j--; }
+    else if (Math.abs(here - (cost[(i - 1) * W + j] + 1)) < 1e-6) { extra[i - 1] = true; i--; }
+    else j--;
+  }
+  // Leftover pieces of a misheard word ("Cash As" + "ha" for "Kashasha") are extra Whisper words right before a
+  // corrected word: fold them into it, so the caption shows the word once, starting when it was first heard.
+  const merged = [];
+  for (let k = 0; k < out.length; k++) {
+    if (extra[k] && !/[.!?,;:]$/.test(words[k].text)) { let e = k; while (e < out.length && extra[e]) e++; if (e < out.length && fixed[e] && e - k <= 3) { out[e].start = out[k].start; k = e - 1; continue; } }
+    // A short leftover piece right after a word ("hic" + "cup" + "'d") belongs to that word: extend it instead.
+    if (extra[k] && merged.length && norm(words[k].text).length <= 3) { merged[merged.length - 1].end = out[k].end; continue; }
+    merged.push(out[k]);
+  }
+  return merged;
+}
 async function alignAudio(wav, dir, bin, model, onLog=()=>{}, signal, script='') {
   if(!bin||!model)throw new Error('Word timing is optional and needs a whisper.cpp executable and model in Settings. Audio cleanup does not need Whisper. You can build scenes and export without word-timed captions.');
   if(!fs.existsSync(bin)||!fs.existsSync(model))throw new Error('The whisper.cpp executable or model file was not found.');
@@ -77,7 +112,7 @@ async function alignAudio(wav, dir, bin, model, onLog=()=>{}, signal, script='')
   await runProgram('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',wav,'-ar','16000','-ac','1','-c:a','pcm_s16le',whisper],onLog,signal);
   await runProgram(bin,['-m',model,'-f',whisper,'-ojf','-of',prefix,'-l','auto','-np'],onLog,signal);
   const data=JSON.parse(fs.readFileSync(prefix+'.json','utf8'));
-  const raw=wordsFromWhisper(data),words=rejoinToScript(raw,script);
+  const raw=wordsFromWhisper(data),words=snapToScript(rejoinToScript(raw,script),script);
   if(words.length<raw.length)onLog(`Rejoined ${raw.length-words.length} split words against the script.
 `);
   if(!words.length)throw new Error('Whisper returned no timed words.');
@@ -109,4 +144,4 @@ async function concatAudio(files,out,ffmpeg='ffmpeg',signal) {
   await runProgram(ffmpeg,args,()=>{},signal);
   return out;
 }
-module.exports={runProgram,probeDuration,cleanAudio,alignAudio,wordsFromWhisper,rejoinToScript,narrationOnly,textChunks,concatAudio};
+module.exports={runProgram,probeDuration,cleanAudio,alignAudio,wordsFromWhisper,rejoinToScript,snapToScript,narrationOnly,textChunks,concatAudio};

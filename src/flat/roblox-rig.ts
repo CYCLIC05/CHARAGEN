@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { armsFor, SPRITE_SCALE, type CastSpec, type DrawState } from './character';
 
 // Roblox story shorts: an original blocky figure (cube head, box torso, rigid box limbs that swing at the joints)
@@ -10,6 +11,7 @@ const HEAD_Y = SHOULDER_Y + HEAD / 2 + 0.01;  // 1.53
 const HEAD_PX = SPRITE_SCALE.FIGURE_HEIGHT / 3.5;
 
 const box = new THREE.BoxGeometry(1, 1, 1);
+const rounded = new RoundedBoxGeometry(1, 1, 1, 2, .12);
 const materials = new Map<string, THREE.MeshStandardMaterial>();
 const mat = (color: string, rough = 0.42) => {
   const key = color + rough;
@@ -52,7 +54,7 @@ const FACES: Record<string, Face> = {
 };
 export const ROBLOX_FACE_NAMES = Object.keys(FACES);
 
-function drawFace(ctx: CanvasRenderingContext2D, size: number, expression: string, blink: boolean, talk: number) {
+function drawFace(ctx: CanvasRenderingContext2D, size: number, expression: string, blink: boolean, talk: number, athletic = false) {
   const F = FACES[expression] || FACES.neutral, u = size / 100, ink = '#1b1b1f';
   ctx.clearRect(0, 0, size, size);
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -64,7 +66,8 @@ function drawFace(ctx: CanvasRenderingContext2D, size: number, expression: strin
       ctx.strokeStyle = ink; ctx.lineWidth = 3.4 * u; ctx.stroke();
     } else {
       const h = 11.5 * F.eye, w = 7 * Math.min(1.25, 0.75 + F.eye * 0.25);
-      ctx.beginPath(); ctx.ellipse(ex * u + look, ey * u, w * u, h * u, 0, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill();
+      if(athletic){ctx.beginPath();ctx.ellipse(ex*u,ey*u,(w+4)*u,(h+1)*u,0,0,Math.PI*2);ctx.fillStyle='#fffdf5';ctx.fill();}
+      ctx.beginPath(); ctx.ellipse(ex * u + look, ey * u, w * u*(athletic?.55:1), h * u*(athletic?.72:1), 0, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill();
       ctx.beginPath(); ctx.ellipse(ex * u + look - 1.6 * u, (ey - h * 0.35) * u, 1.8 * u, 2.4 * u, 0, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
     }
     // Brow: inner end rises (worried) or drops (angry).
@@ -100,6 +103,8 @@ export class RobloxRig {
   private texture: THREE.CanvasTexture;
   private faceMesh: THREE.Mesh;
   private faceKey = '';
+  private extras: THREE.Material[] = [];
+  private textures: THREE.Texture[] = [];
 
   constructor(private spec: CastSpec, simple = false) {
     this.group.add(this.root);
@@ -114,15 +119,31 @@ export class RobloxRig {
     if (acc.has('scarf')) block(this.root, TORSO_W + 0.04, 0.1, DEPTH + 0.04, spec.trim && spec.trim !== '#f4ecd8' ? spec.trim : '#d9a62e', 0, SHOULDER_Y - 0.05, 0);
     for (const side of [-1, 1]) {
       const arm = new THREE.Group(); arm.position.set(side * (TORSO_W / 2 + LIMB / 2), SHOULDER_Y - 0.06, 0); this.root.add(arm);
-      block(arm, LIMB, TORSO_H, DEPTH, shirt, 0, -TORSO_H / 2 + 0.06, 0);
+      block(arm, LIMB, TORSO_H, DEPTH, spec.athletic ? skin : shirt, 0, -TORSO_H / 2 + 0.06, 0);
       block(arm, LIMB * 0.98, 0.16, DEPTH * 0.98, skin, 0, -TORSO_H + 0.06, 0);
       this.arms.push(arm);
       const leg = new THREE.Group(); leg.position.set(side * LIMB / 2 * 1.02, LEG_H, 0); this.root.add(leg);
-      block(leg, LIMB, LEG_H, DEPTH, pants, 0, -LEG_H / 2, 0);
+      block(leg, LIMB, LEG_H, DEPTH, spec.athletic?skin:pants, 0, -LEG_H / 2, 0);
+      if(spec.athletic){
+        block(leg,LIMB*1.02,.27,DEPTH*1.02,pants,0,-.135,0);
+        block(leg,LIMB*.94,.25,DEPTH*.96,skin,0,-.42,0);
+        block(leg,LIMB*.96,.13,DEPTH,'#f0eee4',0,-.56,0);
+        const shoe=block(leg,LIMB*1.08,.14,.49,'#e1bd69',0,-.58,.07);shoe.geometry=rounded;
+        block(leg,LIMB*1.1,.045,.5,'#f0eee4',0,-.635,.07);
+      }
       this.legs.push(leg);
     }
     this.head.position.y = HEAD_Y; this.root.add(this.head);
-    block(this.head, HEAD, HEAD, HEAD, skin);
+    const headBlock=block(this.head, HEAD, HEAD, HEAD, skin);
+    if(spec.athletic)headBlock.geometry=rounded;
+    if(spec.athletic){
+      const c=document.createElement('canvas');c.width=256;c.height=160;const ctx=c.getContext('2d')!;
+      ctx.fillStyle='#f5f0dc';ctx.fillRect(0,0,256,160);ctx.fillStyle='#203440';ctx.textAlign='center';ctx.font='bold 24px Arial';ctx.fillText('FIELD DAY',128,35);ctx.font='bold 88px Arial';ctx.fillText(spec.bib||'81',128,125);
+      const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;this.textures.push(tex);
+      const m=new THREE.MeshStandardMaterial({map:tex,roughness:.8});this.extras.push(m);
+      const bib=new THREE.Mesh(new THREE.PlaneGeometry(.37,.23),m);bib.position.set(0,.91,DEPTH/2+.005);this.root.add(bib);
+      for(const x of [-.27,.27])block(this.root,.055,.6,.015,'#e8e8dc',x,1,DEPTH/2+.003);
+    }
     this.canvas.width = this.canvas.height = simple ? 128 : 256;
     this.texture = new THREE.CanvasTexture(this.canvas); this.texture.colorSpace = THREE.SRGBColorSpace;
     this.faceMesh = new THREE.Mesh(new THREE.PlaneGeometry(HEAD * 0.98, HEAD * 0.98), new THREE.MeshStandardMaterial({ map: this.texture, transparent: true, roughness: 0.5, depthWrite: false }));
@@ -131,7 +152,13 @@ export class RobloxRig {
     const hairColor = spec.hairColor || ['#2a1e18', '#5a3a22', '#c9a15a', '#1a1a1a'][seed % 4];
     const hat = spec.hat && spec.hat !== 'none' ? spec.hat : '';
     const top = HEAD / 2;
-    if (!hat && spec.hair !== 'none' && spec.hair !== 'bald_ring') {
+    if(spec.athletic){
+      for(let i=0;i<11;i++){
+        const angle=i*2.399,tuft=block(this.head,.16,.18,.34,hairColor,Math.cos(angle)*.15,top+.04+(i%3)*.04,Math.sin(angle)*.12);
+        tuft.geometry=rounded;tuft.rotation.set(.2+(i%3)*.18,angle,.3*Math.sin(i));
+      }
+    }
+    if (!spec.athletic && !hat && spec.hair !== 'none' && spec.hair !== 'bald_ring') {
       block(this.head, HEAD * 1.04, 0.12, HEAD * 1.04, hairColor, 0, top + 0.04, 0);
       block(this.head, HEAD * 1.04, HEAD * 0.5, 0.06, hairColor, 0, top - HEAD * 0.2, -HEAD / 2 - 0.02);
       if (spec.hair === 'long') block(this.head, HEAD * 1.05, HEAD * 0.9, 0.08, hairColor, 0, -0.05, -HEAD / 2 - 0.03);
@@ -149,12 +176,13 @@ export class RobloxRig {
     if (acc.has('glasses')) { block(this.head, HEAD * 0.82, 0.05, 0.02, '#1b1b1f', 0, 0.05, HEAD / 2 + 0.012); }
     if (acc.has('moustache')) block(this.head, 0.16, 0.04, 0.02, hairColor, 0, -0.06, HEAD / 2 + 0.012);
     if (acc.has('beard')) block(this.head, HEAD * 0.8, 0.14, 0.04, hairColor, 0, -HEAD * 0.4, HEAD / 2 + 0.01);
+    if(spec.athletic)this.root.traverse(o=>{if(o instanceof THREE.Mesh&&o.geometry===box)o.geometry=rounded;});
   }
 
   update(s: DrawState) {
     const blink = (() => { const t = (s.time + s.seed * 3.1) % 3.3; return t < 0.12; })();
     const key = `${s.expression}|${blink}|${Math.round((s.talk ?? 0) * 3)}`;
-    if (key !== this.faceKey) { this.faceKey = key; drawFace(this.canvas.getContext('2d')!, this.canvas.width, s.expression, blink, s.talk ?? 0); this.texture.needsUpdate = true; }
+    if (key !== this.faceKey) { this.faceKey = key; drawFace(this.canvas.getContext('2d')!, this.canvas.width, s.expression, blink, s.talk ?? 0, this.spec.athletic); this.texture.needsUpdate = true; }
     const walking = s.walk !== 0;
     this.root.position.set(0, walking ? Math.abs(Math.sin(s.walk)) * 0.03 : 0, 0); this.root.rotation.set(0, 0, 0);
     // Rigid arms: the shared pose library gives a hand target; point the whole arm at it.
@@ -171,7 +199,29 @@ export class RobloxRig {
     if (s.pose === 'fall') { const k = Math.min(1, s.time * 2.5); this.root.rotation.x = -k * Math.PI / 2; this.root.position.y = k * 0.18; }
     if (s.pose === 'slump') this.head.rotation.x = 0.3; else this.head.rotation.x = 0;
     this.head.rotation.y = (s.facing || 0) * 0.2 + (s.look ?? 0) * 0.25;
+    if(this.spec.athletic){
+      if(s.pose==='stand')this.arms.forEach((a,i)=>a.rotation.set(0,0,(i?1:-1)*.08));
+      if(s.pose==='wave'){this.arms[0].rotation.set(0,0,-.08);this.arms[1].rotation.set(-.12,0,2.45+Math.sin(s.time*7)*.18);}
+      if(s.pose==='point'){this.arms[0].rotation.set(0,0,-.08);this.arms[1].rotation.set(-.2,0,1.45);}
+      if(s.pose==='run'||s.pose==='walk'){
+        const phase=s.time*(s.pose==='run'?12:7),amp=s.pose==='run'?.9:.4;
+        this.legs.forEach((leg,i)=>leg.rotation.set(Math.sin(phase+i*Math.PI)*amp,0,0));
+        this.arms.forEach((arm,i)=>arm.rotation.set(-Math.sin(phase+i*Math.PI)*amp,0,(i?1:-1)*.06));
+        this.root.position.y=Math.abs(Math.sin(phase))*(s.pose==='run'?.09:.025);this.root.rotation.x=.08;
+      }
+      if(s.pose==='lie'){
+        this.root.rotation.x=-Math.PI/2;this.root.position.y=.23;
+        this.arms.forEach((a,i)=>a.rotation.set(0,0,(i?1:-1)*.65));this.legs.forEach(l=>l.rotation.set(0,0,0));
+      }
+      if(s.pose==='ground-sit'){
+        this.root.position.y=-.52;this.legs.forEach(l=>l.rotation.set(-Math.PI/2,0,0));this.arms.forEach((a,i)=>a.rotation.set(-.25,0,(i?1:-1)*.1));
+      }
+      if(s.pose==='crouch'){
+        this.root.position.y=-.25;this.root.rotation.x=.35;this.legs.forEach(l=>l.rotation.x=-.4);this.arms.forEach(a=>a.rotation.x=-.75);
+      }
+      if(s.pose==='cheer')this.arms.forEach((a,i)=>a.rotation.set(-.2,0,(i?1:-1)*(2.6+Math.sin(s.time*6)*.1)));
+    }
   }
 
-  dispose() { this.texture.dispose(); (this.faceMesh.material as THREE.Material).dispose(); }
+  dispose() { this.texture.dispose(); (this.faceMesh.material as THREE.Material).dispose();this.extras.forEach(m=>m.dispose());this.textures.forEach(t=>t.dispose()); }
 }

@@ -54,3 +54,11 @@ test('rejoinToScript merges a short fragment even when the first piece is also a
   const out = rejoinToScript([{ text: 'two', start: 0, end: 0.2 }, { text: 'yawn', start: 0.2, end: 0.4 }, { text: 's,', start: 0.4, end: 0.5 }, { text: 'two', start: 0.6, end: 0.7 }], 'Every time you yawn. Two yawns, two naps.');
   assert.deepEqual(out.map(w => w.text), ['two', 'yawns,', 'two']);
 });
+
+test('snapToScript keeps timing but takes the script spelling for misheard words', () => {
+  const { snapToScript } = require('./media.cjs');
+  const heard = [{ text: 'Charles', start: 0, end: 0.3 }, { text: 'Osborn', start: 0.3, end: 0.7 }, { text: 'said', start: 0.8, end: 1 }, { text: 'Heak.', start: 1.1, end: 1.3 }, { text: 'for', start: 1.4, end: 1.5 }, { text: '68', start: 1.5, end: 1.8 }, { text: 'years.', start: 1.8, end: 2.1 }];
+  const out = snapToScript(heard, 'Charles Osborne said, Hic. For sixty-eight years.');
+  assert.deepEqual(out.map(w => w.text), ['Charles', 'Osborne', 'said', 'Hic.', 'for', 'sixty-eight', 'years.']);
+  assert.equal(out[1].start, 0.3); assert.equal(out.length, heard.length);
+});

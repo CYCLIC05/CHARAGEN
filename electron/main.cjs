@@ -9,6 +9,7 @@ const {renderKeyframes,renderFrames,exportMp4}=require('./render.cjs');
 const {narrationOnly,probeDuration}=require('./media.cjs');
 const flat3=require('./flat3.cjs');
 const roblox=require('./roblox.cjs');
+const roblox2=require('./roblox2.cjs');
 const paint=require('./paint.cjs');
 const flat2=require('./flat2.cjs');
 const cartoon3d=require('./cartoon3d.cjs');
@@ -36,10 +37,10 @@ process.on('uncaughtException',error=>{
 let win, db, baseDir;
 const stages = ['script', 'voice', 'align', 'build', 'verify', 'fix', 'sound', 'mix', 'render', 'pack', 'thumbnail', 'upload','youtube-thumbnail','schedule','publish'];
 const safeName = value => String(value || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) || 'untitled';
-  const styleFolder = { '3D reconstruction':'3d-reconstruction', 'Pixel art':'pixel-art', 'Flat explainer 3':'flat-explainer-3', 'Flat explainer 2':'flat-explainer-2', '3D cartoon shorts':'cartoon-3d', 'Low poly shorts':'low-poly', 'SCP stories':'scp', '3D informational':'realistic-3d', 'Roblox story shorts':'roblox-shorts', 'Vox collage':'vox-collage', 'MS Paint stick figures':'ms-paint' };
+  const styleFolder = { '3D reconstruction':'3d-reconstruction', 'Pixel art':'pixel-art', 'Flat explainer 3':'flat-explainer-3', 'Flat explainer 2':'flat-explainer-2', '3D cartoon shorts':'cartoon-3d', 'Low poly shorts':'low-poly', 'SCP stories':'scp', '3D informational':'realistic-3d', 'Roblox story shorts':'roblox-shorts', 'Roblox 2':'roblox-2', 'Vox collage':'vox-collage', 'MS Paint stick figures':'ms-paint' };
   function stylePack(name) { try { return JSON.parse(fs.readFileSync(path.join(__dirname,'..','styles',styleFolder[name]||'3d-reconstruction','style.json'),'utf8')); } catch { return null; } }
-  const sceneTool = name => ({ roblox, paint, flat2, cartoon3d, lowpoly, scp, build3d, doc3d })[stylePack(name)?.kit] || flat3;
-  const usesFlatKit = name => ['flat3','roblox','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(stylePack(name)?.kit); // Local plan/scene model: flat3.cjs
+  const sceneTool = name => ({ roblox, roblox2, paint, flat2, cartoon3d, lowpoly, scp, build3d, doc3d })[stylePack(name)?.kit] || flat3;
+  const usesFlatKit = name => ['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(stylePack(name)?.kit); // Local plan/scene model: flat3.cjs
 function renderLook(name) { const pack=stylePack(name); const t=pack&&pack.treatment; return {ink:!!(t&&t.ink),grade:!!(t&&t.grade),shadows:!!(t&&t.shadows),fog:!!(t&&t.fog)}; }
 const parse = value => { try { return JSON.parse(value); } catch { return null; } };
 const broadcast = data => win?.webContents.send('creatorize:change', data);
@@ -145,11 +146,11 @@ function assertScene(scene){
 function promptFor(project, stage, options = {}) {
   const pack=stylePack(project.style);
   const rules=db.prepare('SELECT rule FROM memory WHERE scope = ? OR project_id = ? ORDER BY id').all('global',project.id).map(x=>x.rule).join('\n');
-  const intro = `You are building a faceless YouTube video about "${project.topic}". Style: ${project.style}. Style rules: ${pack?.rules || ''}. Palette: ${(pack?.palette||[]).join(', ')}. Camera: ${pack?.camera || ''}. Quality: ${options.quality || project.quality}. Direction: ${options.directions || project.directions || 'clear, factual, cinematic'}. Memory rules: ${rules || 'none'}. Duration target: ${project.duration} minutes.`;
+  const intro = `You are building a faceless YouTube video about "${project.topic}". Style: ${project.style}. Style rules: ${pack?.rules || ''}. Palette: ${(Array.isArray(pack?.palette)?pack.palette:Object.values(pack?.palette||{}).flat()).join(', ')}. Camera: ${pack?.camera || ''}. Quality: ${options.quality || project.quality}. Direction: ${options.directions || project.directions || 'clear, factual, cinematic'}. Memory rules: ${rules || 'none'}. Duration target: ${project.duration} minutes.`;
   if (stage === 'script') return `${intro}\nResearch and write a compelling narration script. Separate sections with Markdown ## headings. Keep sources in your notes, not in the script. Avoid inventing facts. Before writing, verify the key dates, numbers and names. ${pack?.script ? `Script formula from the style: ${pack.script}.` : ''} Return only Markdown.`;
   if (stage === 'build') return `${intro}\nNarration:\n${project.script.slice(0, 22000)}`;
   if (stage === 'verify') return `${intro}\nReview this scene JSON for offscreen objects, overlaps, unreadable text, or invalid shapes. Return ONLY a corrected JSON scene with the same schema and stable ids.\n${JSON.stringify(project.scene).slice(0, 32000)}`;
-  if (stage === 'fix' && ['flat3','roblox','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)) return sceneTool(project.style).fixPrompt({plan:project.scene.plan,request:`${options.target?`Scope: ${options.target}${options.shotId?` (${options.shotId})`:''}. `:''}${options.instruction||''}`,words:project.timing?.words||[]});
+  if (stage === 'fix' && ['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)) return sceneTool(project.style).fixPrompt({plan:project.scene.plan,request:`${options.target?`Scope: ${options.target}${options.shotId?` (${options.shotId})`:''}. `:''}${options.instruction||''}`,words:project.timing?.words||[]});
   if (stage === 'fix') return `${intro}\nEdit this scene JSON to satisfy the request. Scope: ${options.target || 'Whole video'}. Shot id: ${options.shotId || 'none'}. Element id: ${options.elementId || 'none'}. Request: ${options.instruction || ''}. Preserve stable ids and every shot except the ones that need the fix. Return ONLY the complete corrected JSON scene with the same schema.\n${JSON.stringify(project.scene).slice(0, 32000)}`;
   if (stage === 'pack') return `${intro}\nBased on the script, return ONLY JSON {"titles":["...","...","..."],"description":"...","thumbnailPrompt":"..."}.\n${project.script.slice(0, 12000)}`;
   return '';
@@ -167,7 +168,7 @@ async function runStage(id, stage, options = {}, signal) {
   if (running.size >= 2) throw new Error('Two jobs are already running. Wait for one to finish.');
   const aiProvider=getSetting('ai_provider')||'codex';
   const launchAgent=(prompt,cwd,onLog)=>runAI(aiProvider,prompt,cwd,onLog);
-  const localFlatStep=usesFlatKit(project.style)&&((stage==='build'&&options.localOnly)||(stage==='verify'&&['flat3','roblox','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)));
+  const localFlatStep=usesFlatKit(project.style)&&((stage==='build'&&options.localOnly)||(stage==='verify'&&['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)));
   if (['script','build','verify','fix','pack'].includes(stage)&&!localFlatStep){
     if(aiProvider==='claude'&&!claudeAvailable())throw new Error('Claude Code CLI was not found. Install it and sign in, or select Codex in Settings.');
     if(aiProvider==='codex'&&!codexAvailable())throw new Error('Codex CLI was not found. Install it and sign in, or select Claude Code in Settings.');
@@ -330,7 +331,7 @@ async function runStage(id, stage, options = {}, signal) {
       output=JSON.stringify(scene);
       saveProject(id,{status:'Editing'});
       }
-    } else if(stage==='verify'&&['flat3','roblox','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)){
+    } else if(stage==='verify'&&['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)){
       const tool=sceneTool(project.style);
       const report=tool.checkScene(project.scene);
       for(const r of report)log(`Shot ${r.shot}: ${r.issue}\n`);
@@ -370,7 +371,7 @@ async function runStage(id, stage, options = {}, signal) {
     if (stage === 'fix') {
       const parsed=extractJson(output);
       let scene;
-        if(['flat3','roblox','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)){const clean=path.join(dir,'voice-clean.wav');const audio=fs.existsSync(clean)?clean:project.voice_path;const audioDuration=audio&&fs.existsSync(audio)?await probeDuration(audio):0;fs.writeFileSync(path.join(dir,'scene-plan.json'),JSON.stringify(parsed,null,2));{const tool=sceneTool(project.style);const built=tool.buildScene(parsed,project.timing,audioDuration,log,{format:project.format});if(tool.resolveAssets)await tool.resolveAssets(built,dir,log);scene=assertScene(built);}}
+        if(['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)){const clean=path.join(dir,'voice-clean.wav');const audio=fs.existsSync(clean)?clean:project.voice_path;const audioDuration=audio&&fs.existsSync(audio)?await probeDuration(audio):0;fs.writeFileSync(path.join(dir,'scene-plan.json'),JSON.stringify(parsed,null,2));{const tool=sceneTool(project.style);const built=tool.buildScene(parsed,project.timing,audioDuration,log,{format:project.format});if(tool.resolveAssets)await tool.resolveAssets(built,dir,log);scene=assertScene(built);}}
       else scene=assertScene(parsed);
       if (stage === 'fix' || stage === 'verify') fs.writeFileSync(path.join(dir,`scene-before-${Date.now()}.json`),JSON.stringify(project.scene,null,2));
       fs.writeFileSync(path.join(dir, 'scene.json'), JSON.stringify(scene,null,2)); saveProject(id, { scene_json: JSON.stringify(scene), status:'Editing' });

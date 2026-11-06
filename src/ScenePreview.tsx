@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { drawRoblox2Caption, type StoryCaption } from './flat/roblox2-captions';
 import * as THREE from 'three';
 import type { Scene, Shot, Element3D } from './types';
 import { renderPolished, cameraGlide, sceneFog, castable, configureLook, type RenderLook } from './toon';
@@ -106,12 +107,13 @@ function FlatPreview({scene,time}:{scene:Scene;time:number}){
     const engine=new FlatEngine(renderer);
     let frame=0,last=-1;
     const fit=()=>{const height=Math.min(960,Math.max(320,Math.round(node.clientHeight*Math.min(window.devicePixelRatio,1.5))));const width=Math.round(height*9/16);engine.setSize(width,height);overlay.width=width;overlay.height=height;last=-1;};
-    fit();engine.setScene(scene as FlatScene);
+    fit();engine.setScene(scene as FlatScene).then(()=>{last=-1;});
     const resize=new ResizeObserver(fit);resize.observe(node);
     const draw=()=>{
       if(timeRef.current!==last){
         last=timeRef.current;engine.renderFrame(last);
         overlayCtx.clearRect(0,0,overlay.width,overlay.height);
+        if(scene.style==='roblox2')drawRoblox2Caption(overlayCtx,overlay.width,overlay.height,(scene as Scene & {captions?:StoryCaption[]}).captions||[],last);
       }
       frame=requestAnimationFrame(draw);
     };

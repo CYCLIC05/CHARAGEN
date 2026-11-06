@@ -9,6 +9,7 @@ varying vec2 vUv;
 uniform sampler2D beauty; uniform sampler2D normals; uniform sampler2D depth;
 uniform vec2 texel; uniform float near; uniform float far; uniform float lineWidth; uniform float exposure;
 uniform vec3 shadowTint; uniform vec3 highlightTint; uniform float saturation; uniform float contrast; uniform float floorLevel;
+uniform float ao;
 
 float linear(float d){ float z=d*2.-1.; return 2.*near*far/(far+near-z*(far-near)); }
 vec3 encode(vec3 c){ c=max(c,vec3(0.)); return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c)); }
@@ -44,6 +45,22 @@ void main(){
   float edge=max(smoothstep(.34,.72,normalEdge),smoothstep(.028,.09,depthEdge));
   edge*=1.-smoothstep(50.,110.,z0)*.75;
   edge*=character;
+  // Ambient occlusion (optional): darken creases, corners and the ground under furniture, so objects sit in the room.
+  // 12 depth samples on a spiral, sized in screen space by distance; a sample nearer to the camera occludes.
+  if(ao>0.){
+    float occ=0.; float radius=clamp(150./max(z0,.5),4.,32.);
+    // The local depth slope: a flat floor or wall seen at an angle must not occlude itself.
+    float gx=(zR-zL)/(2.*lineWidth), gy=(zU-zD)/(2.*lineWidth);
+    for(int i=0;i<12;i++){
+      float a=float(i)*2.399963, r=(float(i)+1.)/12.;
+      vec2 o=vec2(cos(a),sin(a))*r*radius*texel;
+      float zs=linear(texture2D(depth,vUv+o).r);
+      vec2 px=o/texel; float dz=(z0+gx*px.x+gy*px.y)-zs;
+      occ+=smoothstep(.06,.3,dz)*(1.-smoothstep(.7,2.4,dz));
+    }
+    float shade=1.-ao*clamp(occ/12.*1.8,0.,.6)*(1.-smoothstep(40.,90.,z0));
+    color*=mix(1.,shade,character);
+  }
   color=mix(color,vec3(.075,.06,.11),edge*.94);
   gl_FragColor=vec4(color,1.);
 }`;
@@ -119,7 +136,7 @@ export class FlatPost {
     this.inked = target();
     this.inkMaterial = new THREE.ShaderMaterial({
       vertexShader: vertex, fragmentShader: inkGrade, depthTest: false, depthWrite: false,
-      uniforms: { beauty: { value: null }, normals: { value: null }, depth: { value: null }, texel: { value: new THREE.Vector2() }, near: { value: 0.1 }, far: { value: 300 }, lineWidth: { value: 1 }, exposure: { value: 1 }, shadowTint: { value: new THREE.Color() }, highlightTint: { value: new THREE.Color() }, saturation: { value: 1 }, contrast: { value: 1 }, floorLevel: { value: 0.03 } },
+      uniforms: { beauty: { value: null }, normals: { value: null }, depth: { value: null }, texel: { value: new THREE.Vector2() }, near: { value: 0.1 }, far: { value: 300 }, lineWidth: { value: 1 }, exposure: { value: 1 }, shadowTint: { value: new THREE.Color() }, highlightTint: { value: new THREE.Color() }, saturation: { value: 1 }, contrast: { value: 1 }, floorLevel: { value: 0.03 }, ao: { value: 0 } },
     });
     this.lensMaterial = new THREE.ShaderMaterial({
       vertexShader: vertex, fragmentShader: lens, depthTest: false, depthWrite: false,
@@ -136,7 +153,7 @@ export class FlatPost {
     this.beauty.setSize(width, height); this.normals.setSize(width, height); this.inked.setSize(width, height);
   }
 
-  render(world: THREE.Scene, camera: THREE.PerspectiveCamera, masks: { beautyLayers: number[]; maskLayer: number }, grade: GradeParams, lens: { focus: number; whip: THREE.Vector2; ink?: number; blur?: number; vignette?: number; grain?: number; seed?: number }, output: THREE.WebGLRenderTarget | null = null) {
+  render(world: THREE.Scene, camera: THREE.PerspectiveCamera, masks: { beautyLayers: number[]; maskLayer: number }, grade: GradeParams, lens: { focus: number; whip: THREE.Vector2; ink?: number; blur?: number; vignette?: number; grain?: number; seed?: number; ao?: number }, output: THREE.WebGLRenderTarget | null = null) {
     const r = this.renderer;
     const scale = Math.min(this.width, this.height) / 1080;
 
@@ -171,7 +188,7 @@ export class FlatPost {
     const inkAmount = lens.ink ?? 1;
     ink.lineWidth.value = inkAmount > 0 ? Math.max(1.2, 2.7 * scale * inkAmount) : 0; ink.exposure.value = grade.exposure;
     ink.shadowTint.value.copy(grade.shadowTint); ink.highlightTint.value.copy(grade.highlightTint);
-    ink.saturation.value = grade.saturation; ink.contrast.value = grade.contrast; ink.floorLevel.value = grade.floorLevel;
+    ink.saturation.value = grade.saturation; ink.contrast.value = grade.contrast; ink.floorLevel.value = grade.floorLevel; ink.ao.value = lens.ao ?? 0;
     this.quad.material = this.inkMaterial;
     r.setRenderTarget(this.inked); r.render(this.quadScene, this.quadCamera);
 

@@ -1,24 +1,26 @@
-import * as THREE from 'three';
+﻿import * as THREE from 'three';
 import { buildWorld, type BuiltWorld, type WorldSpec } from './props';
 import { type CastSpec } from './character';
 import { CartoonRig } from './rig';
 import { RobloxRig } from './roblox-rig';
+import { preloadModels } from './models';
 import { CardFigure } from './cards';
 // Flat explainer uses Rick-style drawn cards; Flat explainer 2 (the cinema look) uses the 3D cartoon rig.
 type Figure = CartoonRig | CardFigure | RobloxRig;
 import { FlatPost, type GradeParams } from './post';
 import { rng } from './textures';
 import { cameraAt } from '../../electron/camera-motion.mjs';
+import { cameraForShot, positionAt as roblox2Position } from '../../electron/roblox2-motion.mjs';
 
 type V3 = [number, number, number];
 type CameraKey = { cut?: boolean; at?: number; over?: number; position: V3; target: V3; fov?: number; roll?: number };
 type TimedValue = { at: number; value: string };
 type CharacterMove = { at: number; to: number[]; over: number };
-export type FlatCharacter = { id: string; cast?: string; position: number[]; facing?: number; expression?: string; pose?: string; speaking?: boolean; expressions?: TimedValue[]; poses?: TimedValue[]; moves?: CharacterMove[]; scale?: number; speaks?: { at: number; end: number }[]; syllables?: number[] };
+export type FlatCharacter = { lookAt?: string; worldYaw?: number; id: string; cast?: string; position: number[]; facing?: number; expression?: string; pose?: string; speaking?: boolean; expressions?: TimedValue[]; poses?: TimedValue[]; moves?: CharacterMove[]; scale?: number; speaks?: { at: number; end: number }[]; syllables?: number[] };
 export type FlatCrowd = { cast: string; origin: number[]; rows: number; cols: number; spacing?: number[]; pose?: string; expression?: string; moves?: CharacterMove[] };
 export type FlatFx = { type: string; at?: number; duration?: number; position?: number[]; color?: string; intensity?: number };
 export type PropAnim = { id: string; at: number; over: number; position?: number[]; rotation?: number[]; scale?: number[]; count?: number };
-export type FlatShot = { world: string; mood?: string; mode?: 'world' | 'void'; hands?: boolean; camera?: CameraKey[]; focus?: string; characters?: FlatCharacter[]; crowds?: FlatCrowd[]; fx?: FlatFx[]; propAnims?: PropAnim[]; transition?: 'glide' | 'whip' | 'cut' };
+export type FlatShot = { direction?: { view:string;move:string;on:string[];duration:number;yaw?:number }; world: string; mood?: string; mode?: 'world' | 'void'; hands?: boolean; camera?: CameraKey[]; focus?: string; characters?: FlatCharacter[]; crowds?: FlatCrowd[]; fx?: FlatFx[]; propAnims?: PropAnim[]; transition?: 'glide' | 'whip' | 'cut' };
 type Shot = { id: string; duration: number; flat?: FlatShot };
 export type FlatScene = { code?: string; look?: string; kit?: string; style?: string; format?: string; worlds?: Record<string, WorldSpec>; cast?: Record<string, CastSpec>; shots: Shot[] };
 
@@ -33,6 +35,7 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 type Mood = { key: string; intensity: number; sunAz: number; sunEl: number; sky: string; ground: string; hemi: number; skyTop: string; skyBottom: string; shadow: string; highlight: string; sat: number; contrast: number; exposure: number; fogFar: number; tint: string; stars?: boolean; practical?: number };
 export const MOODS: Record<string, Mood> = {
+  sports: { key:'#fff6e5',intensity:3.0,sunAz:-.8,sunEl:1.0,sky:'#b4cce8',ground:'#758464',hemi:1.7,skyTop:'#18517b',skyBottom:'#7c9fb6',shadow:'#6c829f',highlight:'#0f0d08',sat:1.1,contrast:1.02,exposure:1.0,fogFar:150,tint:'#ffffff' },
   noon: { key: '#fff1cf', intensity: 3.3, sunAz: 0.55, sunEl: 0.95, sky: '#b9dcff', ground: '#8aa3d6', hemi: 1.45, skyTop: '#2f9be6', skyBottom: '#c9ecff', shadow: '#7f9df0', highlight: '#2a1a05', sat: 1.28, contrast: 1.1, exposure: 1, fogFar: 130, tint: '#ffffff' },
   golden: { key: '#ffc27a', intensity: 3.5, sunAz: 0.95, sunEl: 0.42, sky: '#f4c8a8', ground: '#7d80c8', hemi: 1.2, skyTop: '#3f8fd8', skyBottom: '#ffd79a', shadow: '#7e7be8', highlight: '#2c1a03', sat: 1.3, contrast: 1.12, exposure: 1, fogFar: 120, tint: '#fff0d4' },
   sunset: { key: '#ff9a55', intensity: 3.6, sunAz: 1.1, sunEl: 0.28, sky: '#e8a0b0', ground: '#7c5cc4', hemi: 1.15, skyTop: '#5850b8', skyBottom: '#ff9a55', shadow: '#8256e0', highlight: '#2c1204', sat: 1.32, contrast: 1.14, exposure: 1, fogFar: 110, tint: '#ffd9b4' },
@@ -141,6 +144,8 @@ export class FlatEngine {
     this.clearCast();
     if (this.built) { this.world.remove(this.built.group); this.built = null; }
     this.worldCache.clear();
+    // Real 3D models (props of type model:<id>) load before the first exported frame.
+    return preloadModels(Object.values(scene.worlds || {}).flatMap(w => (w.props || []).map(p => p.type)));
   }
 
   private locate(time: number) {
@@ -179,6 +184,7 @@ export class FlatEngine {
     };
   }
   private poseAt(i: number, local: number): CameraKey {
+    if(this.scene.style === 'roblox2') return cameraForShot(this.shotFlat(i),local);
     const keys = this.shotFlat(i).camera || [];
     if (this.scene.style === 'flat3' || this.scene.style === 'roblox' || this.scene.style === 'flat2' || this.scene.style === 'cartoon3d') return cameraAt(keys, local);
     const fallback: CameraKey = { position: [0, 1.6, 8], target: [0, 1.1, 0] };
@@ -219,7 +225,7 @@ export class FlatEngine {
 
   private cardTint = new THREE.Color('#ffffff');
   private figure(spec: CastSpec, simple: boolean): Figure {
-    if (this.scene.look === 'roblox') return new RobloxRig(spec, simple);
+    if (this.scene.look === 'roblox' || this.scene.look === 'roblox2') return new RobloxRig(spec, simple);
     if (this.scene.look === 'vintage') { // Flat explainer 2: the 3D cartoon body with a slightly taller bean head
       const rig = new CartoonRig(spec, simple);
       (rig as unknown as { head?: THREE.Group }).head?.scale.set(0.95, 1.07, 0.95);
@@ -263,20 +269,21 @@ export class FlatEngine {
   }
 
   private addFx(fx: FlatFx, seed: number) {
-    if (fx.type === 'shake' || fx.type === 'punch') { this.fxPoints.push({ points: new THREE.Points(new THREE.BufferGeometry()), fx, seeds: new Float32Array() }); return; }
+    if (fx.type === 'shake' || fx.type === 'punch' || fx.type === 'rock') { this.fxPoints.push({ points: new THREE.Points(new THREE.BufferGeometry()), fx, seeds: new Float32Array() }); return; }
     const r = rng(seed + 5);
     const weather = fx.type === 'snow' || fx.type === 'rain';
-    const count = Math.round((weather ? 700 : fx.type === 'dust' || fx.type === 'smoke' ? 20 : 70) * (fx.intensity ?? 1));
+    const ambientCount: Record<string, number> = { chimney: 36, motes: 70, leaves: 40, birds: 6, steam: 18 };
+    const count = Math.round((weather ? 700 : ambientCount[fx.type] ?? (fx.type === 'dust' || fx.type === 'smoke' ? 20 : 70)) * (fx.intensity ?? 1));
     const seeds = new Float32Array(count * 4);
     for (let i = 0; i < seeds.length; i++) seeds[i] = r();
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(count * 3), 3));
-    const colors: Record<string, string> = { snow: '#ffffff', rain: '#bcd8ff', smoke: '#d3d0d8', dust: '#d9c29a', sparkle: '#ffe89a', splash: '#c5efff', flash: '#ffdf8a', glow: '#ffe6a8' };
-    const sizes: Record<string, number> = { snow: 0.11, rain: 0.07, smoke: 1.3, dust: 0.5, sparkle: 0.16, splash: 0.2, flash: 1.2, glow: 0.35 };
+    const colors: Record<string, string> = { chimney: '#cfcbd2', motes: '#fff1c8', leaves: '#d9822b', birds: '#2a2630', steam: '#f2f2f2', snow: '#ffffff', rain: '#bcd8ff', smoke: '#d3d0d8', dust: '#d9c29a', sparkle: '#ffe89a', splash: '#c5efff', flash: '#ffdf8a', glow: '#ffe6a8' };
+    const sizes: Record<string, number> = { chimney: 0.9, motes: 0.075, leaves: 0.14, birds: 0.22, steam: 0.25, snow: 0.11, rain: 0.07, smoke: 1.3, dust: 0.5, sparkle: 0.16, splash: 0.2, flash: 1.2, glow: 0.35 };
     const canvas = document.createElement('canvas'); canvas.width = canvas.height = 64;
     const ctx = canvas.getContext('2d')!;
     const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 31);
-    const soft = ['smoke', 'dust', 'flash', 'glow'].includes(fx.type);
+    const soft = ['smoke', 'dust', 'flash', 'glow', 'chimney', 'motes', 'steam'].includes(fx.type);
     grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(soft ? 0.5 : 0.8, soft ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,1)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, 64, 64);
     const texture = new THREE.CanvasTexture(canvas);
@@ -291,7 +298,32 @@ export class FlatEngine {
   private updateFx(local: number, cam: THREE.Vector3) {
     for (const item of this.fxPoints) {
       const fx = item.fx;
-      if (fx.type === 'shake' || fx.type === 'punch') continue;
+      if (fx.type === 'shake' || fx.type === 'punch' || fx.type === 'rock') continue;
+      // Ambient life: continuous loops for the whole shot (chimney smoke, dust motes in the light, falling leaves,
+      // birds crossing the sky, steam from a cup).
+      if (['chimney', 'motes', 'leaves', 'birds', 'steam'].includes(fx.type)) {
+        const attr = item.points.geometry.getAttribute('position') as THREE.BufferAttribute, [px, py, pz] = fx.position || [0, 1, 0];
+        item.points.visible = local >= (fx.at ?? 0);
+        for (let i = 0; i < attr.count; i++) {
+          const a = item.seeds[i * 4], b = item.seeds[i * 4 + 1], c = item.seeds[i * 4 + 2], d = item.seeds[i * 4 + 3];
+          if (fx.type === 'chimney' || fx.type === 'steam') {
+            const speed = fx.type === 'steam' ? 0.45 : 0.18, k = ((local * speed + c) % 1), h = fx.type === 'steam' ? 0.6 : 3.4;
+            attr.setXYZ(i, px + Math.sin(local * 0.7 + d * 6) * 0.15 * k + k * k * (fx.type === 'steam' ? 0.1 : 1.1) + (a - 0.5) * 0.25 * k, py + k * h, pz + (b - 0.5) * 0.25 * k);
+          } else if (fx.type === 'motes') {
+            attr.setXYZ(i, px + (a - 0.5) * 6 + Math.sin(local * 0.3 + d * 9) * 0.25, py + (((b * 2.6 + local * 0.05 * (d - 0.5)) % 2.6) + 2.6) % 2.6, pz + (c - 0.5) * 5 + Math.cos(local * 0.25 + a * 7) * 0.25);
+          } else if (fx.type === 'leaves') {
+            const h = 7, y = (((c * h - local * (0.45 + d * 0.3)) % h) + h) % h;
+            attr.setXYZ(i, cam.x + (a - 0.5) * 16 + Math.sin(local * 1.3 + c * 9) * 0.6, y, cam.z - 3 - b * 9);
+          } else {
+            // birds: a small flock gliding across the sky and wrapping around, wings shown as a slight bob
+            const span = 46, x = ((((a * span + local * (2.2 + d * 0.6)) % span) + span) % span) - span / 2;
+            attr.setXYZ(i, px + x + (i % 3) * 0.6, py + b * 1.5 + Math.sin(local * 6 + c * 6) * 0.08, pz + c * 2);
+          }
+        }
+        attr.needsUpdate = true;
+        (item.points.material as THREE.PointsMaterial).opacity = fx.type === 'motes' ? 0.72 : fx.type === 'chimney' ? 0.32 : fx.type === 'steam' ? 0.4 : 0.95;
+        continue;
+      }
       const at = fx.at ?? 0, life = fx.duration ?? (fx.type === 'flash' ? 0.25 : fx.type === 'sparkle' || fx.type === 'splash' ? 1 : 1.6);
       const weather = fx.type === 'snow' || fx.type === 'rain';
       const t = weather ? local : local - at;
@@ -336,7 +368,16 @@ export class FlatEngine {
       for (let i = 0; i < 700; i++) { ctx.fillStyle = `rgba(255,255,255,${0.4 + r() * 0.6})`; ctx.fillRect(r() * 2048, r() * 460, 2.5, 2.5); }
       ctx.fillStyle = '#fff5cf'; ctx.beginPath(); ctx.arc(1050, 190, 44, 0, Math.PI * 2); ctx.fill();
     }
-    if (!moodName.startsWith('interior') && moodName !== 'void' && !moodName.startsWith('sea')) {
+    if(moodName==='sports'){
+      for(let i=0;i<35;i++){
+        const x=r()*2048,y=180+r()*240,s=15+r()*35;
+        for(let j=0;j<14;j++){
+          const cx=x+r()*s*3,cy=y+r()*s,rad=s*(.4+r()*.7),g=ctx.createRadialGradient(cx,cy,0,cx,cy,rad);
+          g.addColorStop(0,'rgba(235,242,244,.65)');g.addColorStop(.6,'rgba(218,229,236,.4)');g.addColorStop(1,'rgba(218,229,236,0)');ctx.fillStyle=g;ctx.fillRect(cx-rad,cy-rad,rad*2,rad*2);
+        }
+      }
+    }
+    if (moodName !== 'sports' && !moodName.startsWith('interior') && moodName !== 'void' && !moodName.startsWith('sea')) {
       const cloud = mood.stars ? '#5a74c8' : moodName === 'sunset' ? '#ffc7a6' : moodName === 'dusk' ? '#a58ad6' : '#fffaf0';
       for (let i = 0; i < 26; i++) {
         const x = r() * 2048, y = 170 + r() * 300, s = 22 + r() * 40;
@@ -389,6 +430,41 @@ export class FlatEngine {
   }
 
   // Eyes and head turn toward the other character in the shot (the focus first), never a fixed stare.
+  // Who this character is attending to at a moment: the other person speaking, else the one they speak to,
+  // else the nearest other person. Null when alone.
+  private partnerAt(f: { rig: Figure; data: FlatCharacter; seed: number }, t: number) {
+    const others = this.figures.filter(o => o !== f && !(o.rig instanceof CardFigure));
+    if (!others.length) return null;
+    const speaking = (o: { data: FlatCharacter }) => (o.data.speaks || []).some(w => t >= w.at - 0.15 && t <= w.end + 0.2);
+    const talker = others.find(speaking);
+    if (talker) return talker;
+    const me = travel(f.data.position, f.data.moves, t);
+    return others.slice().sort((a, b) => { const pa = travel(a.data.position, a.data.moves, t), pb = travel(b.data.position, b.data.moves, t); return Math.hypot(pa.x - me.x, pa.z - me.z) - Math.hypot(pb.x - me.x, pb.z - me.z); })[0];
+  }
+  private yawToward(f: { rig: Figure; data: FlatCharacter; seed: number }, t: number, toCamera: number, facing: number) {
+    const me = travel(f.data.position, f.data.moves, t), other = this.partnerAt(f, t);
+    if (!other) {
+      // Alone: mostly to camera, with a slow, small weight-shift drift so the figure never looks frozen.
+      return toCamera + facing * 0.55 + Math.sin(t * 0.55 + (f.seed % 7)) * 0.12;
+    }
+    const p = travel(other.data.position, other.data.moves, t);
+    const toPartner = Math.atan2(p.x - me.x, p.z - me.z);
+    let d = toPartner - toCamera; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    // Three-quarters: 38% of the way toward the partner, capped at about 30 degrees so the face always reads.
+    return toCamera + Math.max(-0.55, Math.min(0.55, d * 0.38));
+  }
+  private livingYaw(f: { rig: Figure; data: FlatCharacter; seed: number }, t: number, toCamera: number, facing: number) {
+    // Smooth turns: blend from where the character was facing to the new target over 0.35 s after each speaker change.
+    const marks = new Set<number>();
+    for (const o of this.figures) for (const w of o.data.speaks || []) { marks.add(w.at - 0.15); marks.add(w.end + 0.2); }
+    let last = -1; for (const m of marks) if (m <= t && m > last) last = m;
+    const now = this.yawToward(f, t, toCamera, facing);
+    if (last < 0 || t - last > 0.35) return now;
+    const before = this.yawToward(f, Math.max(0, last - 0.01), toCamera, facing);
+    let d = now - before; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    const k = (t - last) / 0.35, e = k * k * (3 - 2 * k);
+    return before + d * e;
+  }
   private gaze(f: { rig: Figure; data: FlatCharacter }) {
     const flat = this.shotFlat(this.activeShot);
     const other = this.figures.find(o => o !== f && o.data.id === flat.focus) || this.figures.find(o => o !== f);
@@ -396,6 +472,14 @@ export class FlatEngine {
     const a = f.rig.group.position, b = other.rig.group.position;
     const angle = Math.atan2(b.x - a.x, b.z - a.z) - f.rig.group.rotation.y;
     return Math.max(-1, Math.min(1, Math.sin(angle) * 1.4));
+  }
+
+  private roblox2Gaze(f: {rig: Figure; data: FlatCharacter}, local: number) {
+    const other=this.figures.find(o=>o.data.id===f.data.lookAt);
+    if(!other)return 0;
+    const a=roblox2Position(f.data,local),b=roblox2Position(other.data,local);
+    const angle=Math.atan2(b[0]-a[0],b[2]-a[2])-(f.data.worldYaw??0);
+    return Math.max(-1,Math.min(1,Math.sin(angle)));
   }
 
   // The mouth opens on each word the character speaks: a quick open-close per word, never between lines.
@@ -413,12 +497,19 @@ export class FlatEngine {
     for (const f of this.figures) {
       const d = f.data, pos = travel(d.position, d.moves, local);
       f.rig.group.position.set(pos.x, pos.y, pos.z);
+      if(this.scene.style === 'roblox2'){const p=roblox2Position(d,local);f.rig.group.position.set(p[0],p[1],p[2]);}
       const toCamera = Math.atan2(cam.x - pos.x, cam.z - pos.z);
       const pose = atTime(d.poses, d.pose || 'stand', local);
       const facing = pos.walking ? pos.dir : (d.facing ?? 0);
       // Three-quarter turns read best: face the camera, turned toward the direction the character faces or walks.
       // Cards always face the camera (their facing is drawn in); 3D figures turn three-quarters.
       f.rig.group.rotation.y = f.rig instanceof CardFigure ? toCamera : toCamera + (pos.walking ? pos.dir * 1.2 : facing * 0.55);
+      // Living staging (3D figures in the flat family and Roblox): characters face whoever they are talking to in the
+      // world, turned three-quarters toward the lens so faces still read, and turn smoothly when the speaker changes.
+      if (!(f.rig instanceof CardFigure) && !pos.walking && (this.scene as { livingFacing?: boolean }).livingFacing !== false && ['flat3', 'flat2', 'cartoon3d', 'roblox'].includes(this.scene.style || '')) {
+        f.rig.group.rotation.y = this.livingYaw(f, local, toCamera, facing);
+      }
+      if(this.scene.style === 'roblox2')f.rig.group.rotation.y=d.worldYaw??0;
       if (f.rig instanceof CardFigure) f.rig.setTint(this.cardTint);
       const poseChange = lastChange(d.poses, d.pose || 'stand', local), faceChange = lastChange(d.expressions, d.expression || 'neutral', local);
       f.rig.update({
@@ -426,8 +517,8 @@ export class FlatEngine {
         time: local, walk: pos.walking || pose === 'march' ? local * 9 : 0, speaking: !!d.speaking, seed: f.seed,
         // Measured: a gesture takes about 5 frames. A new face arrives through 2 closed frames.
         poseFrom: poseChange.at >= 0 ? poseChange.from : undefined, poseBlend: poseChange.at >= 0 ? ease(clamp01((local - poseChange.at) / (5 / 30))) : 1,
-        swapBlink: !['flat3', 'roblox', 'flat2', 'cartoon3d'].includes(this.scene.style || '') && faceChange.at >= 0 && local - faceChange.at < 2 / 30,
-        look: this.gaze(f),
+        swapBlink: !['flat3', 'roblox', 'roblox2', 'flat2', 'cartoon3d'].includes(this.scene.style || '') && faceChange.at >= 0 && local - faceChange.at < 2 / 30,
+        look: this.scene.style === 'roblox2' ? this.roblox2Gaze(f,local) : this.gaze(f),
         talk: this.talk(d, local),
       });
     }
@@ -487,7 +578,7 @@ export class FlatEngine {
   renderFrame(time: number) {
     const { index, local } = this.locate(time);
     if (index < 0) return;
-    if (index === 1 && local < FLASH && !['flat3', 'roblox', 'flat2', 'cartoon3d'].includes(this.scene.style || '')) {
+    if (index === 1 && local < FLASH && !['flat3', 'roblox', 'roblox2', 'flat2', 'cartoon3d'].includes(this.scene.style || '')) {
       // The reference style: a white 4-frame flash covers the hard cut that leaves the hook, while the
       // setting shot is already on screen underneath. The flash decays to nothing across its four frames.
       this.drawShot(index, local, time, this.post.frameTarget(0));
@@ -527,6 +618,7 @@ export class FlatEngine {
       target.x -= (dz / h) * m; target.y += 0.6 * m; target.z += (dx / h) * m;
       kickRoll += a * 0.004;
     }
+    if (this.fxPoints.some(item => item.fx.type === 'rock')) { kickRoll += Math.sin(local * 2.3) * 0.0045 + Math.sin(local * 5.1) * 0.0015; target.y += Math.sin(local * 4.2) * 0.012; }
     // Punchline zoom: snap 22% tighter in 2 frames, hold, then ease back out over 0.4 s.
     let fov = pose.fov ?? 40;
     for (const item of this.fxPoints) {
@@ -560,8 +652,8 @@ export class FlatEngine {
     const cinema = this.scene.look === 'cinema';
     this.rim.intensity = this.key.intensity * (cinema ? 0.9 : 0.55);
     if (cinema) { grade.saturation *= 0.9; grade.contrast *= 0.96; grade.exposure *= 1.04; }
-    const roblox = this.scene.look === 'roblox';
-    if (roblox) { grade.saturation *= 1.12; grade.contrast *= 1.02; grade.exposure *= 1.08; }
+    const roblox = this.scene.look === 'roblox' || this.scene.look === 'roblox2';
+    if (this.scene.look === 'roblox') { grade.saturation *= 1.12; grade.contrast *= 1.02; grade.exposure *= 1.08; }
     // Flat explainer 2: a vintage film look, a little muted and warm, with grain and a deeper vignette.
     const vintage = this.scene.look === 'vintage';
     const toon = this.scene.look === 'toon'; // 3D cartoon shorts: bright and colourful, full ink
@@ -572,7 +664,7 @@ export class FlatEngine {
     this.updateFx(local, cam.position);
     this.whip.set(0, 0);
     const lowpoly = false;
-    this.post.render(this.world, cam, { beautyLayers: [LAYER.world, LAYER.character, LAYER.beautyOnly], maskLayer: LAYER.mask }, grade, { focus: cam.position.distanceTo(focusPoint) + 1.2, whip: this.whip, ink: roblox ? 0 : this.scene.look === 'cinema' ? 0.6 : vintage ? 0.45 : lowpoly ? 0 : 1, blur: lowpoly ? 1.2 : this.scene.look === 'cinema' || vintage ? 1.7 : toon ? 1.5 : 1, vignette: vintage ? 0.42 : 0.1, grain: vintage ? 0.045 : 0, seed: vintage ? Math.floor(time * 30) % 97 : 0 }, output);
+    this.post.render(this.world, cam, { beautyLayers: [LAYER.world, LAYER.character, LAYER.beautyOnly], maskLayer: LAYER.mask }, grade, { focus: cam.position.distanceTo(focusPoint) + 1.2, whip: this.whip, ink: roblox ? 0 : this.scene.look === 'cinema' ? 0.6 : vintage ? 0.45 : lowpoly ? 0 : 1, blur: lowpoly ? 1.2 : this.scene.look === 'cinema' || vintage ? 1.7 : toon ? 1.5 : 1, vignette: vintage ? 0.42 : 0.1, grain: vintage ? 0.045 : 0, seed: vintage ? Math.floor(time * 30) % 97 : 0, ao: Number((this.scene as { ao?: number }).ao) || 0 }, output);
   }
 
   private applyPracticals(index: number, focus: THREE.Vector3) {

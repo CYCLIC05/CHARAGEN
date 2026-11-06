@@ -377,6 +377,9 @@ export class CartoonRig {
     this.head.rotation.set(s.pose === 'think' ? 0.12 : s.pose === 'slump' ? 0.28 : 0, s.facing * 0.18 + (s.look ?? 0) * 0.25, 0);
     if (s.pose === 'slump') this.root.rotation.x = 0.08;
     if (s.pose === 'shiver') this.root.position.x = Math.sin(s.time * 42) * 0.008;
+    // Idle life: a breathing bob and a slow weight-shift sway when standing still, and a small nod while talking.
+    if (!stepping && s.pose !== 'fall' && s.pose !== 'sit') { const ph = (s.seed || 0) * 6.283; this.root.position.y += Math.sin(s.time * 2.2 + ph) * 0.008; this.root.rotation.z += Math.sin(s.time * 0.8 + ph) * 0.022; }
+    this.head.rotation.x += (s.talk ?? 0) * 0.07;
 
     // Arms come from the same pose library as the 2D rig, so every pose and its 5-frame blend carry over.
     const arms = armsFor(s.pose, s.time + s.seed, s.walk);

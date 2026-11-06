@@ -5,7 +5,10 @@ const path=require('node:path');
 
 let sharedWindow=null,sharedReady=false,queue=Promise.resolve();
 function createShared(){
-  sharedWindow=new BrowserWindow({show:false,width:1280,height:720,webPreferences:{offscreen:true,backgroundThrottling:false,sandbox:true}});
+  // No sandbox: the offscreen renderer must read the app's own files (dist, styles, models, tools).
+  // On Windows a sandboxed renderer is refused read access to the install directory and Electron aborts
+  // before rendering. The window stays offscreen, headless and isolated from node, so this is safe.
+  sharedWindow=new BrowserWindow({show:false,width:1280,height:720,webPreferences:{offscreen:true,backgroundThrottling:false,sandbox:false}});
   sharedReady=false;
 }
 async function reloadShared(window){
@@ -69,7 +72,7 @@ async function renderFrames(scene,dir,times){
       fs.writeFileSync(file,await frame(time,'jpeg'));
       results.push({time,file,stats:await measureFrame()});
     }
-  },['flat3','roblox','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(scene.style)?(scene.captions||[]):[]);
+  },['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(scene.style)?(scene.captions||[]):[]);
   return results;
 }
 async function exportMp4(scene,dir,audio,onProgress=()=>{},fps=30,options={}){
@@ -102,7 +105,7 @@ async function exportMp4(scene,dir,audio,onProgress=()=>{},fps=30,options={}){
   }else if(hasVoice&&!hasMusic&&!hasSfx)args.push('-map','0:v','-map','1:a','-af',`apad${loudness}`);
   else if(hasMusic)args.push('-filter_complex',`[1:a]volume=0.14,apad,atrim=duration=${duration}${loudness}[music]`,'-map','0:v','-map','[music]');
   else if(hasSfx)args.push('-filter_complex',`[1:a]apad,atrim=duration=${duration}${loudness}[sfx]`,'-map','0:v','-map','[sfx]');
-  if(hasVoice||hasMusic||hasSfx)args.push('-c:a','aac','-b:a','192k','-t',String(duration));
+  if(hasVoice||hasMusic||hasSfx)args.push('-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t',String(duration)); // standard 48 kHz stereo: loudnorm upsamples, and many players stay silent on 96 kHz mono
   // ffmpeg ignores -vf when -filter_complex is present, which silently dropped the 1080x1920 upscale whenever
   // music or sound effects were mixed. Fold the video filter into the same graph instead.
   const vfAt=args.indexOf('-vf'),fcAt=args.indexOf('-filter_complex');

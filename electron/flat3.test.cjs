@@ -15,7 +15,11 @@ test('every face in the menu is drawn by the rig', () => {
 
 test('every kit prop and story object has a builder', () => {
   const types = new Set([...Object.values(f.KITS).flatMap(k => k.props.map(p => p.type)), ...Object.keys(f.OBJECTS), 'post']);
-  for (const type of types) assert.ok(kit3.includes(`case '${type}'`), `kit3.ts has no builder for ${type}`);
+  for (const type of types) {
+    // Real 3D models are built by src/flat/models.ts; their glTF file must be in public/models.
+    if (type.startsWith('model:')) { const id = type.slice(6); assert.ok(require('node:fs').existsSync(require('node:path').join(__dirname, '..', 'public', 'models', 'polyhaven', id, id + '.gltf')), `missing model file for ${type}`); continue; }
+    assert.ok(kit3.includes(`case '${type}'`), `kit3.ts has no builder for ${type}`);
+  }
 });
 
 test('every kit names its marks, slots, lights, bounds and establishing view', () => {
@@ -31,8 +35,8 @@ test('a broken plan falls back to safe defaults instead of failing', () => {
   const plan = f.sanitizePlan({ cast: [{ id: 'A', body: 'plaid' }, { id: 'b', body: 'teal' }, { id: 'c', body: 'teal' }, { id: 'd' }, { id: 'e' }],
     places: [{ id: 'x', kit: 'moon-base', light: 'disco', objects: [{ id: 'o', type: 'laser', slot: 'nowhere' }, { id: 'n', type: 'newspaper', text: 'HELLO', slot: 'nowhere' }] }],
     shots: [{ place: 'nope', from: 30, framings: [{ at: 99, move: 'dolly-zoom', on: 'ghost' }], faces: [{ at: 1, who: 'ghost', face: 'happy' }] }, { place: 'x', from: 30 }] }, 40);
-  assert.strictEqual(plan.cast.length, 4);
-  assert.strictEqual(new Set(plan.cast.map(c => c.body)).size, 4, 'body colours are unique');
+  assert.strictEqual(plan.cast.length, 5); // up to 8 cast members are kept (2026-11-05)
+  assert.strictEqual(new Set(plan.cast.map(c => c.body)).size, 5, 'body colours are unique');
   assert.strictEqual(plan.places[0].kit, 'front-room');
   assert.ok(f.KITS['front-room'].lights.includes(plan.places[0].light));
   assert.deepStrictEqual(plan.places[0].objects.map(o => o.type), ['newspaper']);

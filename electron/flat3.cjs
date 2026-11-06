@@ -9,6 +9,7 @@ const { cameraAt, blendCamera, cameraEase } = require('./camera-motion.mjs');
 const STYLE_DIR = path.join(__dirname, '..', 'styles', 'flat-explainer-3');
 const KITS = JSON.parse(fs.readFileSync(path.join(STYLE_DIR, 'kits.json'), 'utf8')).kits;
 const loadStyle = () => fs.readFileSync(path.join(STYLE_DIR, 'STYLE.md'), 'utf8');
+const STYLE_LOOK = (() => { try { return JSON.parse(fs.readFileSync(path.join(STYLE_DIR, 'style.json'), 'utf8')).look || {}; } catch { return {}; } })();
 
 // ---------- Menus (the only words the AI may use) ----------
 const LIGHTS = { night: 'moon', candle: 'candle', sunrise: 'sunrise', golden: 'golden', noon: 'noon', interior: 'interior_warm', neon: 'neon', overcast: 'overcast' };
@@ -32,10 +33,11 @@ const OBJECTS = {
   counter: { size: [0.9, 0.4], text: true }, 'price-tag': { size: [0.5, 0.35], text: true }, letter: { size: [0.5, 0.65], text: true, tilt: 1.2 },
   certificate: { size: [0.7, 0.9], text: true, wall: true }, calendar: { size: [0.6, 0.8], text: true, wall: true }, clock: { size: [0.8, 0.8], text: true, wall: true },
   bell: { size: [0.5, 0.6] }, suitcase: { size: [0.8, 0.6] }, money: { size: [0.6, 0.35] }, coins: { size: [0.6, 0.3] }, shovel: { size: [0.4, 1.4] },
-  key: { size: [0.4, 0.25] }, map: { size: [0.9, 0.6], text: true, tilt: 1.2 }, candle: { size: [0.3, 0.5] }, bottle: { size: [0.25, 0.5] }, lantern: { size: [0.35, 0.6] },
+  key: { size: [0.4, 0.25] }, baby: { size: [0.45, 0.4] }, chicks: { size: [0.7, 0.45] }, 'parcel-scale': { size: [0.5, 0.7] }, 'mail-bag': { size: [0.6, 0.8] }, map: { size: [0.9, 0.6], text: true, tilt: 1.2 }, candle: { size: [0.3, 0.5] }, bottle: { size: [0.25, 0.5] }, lantern: { size: [0.35, 0.6] },
 };
 // Rough boxes [width, height, depth] of kit props, for occlusion tests. Wall-mounted pieces are thin.
 const PROP_BOX = {
+  'post-counter': [4.2, 1.12, 0.8], pigeonholes: [2.6, 1.6, 0.35], 'mail-bag': [0.6, 0.85, 0.6], 'parcel-stack': [0.6, 1.15, 0.45], 'parcel-scale': [0.5, 0.8, 0.4], 'sorting-rack': [2.4, 1.6, 0.4],
   'porch-house': [4.2, 6.5, 5.2], 'street-lamp': [0.4, 3.6, 0.4], 'picket-fence': [3.6, 0.9, 0.15], 'round-tree': [2.6, 4.6, 2.6], mailbox: [0.4, 1.2, 0.5], hedge: [1.6, 1.0, 0.9],
   bed3: [1.5, 1.1, 2.3], nightstand: [0.6, 0.62, 0.5], 'table-lamp': [0.35, 0.55, 0.35], window3: [1.6, 1.8, 0.2], wardrobe: [1.3, 2.3, 0.7], 'round-rug': [0, 0, 0],
   'rocking-chair': [0.7, 1.15, 0.9], frame: [0.7, 0.8, 0.06], 'wall-shelf': [1.2, 0.5, 0.3], plant: [0.6, 1.2, 0.6], door3: [1.1, 2.3, 0.15],
@@ -102,7 +104,7 @@ ${menuText()}
 - Give each actor an initial face. Change expressions on emotional keywords; hold them through neutral words. Events land on their words. lines covers only words actually spoken by that character, inclusive to.
 - Keep 2-4 distinct cast members and reuse places. Use lighting to separate story times; do not invent a flashback just to change colour.
 - Available kits are only those listed. hold is a gesture, NOT an object attachment. open/spin/fall transform the WHOLE object; they do not open lids, transfer ownership or dig. No lying-down, hand-to-hand transfer, cutaway or custom set support yet.
-- If a necessary action, object or setting cannot be represented honestly, return the missing capabilities as short strings in unavailable. Never disguise it with a generic room or sign. Do not change the owner's narration.
+- If an action, object or setting is not in the menus, still return the COMPLETE plan using the closest existing set, object, face or act, and list what was missing as short strings in unavailable (a note for the owner, not a refusal). Do not change the owner's narration.
 
 # Owner's direction
 ${direction || 'none'}
@@ -117,11 +119,13 @@ function fixPrompt({ plan, request, words }) {
 
 // ---------- Plan validation: unknown values fall back to safe defaults, never a crash ----------
 function sanitizePlan(raw, wordCount, log = () => {}) {
-  if (Array.isArray(raw?.unavailable) && raw.unavailable.length) throw new Error(`This story needs capabilities not built yet: ${raw.unavailable.map(String).join('; ')}. Adapt the staging or add those capabilities before building.`);
+  // Missing capabilities are reported, never fatal: the plan already adapts the staging to what exists.
+  if (Array.isArray(raw?.unavailable) && raw.unavailable.length) for (const u of raw.unavailable.slice(0, 8)) log(`Not built yet (adapted with what exists): ${String(u).slice(0, 160)}
+`);
   const note = msg => log(`Plan: ${msg}\n`);
   const plan = { cast: [], places: [], shots: [] };
   const used = new Set();
-  for (const c of (Array.isArray(raw?.cast) ? raw.cast : []).slice(0, 4)) {
+  for (const c of (Array.isArray(raw?.cast) ? raw.cast : []).slice(0, 8)) {
     const id = slug(c.id || c.name, `c${plan.cast.length + 1}`);
     if (plan.cast.some(x => x.id === id)) continue;
     let body = COLOURS[c.body] ? c.body : null;
@@ -134,9 +138,9 @@ function sanitizePlan(raw, wordCount, log = () => {}) {
       hair: HAIR.includes(c.hair) ? c.hair : 'short',
     });
   }
-  if ((raw?.cast || []).length > 4) note('more than 4 cast members; kept the first 4');
+  if ((raw?.cast || []).length > 8) note('more than 8 cast members; kept the first 8');
   const castIds = new Set(plan.cast.map(c => c.id));
-  for (const p of (Array.isArray(raw?.places) ? raw.places : []).slice(0, 6)) {
+  for (const p of (Array.isArray(raw?.places) ? raw.places : []).slice(0, 10)) {
     const id = slug(p.id, `p${plan.places.length + 1}`);
     if (plan.places.some(x => x.id === id)) continue;
     const kitId = KITS[p.kit] ? p.kit : 'front-room';
@@ -195,6 +199,8 @@ function sanitizePlan(raw, wordCount, log = () => {}) {
     const faces = timed(s.faces, f => here(f.who) && FACES.includes(f.face));
     const acts = timed(s.acts, a => here(a.who) && (ACTS[a.act] || (/^(walk|run)-to:/.test(a.act || '') && kit.marks[a.act.split(':')[1]])));
     const events = timed(s.events, e => objectIds.has(e.object) && EVENTS.includes(e.do));
+    // A close-up never waits on an empty spot: an object pops in no later than the first framing that shows it.
+    for (const fr of framings) if (fr.on.startsWith('object:')) for (const e of events) if (e.object === fr.on.slice(7) && e.do === 'appear' && e.at > fr.at) e.at = fr.at;
     const lines = (Array.isArray(s.lines) ? s.lines : []).filter(l => here(l.who)).map(l => ({ who: l.who, from: inShot(l.from), to: inShot(l.to) })).filter(l => l.to >= l.from);
     return { place, from: s.from, to, beat: String(s.beat || '').slice(0, 240), who, framings, faces, acts, events, lines };
   });
@@ -220,7 +226,8 @@ function propBoxes(world) {
   for (const p of world.props || []) {
     const obj = OBJECTS[p.type];
     if (p.story && obj) { const [w, h] = obj.size, [x, y, z] = p.position, t = obj.tilt || 0; boxes.push({ id: p.id, min: [x - w / 2, y, z - 0.08 - h * Math.sin(t)], max: [x + w / 2, y + h * Math.cos(t), z + 0.08] }); continue; }
-    const size = PROP_BOX[p.type];
+    // Real 3D models declare their own footprint (box) or fall back to a cube of their height.
+    const size = p.box || PROP_BOX[p.type] || (String(p.type).startsWith('model:') ? [p.height || 1, p.height || 1, p.height || 1] : null);
     if (!size || !size[1]) continue;
     const turned = Math.abs(Math.sin(finite(p.rotation?.[1]))) > 0.5;
     const [w, h, d] = turned ? [size[2], size[1], size[0]] : size;
@@ -397,7 +404,7 @@ function subjectClear(key, on, ctx, t) {
   return eyes.every(eye => {
     const p = project(key, eye);
     return p.z > 0.3 && Math.abs(p.x) < 0.92 && p.y > -0.2 && p.y < 0.85 &&
-      !ctx.obstacles(t).some(o => o.id !== s.id && !s.ids?.includes(o.id) && segmentHits(key.position, eye, o));
+      !ctx.obstacles(t).some(o => o.id !== s.id && !s.ids?.includes(o.id) && !(s.kind === 'object' && ctx.objects?.[o.id]) && segmentHits(key.position, eye, o));
   });
 }
 function pathClear(a, b, ctx, start, over) {
@@ -471,9 +478,14 @@ function buildWorlds(plan) {
     const spots = place.objects.map(o => kit.slots[o.slot]);
     const small = p => (PROP_BOX[p.type]?.[1] ?? 0) < 1.0;
     const props = kit.props.filter(p => !(small(p) && spots.some(s => Math.hypot(s[0] - p.position[0], s[2] - p.position[2]) < 0.6 && Math.abs((p.position[1] || 0) - s[1]) < 0.4))).map(p => ({ ...p }));
+    const used = new Map();
     for (const o of place.objects) {
       const slot = kit.slots[o.slot];
-      const position = [slot[0], slot[1], slot[2]];
+      // A table-top object (map, newspaper, ledger) placed on a wall hangs as a poster instead of lying flat out of view.
+      if (OBJECTS[o.type]?.tilt && slot[1] > 1.4) o.type = 'certificate';
+      // Objects sharing one slot stand side by side instead of inside each other.
+      const n = used.get(o.slot) || 0; used.set(o.slot, n + 1);
+      const position = [slot[0] + (n ? (n % 2 ? 0.55 : -0.55) * Math.ceil(n / 2) : 0), slot[1], slot[2]];
       props.push({ id: o.id, type: o.type, text: o.text, position, story: true });
       if (!kit.interior && slot[1] > 0.5) props.push({ id: `${o.id}-post`, type: 'post', position: [slot[0], 0, slot[2] - 0.06], height: slot[1] });
       objects[`${place.id}/${o.id}`] = { ...o, position };
@@ -484,11 +496,68 @@ function buildWorlds(plan) {
   return { worlds, objects };
 }
 
+
+// ---------- Ambient life: background extras so sets never feel empty (no AI; chosen per kit) ----------
+const EXTRAS = {
+  'extra-a': { body: '#7d8590', hat: 'bowler', hair: 'short', accessories: [] }, 'extra-b': { body: '#8a5a3a', hat: 'none', hair: 'bun', accessories: [] },
+  'extra-c': { body: '#2c3e7a', hat: 'cap', hair: 'short', accessories: ['glasses'] }, 'extra-d': { body: '#7b4fa8', hat: 'none', hair: 'long', accessories: [] },
+};
+const LIFE = {
+  'town-street': [{ walk: true, z: -3.9, from: -11, to: 11, delay: 0.4, cast: 'extra-a' }, { walk: true, z: -4.3, from: 10, to: -10, delay: 3.2, cast: 'extra-b' }],
+  'post-office': [{ at: [3.2, -0.1], cast: 'extra-c' }, { at: [3.7, 0.7], cast: 'extra-d' }],
+  office: [{ at: [-3.4, -2.2], cast: 'extra-c' }],
+  'mail-car': [{ at: [3.3, -3.0], cast: 'extra-a' }],
+  'school-hallway': [{ walk: true, z: -3.3, from: -4.2, to: 4.2, delay: 0.8, cast: 'extra-d' }],
+  classroom: [{ at: [1.6, 0.55], cast: 'extra-b', sit: true }],
+};
+
+// Ambient events per set: continuous background motion so a held shot is never a still picture.
+const AMBIENT_FX = {
+  'town-street': [{ type: 'birds', position: [0, 7.5, -16] }, { type: 'chimney', position: [-6.9, 7.0, -9.2] }, { type: 'chimney', position: [4.6, 7.0, -9.2], intensity: 0.8 }, { type: 'leaves', intensity: 0.7 }],
+  'front-room': [{ type: 'motes', position: [-1, 0.6, -2] }],
+  'house-bedroom': [{ type: 'motes', position: [0, 0.6, -2] }],
+  office: [{ type: 'motes', position: [0, 0.6, -2] }],
+  'post-office': [{ type: 'motes', position: [0, 0.6, -1] }],
+  'mail-car': [{ type: 'rock' }, { type: 'motes', position: [0, 0.6, -1.5], intensity: 0.7 }],
+  forge: [{ type: 'motes', position: [-1.5, 0.6, -2.5], color: '#ffb35a' }],
+};
+const ambientFx = kitId => (AMBIENT_FX[kitId] || []).map(f => ({ at: 0, ...f }));
+function ambientLife(kitId, characters, duration) {
+  if (characters.length >= 4) return [];
+  const taken = characters.map(c => c.position);
+  const out = [];
+  for (const e of LIFE[kitId] || []) {
+    if (e.walk) {
+      const over = Math.abs(e.to - e.from) / 1.25;
+      if (duration < 2.5) continue;
+      out.push({ cast: e.cast, origin: [e.from, 0, e.z], rows: 1, cols: 1, pose: 'march', expression: 'neutral', moves: [{ at: Math.min(e.delay, duration * 0.3), to: [e.to, 0, e.z], over }] });
+    } else {
+      if (taken.some(p => Math.hypot(p[0] - e.at[0], p[2] - e.at[1]) < 1.2)) continue;
+      out.push({ cast: e.cast, origin: [e.at[0], 0, e.at[1]], rows: 1, cols: 1, pose: e.sit ? 'sit' : 'stand', expression: 'neutral' });
+    }
+  }
+  return out;
+}
+// ---------- No phasing: a character standing inside furniture moves to the nearest clear spot ----------
+function clearOfProps(position, world, kit) {
+  const boxes = propBoxes(world), pad = 0.32;
+  const blocked = p => boxes.some(b => p[0] > b.min[0] - pad && p[0] < b.max[0] + pad && p[2] > b.min[2] - pad && p[2] < b.max[2] + pad && b.max[1] > 0.3);
+  if (!blocked(position)) return position;
+  const [x0, x1] = kit.bounds?.x || [-4.5, 4.5], [z0, z1] = kit.bounds?.z || [-3.5, 7];
+  for (let r = 0.25; r <= 2.5; r += 0.25) for (let a = 0; a < 16; a++) {
+    const ang = Math.PI / 2 + (a % 2 ? 1 : -1) * Math.ceil(a / 2) * (Math.PI / 8);
+    const p = [position[0] + Math.cos(ang) * r * 0.0 + Math.sin(ang - Math.PI / 2) * r, 0, position[2] + Math.cos(ang - Math.PI / 2) * r];
+    if (p[0] > x0 + 0.4 && p[0] < x1 - 0.4 && p[2] > z0 + 0.3 && p[2] < z1 - 0.5 && !blocked(p)) return [Math.round(p[0] * 100) / 100, 0, Math.round(p[2] * 100) / 100];
+  }
+  return position;
+}
+
 function buildScene(planInput, timing, audioDuration, log = () => {}) {
   const clock = wordClock(timing, audioDuration);
   const plan = sanitizePlan(planInput, clock.words.length || 1, log);
   const { worlds, objects } = buildWorlds(plan);
-  const cast = Object.fromEntries(plan.cast.map(c => [c.id, castSpec(c)]));
+  const cast = { ...Object.fromEntries(Object.entries(EXTRAS).map(([id, c]) => [id, castSpec({ id, ...c, body: Object.keys(COLOURS)[0] })])), ...Object.fromEntries(plan.cast.map(c => [c.id, castSpec(c)])) };
+  for (const [id, c] of Object.entries(EXTRAS)) cast[id] = { ...cast[id], outfit: c.body };
   const report = [];
   const shots = plan.shots.map((s, index) => {
     const start = index === 0 ? 0 : clock.at(s.from);
@@ -506,6 +575,7 @@ function buildScene(planInput, timing, audioDuration, log = () => {}) {
       const [mx, mz, mf] = kit.marks[markId];
       const count = taken.get(markId) || 0; taken.set(markId, count + 1);
       const position = [mx + count * 0.95, 0, mz + count * 0.15];
+      if (w.act !== 'sit') { const clear = clearOfProps(position, world, kit); position[0] = clear[0]; position[2] = clear[2]; }
       const ch = { id: w.id, cast: w.id, position, facing: clamp(finite(mf), -1, 1), pose: w.act, expression: 'neutral', expressions: [], poses: [], moves: [], speaks: [] };
       return ch;
     });
@@ -530,6 +600,31 @@ function buildScene(planInput, timing, audioDuration, log = () => {}) {
     // Word starts inside speaking windows drive the mouth.
     const wordStarts = clock.words.map(w => w.start - start).filter(t => t >= 0 && t <= duration);
     for (const ch of characters) if (ch.speaks.length) ch.syllables = wordStarts.filter(t => ch.speaks.some(sp => t >= sp.at - 0.02 && t <= sp.end)).map(t => Math.round(t * 1000) / 1000);
+    // Automatic acting: gestures land on key words, about 4 frames before the word (measured in the references), and
+    // never override a gesture the plan asked for. Speakers gesture on their own words; when nobody speaks, the
+    // shot's main character reacts to the narration's questions, exclamations and numbers.
+    {
+      const focusId = (s.framings.find(fr => !fr.on.startsWith('object:') && fr.on !== 'place')?.on || '').split('+')[0] || characters[0]?.id;
+      for (const ch of characters) {
+        if (ch.pose === 'sit' || ch.pose === ACTS.sit) continue;
+        const base = ch.pose, planned = ch.poses.map(p => p.at); let last = -9;
+        for (const w of clock.words) {
+          const t = w.start - start; if (t < 0.2 || t > duration - 0.4) continue;
+          const speaking = ch.speaks.some(sp => t >= sp.at - 0.02 && t <= sp.end);
+          const narrating = !characters.some(o => o.speaks.some(sp => t >= sp.at - 0.02 && t <= sp.end));
+          if (!speaking && !(narrating && ch.id === focusId)) continue;
+          if (t - last < (speaking ? 1.6 : 2.4) || planned.some(a => Math.abs(a - t) < 1.4) || ch.moves.some(m => t >= m.at - 0.2 && t <= m.at + m.over + 0.2)) continue;
+          const txt = String(w.text);
+          const g = /\?$/.test(txt) ? ACTS.shrug : /!$/.test(txt) ? ACTS['hands-up'] : /\d/.test(txt) ? ACTS.point : speaking && txt.replace(/[^a-z]/gi, '').length >= 7 ? (characters.length > 1 ? ACTS.point : ACTS.shrug) : null;
+          if (!g) continue;
+          const at = Math.max(0, t - 0.13);
+          ch.poses.push({ at: Math.round(at * 1000) / 1000, value: g }, { at: Math.round(Math.min(duration - 0.05, at + 1.15) * 1000) / 1000, value: base });
+          last = t;
+        }
+        ch.poses.sort((a, b) => a.at - b.at);
+      }
+    }
+
     const positionAt = (id, t) => {
       const ch = byId[id]; if (!ch) return null;
       return characterAt(ch, t);
@@ -564,7 +659,7 @@ function buildScene(planInput, timing, audioDuration, log = () => {}) {
     const sentences = clock.words.length ? [{ text: clock.words.slice(s.from, s.to).map(w => w.text).join(' '), start, end }] : [];
     return {
       id: `shot-${index + 1}`, duration: Math.round(duration * 1000) / 1000, title: clock.words.slice(s.from, Math.min(s.to, s.from + 8)).map(w => w.text).join(' '), sentences,
-      flat: { world: s.place, mood: LIGHTS[plan.places.find(p => p.id === s.place).light], transition: 'cut', focus, camera, cameraDecisions, characters, fx, propAnims },
+      flat: { world: s.place, mood: LIGHTS[plan.places.find(p => p.id === s.place).light], transition: 'cut', focus, camera, cameraDecisions, characters, fx: [...ambientFx(world.kit), ...fx], propAnims, crowds: ambientLife(world.kit, characters, duration) },
     };
   });
   // An object that appears is hidden from the first shot in its place until its word.
@@ -574,7 +669,7 @@ function buildScene(planInput, timing, audioDuration, log = () => {}) {
     const first = shots.find(sh => sh.flat.world === place);
     first?.flat.propAnims.unshift({ id: o.id, at: 0, over: 0.01, scale: [0.001, 0.001, 0.001] });
   }
-  const scene = { kit: 'flat', look: 'cinema', style: 'flat3', processVersion: 2, format: 'vertical', worlds, cast, shots, plan, captions: captionsFrom(clock.words) };
+  const scene = { kit: 'flat', look: 'cinema', style: 'flat3', ao: Number(STYLE_LOOK.ao) || 0, processVersion: 2, format: 'vertical', worlds, cast, shots, plan, captions: captionsFrom(clock.words) };
   scene.report = [...report, ...checkScene(scene)];
   for (const r of scene.report) log(`Check: shot ${r.shot}: ${r.issue}\n`);
   return scene;

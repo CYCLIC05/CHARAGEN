@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { paint, textPlane, rng, type Paint } from './textures';
 import { buildKit3Prop, buildRoom3, buildStreet3 } from './kit3';
+import { buildModelProp, isModel } from './models';
+import { buildStadium2 } from './stadium2';
 
 export type PropSpec = {
   id?: string; type: string; position?: number[]; rotation?: number[]; scale?: number | number[];
@@ -95,6 +97,7 @@ const KIT3_FIRST = new Set(['clock', 'coins', 'bottle']);
 function buildProp(p: PropSpec, seed: number): THREE.Group {
   const g = new THREE.Group();
   if (KIT3_FIRST.has(p.type)) { buildKit3Prop(g, p, seed); return g; }
+  if (isModel(p.type)) { buildModelProp(g, p.type, p.height ?? 1); return g; }
   const c = p.color;
   switch (p.type) {
     case 'house': house(g, p, seed); break;
@@ -449,6 +452,9 @@ export function buildWorld(spec: WorldSpec, seed: number): BuiltWorld {
       for (const x of [-3.4, 3.4]) windowPane(group, x, 2.4, -D / 2 + 0.17, 1.5, 1.5);
       break;
     }
+    case 'stadium2':
+      buildStadium2(group);
+      break;
     case 'field':
       ground(group, 'grass', '#6dbb4f', 200, 60);
       hills(group, '#5aa94f', seed, -36);

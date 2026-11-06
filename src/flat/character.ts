@@ -3,6 +3,7 @@
 export type CastSpec = {
   name?: string; skin?: string; outfit?: string; trim?: string; legs?: string; hair?: string; hairColor?: string;
   hat?: string; hatColor?: string; accessories?: string[];
+  athletic?: boolean; bib?: string;
 };
 export type DrawState = { pose: string; expression: string; facing: number; time: number; walk: number; speaking: boolean; seed: number; poseFrom?: string; poseBlend?: number; swapBlink?: boolean; look?: number; talk?: number };
 

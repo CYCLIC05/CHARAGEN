@@ -367,6 +367,69 @@ export function buildKit3Prop(g: THREE.Group, p: PropSpec, seed: number) {
       break;
     }
     case 'water-fountain': { g.add(box(0.5, 0.25, 0.4, plain('#c9ced6'), 0, 0.9, 0)); g.add(box(0.08, 0.8, 0.08, plain('#9aa0a8'), 0, 0.4, 0)); break; }
+    // ----- 1913 post office and railway mail car (Flat explainer 3) -----
+    case 'post-counter': {
+      const len = 4.2, m = wood(c || '#6a4024');
+      g.add(box(len, 1.05, 0.7, m, 0, 0.52, 0));
+      for (let i = 0; i < 6; i++) g.add(box(len / 6 - 0.08, 0.7, 0.03, wood('#7a4a2a'), -len / 2 + (i + 0.5) * len / 6, 0.5, 0.36));
+      g.add(box(len + 0.1, 0.06, 0.8, wood('#4a2a18'), 0, 1.08, 0));
+      // brass grille with two service windows
+      const brass = plain('#c9a43a');
+      for (let x = -len / 2; x <= len / 2 + 0.01; x += 0.12) { if (Math.abs(x + 1) < 0.35 || Math.abs(x - 1) < 0.35) continue; g.add(box(0.02, 0.9, 0.02, brass, x, 1.56, -0.2)); }
+      g.add(box(len, 0.05, 0.05, brass, 0, 2.03, -0.2)); g.add(box(len, 0.05, 0.05, brass, 0, 1.12, -0.2));
+      for (const x of [-1, 1]) { g.add(box(0.72, 0.05, 0.05, brass, x, 1.98, -0.2)); } // window arches sit above eye level
+      break;
+    }
+    case 'pigeonholes': {
+      const cols = 8, rows = 6, cw = 0.32, rh = 0.26, m = wood(c || '#7a4a2a');
+      g.add(box(cols * cw + 0.08, rows * rh + 0.08, 0.35, m, 0, rows * rh / 2, 0));
+      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+        g.add(box(cw - 0.04, rh - 0.04, 0.02, plain('#2a1810'), -cols * cw / 2 + (k + 0.5) * cw, r * rh + rh / 2, 0.17));
+        if ((r * 7 + k * 3) % 4) g.add(box(cw - 0.1, rh * (0.3 + ((r + k) % 3) * 0.12), 0.03, plain(['#f2ead4', '#e8dcc0', '#d9c8a4'][(r + k) % 3]), -cols * cw / 2 + (k + 0.5) * cw, r * rh + 0.08, 0.19));
+      }
+      break;
+    }
+    case 'mail-bag': {
+      const bag = ball(0.32, paint('carpet', c || '#9a8a6a', 1, 1), 0, 0.34, 0, 1.25); bag.scale.x = 0.85; g.add(bag);
+      g.add(cyl(0.12, 0.2, 0.18, paint('carpet', c || '#9a8a6a', 1, 1), 0, 0.78, 0, 10));
+      g.add(cyl(0.13, 0.13, 0.04, plain('#5a3a20'), 0, 0.74, 0, 10));
+      const tag = card('U.S. MAIL', 0.36, 0.16, '#f2ead4', '#1d1a24'); tag.position.set(0, 0.36, 0.3); g.add(tag);
+      break;
+    }
+    case 'parcel-stack': {
+      const sizes = [[0.6, 0.35, 0.45], [0.45, 0.3, 0.4], [0.5, 0.28, 0.35], [0.35, 0.22, 0.3]];
+      let y = 0; sizes.forEach(([w2, h2, d2], i) => { g.add(box(w2, h2, d2, paint('wood', '#c49a64', 1, 1), (i % 2 ? 0.06 : -0.05), y + h2 / 2, 0)); g.add(box(w2 + 0.01, 0.03, d2 + 0.01, plain('#8a5a34'), (i % 2 ? 0.06 : -0.05), y + h2 / 2, 0)); y += h2; });
+      break;
+    }
+    case 'parcel-scale': {
+      g.add(box(0.5, 0.08, 0.4, plain('#2a2a2e'), 0, 0.04, 0)); g.add(box(0.06, 0.5, 0.06, plain('#3a3a3e'), 0, 0.33, -0.12));
+      g.add(box(0.46, 0.03, 0.36, plain('#c9a43a'), 0, 0.12, 0.02));
+      const dial = cyl(0.17, 0.17, 0.04, plain('#f4efe2'), 0, 0.62, -0.1, 24); dial.rotation.x = Math.PI / 2; g.add(dial);
+      g.add(box(0.01, 0.13, 0.01, plain('#c0302a'), 0.03, 0.66, -0.07));
+      break;
+    }
+    case 'sorting-rack': {
+      const m = wood(c || '#6a4a2a');
+      g.add(box(2.4, 1.6, 0.4, m, 0, 0.8, 0));
+      for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) g.add(box(0.36, 0.3, 0.02, plain('#2a1810'), -1.0 + k * 0.4, 0.25 + r * 0.38, 0.2));
+      for (let k = 0; k < 9; k++) g.add(box(0.06, 0.24, 0.02, plain('#f2ead4'), -1.05 + k * 0.27, 0.4 + (k % 3) * 0.38, 0.22));
+      break;
+    }
+    // ----- Story objects (baby, chicks) -----
+    case 'baby': {
+      const bundle = ball(0.2, paint('carpet', c || '#9fc8e8', 1, 1), 0, 0.16, -0.05, 1.0); bundle.scale.set(1.0, 0.8, 1.45); g.add(bundle);
+      const hood = ball(0.13, paint('carpet', c || '#9fc8e8', 1, 1), 0, 0.24, 0.17); hood.scale.set(1.1, 1.05, 0.7); g.add(hood);
+      const face = ball(0.095, plain('#f2c9a4'), 0, 0.23, 0.25); g.add(face);
+      for (const x of [-0.035, 0.035]) g.add(ball(0.012, plain('#1d1a24'), x, 0.24, 0.335));
+      g.add(box(0.06, 0.008, 0.01, plain('#c0302a'), 0, 0.195, 0.33));
+      for (const [x, z, col] of [[-0.1, 0.05, '#c0302a'], [0.08, -0.05, '#2c5a9a'], [0.0, -0.15, '#3a8a4a']] as [number, number, string][]) { const st = box(0.08, 0.01, 0.06, plain(col), x, 0.36, z); st.rotation.y = x * 3; g.add(st); }
+      break;
+    }
+    case 'chicks': {
+      g.add(box(0.7, 0.22, 0.45, paint('wood', '#c49a64', 1, 1), 0, 0.11, 0));
+      for (let i = 0; i < 6; i++) { const x = -0.22 + (i % 3) * 0.22, z = -0.1 + Math.floor(i / 3) * 0.2; g.add(ball(0.075, plain('#f6d23a'), x, 0.28, z)); g.add(ball(0.05, plain('#f6d23a'), x, 0.38, z + 0.03)); g.add(box(0.025, 0.015, 0.03, plain('#e08a2a'), x, 0.38, z + 0.085)); }
+      break;
+    }
     // ----- Fable sets (3D cartoon shorts) -----
     case 'anvil': {
       g.add(box(0.5, 0.45, 0.4, wood('#6a4a2a'), 0, 0.22, 0));

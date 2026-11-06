@@ -2,3 +2,16 @@ node_modules/
 dist/
 .npm-cache/
 *.log
+
+# Local runtime, models and rendered media (downloadable / regenerable)
+.electron-runtime/
+tools/whisper/*.bin
+out/
+archive/
+*.mp4
+
+# Local scratch
+.kilo/
+.runtime-test/
+tmp-*
+tsconfig.tsbuildinfo

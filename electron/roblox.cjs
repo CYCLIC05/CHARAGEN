@@ -129,7 +129,7 @@ function sanitizePlan(raw, wordCount, log = () => {}) {
   const note = msg => log(`Plan: ${msg}\n`);
   const plan = { cast: [], places: [], shots: [] };
   const used = new Set();
-  for (const c of (Array.isArray(raw?.cast) ? raw.cast : []).slice(0, 4)) {
+  for (const c of (Array.isArray(raw?.cast) ? raw.cast : []).slice(0, 8)) {
     const id = slug(c.id || c.name, `c${plan.cast.length + 1}`);
     if (plan.cast.some(x => x.id === id)) continue;
     let body = COLOURS[c.body] ? c.body : null;
@@ -142,9 +142,9 @@ function sanitizePlan(raw, wordCount, log = () => {}) {
       hair: HAIR.includes(c.hair) ? c.hair : 'short',
     });
   }
-  if ((raw?.cast || []).length > 4) note('more than 4 cast members; kept the first 4');
+  if ((raw?.cast || []).length > 8) note('more than 8 cast members; kept the first 8');
   const castIds = new Set(plan.cast.map(c => c.id));
-  for (const p of (Array.isArray(raw?.places) ? raw.places : []).slice(0, 6)) {
+  for (const p of (Array.isArray(raw?.places) ? raw.places : []).slice(0, 10)) {
     const id = slug(p.id, `p${plan.places.length + 1}`);
     if (plan.places.some(x => x.id === id)) continue;
     const kitId = KITS[p.kit] ? p.kit : 'front-room';
@@ -203,6 +203,8 @@ function sanitizePlan(raw, wordCount, log = () => {}) {
     const faces = timed(s.faces, f => here(f.who) && FACES.includes(f.face));
     const acts = timed(s.acts, a => here(a.who) && (ACTS[a.act] || (/^(walk|run)-to:/.test(a.act || '') && kit.marks[a.act.split(':')[1]])));
     const events = timed(s.events, e => objectIds.has(e.object) && EVENTS.includes(e.do));
+    // A close-up never waits on an empty spot: an object pops in no later than the first framing that shows it.
+    for (const fr of framings) if (fr.on.startsWith('object:')) for (const e of events) if (e.object === fr.on.slice(7) && e.do === 'appear' && e.at > fr.at) e.at = fr.at;
     const lines = (Array.isArray(s.lines) ? s.lines : []).filter(l => here(l.who)).map(l => ({ who: l.who, from: inShot(l.from), to: inShot(l.to) })).filter(l => l.to >= l.from);
     return { place, from: s.from, to, beat: String(s.beat || '').slice(0, 240), who, framings, faces, acts, events, lines };
   });
@@ -496,11 +498,68 @@ function buildWorlds(plan) {
   return { worlds, objects };
 }
 
+
+// ---------- Ambient life: background extras so sets never feel empty (no AI; chosen per kit) ----------
+const EXTRAS = {
+  'extra-a': { body: '#7d8590', hat: 'bowler', hair: 'short', accessories: [] }, 'extra-b': { body: '#8a5a3a', hat: 'none', hair: 'bun', accessories: [] },
+  'extra-c': { body: '#2c3e7a', hat: 'cap', hair: 'short', accessories: ['glasses'] }, 'extra-d': { body: '#7b4fa8', hat: 'none', hair: 'long', accessories: [] },
+};
+const LIFE = {
+  'town-street': [{ walk: true, z: -3.9, from: -11, to: 11, delay: 0.4, cast: 'extra-a' }, { walk: true, z: -4.3, from: 10, to: -10, delay: 3.2, cast: 'extra-b' }],
+  'post-office': [{ at: [3.2, -0.1], cast: 'extra-c' }, { at: [3.7, 0.7], cast: 'extra-d' }],
+  office: [{ at: [-3.4, -2.2], cast: 'extra-c' }],
+  'mail-car': [{ at: [3.3, -3.0], cast: 'extra-a' }],
+  'school-hallway': [{ walk: true, z: -3.3, from: -4.2, to: 4.2, delay: 0.8, cast: 'extra-d' }],
+  classroom: [{ at: [1.6, 0.55], cast: 'extra-b', sit: true }],
+};
+
+// Ambient events per set: continuous background motion so a held shot is never a still picture.
+const AMBIENT_FX = {
+  'town-street': [{ type: 'birds', position: [0, 7.5, -16] }, { type: 'chimney', position: [-6.9, 7.0, -9.2] }, { type: 'chimney', position: [4.6, 7.0, -9.2], intensity: 0.8 }, { type: 'leaves', intensity: 0.7 }],
+  'front-room': [{ type: 'motes', position: [-1, 0.6, -2] }],
+  'house-bedroom': [{ type: 'motes', position: [0, 0.6, -2] }],
+  office: [{ type: 'motes', position: [0, 0.6, -2] }],
+  'post-office': [{ type: 'motes', position: [0, 0.6, -1] }],
+  'mail-car': [{ type: 'rock' }, { type: 'motes', position: [0, 0.6, -1.5], intensity: 0.7 }],
+  forge: [{ type: 'motes', position: [-1.5, 0.6, -2.5], color: '#ffb35a' }],
+};
+const ambientFx = kitId => (AMBIENT_FX[kitId] || []).map(f => ({ at: 0, ...f }));
+function ambientLife(kitId, characters, duration) {
+  if (characters.length >= 4) return [];
+  const taken = characters.map(c => c.position);
+  const out = [];
+  for (const e of LIFE[kitId] || []) {
+    if (e.walk) {
+      const over = Math.abs(e.to - e.from) / 1.25;
+      if (duration < 2.5) continue;
+      out.push({ cast: e.cast, origin: [e.from, 0, e.z], rows: 1, cols: 1, pose: 'march', expression: 'neutral', moves: [{ at: Math.min(e.delay, duration * 0.3), to: [e.to, 0, e.z], over }] });
+    } else {
+      if (taken.some(p => Math.hypot(p[0] - e.at[0], p[2] - e.at[1]) < 1.2)) continue;
+      out.push({ cast: e.cast, origin: [e.at[0], 0, e.at[1]], rows: 1, cols: 1, pose: e.sit ? 'sit' : 'stand', expression: 'neutral' });
+    }
+  }
+  return out;
+}
+// ---------- No phasing: a character standing inside furniture moves to the nearest clear spot ----------
+function clearOfProps(position, world, kit) {
+  const boxes = propBoxes(world), pad = 0.32;
+  const blocked = p => boxes.some(b => p[0] > b.min[0] - pad && p[0] < b.max[0] + pad && p[2] > b.min[2] - pad && p[2] < b.max[2] + pad && b.max[1] > 0.3);
+  if (!blocked(position)) return position;
+  const [x0, x1] = kit.bounds?.x || [-4.5, 4.5], [z0, z1] = kit.bounds?.z || [-3.5, 7];
+  for (let r = 0.25; r <= 2.5; r += 0.25) for (let a = 0; a < 16; a++) {
+    const ang = Math.PI / 2 + (a % 2 ? 1 : -1) * Math.ceil(a / 2) * (Math.PI / 8);
+    const p = [position[0] + Math.cos(ang) * r * 0.0 + Math.sin(ang - Math.PI / 2) * r, 0, position[2] + Math.cos(ang - Math.PI / 2) * r];
+    if (p[0] > x0 + 0.4 && p[0] < x1 - 0.4 && p[2] > z0 + 0.3 && p[2] < z1 - 0.5 && !blocked(p)) return [Math.round(p[0] * 100) / 100, 0, Math.round(p[2] * 100) / 100];
+  }
+  return position;
+}
+
 function buildScene(planInput, timing, audioDuration, log = () => {}) {
   const clock = wordClock(timing, audioDuration);
   const plan = sanitizePlan(planInput, clock.words.length || 1, log);
   const { worlds, objects } = buildWorlds(plan);
-  const cast = Object.fromEntries(plan.cast.map(c => [c.id, castSpec(c)]));
+  const cast = { ...Object.fromEntries(Object.entries(EXTRAS).map(([id, c]) => [id, castSpec({ id, ...c, body: Object.keys(COLOURS)[0] })])), ...Object.fromEntries(plan.cast.map(c => [c.id, castSpec(c)])) };
+  for (const [id, c] of Object.entries(EXTRAS)) cast[id] = { ...cast[id], outfit: c.body };
   const report = [];
   const shots = plan.shots.map((s, index) => {
     const start = index === 0 ? 0 : clock.at(s.from);
@@ -518,6 +577,7 @@ function buildScene(planInput, timing, audioDuration, log = () => {}) {
       const [mx, mz, mf] = kit.marks[markId];
       const count = taken.get(markId) || 0; taken.set(markId, count + 1);
       const position = [mx + count * 0.95, 0, mz + count * 0.15];
+      if (w.act !== 'sit') { const clear = clearOfProps(position, world, kit); position[0] = clear[0]; position[2] = clear[2]; }
       const ch = { id: w.id, cast: w.id, position, facing: clamp(finite(mf), -1, 1), pose: w.act, expression: 'neutral', expressions: [], poses: [], moves: [], speaks: [] };
       return ch;
     });
@@ -542,6 +602,31 @@ function buildScene(planInput, timing, audioDuration, log = () => {}) {
     // Word starts inside speaking windows drive the mouth.
     const wordStarts = clock.words.map(w => w.start - start).filter(t => t >= 0 && t <= duration);
     for (const ch of characters) if (ch.speaks.length) ch.syllables = wordStarts.filter(t => ch.speaks.some(sp => t >= sp.at - 0.02 && t <= sp.end)).map(t => Math.round(t * 1000) / 1000);
+    // Automatic acting: gestures land on key words, about 4 frames before the word (measured in the references), and
+    // never override a gesture the plan asked for. Speakers gesture on their own words; when nobody speaks, the
+    // shot's main character reacts to the narration's questions, exclamations and numbers.
+    {
+      const focusId = (s.framings.find(fr => !fr.on.startsWith('object:') && fr.on !== 'place')?.on || '').split('+')[0] || characters[0]?.id;
+      for (const ch of characters) {
+        if (ch.pose === 'sit' || ch.pose === ACTS.sit) continue;
+        const base = ch.pose, planned = ch.poses.map(p => p.at); let last = -9;
+        for (const w of clock.words) {
+          const t = w.start - start; if (t < 0.2 || t > duration - 0.4) continue;
+          const speaking = ch.speaks.some(sp => t >= sp.at - 0.02 && t <= sp.end);
+          const narrating = !characters.some(o => o.speaks.some(sp => t >= sp.at - 0.02 && t <= sp.end));
+          if (!speaking && !(narrating && ch.id === focusId)) continue;
+          if (t - last < (speaking ? 1.6 : 2.4) || planned.some(a => Math.abs(a - t) < 1.4) || ch.moves.some(m => t >= m.at - 0.2 && t <= m.at + m.over + 0.2)) continue;
+          const txt = String(w.text);
+          const g = /\?$/.test(txt) ? ACTS.shrug : /!$/.test(txt) ? ACTS['hands-up'] : /\d/.test(txt) ? ACTS.point : speaking && txt.replace(/[^a-z]/gi, '').length >= 7 ? (characters.length > 1 ? ACTS.point : ACTS.shrug) : null;
+          if (!g) continue;
+          const at = Math.max(0, t - 0.13);
+          ch.poses.push({ at: Math.round(at * 1000) / 1000, value: g }, { at: Math.round(Math.min(duration - 0.05, at + 1.15) * 1000) / 1000, value: base });
+          last = t;
+        }
+        ch.poses.sort((a, b) => a.at - b.at);
+      }
+    }
+
     const positionAt = (id, t) => {
       const ch = byId[id]; if (!ch) return null;
       return characterAt(ch, t);
@@ -576,7 +661,7 @@ function buildScene(planInput, timing, audioDuration, log = () => {}) {
     const sentences = clock.words.length ? [{ text: clock.words.slice(s.from, s.to).map(w => w.text).join(' '), start, end }] : [];
     return {
       id: `shot-${index + 1}`, duration: Math.round(duration * 1000) / 1000, title: clock.words.slice(s.from, Math.min(s.to, s.from + 8)).map(w => w.text).join(' '), sentences,
-      flat: { world: s.place, mood: LIGHTS[plan.places.find(p => p.id === s.place).light], transition: 'cut', focus, camera, cameraDecisions, characters, fx, propAnims },
+      flat: { world: s.place, mood: LIGHTS[plan.places.find(p => p.id === s.place).light], transition: 'cut', focus, camera, cameraDecisions, characters, fx: [...ambientFx(world.kit), ...fx], propAnims, crowds: ambientLife(world.kit, characters, duration) },
     };
   });
   // Punchlines: zoom + vine boom on the word, at most 10, at least 2.5 s apart.

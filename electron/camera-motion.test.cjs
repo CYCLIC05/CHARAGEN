@@ -54,8 +54,11 @@ test('camera checks catch a collision between valid endpoints', () => {
   s.shots[0].flat.camera[0].position[2] = 4;
   assert.ok(f.checkScene(s).some(r => r.issue.includes('passes through path-obstacle')));
 });
-test('an explicitly unsupported story stops before a misleading generic scene is built', () => {
-  assert.throws(() => f.buildScene({ unavailable: ['handing an envelope to another actor'] }, { words }, 16), /not built yet/);
+test('missing capabilities are reported as notes and the scene still builds (owner decision 2026-11-05)', () => {
+  const notes = [];
+  const s = f.buildScene({ unavailable: ['handing an envelope to another actor'] }, { words }, 16, t => notes.push(t));
+  assert.ok(s.shots.length > 0);
+  assert.ok(notes.some(t => /Not built yet/.test(t) && /envelope/.test(t)));
 });
 test('a small prop event does not shake the entire camera', () => {
   const s = f.buildScene({ places: [{ id: 'p', kit: 'office', objects: [{ id: 'b', type: 'bell', slot: 'desk' }] }], shots: [{ from: 0, place: 'p', events: [{ at: 4, object: 'b', do: 'ring' }] }] }, { words }, 16);
