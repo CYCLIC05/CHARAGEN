@@ -106,6 +106,13 @@ export class RobloxRig {
   private extras: THREE.Material[] = [];
   private textures: THREE.Texture[] = [];
 
+  // Anchor follows the actual animated arm, including character turns and motion.
+  handWorldPosition(hand: 'left' | 'right', target = new THREE.Vector3()) {
+    const arm = this.arms[hand === 'left' ? 0 : 1];
+    arm.updateWorldMatrix(true, false);
+    return arm.localToWorld(target.set(0, -TORSO_H + 0.06, DEPTH * 0.52));
+  }
+
   constructor(private spec: CastSpec, simple = false) {
     this.group.add(this.root);
     const seed = Array.from(String(spec.name || spec.outfit || 'x')).reduce((h, c) => (h * 31 + c.charCodeAt(0)) & 0xffff, 3);

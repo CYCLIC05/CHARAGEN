@@ -1,29 +1,34 @@
 // An original test of local cast, expression, staging and camera. It does not use an AI service.
 const fs = require('node:fs');
 const path = require('node:path');
-const roblox = require('./roblox.cjs');
+const {compileRobloxStory} = require('./roblox-local-director.cjs');
 
 function makeSpecimen() {
   const lines = [
     'Mika finds a mysterious key in the kitchen.',
     'Tari thinks the tiny key opens a treasure chest.',
     'Mika points toward the cupboard and smiles.',
-    'The key opens a box of tea bags.'
+    'Tari wonders what the key might open.'
   ];
   let count = 0;
   const starts = lines.map(line => { const start = count; count += line.split(/\s+/).length; return start; });
   const words = lines.join(' ').split(/\s+/).map((text, i) => ({text, start:i * 0.35, end:i * 0.35 + 0.3}));
-  const plan = {
-    cast: [{id:'mika', name:'Mika', body:'teal', hair:'short'}, {id:'tari', name:'Tari', body:'purple', hair:'bun'}],
-    places: [{id:'kitchen', kit:'kitchen', light:'noon', objects:[{id:'key',type:'key',slot:'table'}]}],
-    shots: [
-      {from:starts[0], place:'kitchen', beat:'Mika notices a mysterious key.', who:[{id:'mika',mark:'front-left'}], framings:[{at:starts[0],on:'object:key',move:'insert'},{at:starts[0]+3,on:'mika',move:'hold',join:'cut'}], faces:[{at:starts[0],who:'mika',face:'surprised'}]},
-      {from:starts[1], place:'kitchen', beat:'Tari imagines a treasure.', who:[{id:'tari',mark:'front-right'}], framings:[{at:starts[1],on:'tari',move:'hold'}], faces:[{at:starts[1],who:'tari',face:'excited'}]},
-      {from:starts[2], place:'kitchen', beat:'Mika points toward the cupboard.', who:[{id:'mika',mark:'front-left'}], framings:[{at:starts[2],on:'mika',move:'hold'}], faces:[{at:starts[2],who:'mika',face:'happy'}], acts:[{at:starts[2],who:'mika',act:'point'}]},
-      {from:starts[3], place:'kitchen', beat:'A modest discovery gets a reaction.', who:[{id:'tari',mark:'front-right'}], framings:[{at:starts[3],on:'tari',move:'face-close'}], faces:[{at:starts[3],who:'tari',face:'confused'}]}
-    ]
-  };
-  return {plan, timing:{words, duration:count * 0.35}, scene:roblox.buildScene(plan,{words},count * 0.35)};
+  const clock=i=>Math.round(i*.35*1000)/1000;
+  const story={version:1,style:'roblox-shorts',duration:clock(count),environment:{kit:'kitchen',light:'noon'},
+    characters:[{id:'mika',name:'Mika',body:'teal',hair:'short',mark:'front-left'},{id:'tari',name:'Tari',body:'purple',hair:'bun',mark:'front-right'}],
+    props:[{id:'key',type:'key',slot:'table'}],
+    beats:[
+      {start:0,end:clock(starts[1]),actors:['mika'],focus:'mika',description:'Mika notices a key.',actions:[{type:'react',actor:'mika',face:'surprised'},{type:'attach',actor:'mika',prop:'key',hand:'right',at:clock(3)}]},
+      {start:clock(starts[1]),end:clock(starts[2]),actors:['mika','tari'],focus:'tari',description:'Tari imagines a treasure.',actions:[{type:'react',actor:'tari',face:'excited'}]},
+      {start:clock(starts[2]),end:clock(starts[3]),actors:['mika'],focus:'mika',description:'Mika points.',actions:[{type:'point',actor:'mika'},{type:'react',actor:'mika',face:'happy'}]},
+      {start:clock(starts[3]),end:clock(count),actors:['mika','tari'],focus:'tari',description:'Tari wonders about the key.',actions:[{type:'react',actor:'tari',face:'confused'}]}
+    ]};
+  const timing={words,duration:story.duration};
+  const {plan,scene}=compileRobloxStory(story,timing);
+  // Leave enough space around Mika's hand and held object in this specimen.
+  for (const shot of scene.shots) for (const camera of shot.flat.camera || []) if (camera.on === 'mika') camera.fov=52;
+  scene.attachments[0].offset=[0.08,0,0.15];
+  return {story,plan,timing,scene};
 }
 
 if (require.main === module) {

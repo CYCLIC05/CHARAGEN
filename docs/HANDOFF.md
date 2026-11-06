@@ -16,8 +16,9 @@
 ## In progress
 
 - The supplied three styles need original implementations and visually inspected samples before they can be added to the picker. The available video is a combined 30-second preview; source notes describe other videos that were not supplied as video files.
-- Original test frames were rendered and inspected. Roblox now shows a character and a key insert, but lacks hand/prop attachment, story continuity and a finished short. Arcade shows an original pixel flower, not a general asset system; editorial shows a generic document card without sourced images. The graphics renderer is a specimen, not a script-to-video implementation. Test outputs are in ignored `.runtime-test/local-roblox/` and `.runtime-test/local-graphics/`.
-- No local director or app project creation path is connected to the new story model or graphics renderer. The picker remains empty. Do not mark any style complete or ship the prototypes as ready.
+- `src/flat/roblox-rig.ts` now exposes hand anchors and `src/flat/engine.ts` supports timed prop attachments. An original test holds a key over several shots; inspected frames show the prop at the hand after widening framing. A sample export was rendered and inspected at two frames per second, not watched continuously. Pickup currently interpolates the prop without a reaching arm, and release snaps to the original prop position; it is not a convincing physical interaction. The compiler rejects detach until placement exists. Test outputs are in ignored `.runtime-test/local-roblox/`.
+- `electron/roblox-local-director.cjs` compiles **explicitly authored** versioned beats and word timing locally using the existing renderer adapter; it is not a prose-understanding planner. It rejects unsupported actions and unsynchronized beat times. The original `electron/local-roblox-specimen.cjs` exercises this compiler. The picker and project creation are not connected; do not call the style ready.
+- Arcade shows an original pixel flower, not a general asset system; editorial shows a generic document card without sourced images. The graphics renderer is a specimen, not a script-to-video implementation. Test outputs are in ignored `.runtime-test/local-graphics/`.
 - `scripts/reference_analysis.py` has no desktop UI yet; connect it to a click-based workflow with a reproducible Python environment before expecting the owner to use it directly. Current results cover cuts, image motion, luma and saturation, not pose, expression or camera tracking.
 
 ## Broken or blocked
@@ -30,9 +31,10 @@
 - The empty-style change passed `npm run typecheck` and `npm run build`; `npm test` still fails on the same deleted legacy files. New projects cannot be created until a new style is added.
 - `scripts/test_reference_analysis.py` passed on a synthetic two-shot video. Its measurements require human interpretation; the analyzer has not been validated against a broad set of real references.
 - `npm run build` and three new `story-model` tests passed. `npm test` still fails the same five legacy tests caused by intentionally deleted guides/models. No installed app update was made for the experimental renderer.
+- On this turn, `npm run typecheck` and nine focused story/attachment/director tests passed; full `npm test` still fails on the same five legacy files. Re-run after further changes. No installed app update was made.
 
 ## Next three tasks
 
-1. Connect `electron/story-model.cjs` to a real local scene planner and renderer adapters, reporting unsupported actions; implement Roblox prop attachment and a continuous original interaction, then inspect motion and frames.
+1. Implement a physically plausible reaching/pickup and persistent release/placement in the Roblox rig; ensure shot framing keeps the object readable. Inspect a continuous motion export, not only sampled stills.
 2. Replace hard-coded specimen drawings in `src/intelligence/graphics.ts` with composable story-specific arcade assets and editorial image/text layers, then implement timed input and complete original examples.
 3. Connect validated styles to app creation/preview/export, integrate reference analysis into a click-based workflow, run checks and only then package the installed app.

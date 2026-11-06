@@ -13,6 +13,8 @@ function validateStory(story) {
   if (story.version !== VERSION) issues.push('Unsupported story version.');
   if (!STYLES.has(story.style)) issues.push('Unknown style.');
   if (!Number.isFinite(story.duration) || story.duration <= 0) issues.push('Duration must be positive.');
+  if (!Array.isArray(story.characters)) issues.push('Characters must be an array.');
+  if (!Array.isArray(story.props)) issues.push('Props must be an array.');
   const cast = Array.isArray(story.characters) ? story.characters : [];
   const props = Array.isArray(story.props) ? story.props : [];
   const ids = new Set();

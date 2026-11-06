@@ -1,5 +1,6 @@
 ﻿import * as THREE from 'three';
 import { buildWorld, type BuiltWorld, type WorldSpec } from './props';
+import { attachmentWeight } from './attachment-timing.mjs';
 import { type CastSpec } from './character';
 import { CartoonRig } from './rig';
 import { RobloxRig } from './roblox-rig';
@@ -22,7 +23,8 @@ export type FlatFx = { type: string; at?: number; duration?: number; position?: 
 export type PropAnim = { id: string; at: number; over: number; position?: number[]; rotation?: number[]; scale?: number[]; count?: number };
 export type FlatShot = { direction?: { view:string;move:string;on:string[];duration:number;yaw?:number }; world: string; mood?: string; mode?: 'world' | 'void'; hands?: boolean; camera?: CameraKey[]; focus?: string; characters?: FlatCharacter[]; crowds?: FlatCrowd[]; fx?: FlatFx[]; propAnims?: PropAnim[]; transition?: 'glide' | 'whip' | 'cut' };
 type Shot = { id: string; duration: number; flat?: FlatShot };
-export type FlatScene = { code?: string; look?: string; kit?: string; style?: string; format?: string; worlds?: Record<string, WorldSpec>; cast?: Record<string, CastSpec>; shots: Shot[] };
+export type PropAttachment = {prop:string;character:string;world:string;start:number;end:number;hand:'left'|'right';offset?:[number,number,number];pickupDuration?:number};
+export type FlatScene = { code?: string; look?: string; kit?: string; style?: string; format?: string; worlds?: Record<string, WorldSpec>; cast?: Record<string, CastSpec>; attachments?: PropAttachment[]; shots: Shot[] };
 
 const GLIDE = 23 / 30; // Measured: moves glide over about 23 frames, slow in and slow out.
 const PUSH = 0.07; // Measured: holds keep pushing in about 0.15-0.35% per frame. // Measured: between moves the camera keeps creeping in, and it never stops.
@@ -560,6 +562,7 @@ export class FlatEngine {
       }
     });
     for (const [id, obj] of this.built.props) {
+      if (obj.userData.attachmentHidden) { obj.visible = true; obj.userData.attachmentHidden = false; }
       const s = state.get(id)!;
       obj.position.copy(s.position); obj.rotation.set(s.rotation.x, s.rotation.y, s.rotation.z); obj.scale.copy(s.scale);
       const setCount = (obj.userData as { setCount?: (n: number) => void }).setCount;
@@ -573,6 +576,23 @@ export class FlatEngine {
       attr.needsUpdate = true; wave.geometry.computeVertexNormals();
     }
     for (const spin of this.built.spinners) spin.rotation.z = time * 0.55;
+  }
+
+  private updateAttachments(time: number) {
+    if (!this.built) return;
+    for (const a of this.scene.attachments || []) {
+      if (a.world !== this.worldName || time < a.start || time >= a.end) continue;
+      const object = this.built.props.get(a.prop);
+      if (!object) continue;
+      const figure = this.figures.find(f => f.data.id === a.character);
+      // If the owner is outside this shot, do not make the prop reappear at its old location.
+      if (!(figure?.rig instanceof RobloxRig)) { object.visible = false; object.userData.attachmentHidden = true; continue; }
+      const point = figure.rig.handWorldPosition(a.hand);
+      if (a.offset) point.add(new THREE.Vector3(...a.offset));
+      object.parent?.updateWorldMatrix(true, false);
+      const target = object.parent ? object.parent.worldToLocal(point) : point;
+      object.position.lerp(target, attachmentWeight(time,a.start,a.end,a.pickupDuration));
+    }
   }
 
   renderFrame(time: number) {
@@ -661,6 +681,7 @@ export class FlatEngine {
     if (vintage) { grade.saturation *= 0.86; grade.contrast *= 1.05; grade.highlightTint.lerp(new THREE.Color('#ffe2b0'), 0.25); }
     this.updateProps(time);
     this.updateFigures(local);
+    this.updateAttachments(time);
     this.updateFx(local, cam.position);
     this.whip.set(0, 0);
     const lowpoly = false;
