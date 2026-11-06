@@ -1,6 +1,6 @@
 # Animation styles
 
-These are the twelve entries in the existing app. Each has its own place for future reference videos and tool-neutral skill documents. These are empty starting points: the descriptions and legacy code are not evidence that a style has been analyzed or approved. Register actual skills in `docs/SKILLS_REGISTRY.md` and record reference provenance and analysis when provided.
+These are the twelve former entries, now removed from the app's selectable styles. Each has a place for future reference videos and tool-neutral skill documents if the owner chooses to revisit it. These are empty starting points: legacy code is not evidence that a style has been analyzed or approved. Register actual skills in `docs/SKILLS_REGISTRY.md` and record reference provenance and analysis when provided.
 
 | Style | Reference folder | Skill folder | New material |
 | --- | --- | --- | --- |

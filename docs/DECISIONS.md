@@ -15,3 +15,7 @@ Use `AGENTS.md` as the shared instruction file and `CLAUDE.md` as a pointer to i
 ## 2026-11-06 — Empty project list and style organization
 
 At the owner's request, clear all app projects and project files. Do not automatically recreate a sample project when the database is empty. Keep the twelve existing style-picker entries and prepare separate reference and skill locations for each, indexed in `docs/STYLES.md`. The owner will provide new materials; placeholder folders are not trained or validated style definitions.
+
+## 2026-11-06 — Retire old selectable styles
+
+The owner subsequently decided to remove the twelve legacy styles from the app's selectable list. Show an empty state and prevent new projects until a new style is ready. Add styles individually after the owner provides material and an implementation is visually checked. Existing placeholder folders are organizational only; retain reusable animation code.
