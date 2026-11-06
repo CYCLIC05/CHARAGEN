@@ -17,6 +17,6 @@ These are the twelve former entries, now removed from the app's selectable style
 | 3D informational | `references/realistic-3d/` | `skills/realistic-3d/` | Awaiting owner |
 | Roblox 2 | `references/roblox-2/` | `skills/roblox-2/` | Awaiting owner |
 
-The owner has since supplied three skill packages and one combined preview for Roblox shorts, arcade motion graphics and editorial motion graphics. See `docs/THREE-STYLE-STUDY.md`, `skills/arcade-motiongraphics/`, and `skills/motion-graphics-v3/`. These are under study, not available in the app yet.
+The owner supplied three skill packages and one combined preview for Roblox shorts, arcade motion graphics and editorial motion graphics. See `docs/THREE-STYLE-STUDY.md`, `skills/arcade-motiongraphics/`, and `skills/motion-graphics-v3/`. Early testing versions of those three styles are now in the picker; their scene planning and art are limited and they are not reference quality.
 
 Analyze references to measure techniques, not to train models or copy characters and assets. The Python/OpenCV/FFmpeg/PySceneDetect analysis tool is available to developers; it is not yet connected to the app UI. Large video files are ignored by Git; document their source and location so that another agent can find them, and do not assume they travel with a commit.

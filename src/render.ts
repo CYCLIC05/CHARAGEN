@@ -103,7 +103,9 @@ window.setCreatorizeCaptions=(words,vertical=false)=>{captionWords=Array.isArray
 window.renderCreatorizeFrame=(time:number,format='jpeg')=>{
   if(scene.kit==='graphics'){
     paintCanvas??=document.createElement('canvas');paintCanvas.width=720;paintCanvas.height=1280;
-    drawGraphics(paintCanvas.getContext('2d')!,scene as unknown as GraphicScene,time,720,1280);
+    const ctx=paintCanvas.getContext('2d')!;drawGraphics(ctx,scene as unknown as GraphicScene,time,720,1280);
+    const word=captionWords.find(item=>time>=item.start&&time<=item.end);
+    if(word){ctx.save();ctx.font='900 44px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=9;ctx.strokeStyle='#14121a';ctx.fillStyle='#ffffff';ctx.strokeText(word.text,360,1100,650);ctx.fillText(word.text,360,1100,650);ctx.restore();}
     return paintCanvas.toDataURL(format==='png'?'image/png':'image/jpeg',.93);
   }
   if(paintActive&&paint)return paintFrame(time,format);

@@ -23,3 +23,7 @@ The owner subsequently decided to remove the twelve legacy styles from the app's
 ## 2026-11-06 — First three new style sources
 
 The owner supplied Roblox shorts, arcade motion graphics and editorial motion graphics skill packages and a combined preview. Preserve the supplied Markdown as research material; adapted, tool-neutral notes in `skills/` follow our local-engine rules. Analyze references without training models or copying assets. Keep the styles unavailable until original implementations are rendered and inspected.
+
+## 2026-11-06 — Three early app testing styles
+
+The owner requested that all three styles be available for app testing when they can make videos. Add clearly labeled testing versions after locally creating and exporting an original example for each. A working export is not evidence of reference-level visual quality or general story understanding; document remaining limitations in the app and handoff.

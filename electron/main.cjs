@@ -17,6 +17,7 @@ const lowpoly=require('./lowpoly.cjs');
 const scp=require('./scp.cjs');
 const build3d=require('./build3d.cjs');
 const doc3d=require('./doc3d.cjs');
+const localStyles=require('./local-style-planner.cjs');
 const flatQA=require('./flat-qa.cjs');
 const flatAudio=require('./flat-audio.cjs');
 const extras=require('./export-extras.cjs');
@@ -38,7 +39,7 @@ let win, db, baseDir;
 const stages = ['script', 'voice', 'align', 'build', 'verify', 'fix', 'sound', 'mix', 'render', 'pack', 'thumbnail', 'upload','youtube-thumbnail','schedule','publish'];
 const safeName = value => String(value || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) || 'untitled';
   const styleFolder = { '3D reconstruction':'3d-reconstruction', 'Pixel art':'pixel-art', 'Flat explainer 3':'flat-explainer-3', 'Flat explainer 2':'flat-explainer-2', '3D cartoon shorts':'cartoon-3d', 'Low poly shorts':'low-poly', 'SCP stories':'scp', '3D informational':'realistic-3d', 'Roblox story shorts':'roblox-shorts', 'Roblox 2':'roblox-2', 'Vox collage':'vox-collage', 'MS Paint stick figures':'ms-paint' };
-  function stylePack(name) { try { return JSON.parse(fs.readFileSync(path.join(__dirname,'..','styles',styleFolder[name]||'3d-reconstruction','style.json'),'utf8')); } catch { return null; } }
+  function stylePack(name) { if(Object.hasOwn(localStyles.STYLE_NAMES,name))return null;try { return JSON.parse(fs.readFileSync(path.join(__dirname,'..','styles',styleFolder[name]||'3d-reconstruction','style.json'),'utf8')); } catch { return null; } }
   const sceneTool = name => ({ roblox, roblox2, paint, flat2, cartoon3d, lowpoly, scp, build3d, doc3d })[stylePack(name)?.kit] || flat3;
   const usesFlatKit = name => ['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(stylePack(name)?.kit); // Local plan/scene model: flat3.cjs
 function renderLook(name) { const pack=stylePack(name); const t=pack&&pack.treatment; return {ink:!!(t&&t.ink),grade:!!(t&&t.grade),shadows:!!(t&&t.shadows),fog:!!(t&&t.fog)}; }
@@ -122,7 +123,7 @@ function assertScene(scene){
     if(typeof shot.id!=='string'||!shot.id||ids.has(shot.id))throw new Error('Shot IDs must be unique strings.');
     ids.add(shot.id);
     if(!Number.isFinite(shot.duration)||shot.duration<=0||shot.duration>600)throw new Error(`Invalid duration in ${shot.id}.`);
-    if(shot.flat||shot.paint||shot.lp||shot.scp||shot.b3)continue;
+    if(shot.flat||shot.paint||shot.lp||shot.scp||shot.b3||(scene.kit==='graphics'&&typeof shot.text==='string'))continue;
     if(!Array.isArray(shot.elements)||shot.elements.length>300)throw new Error(`Invalid elements in ${shot.id}.`);
     const elementIds=new Set();
     for(const item of shot.elements){
@@ -159,7 +160,8 @@ async function runStage(id, stage, options = {}, signal) {
   if (running.size >= 2) throw new Error('Two jobs are already running. Wait for one to finish.');
   const aiProvider=getSetting('ai_provider')||'codex';
   const launchAgent=(prompt,cwd,onLog)=>runAI(aiProvider,prompt,cwd,onLog);
-  const localFlatStep=usesFlatKit(project.style)&&((stage==='build'&&options.localOnly)||(stage==='verify'&&['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)));
+  const isLocalStyle=Object.hasOwn(localStyles.STYLE_NAMES,project.style);
+  const localFlatStep=(isLocalStyle&&['script','build','verify','fix'].includes(stage))||(usesFlatKit(project.style)&&((stage==='build'&&options.localOnly)||(stage==='verify'&&['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style))));
   if (['script','build','verify','fix','pack'].includes(stage)&&!localFlatStep){
     if(aiProvider==='claude'&&!claudeAvailable())throw new Error('Claude Code CLI was not found. Install it and sign in, or select Codex in Settings.');
     if(aiProvider==='codex'&&!codexAvailable())throw new Error('Codex CLI was not found. Install it and sign in, or select Claude Code in Settings.');
@@ -234,6 +236,11 @@ async function runStage(id, stage, options = {}, signal) {
       const prepared=await cleanAudio(project.voice_path,dir,log,'ffmpeg','ffprobe',signal,{tightenPauses:tighten});
       if(options.tighten){for(const name of ['timing.json','voice-whisper.wav'])fs.rmSync(path.join(dir,name),{force:true});saveProject(id,{export_path:''});log('Silences trimmed. Time the words again before building.\n');}
       log(`Cleaned narration: ${prepared.clean}\n`);
+    }else if(stage==='mix'&&isLocalStyle&&project.scene?.kit==='graphics'){
+      if(!project.scene?.shots?.length)throw new Error('Build the scenes before mixing.');
+      fs.mkdirSync(path.join(dir,'audio'),{recursive:true});
+      fs.writeFileSync(path.join(dir,'audio','mixed.json'),JSON.stringify({at:new Date().toISOString()}));
+      log('Voiceover and chosen music will be mixed during export.\n');
     }else if(stage==='mix'){
       if(!['flat'].includes(project.scene?.kit)||!project.scene?.shots?.length)throw new Error('Build the scenes first: the sound design follows every shot.');
       log('Reading where every shot starts and ends\n');
@@ -241,6 +248,10 @@ async function runStage(id, stage, options = {}, signal) {
       const sfx=await flatAudio.renderSceneAudio(project.scene,dir,log);
       log(sfx?'Sound effects placed on their moments.\n':'No sound effects needed.\n');
       fs.writeFileSync(path.join(dir,'audio','mixed.json'),JSON.stringify({at:new Date().toISOString()}));
+    }else if(stage==='script'&&isLocalStyle){
+      throw new Error('Paste your own narration in the script editor. These testing styles do not generate scripts.');
+    }else if((stage==='verify'||stage==='fix')&&isLocalStyle){
+      throw new Error('Automatic review and edits are not available for these testing styles. Review the preview and edit the script before rebuilding.');
     }else if (stage === 'script' && usesFlatKit(project.style)) {
       log('Writing the voiceover script\n');
       output=(await launchAgent(sceneTool(project.style).scriptPrompt({topic:project.topic,direction:options.directions||project.directions,seconds:Math.round((project.duration||1)*60)}),dir,log)).trim();
@@ -263,7 +274,19 @@ async function runStage(id, stage, options = {}, signal) {
       log('\n[4/4] Humanizing the final script\n');
       output = await launchAgent(`${context}\nRewrite the draft into a natural spoken narration. Apply the fact review. Return only the spoken narration as plain paragraphs: no headings, no SOURCES section, no fact-check notes, no brackets or stage directions. Remove unsupported claims when no correction is possible. Return only the final Markdown script.\nDRAFT:\n${draft.slice(0,23000)}\nFACT REVIEW:\n${review.slice(0,15000)}`,dir,log);
       fs.writeFileSync(path.join(dir, 'script.md'), output);saveProject(id,{script:output,status:'Editing'});
-    } else if (stage === 'build') {
+    } else if(stage==='build'&&isLocalStyle){
+      if(!project.script.trim())throw new Error('Paste your narration script before building.');
+      if(!project.voice_path)throw new Error('Add your voiceover before building.');
+      if(!project.timing?.words?.length)throw new Error('Clean and time your voiceover before building.');
+      const clean=path.join(dir,'voice-clean.wav'),audio=fs.existsSync(clean)?clean:project.voice_path;
+      const duration=await probeDuration(audio);
+      const scene=assertScene(localStyles.buildLocalStyle(project.style,project.timing,duration));
+      if(project.scene?.shots?.length)fs.writeFileSync(path.join(dir,`scene-before-${Date.now()}.json`),JSON.stringify(project.scene,null,2));
+      fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));
+      saveProject(id,{scene_json:JSON.stringify(scene),status:'Editing',export_path:''});
+      log('Built locally. Testing style: visuals and staging are limited; review the result before export.\n');
+      broadcast({type:'project',project:getProject(id)});output=JSON.stringify(scene);
+    }else if (stage === 'build') {
       if (!project.script.trim()) throw new Error('Write or paste a script before building scenes.');
       if (usesFlatKit(project.style)) {
         const tool=sceneTool(project.style),expectedKit=tool===paint?'paint':tool===lowpoly?'lowpoly':tool===scp?'scp':tool===build3d||tool===doc3d?'build3d':'flat';
