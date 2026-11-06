@@ -19,3 +19,7 @@ At the owner's request, clear all app projects and project files. Do not automat
 ## 2026-11-06 — Retire old selectable styles
 
 The owner subsequently decided to remove the twelve legacy styles from the app's selectable list. Show an empty state and prevent new projects until a new style is ready. Add styles individually after the owner provides material and an implementation is visually checked. Existing placeholder folders are organizational only; retain reusable animation code.
+
+## 2026-11-06 — First three new style sources
+
+The owner supplied Roblox shorts, arcade motion graphics and editorial motion graphics skill packages and a combined preview. Preserve the supplied Markdown as research material; adapted, tool-neutral notes in `skills/` follow our local-engine rules. Analyze references without training models or copying assets. Keep the styles unavailable until original implementations are rendered and inspected.

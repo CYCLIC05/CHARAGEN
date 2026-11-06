@@ -1,0 +1,683 @@
+{
+  "schema_version": 1,
+  "source": "references/three-styles-preview.mp4",
+  "source_sha256": "67e1e8da772f01a053e7bfd8708ddc1547506b834dcbf86fc35a89081856f12b",
+  "metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1"
+      },
+      {
+        "codec_type": "audio",
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "format": {
+      "duration": "30.000000"
+    }
+  },
+  "crop_xywh": [
+    1268,
+    30,
+    528,
+    940
+  ],
+  "analysis": {
+    "method": "PySceneDetect content detector; sampled OpenCV dense optical flow",
+    "scene_threshold": 27.0,
+    "requested_sample_fps": 2.0,
+    "sample_stride_frames": 15,
+    "motion_resolution_width_max": 480,
+    "limitations": "Image motion includes object motion, camera motion, and cuts; it is not camera tracking or pose estimation. Brightness is not physical lighting. Cuts may be missed or false. Contact sheet is limited to 120 samples."
+  },
+  "shots": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 2.733,
+      "duration_seconds": 2.733
+    },
+    {
+      "start_seconds": 2.733,
+      "end_seconds": 7.6,
+      "duration_seconds": 4.867
+    },
+    {
+      "start_seconds": 7.6,
+      "end_seconds": 8.467,
+      "duration_seconds": 0.867
+    },
+    {
+      "start_seconds": 8.467,
+      "end_seconds": 10.4,
+      "duration_seconds": 1.933
+    },
+    {
+      "start_seconds": 10.4,
+      "end_seconds": 11.0,
+      "duration_seconds": 0.6
+    },
+    {
+      "start_seconds": 11.0,
+      "end_seconds": 15.267,
+      "duration_seconds": 4.267
+    },
+    {
+      "start_seconds": 15.267,
+      "end_seconds": 16.533,
+      "duration_seconds": 1.266
+    },
+    {
+      "start_seconds": 16.533,
+      "end_seconds": 24.433,
+      "duration_seconds": 7.9
+    },
+    {
+      "start_seconds": 24.433,
+      "end_seconds": 30.0,
+      "duration_seconds": 5.567
+    }
+  ],
+  "samples": [
+    {
+      "time_seconds": 0.0,
+      "mean_luma": 225.11,
+      "mean_saturation": 17.9,
+      "image_motion": null
+    },
+    {
+      "time_seconds": 0.5,
+      "mean_luma": 47.98,
+      "mean_saturation": 38.12,
+      "image_motion": {
+        "mean_px_per_sample": 0.413,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 1.0,
+      "mean_luma": 44.83,
+      "mean_saturation": 43.15,
+      "image_motion": {
+        "mean_px_per_sample": 3.195,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 1.5,
+      "mean_luma": 45.53,
+      "mean_saturation": 43.17,
+      "image_motion": {
+        "mean_px_per_sample": 1.623,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 2.0,
+      "mean_luma": 53.52,
+      "mean_saturation": 44.05,
+      "image_motion": {
+        "mean_px_per_sample": 2.435,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 2.5,
+      "mean_luma": 54.57,
+      "mean_saturation": 44.71,
+      "image_motion": {
+        "mean_px_per_sample": 1.61,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.001
+      }
+    },
+    {
+      "time_seconds": 3.0,
+      "mean_luma": 214.17,
+      "mean_saturation": 14.03,
+      "image_motion": {
+        "mean_px_per_sample": 4.812,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 3.5,
+      "mean_luma": 210.63,
+      "mean_saturation": 16.02,
+      "image_motion": {
+        "mean_px_per_sample": 1.106,
+        "median_dx_px_per_sample": -0.001,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 4.0,
+      "mean_luma": 207.01,
+      "mean_saturation": 12.3,
+      "image_motion": {
+        "mean_px_per_sample": 4.322,
+        "median_dx_px_per_sample": -0.001,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 4.5,
+      "mean_luma": 168.7,
+      "mean_saturation": 13.91,
+      "image_motion": {
+        "mean_px_per_sample": 5.742,
+        "median_dx_px_per_sample": -0.001,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 5.0,
+      "mean_luma": 168.02,
+      "mean_saturation": 14.63,
+      "image_motion": {
+        "mean_px_per_sample": 2.284,
+        "median_dx_px_per_sample": -0.004,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 5.5,
+      "mean_luma": 167.58,
+      "mean_saturation": 13.86,
+      "image_motion": {
+        "mean_px_per_sample": 2.334,
+        "median_dx_px_per_sample": -0.001,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 6.0,
+      "mean_luma": 165.5,
+      "mean_saturation": 14.34,
+      "image_motion": {
+        "mean_px_per_sample": 2.744,
+        "median_dx_px_per_sample": -0.006,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 6.5,
+      "mean_luma": 164.2,
+      "mean_saturation": 14.39,
+      "image_motion": {
+        "mean_px_per_sample": 2.404,
+        "median_dx_px_per_sample": -0.004,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 7.0,
+      "mean_luma": 155.19,
+      "mean_saturation": 17.86,
+      "image_motion": {
+        "mean_px_per_sample": 4.076,
+        "median_dx_px_per_sample": -0.007,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 7.5,
+      "mean_luma": 154.44,
+      "mean_saturation": 18.13,
+      "image_motion": {
+        "mean_px_per_sample": 11.556,
+        "median_dx_px_per_sample": 0.005,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 8.0,
+      "mean_luma": 156.17,
+      "mean_saturation": 12.7,
+      "image_motion": {
+        "mean_px_per_sample": 8.14,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 8.5,
+      "mean_luma": 47.77,
+      "mean_saturation": 9.71,
+      "image_motion": {
+        "mean_px_per_sample": 8.375,
+        "median_dx_px_per_sample": -0.001,
+        "median_dy_px_per_sample": -0.002
+      }
+    },
+    {
+      "time_seconds": 9.0,
+      "mean_luma": 47.96,
+      "mean_saturation": 11.27,
+      "image_motion": {
+        "mean_px_per_sample": 0.507,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 9.5,
+      "mean_luma": 47.96,
+      "mean_saturation": 11.31,
+      "image_motion": {
+        "mean_px_per_sample": 0.009,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 10.0,
+      "mean_luma": 50.18,
+      "mean_saturation": 12.01,
+      "image_motion": {
+        "mean_px_per_sample": 2.513,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 10.5,
+      "mean_luma": 135.94,
+      "mean_saturation": 11.7,
+      "image_motion": {
+        "mean_px_per_sample": 9.754,
+        "median_dx_px_per_sample": 0.011,
+        "median_dy_px_per_sample": 0.015
+      }
+    },
+    {
+      "time_seconds": 11.0,
+      "mean_luma": 139.84,
+      "mean_saturation": 146.58,
+      "image_motion": {
+        "mean_px_per_sample": 24.692,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 11.5,
+      "mean_luma": 129.0,
+      "mean_saturation": 133.2,
+      "image_motion": {
+        "mean_px_per_sample": 4.24,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 12.0,
+      "mean_luma": 109.89,
+      "mean_saturation": 106.49,
+      "image_motion": {
+        "mean_px_per_sample": 8.381,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.001
+      }
+    },
+    {
+      "time_seconds": 12.5,
+      "mean_luma": 105.0,
+      "mean_saturation": 104.41,
+      "image_motion": {
+        "mean_px_per_sample": 4.677,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": -0.011
+      }
+    },
+    {
+      "time_seconds": 13.0,
+      "mean_luma": 104.38,
+      "mean_saturation": 103.76,
+      "image_motion": {
+        "mean_px_per_sample": 3.216,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.019
+      }
+    },
+    {
+      "time_seconds": 13.5,
+      "mean_luma": 103.9,
+      "mean_saturation": 103.75,
+      "image_motion": {
+        "mean_px_per_sample": 4.026,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": -0.02
+      }
+    },
+    {
+      "time_seconds": 14.0,
+      "mean_luma": 103.54,
+      "mean_saturation": 103.04,
+      "image_motion": {
+        "mean_px_per_sample": 2.097,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.025
+      }
+    },
+    {
+      "time_seconds": 14.5,
+      "mean_luma": 96.83,
+      "mean_saturation": 95.29,
+      "image_motion": {
+        "mean_px_per_sample": 3.724,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.02
+      }
+    },
+    {
+      "time_seconds": 15.0,
+      "mean_luma": 100.54,
+      "mean_saturation": 82.54,
+      "image_motion": {
+        "mean_px_per_sample": 6.593,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.125
+      }
+    },
+    {
+      "time_seconds": 15.5,
+      "mean_luma": 14.51,
+      "mean_saturation": 14.88,
+      "image_motion": {
+        "mean_px_per_sample": 7.367,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 16.0,
+      "mean_luma": 32.55,
+      "mean_saturation": 19.01,
+      "image_motion": {
+        "mean_px_per_sample": 7.598,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 16.5,
+      "mean_luma": 30.0,
+      "mean_saturation": 17.86,
+      "image_motion": {
+        "mean_px_per_sample": 3.69,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 17.0,
+      "mean_luma": 214.19,
+      "mean_saturation": 14.82,
+      "image_motion": {
+        "mean_px_per_sample": 13.709,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 17.5,
+      "mean_luma": 190.2,
+      "mean_saturation": 15.28,
+      "image_motion": {
+        "mean_px_per_sample": 3.502,
+        "median_dx_px_per_sample": -0.001,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 18.0,
+      "mean_luma": 172.8,
+      "mean_saturation": 15.81,
+      "image_motion": {
+        "mean_px_per_sample": 7.409,
+        "median_dx_px_per_sample": -0.002,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 18.5,
+      "mean_luma": 171.5,
+      "mean_saturation": 16.12,
+      "image_motion": {
+        "mean_px_per_sample": 6.549,
+        "median_dx_px_per_sample": -0.014,
+        "median_dy_px_per_sample": -0.002
+      }
+    },
+    {
+      "time_seconds": 19.0,
+      "mean_luma": 208.88,
+      "mean_saturation": 13.78,
+      "image_motion": {
+        "mean_px_per_sample": 7.856,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 19.5,
+      "mean_luma": 204.17,
+      "mean_saturation": 16.52,
+      "image_motion": {
+        "mean_px_per_sample": 0.973,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 20.0,
+      "mean_luma": 204.74,
+      "mean_saturation": 16.15,
+      "image_motion": {
+        "mean_px_per_sample": 1.053,
+        "median_dx_px_per_sample": 0.001,
+        "median_dy_px_per_sample": -0.001
+      }
+    },
+    {
+      "time_seconds": 20.5,
+      "mean_luma": 166.52,
+      "mean_saturation": 7.32,
+      "image_motion": {
+        "mean_px_per_sample": 5.147,
+        "median_dx_px_per_sample": 0.001,
+        "median_dy_px_per_sample": -0.001
+      }
+    },
+    {
+      "time_seconds": 21.0,
+      "mean_luma": 157.95,
+      "mean_saturation": 8.31,
+      "image_motion": {
+        "mean_px_per_sample": 12.921,
+        "median_dx_px_per_sample": -0.003,
+        "median_dy_px_per_sample": -0.058
+      }
+    },
+    {
+      "time_seconds": 21.5,
+      "mean_luma": 163.72,
+      "mean_saturation": 9.59,
+      "image_motion": {
+        "mean_px_per_sample": 3.037,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.084
+      }
+    },
+    {
+      "time_seconds": 22.0,
+      "mean_luma": 166.78,
+      "mean_saturation": 84.2,
+      "image_motion": {
+        "mean_px_per_sample": 5.873,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 22.5,
+      "mean_luma": 143.43,
+      "mean_saturation": 141.42,
+      "image_motion": {
+        "mean_px_per_sample": 5.558,
+        "median_dx_px_per_sample": -0.693,
+        "median_dy_px_per_sample": -0.01
+      }
+    },
+    {
+      "time_seconds": 23.0,
+      "mean_luma": 144.6,
+      "mean_saturation": 138.52,
+      "image_motion": {
+        "mean_px_per_sample": 6.706,
+        "median_dx_px_per_sample": -6.256,
+        "median_dy_px_per_sample": -0.001
+      }
+    },
+    {
+      "time_seconds": 23.5,
+      "mean_luma": 144.64,
+      "mean_saturation": 138.36,
+      "image_motion": {
+        "mean_px_per_sample": 7.145,
+        "median_dx_px_per_sample": -6.826,
+        "median_dy_px_per_sample": -0.045
+      }
+    },
+    {
+      "time_seconds": 24.0,
+      "mean_luma": 142.62,
+      "mean_saturation": 136.94,
+      "image_motion": {
+        "mean_px_per_sample": 5.626,
+        "median_dx_px_per_sample": -6.601,
+        "median_dy_px_per_sample": -2.103
+      }
+    },
+    {
+      "time_seconds": 24.5,
+      "mean_luma": 49.96,
+      "mean_saturation": 9.39,
+      "image_motion": {
+        "mean_px_per_sample": 5.345,
+        "median_dx_px_per_sample": 0.0,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 25.0,
+      "mean_luma": 158.92,
+      "mean_saturation": 20.16,
+      "image_motion": {
+        "mean_px_per_sample": 27.953,
+        "median_dx_px_per_sample": -0.647,
+        "median_dy_px_per_sample": -0.002
+      }
+    },
+    {
+      "time_seconds": 25.5,
+      "mean_luma": 162.25,
+      "mean_saturation": 19.77,
+      "image_motion": {
+        "mean_px_per_sample": 8.441,
+        "median_dx_px_per_sample": -7.14,
+        "median_dy_px_per_sample": -2.7
+      }
+    },
+    {
+      "time_seconds": 26.0,
+      "mean_luma": 165.51,
+      "mean_saturation": 19.87,
+      "image_motion": {
+        "mean_px_per_sample": 8.096,
+        "median_dx_px_per_sample": -6.924,
+        "median_dy_px_per_sample": -3.332
+      }
+    },
+    {
+      "time_seconds": 26.5,
+      "mean_luma": 165.21,
+      "mean_saturation": 21.13,
+      "image_motion": {
+        "mean_px_per_sample": 7.809,
+        "median_dx_px_per_sample": -6.38,
+        "median_dy_px_per_sample": -3.796
+      }
+    },
+    {
+      "time_seconds": 27.0,
+      "mean_luma": 166.52,
+      "mean_saturation": 69.73,
+      "image_motion": {
+        "mean_px_per_sample": 7.693,
+        "median_dx_px_per_sample": -5.867,
+        "median_dy_px_per_sample": -3.571
+      }
+    },
+    {
+      "time_seconds": 27.5,
+      "mean_luma": 140.67,
+      "mean_saturation": 12.98,
+      "image_motion": {
+        "mean_px_per_sample": 17.402,
+        "median_dx_px_per_sample": -0.472,
+        "median_dy_px_per_sample": 0.307
+      }
+    },
+    {
+      "time_seconds": 28.0,
+      "mean_luma": 148.51,
+      "mean_saturation": 14.08,
+      "image_motion": {
+        "mean_px_per_sample": 8.048,
+        "median_dx_px_per_sample": -0.0,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 28.5,
+      "mean_luma": 147.92,
+      "mean_saturation": 14.19,
+      "image_motion": {
+        "mean_px_per_sample": 4.444,
+        "median_dx_px_per_sample": -0.016,
+        "median_dy_px_per_sample": 0.0
+      }
+    },
+    {
+      "time_seconds": 29.0,
+      "mean_luma": 147.47,
+      "mean_saturation": 14.34,
+      "image_motion": {
+        "mean_px_per_sample": 5.532,
+        "median_dx_px_per_sample": -0.012,
+        "median_dy_px_per_sample": -0.0
+      }
+    },
+    {
+      "time_seconds": 29.5,
+      "mean_luma": 147.47,
+      "mean_saturation": 14.37,
+      "image_motion": {
+        "mean_px_per_sample": 5.388,
+        "median_dx_px_per_sample": -0.013,
+        "median_dy_px_per_sample": 0.0
+      }
+    }
+  ]
+}

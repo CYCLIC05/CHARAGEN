@@ -15,3 +15,4 @@ archive/
 .runtime-test/
 tmp-*
 tsconfig.tsbuildinfo
+__pycache__/

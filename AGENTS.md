@@ -12,7 +12,7 @@ Target Windows 11, an i5-8350U, 8 GB RAM and integrated graphics. Run one build 
 
 ## Tool-neutral skills
 
-Read `docs/SKILLS_REGISTRY.md` and the relevant plain Markdown files under `skills/` before applying a project skill. No project skill is registered yet. Do not depend on an agent-specific skill loader.
+Read `docs/SKILLS_REGISTRY.md` and the relevant plain Markdown files under `skills/` before applying a project skill. Do not depend on an agent-specific skill loader.
 
 ## Session handoff and commits
 
