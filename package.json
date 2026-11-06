@@ -8,6 +8,9 @@
     "dev": "vite --host 127.0.0.1",
     "desktop": "electron .",
     "build": "tsc -b && vite build",
+    "test": "node --test electron/*.test.cjs",
+    "typecheck": "tsc -b",
+    "render": "electron electron/flat-render-test.cjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

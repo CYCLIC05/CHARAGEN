@@ -1,0 +1,13 @@
+# Decisions
+
+## 2026-11-06 — Local original animation engine
+
+Build character, motion, environment and director systems that run locally. Development agents can assist development, but are not required to produce animations. Do not train models or introduce generative image/video services. Keep Three.js unless a benchmark demonstrates a reason to change. Design for the owner's i5-8350U, 8 GB RAM and integrated graphics.
+
+## 2026-11-06 — Clean slate for references
+
+The owner requested deletion of previous reference studies, style guides, project-specific agent instructions and downloaded furniture. Those files were removed from the working tree. Existing style-picker UI and project data are to be preserved. The old generation paths still exist and can fail because their guide files and models were removed. The owner will supply new skills and references; references are for technical analysis, not model training or copying.
+
+## 2026-11-06 — Repository is the source of truth
+
+Use `AGENTS.md` as the shared instruction file and `CLAUDE.md` as a pointer to it. Store tool-neutral skills in `skills/`, register them in `docs/SKILLS_REGISTRY.md`, record decisions here, and maintain `docs/HANDOFF.md` at session boundaries. Standardize commands in `package.json` and `docs/COMMANDS.md`. Commit working steps when feasible, without including unrelated work or user data.
