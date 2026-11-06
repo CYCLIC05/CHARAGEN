@@ -11,3 +11,7 @@ The owner requested deletion of previous reference studies, style guides, projec
 ## 2026-11-06 — Repository is the source of truth
 
 Use `AGENTS.md` as the shared instruction file and `CLAUDE.md` as a pointer to it. Store tool-neutral skills in `skills/`, register them in `docs/SKILLS_REGISTRY.md`, record decisions here, and maintain `docs/HANDOFF.md` at session boundaries. Standardize commands in `package.json` and `docs/COMMANDS.md`. Commit working steps when feasible, without including unrelated work or user data.
+
+## 2026-11-06 — Empty project list and style organization
+
+At the owner's request, clear all app projects and project files. Do not automatically recreate a sample project when the database is empty. Keep the twelve existing style-picker entries and prepare separate reference and skill locations for each, indexed in `docs/STYLES.md`. The owner will provide new materials; placeholder folders are not trained or validated style definitions.

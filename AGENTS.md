@@ -1,6 +1,6 @@
 # Creatorize development instructions
 
-At the start of every session, read `docs/HANDOFF.md` first, then `docs/DECISIONS.md`, `docs/ARCHITECTURE.md` and `docs/SKILLS_REGISTRY.md`. Record material decisions in `docs/DECISIONS.md`, not only in chat or an agent's memory.
+At the start of every session, read `docs/HANDOFF.md` first, then `docs/DECISIONS.md`, `docs/ARCHITECTURE.md` and `docs/SKILLS_REGISTRY.md`. Consult `docs/STYLES.md` for style-specific reference and skill locations. Record material decisions in `docs/DECISIONS.md`, not only in chat or an agent's memory.
 
 Creatorize is a Windows desktop animation app. The owner operates it through the UI; preserve the existing UI and project data.
 

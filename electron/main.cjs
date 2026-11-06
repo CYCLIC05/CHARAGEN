@@ -91,16 +91,7 @@ function initDb() {
   for(const name of ['export_path','thumbnail_path','scheduled_at','music_path','format'])if(!columns.has(name))db.exec(`ALTER TABLE projects ADD COLUMN ${name} TEXT DEFAULT ''`);
   db.prepare("UPDATE jobs SET status = 'interrupted', error = 'App closed during this job. Run this stage again to resume.' WHERE status = 'running'").run();
   db.prepare("UPDATE routine_runs SET status = 'interrupted', error = 'App closed during this routine.' WHERE status = 'running'").run();
-  if (db.prepare('SELECT count(*) AS count FROM projects').get().count === 0) {
-    const now = new Date().toISOString();
-    const scene = {shots:[
-      {id:'shot-1',title:'The opening question',duration:6,background:'#dbe8e8',camera:{position:[4,3,10],target:[0,0,0]},elements:[{id:'title',type:'box',position:[0,0,0],scale:[2.7,.22,.95],color:'#f0f4ef',text:'A story worth seeing',motion:'bob'},{id:'marker',type:'sphere',position:[-2,.5,-.5],scale:[.65,.65,.65],color:'#6faca5',motion:'spin'},{id:'detail',type:'cylinder',position:[2,-.1,-1],scale:[.65,1.7,.65],color:'#7892a4'}]},
-      {id:'shot-2',title:'Setting the scene',duration:7,background:'#cbdce0',camera:{position:[5,3.5,11],target:[0,0,0]},elements:[{id:'platform',type:'box',position:[0,-1,0],scale:[5,.35,2.5],color:'#e5ebe7'},{id:'tower',type:'cylinder',position:[-1.2,.3,0],scale:[.8,1.9,.8],color:'#849fa9',motion:'bob'},{id:'signal',type:'cone',position:[1.1,.7,0],scale:[.9,1.5,.9],color:'#5d9c99',motion:'spin'}]},
-      {id:'shot-3',title:'How it works',duration:8,background:'#dce7e2',camera:{position:[0,3,11],target:[0,0,0]},elements:[{id:'stage',type:'box',position:[0,-1,0],scale:[5,.35,2],color:'#f5f6ee'},{id:'a',type:'sphere',position:[-1.8,.1,0],scale:[.8,.8,.8],color:'#658d9f',text:'INPUT',motion:'bob'},{id:'b',type:'box',position:[0,.1,0],scale:[.8,.8,.8],color:'#a6bdb9',text:'PROCESS',motion:'spin'},{id:'c',type:'sphere',position:[1.8,.1,0],scale:[.8,.8,.8],color:'#508b81',text:'RESULT',motion:'bob'}]}
-    ]};
-    db.prepare('INSERT INTO projects (id,title,topic,style,quality,duration,script,scene_json,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)').run('sample','A tour of Creatorize','A tour of Creatorize','3D reconstruction','Standard',1,'## Welcome\nCreatorize turns a topic into a visual story. Start with a script, add a voice, and build a sequence of editable scenes.',''+JSON.stringify(scene),'Sample',now,now);
-    writeContext(getProject('sample'));
-  }
+
 }
 function projectDir(id) { return path.join(baseDir, 'projects', id); }
 const secretKeys=new Set(['elevenlabs_key','fish_key','gemini_key','fal_key','youtube_secret','youtube_tokens']);
