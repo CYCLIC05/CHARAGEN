@@ -1,5 +1,29 @@
 # Handoff
 
+## Current status — Vault Automatic Asset Pool simplification & Orbital Desk packaging, 2026-12-12
+
+- Completed: replaced the raw Premade CC0 KayKit asset card grid in `Vault` (`src/App.tsx`) with a single compact `AUTOMATIC ASSET POOL` status strip (`Connected · <counts> · reused automatically during builds` + `Configure folder`), since the engine handles character/set reuse automatically without exposing raw asset cards.
+- Verified: `npm run typecheck`, `npm run build`, and `.\package-app.ps1` succeeded (`C:\Users\OWNER\AppData\Local\Programs\Orbital Desk\Orbital Desk.exe`).
+- Next three tasks: (1) swap `public/style-previews/cartoon-3d.jpg` (and any user-uploaded replacements for `pixel-art.jpg`, `stick-stories.jpg`, `vox-collage.jpg`) once quota resets or images are supplied; (2) inspect the packaged Orbital Desk app across all tabs; (3) test `Autopilot` and `Pipelines` end-to-end with an active project.
+
+## Current status — Pro Visual Kit artwork & Settings polish, 2026-12-12
+
+- Completed: replaced all SVG placeholder previews in `src/StylePicker.tsx` with bundled offline 16:9 artwork under `public/style-previews/` (6 custom generated images: `stick-stories.jpg`, `roblox-story.jpg`, `pixel-art.jpg`, `vox-collage.jpg`, `flat-explainer.jpg`, `documentary-3d.jpg`; `cartoon-3d.jpg` currently uses a cropped frame from `mH1NfJFjn3U` because `generate_image` hit quota on the 7th call). Updated `src/SettingsPanel.tsx` with matching Orbital Desk monospace dotted-rule section dividers (`AI Brain & CLI Providers`, `Local Engine & Tools` with Blender/FFmpeg/Whisper/Workspace Folder, and `Media & Publishing`) and filter tabs.
+- Verified: visually inspected both `Visual Kits` and `Settings` screenshots in Electron; `npm run typecheck`, `npm run build`, `npm test` (74 pass / 1 skip / 0 fail), and `.\package-app.ps1` all succeeded.
+- Next three tasks: (1) swap `public/style-previews/cartoon-3d.jpg` for an original generated image once quota resets; (2) inspect the full packaged Orbital Desk app across all tabs; (3) test `Autopilot` and `Pipelines` end-to-end with an active project.
+
+## Current status — Pipelines & Covers UI polish, 2026-12-12
+
+- Completed: rebuilt `Pipelines` (`src/RoutinePanel.tsx`, `src/styles.css`) as a cutaway architectural isometric studio matching the supplied reference: solid back wall with thick edge, warm backlit vertical windows, project marquee screen, green wall equalizer bars, translucent cubicle partitions, chunky matte-slate 3D desks with glowing monitors and cute 4-legged desk-bots, floating colored sparkles, server rack, faceted plants, quiet glass room pills (`1 Desk Lead`, `5 Video`, `9 Analytics`), live CSS ambient animations (bot bobbing, sparkle pulse, equalizer bounce, flowing corridor dashes), and a monospace dotted-rule right inspector (`RUN`, `WAITING ON YOU`, `VIDEOS` with thumbnail box, `SPACES 0/9` with mint-sage progress bars). Also kept the 2-column `Covers` studio.
+- Verified: visually inspected both `Pipelines` and `Covers` screenshots in Electron; `npm run typecheck`, `npm run build`, and `npm test` (74 pass / 1 skip / 0 fail) all passed. Temporary screenshots deleted. Packaging via `.\package-app.ps1`.
+- Next three tasks: (1) inspect `Pipelines` and `Covers` in the packaged Orbital Desk desktop app; (2) test `Autopilot` and `Pipelines` end-to-end with an active project; (3) resume 3D Documentary / style pipeline work.
+
+## Current status — Visual Kits, Vault & Playbook UI polish, 2026-12-12
+
+- Completed: captured and audited `Visual Kits`, `Vault`, and `Playbook` screenshots in Electron, then redesigned all three: distinct SVG previews for all 7 kits in `src/StylePicker.tsx` plus format pills (`9:16` / `16:9`) in `src/App.tsx`; always-visible `Refresh vault` / `Configure folder` Premade CC0 Vault panel and header actions in `Vault`; and a 2-column `Playbook` layout (`src/memory.css`, `src/App.tsx`) with one-click `Starter playbook rules`. Temporary screenshots deleted.
+- Verified: `npm run typecheck`, `npm run build`, `npm test` (74 pass / 1 skip / 0 fail), and `.\package-app.ps1` Windows packaging.
+- Next three tasks: (1) inspect `Visual Kits`, `Vault`, and `Playbook` in the packaged desktop app; (2) test `Autopilot` and `Pipelines` end-to-end with an active project; (3) resume 3D Documentary / style pipeline work.
+
 ## Current status — Rebrand to Orbital Desk & placeholder/sync cleanup, 2026-12-12
 
 - Completed: rebranded visible UI to **Orbital Desk** (`index.html`, `src/App.tsx`, `src/SettingsPanel.tsx`, `src/RoutinePanel.tsx`) while preserving the `package.json` package name and `window.creatorize` IPC bridge so existing user projects remain intact. Differentiated navigation/section names (`Overview`, `Autopilot`, `Studio`, `Visual Kits`, `Vault`, `Playbook`, `Covers`, `Pipelines`, `Exports`; Pipeline spaces `Desk Lead`, `Script`, `Assets`, `Audio`, `Video`, `Review Board`, `Packaging`, `Publishing`, `Analytics`). Removed `"Testing"` / `"· testing"` placeholder labels, wired `Solo Channel | Studio Channel` brand switch to `channelFilter`, made `Solid | Look` an interactive viewport/render toggle in Studio, synced `Autopilot` with the selected project for follow-up script/fix runs, and added `Use kit` + category counts in `Vault`.

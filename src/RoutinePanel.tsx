@@ -1,40 +1,86 @@
 import {useEffect,useState} from 'react';
+import {FolderOpen} from './icons';
 import type {CreateInput,DesktopApi,Project,RoutineRun} from './types';
 
-type SpaceDef={key:string;num:number;name:string;sub:string[];gx:number;gy:number;color:string;agents:[number,number,string][];props?:string};
+type SpaceDef={key:string;num:number;name:string;sub:string[];color:string};
 
-// 3x3 connected isometric office grid (gx, gy in 0..2)
 const spaces:SpaceDef[]=[
-  {key:'manager',num:1,name:'Desk Lead',sub:['Watching hand-offs'],gx:0,gy:0,color:'#fb923c',agents:[[0,-4,'#fb923c']],props:'marquee'},
-  {key:'script',num:2,name:'Script',sub:['Research','Draft narration'],gx:0,gy:1,color:'#f472b6',agents:[[-26,-6,'#f472b6'],[14,-14,'#f472b6'],[-6,12,'#f472b6'],[28,4,'#f472b6']],props:'monitors'},
-  {key:'voice',num:3,name:'Assets',sub:['Cast & props','Voiceover'],gx:1,gy:0,color:'#34d399',agents:[[-12,2,'#34d399'],[22,-8,'#6ee7b7']],props:'windows'},
-  {key:'audio',num:4,name:'Audio',sub:['Voice maker','SFX designer','Music','Mix engineer'],gx:1,gy:1,color:'#38bdf8',agents:[[-20,-2,'#38bdf8'],[18,8,'#60a5fa']],props:'eq'},
-  {key:'build',num:5,name:'Video',sub:['Shot plan','Scene build'],gx:0,gy:2,color:'#60a5fa',agents:[[-18,-4,'#60a5fa'],[18,6,'#38bdf8']],props:'rack'},
-  {key:'review',num:6,name:'Review Board',sub:['Frame check','Source check'],gx:1,gy:2,color:'#f43f5e',agents:[[-22,-6,'#f43f5e'],[14,-14,'#f43f5e'],[6,12,'#fb7185']],props:'plant'},
-  {key:'pack',num:7,name:'Packaging',sub:['Title & cover'],gx:2,gy:1,color:'#a78bfa',agents:[[-14,2,'#a78bfa'],[20,-8,'#c084fc']],props:'eq'},
-  {key:'render',num:8,name:'Publishing',sub:['Render MP4','Schedule'],gx:2,gy:2,color:'#facc15',agents:[[-12,4,'#facc15'],[22,-4,'#fb923c']],props:'rack'},
-  {key:'insights',num:9,name:'Analytics',sub:['Retention & comments'],gx:2,gy:0,color:'#a78bfa',agents:[[4,0,'#a78bfa']],props:'windows'},
+  {key:'manager',num:1,name:'Desk Lead',sub:['Watching the hand-offs'],color:'#e88468'},
+  {key:'script',num:2,name:'Script',sub:['Research','Draft narration'],color:'#e879c6'},
+  {key:'assets',num:3,name:'Assets',sub:['Cast & props','Voiceover'],color:'#86d3b0'},
+  {key:'audio',num:4,name:'Audio',sub:['Voice maker','SFX designer','Music','Mix engineer'],color:'#60a5fa'},
+  {key:'build',num:5,name:'Video',sub:['Shot plan','Scene build'],color:'#e86878'},
+  {key:'review',num:6,name:'Review Board',sub:['Frame check','Source check'],color:'#f472b6'},
+  {key:'pack',num:7,name:'Packaging',sub:['Title & cover'],color:'#a78bfa'},
+  {key:'render',num:8,name:'Publishing',sub:['Render MP4','Schedule'],color:'#facc15'},
+  {key:'insights',num:9,name:'Analytics',sub:['Retention & comments'],color:'#a78bfa'},
 ];
 
-function IsoBot({x,y,color,active}:{x:number;y:number;color:string;active?:boolean}){
-  return <g transform={`translate(${x},${y})`} className={active?'iso-agent active':'iso-agent'}>
-    {/* Desk & monitor */}
-    <polygon points="-2,4 14,-4 24,1 8,9" fill="#23232c" stroke="#363645" strokeWidth="0.8"/>
-    <polygon points="-2,4 8,9 8,15 -2,10" fill="#17171e"/>
-    <polygon points="8,9 24,1 24,7 8,15" fill="#121217"/>
-    <polygon points="7,0 16,-4 16,3 7,7" fill="#0f172a" stroke={color} strokeWidth="0.9"/>
-    <polygon points="8.5,1 14.5,-2 14.5,2 8.5,5" fill={color} opacity="0.8"/>
-    {/* Chibi 4-legged desk-bot */}
-    <rect x="-8" y="-2" width="2.5" height="5" rx="0.8" fill={color} opacity="0.85"/>
-    <rect x="-3" y="0" width="2.5" height="5" rx="0.8" fill={color} opacity="0.85"/>
-    <rect x="2" y="-1" width="2.5" height="5" rx="0.8" fill={color} opacity="0.85"/>
-    <rect x="-10" y="-13" width="16" height="11" rx="2.5" fill={color}/>
-    <rect x="-7" y="-16" width="2.5" height="3" rx="0.8" fill={color}/>
-    <rect x="1" y="-16" width="2.5" height="3" rx="0.8" fill={color}/>
-    <rect x="-6.5" y="-9.5" width="2" height="2" rx="0.5" fill="#0b0b0e"/>
-    <rect x="0.5" y="-9.5" width="2" height="2" rx="0.5" fill="#0b0b0e"/>
-    {/* Floating 4-point sparkle */}
-    <path d="M-2,-24 L0,-28 L2,-24 L6,-22 L2,-20 L0,-16 L-2,-20 L-6,-22 Z" fill={active?'#34d399':color} opacity={active?1:0.85}/>
+// Chunky 3D-shaded isometric desk + glowing monitor + cute 4-legged desk-bot (matches reference style)
+function DeskStation({x,y,color,sparkle,delay=0}:{x:number;y:number;color:string;sparkle?:string;delay?:number}){
+  return <g transform={`translate(${x},${y})`}>
+    {/* Subtle floor shadow */}
+    <ellipse cx="4" cy="18" rx="28" ry="12" fill="#000" opacity="0.45"/>
+    {/* Chunky matte-slate desk */}
+    <polygon points="-24,6 10,-11 32,0 -2,17" fill="#2a2a33" stroke="#3c3c48" strokeWidth="0.7"/>
+    <polygon points="-24,6 -2,17 -2,32 -24,21" fill="#1c1c24"/>
+    <polygon points="-2,17 32,0 32,15 -2,32" fill="#121218"/>
+    {/* Monitor on desk */}
+    <polygon points="-4,2 18,-9 18,4 -4,15" fill="#0c0c12" stroke="#444454" strokeWidth="1"/>
+    <polygon points="-2,3 16,-6 16,2 -2,11" fill={color} opacity="0.28"/>
+    <polygon points="1,4 13,-2 13,0.5 1,6.5" fill={color} opacity="0.65"/>
+    {/* Cute boxy 4-legged desk-bot sitting behind desk */}
+    <g className="iso-bot-bob" style={{animationDelay:`${delay}s`}}>
+      <g transform="translate(-8,-16)">
+        <rect x="-12" y="0" width="24" height="16" rx="2.5" fill={color}/>
+        <rect x="-10" y="-4" width="4" height="4" rx="1" fill={color}/>
+        <rect x="6" y="-4" width="4" height="4" rx="1" fill={color}/>
+        {/* 4 stubby legs */}
+        <rect x="-10" y="15" width="3.5" height="5" rx="1" fill={color} opacity="0.85"/>
+        <rect x="-4" y="15" width="3.5" height="5" rx="1" fill={color} opacity="0.85"/>
+        <rect x="2" y="15" width="3.5" height="5" rx="1" fill={color} opacity="0.85"/>
+        <rect x="7" y="15" width="3.5" height="5" rx="1" fill={color} opacity="0.85"/>
+        {/* Eyes */}
+        <rect x="-6.5" y="5" width="2.6" height="3.2" rx="0.8" fill="#121218"/>
+        <rect x="3.9" y="5" width="2.6" height="3.2" rx="0.8" fill="#121218"/>
+      </g>
+    </g>
+    {/* Optional floating 4-point sparkle */}
+    {sparkle&&<path className="iso-sparkle" style={{animationDelay:`${delay}s`}} d="M16,-24 L19,-32 L22,-24 L30,-21 L22,-18 L19,-10 L16,-18 L8,-21 Z" fill={sparkle}/>}
+  </g>;
+}
+
+function Plant({x,y}:{x:number;y:number}){
+  return <g transform={`translate(${x},${y})`}>
+    <ellipse cx="0" cy="14" rx="12" ry="5" fill="#000" opacity="0.45"/>
+    <polygon points="-8,4 0,0 8,4 0,8" fill="#2d2d38"/>
+    <rect x="-6" y="4" width="12" height="10" rx="1" fill="#1f1f27"/>
+    <polygon points="0,-24 -12,-2 12,-2" fill="#2f8564"/>
+    <polygon points="0,-24 0,-2 12,-2" fill="#3da67d"/>
+    <polygon points="0,-16 -10,4 10,4" fill="#246e52"/>
+  </g>;
+}
+
+function ServerRack({x,y}:{x:number;y:number}){
+  return <g transform={`translate(${x},${y})`}>
+    <polygon points="-14,-8 6,-18 22,-10 2,0" fill="#2a2a34"/>
+    <polygon points="-14,-8 2,0 2,42 -14,34" fill="#17171f" stroke="#2c2c38" strokeWidth="0.8"/>
+    <polygon points="2,0 22,-10 22,32 2,42" fill="#101016" stroke="#22222c" strokeWidth="0.8"/>
+    {[6,14,22,30].map((dy,i)=><g key={i}>
+      <line x1="-10" y1={dy-2} x2="-2" y2={dy+2} stroke="#383846" strokeWidth="1.4"/>
+      <circle cx="-11" cy={dy-3} r="1.2" fill={i%2===0?'#86d3b0':'#60a5fa'}/>
+    </g>)}
+  </g>;
+}
+
+function RoomPill({x,y,num,label,pct,active,onClick}:{x:number;y:number;num:number;label:string;pct:number;active?:boolean;onClick:()=>void}){
+  const w=Math.max(108,label.length*6.8+54);
+  return <g transform={`translate(${x},${y})`} style={{cursor:'pointer'}} onClick={onClick}>
+    <rect width={w} height="22" rx="11" fill="#131318e6" stroke={active?'#86d3b0':'#2f2f3b'} strokeWidth="1"/>
+    <circle cx="11" cy="11" r="6.5" fill="#22222c"/>
+    <text x="11" y="14" textAnchor="middle" fill="#a1a1aa" fontSize="8" fontWeight="700">{num}</text>
+    <text x="23" y="14.5" fill="#e4e4e7" fontSize="9.5" fontWeight="600">{label}</text>
+    <text x={w-10} y="14.5" textAnchor="end" fill={active||pct>0?'#86d3b0':'#71717a'} fontSize="9" fontFamily="monospace">{pct}%</text>
   </g>;
 }
 
@@ -54,72 +100,97 @@ export default function RoutinePanel({desktop,projects,onOpen,onCreate}:{desktop
   const pct=Math.round((doneCount/spaces.length)*100);
   const stagePct=(idx:number)=>!trackedRun?0:idx<trackedRun.stage_index?100:idx===trackedRun.stage_index&&trackedRun.status==='running'?45:0;
 
-  // Isometric tile projection: each room is 130x68 half-extents
-  const rx=118,ry=60,ox=335,oy=75;
-  const iso=(gx:number,gy:number)=>[ox+(gx-gy)*rx,oy+(gx+gy)*ry] as const;
-
   return <>
+    <header className="page-header compact-header">
+      <div><p className="eyebrow">WORKSPACE / AUTOMATION</p><h1>Pipelines</h1></div>
+      <button type="button" className="soft-button" onClick={()=>setShowConfig(v=>!v)}>{showConfig?'Close run setup':'+ New run'}</button>
+    </header>
+
     <div className="routine-studio">
       <div className="routine-spaces-stage">
-        <svg className="routine-iso-svg" viewBox="20 15 630 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Production spaces floorplan">
+        <svg className="routine-iso-svg" viewBox="0 0 760 540" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Orbital Desk isometric production studio">
           <defs>
-            <pattern id="isoDots" width="22" height="22" patternUnits="userSpaceOnUse">
-              <circle cx="11" cy="11" r="0.9" fill="#23232c"/>
-            </pattern>
-            <radialGradient id="roomGlow" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stopColor="#1e293b" stopOpacity="0.28"/>
-              <stop offset="100%" stopColor="#09090c" stopOpacity="0"/>
-            </radialGradient>
+            <linearGradient id="wallRight" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#1b1b22"/><stop offset="1" stopColor="#101016"/></linearGradient>
+            <linearGradient id="winGlow" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#d6a562" stopOpacity="0.65"/><stop offset="1" stopColor="#7a582d" stopOpacity="0.18"/></linearGradient>
+            <linearGradient id="floorBase" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#16161d"/><stop offset="1" stopColor="#0e0e13"/></linearGradient>
           </defs>
-          <rect x="0" y="0" width="700" height="500" fill="#09090c"/>
-          <rect x="0" y="0" width="700" height="500" fill="url(#isoDots)"/>
-          <rect x="0" y="0" width="700" height="500" fill="url(#roomGlow)"/>
+          <rect width="760" height="540" fill="#09090d"/>
 
-          {spaces.map((sp,idx)=>{
-            const [cx,cy]=iso(sp.gx,sp.gy);
-            const p=stagePct(idx);
-            const active=!!(trackedRun&&idx===trackedRun.stage_index&&trackedRun.status==='running');
-            const done=p===100;
-            const isSelected=expanded===sp.key;
-            const stroke=active?'#34d399':done?'#34d39988':isSelected?'#e4e4e766':'#2d2d38';
-            const floorFill=active?'#15251f':done?'#131c18':isSelected?'#1a1a22':'#14141a';
-            const wallH=38;
-            return <g key={sp.key} transform={`translate(${cx},${cy})`} style={{cursor:'pointer'}} onClick={()=>setExpanded(sp.key)}>
-              {/* Room floor */}
-              <polygon points={`0,${-ry} ${rx},0 0,${ry} ${-rx},0`} fill={floorFill} stroke={stroke} strokeWidth={active?1.8:1}/>
-              {/* Tall translucent glass walls */}
-              <polygon points={`0,${-ry} ${rx},0 ${rx},${-wallH} 0,${-ry-wallH}`} fill="#ffffff06" stroke="#ffffff22" strokeWidth="0.9"/>
-              <polygon points={`0,${-ry} ${-rx},0 ${-rx},${-wallH} 0,${-ry-wallH}`} fill="#ffffff09" stroke="#ffffff22" strokeWidth="0.9"/>
-              {/* Wall & corner props */}
-              {sp.props==='windows'&&<g transform="translate(26,-56) skewY(27)"><rect width="26" height="24" rx="1.5" fill="#f59e0b22" stroke="#f59e0b66" strokeWidth="1"/><rect x="32" width="26" height="24" rx="1.5" fill="#f59e0b1a" stroke="#f59e0b55" strokeWidth="1"/></g>}
-              {sp.props==='marquee'&&<g transform="translate(-52,-46) skewY(-27)"><rect width="68" height="20" rx="2" fill="#181820" stroke="#34d39955"/><text x="34" y="13" textAnchor="middle" fill="#a1a1aa" fontSize="6.5" fontWeight="700" letterSpacing="1.2">{activeProject?.title?.slice(0,14).toUpperCase()||'ORBITAL DESK'}</text></g>}
-              {sp.props==='eq'&&<g transform="translate(52,-18)">{[10,18,13,22,14].map((h,i)=><rect key={i} x={i*4.5} y={-h} width="2.8" height={h} rx="1" fill="#34d399" opacity="0.8"/>)}</g>}
-              {sp.props==='rack'&&<g transform="translate(-62,-18)"><rect width="12" height="24" rx="1.5" fill="#1c1c25" stroke="#383848"/><circle cx="6" cy="6" r="1.5" fill="#60a5fa"/><circle cx="6" cy="12" r="1.5" fill="#34d399"/></g>}
-              {sp.props==='plant'&&<g transform="translate(56,6)"><rect x="-4" y="0" width="8" height="7" fill="#3f3f46"/><polygon points="0,-16 -8,-2 8,-2" fill="#22c55e" opacity="0.85"/></g>}
-              {/* Agents inside room */}
-              {sp.agents.map(([ax,ay,ac],ai)=><IsoBot key={ai} x={ax} y={ay} color={ac} active={active}/>)}
-              {/* Floating room badge */}
-              <g transform="translate(-68,-52)">
-                <rect width="136" height="20" rx="10" fill="#141419eb" stroke={active?'#34d399':isSelected?'#a1a1aa':'#2f2f3a'} strokeWidth="1"/>
-                <circle cx="11" cy="10" r="6" fill="#23232c"/>
-                <text x="11" y="13" textAnchor="middle" fill="#a1a1aa" fontSize="8" fontWeight="700">{sp.num}</text>
-                <text x="21" y="13.5" fill="#f4f4f6" fontSize="8.5" fontWeight="600">{sp.name}</text>
-                <text x="128" y="13.5" textAnchor="end" fill={done||active?'#6ee7b7':'#71717a'} fontSize="8.5" fontFamily="monospace">{p}%</text>
-              </g>
-            </g>;
-          })}
+          {/* Main architectural studio cutaway floor */}
+          <polygon points="150,-60 710,220 350,490 -160,235" fill="url(#floorBase)" stroke="#23232e" strokeWidth="1.5"/>
+
+          {/* Thick right back wall */}
+          <polygon points="150,-60 710,220 710,105 150,-175" fill="url(#wallRight)" stroke="#262632"/>
+          <polygon points="710,220 710,105 735,92 735,208" fill="#121218"/>
+
+          {/* Wall-mounted project marquee screen */}
+          <g transform="translate(275,-2) skewY(26.5)">
+            <rect width="175" height="52" rx="4" fill="#0b0b10" stroke="#30303d" strokeWidth="1.5"/>
+            <text x="14" y="22" fill="#e4e4e7" fontSize="11" fontWeight="800" letterSpacing="1.8">{activeProject?.title?.slice(0,18).toUpperCase()||'ORBITAL DESK'}</text>
+            <text x="14" y="38" fill="#86d3b0" fontSize="8" fontFamily="monospace">{activeProject?`${activeProject.style} · ${activeProject.scene.shots.length} shots`:'Ready for next run'}</text>
+          </g>
+
+          {/* Backlit tall vertical warm windows */}
+          <g transform="translate(525,112) skewY(26.5)">
+            <rect width="46" height="86" rx="2" fill="url(#winGlow)" stroke="#59442a" strokeWidth="1.5"/>
+            <rect x="64" width="46" height="86" rx="2" fill="url(#winGlow)" stroke="#59442a" strokeWidth="1.5"/>
+          </g>
+
+          {/* Wall-mounted green equalizer bars */}
+          <g transform="translate(585,248) skewY(-26.5)">
+            {[16,28,20,34,24,38,18].map((h,i)=><rect className="iso-eq-bar" style={{animationDelay:`${i*0.14}s`}} key={i} x={i*7} y={-h} width="4" height={h} rx="1" fill="#86d3b0" opacity="0.8"/>)}
+          </g>
+
+          {/* Translucent room divider glass walls */}
+          <polygon points="180,90 420,210 420,162 180,42" fill="#ffffff05" stroke="#ffffff22" strokeWidth="1"/>
+          <polygon points="35,165 275,285 275,237 35,117" fill="#ffffff05" stroke="#ffffff20" strokeWidth="1"/>
+          <polygon points="275,285 510,167 510,119 275,237" fill="#ffffff04" stroke="#ffffff1e" strokeWidth="1"/>
+          <polygon points="180,335 420,215 420,167 180,287" fill="#ffffff04" stroke="#ffffff1e" strokeWidth="1"/>
+          <polygon points="110,435 320,330 320,285 110,390" fill="#ffffff04" stroke="#ffffff1a" strokeWidth="1"/>
+          <polygon points="48,370 190,441 190,396 48,325" fill="#ffffff05" stroke="#ffffff1e" strokeWidth="1"/>
+
+          {/* Connecting subtle flow line */}
+          <path className="iso-flow-line" d="M275 110 L130 195 L350 260 L545 270 L180 390" fill="none" stroke="#86d3b040" strokeWidth="1.4" strokeDasharray="5 5"/>
+
+          {/* Desk Lead (top-center) */}
+          <DeskStation x={285} y={108} color="#e88468" delay={0}/>
+
+          {/* Script cluster (left) */}
+          <DeskStation x={105} y={180} color="#e879c6" delay={0.3}/>
+          <DeskStation x={175} y={216} color="#e879c6" delay={0.7}/>
+          <DeskStation x={70} y={230} color="#e879c6" delay={1.0}/>
+          <DeskStation x={132} y={266} color="#e879c6" delay={1.3}/>
+
+          {/* Analytics (right under warm windows) */}
+          <DeskStation x={555} y={272} color="#a78bfa" sparkle="#34d399" delay={0.5}/>
+          <Plant x={645} y={268}/>
+
+          {/* Review Board / Council cluster (center) */}
+          <DeskStation x={335} y={256} color="#e86878" sparkle="#60a5fa" delay={0.2}/>
+          <DeskStation x={410} y={294} color="#e86878" delay={0.8}/>
+          <DeskStation x={342} y={334} color="#e86878" delay={1.2}/>
+          <ServerRack x={470} y={338}/>
+
+          {/* Video / Lower-left cluster */}
+          <Plant x={58} y={348}/>
+          <DeskStation x={152} y={405} color="#60a5fa" sparkle="#4ade80" delay={0.6}/>
+
+          {/* Quiet glass room labels */}
+          <RoomPill x={155} y={42} num={1} label="Desk Lead" pct={stagePct(0)} active={expanded==='manager'} onClick={()=>setExpanded('manager')}/>
+          <RoomPill x={402} y={208} num={9} label="Analytics" pct={stagePct(8)} active={expanded==='insights'} onClick={()=>setExpanded('insights')}/>
+          <RoomPill x={115} y={328} num={5} label="Video" pct={stagePct(4)} active={expanded==='build'} onClick={()=>setExpanded('build')}/>
         </svg>
       </div>
 
       <aside className="routine-inspector">
-        <div className="inspector-block">
-          <div className="inspector-label"><span>RUN</span><div className="inspector-head-actions"><small>{trackedRun?trackedRun.status:'idle'}</small><button type="button" className="soft-button inspector-new-btn" onClick={()=>setShowConfig(v=>!v)}>{showConfig?'Close':'+ New run'}</button></div></div>
-          <div className="inspector-title">{activeProject?.title||'Select a project to run'}</div>
-          <div className="inspector-bar-row">
-            <div className="seg-bar">{Array.from({length:16},(_,i)=><i key={i} className={i<Math.round(pct/100*16)?'on':''}/>)}</div>
-            <span>{pct}%</span>
+        <div className="insp-section">
+          <div className="insp-rule-head"><span>RUN</span><i/><small>{trackedRun?trackedRun.status:'idle'}</small></div>
+          <div className="insp-run-title">{activeProject?.title||'Select a project to run'}</div>
+          <div className="insp-run-bar">
+            <div className="mint-bar">{Array.from({length:18},(_,i)=><i key={i} className={i<Math.round(pct/100*18)?'on':''}/>)}</div>
+            <span className="insp-pct">{pct} %</span>
           </div>
-          {showConfig&&<div className="inspector-config-body" style={{marginTop:12,paddingTop:10,borderTop:'1px solid var(--studio-border)'}}>
+          {showConfig&&<div className="inspector-config-body" style={{marginTop:12,paddingTop:10,borderTop:'1px solid #24242c'}}>
             <label>Project
               <select className="select" value={selected} onChange={e=>{setSelected(e.target.value);const p=projects.find(row=>row.id===e.target.value);setQuality(p?.quality||'Standard');setDirections(p?.directions||'');}}>
                 <option value="">Select project</option>
@@ -132,43 +203,44 @@ export default function RoutinePanel({desktop,projects,onOpen,onCreate}:{desktop
               </select>
             </label>
             <label>Directions
-              <textarea value={directions} onChange={e=>setDirections(e.target.value)} placeholder="Optional instructions saved before the routine starts."/>
+              <textarea value={directions} onChange={e=>setDirections(e.target.value)} placeholder="Optional instructions saved before the pipeline starts."/>
             </label>
-            <button className="primary light routine-start-btn" disabled={!selected||!desktop} onClick={start}>Start routine</button>
+            <button className="primary light routine-start-btn" disabled={!selected||!desktop} onClick={start}>Start pipeline</button>
           </div>}
         </div>
 
-        <div className="inspector-block">
-          <div className="inspector-label"><span>WAITING ON YOU</span><small>{trackedRun?.status==='awaiting_voice'?1:0}</small></div>
+        <div className="insp-section">
+          <div className="insp-rule-head"><span>WAITING ON YOU</span><i/><small>{trackedRun?.status==='awaiting_voice'?1:0}</small></div>
           {trackedRun?.status==='awaiting_voice'&&activeProject
-            ?<div className="waiting-row"><span>Voiceover needed to continue.</span><button className="soft-button" onClick={()=>onOpen(activeProject.id)}>Add voice</button></div>
-            :<p className="muted small" style={{padding:0}}>Nothing.</p>}
+            ?<div className="waiting-row"><span>Voiceover needed.</span><button className="soft-button" onClick={()=>onOpen(activeProject.id)}>Add voice</button></div>
+            :<p className="insp-muted">Nothing.</p>}
         </div>
 
-        <div className="inspector-block">
-          <div className="inspector-label"><span>VIDEOS</span><small>{activeProject?1:0}</small></div>
+        <div className="insp-section">
+          <div className="insp-rule-head"><span>VIDEOS</span><i/><small>{activeProject?1:0}</small></div>
           {activeProject
-            ?<div className="inspector-video-row">
-              <div><strong>{activeProject.title}</strong><small>{activeProject.style} · {activeProject.scene.shots.length} shots</small></div>
-              <button className="soft-button" onClick={()=>onOpen(activeProject.id)}>Open</button>
+            ?<div className="insp-video-card">
+              <div className="insp-video-thumb"/>
+              <div className="insp-video-meta"><strong>{activeProject.title}</strong><small>{activeProject.style} · {activeProject.scene.shots.length} shots</small></div>
+              <button className="icon-only" title="Open in Studio" onClick={()=>onOpen(activeProject.id)}><FolderOpen size={15}/></button>
             </div>
-            :<p className="muted small" style={{padding:0}}>No active project selected.</p>}
+            :<p className="insp-muted">No project selected.</p>}
         </div>
 
-        <div className="inspector-block inspector-spaces" style={{borderBottom:0}}>
-          <div className="inspector-label"><span>SPACES</span><small>{doneCount}/{spaces.length}</small></div>
-          <div className="spaces-list">
+        <div className="insp-section insp-spaces-wrap">
+          <div className="insp-rule-head"><span>SPACES</span><i/><small>{doneCount}/{spaces.length}</small></div>
+          <div className="insp-spaces-list">
             {spaces.map((sp,idx)=>{
               const p=stagePct(idx);
               const isOpen=expanded===sp.key;
-              return <div key={sp.key} className={isOpen?'space-item open':'space-item'}>
-                <button type="button" className="space-row" onClick={()=>setExpanded(isOpen?'':sp.key)}>
-                  <span className="space-caret">{isOpen?'▾':'▸'}</span>
-                  <span className="space-name">{sp.name}</span>
-                  <span className="seg-bar mini">{Array.from({length:8},(_,i)=><i key={i} className={i<Math.round(p/100*8)?'on':''}/>)}</span>
-                  <span className="space-pct">{p}%</span>
+              return <div key={sp.key} className="insp-space-item">
+                <button type="button" className="insp-space-row" onClick={()=>setExpanded(isOpen?'':sp.key)}>
+                  <span className="insp-caret">{isOpen?'▾':'▸'}</span>
+                  <span className="insp-space-name">{sp.name}</span>
+                  <span className="mint-bar mini">{Array.from({length:10},(_,i)=><i key={i} className={i<Math.round(p/100*10)?'on':''}/>)}</span>
+                  <span className="insp-space-pct">{p}%</span>
                 </button>
-                {isOpen&&<div className="space-subs">{sp.sub.map(s=><div key={s}><span>· {s}</span><small>{p===100?'done':p>0?'running':'queued'}</small></div>)}</div>}
+                {isOpen&&<div className="insp-space-subs">{sp.sub.map(s=><div key={s}><span>· {s}</span><small>{p===100?'done':p>0?'running':'up next'}</small></div>)}</div>}
               </div>;
             })}
           </div>
@@ -192,9 +264,9 @@ export default function RoutinePanel({desktop,projects,onOpen,onCreate}:{desktop
       </div>
       <div className="settings-card">
         <h3>Recent runs</h3>
-        <p>Track, inspect research, or resume paused and interrupted routine runs.</p>
+        <p>Track, inspect research, or resume paused and interrupted pipeline runs.</p>
         <div className="memory-list">
-          {runs.length?runs.map(run=>{const proj=projects.find(project=>project.id===run.project_id);return <div className="memory-item" key={run.id}><div><span>{proj?.title||run.project_id}</span><p>{run.status} · {Math.min(run.stage_index,spaces.length)}/{spaces.length} stages{run.error?` · ${run.error}`:''}</p></div><div className="routine-run-actions"><button className="soft-button" onClick={()=>onOpen(run.project_id)}>Open</button>{run.options.auto&&<button className="soft-button" onClick={()=>desktop?.routineResearch(run.project_id).then(value=>{setResearch(value);if(!value)setError('Research has not completed yet.');}).catch(e=>setError(e.message))}>Research</button>}{run.status==='awaiting_voice'&&proj?.voice_path&&<button className="primary light" onClick={()=>resume(run.id)}>Continue</button>}{['failed','interrupted'].includes(run.status)&&<button className="soft-button" onClick={()=>resume(run.id)}>Resume</button>}</div></div>;}):<p className="muted small">No routine runs yet. Click + New run above to start one.</p>}
+          {runs.length?runs.map(run=>{const proj=projects.find(project=>project.id===run.project_id);return <div className="memory-item" key={run.id}><div><span>{proj?.title||run.project_id}</span><p>{run.status} · {Math.min(run.stage_index,spaces.length)}/{spaces.length} stages{run.error?` · ${run.error}`:''}</p></div><div className="routine-run-actions"><button className="soft-button" onClick={()=>onOpen(run.project_id)}>Open</button>{run.options.auto&&<button className="soft-button" onClick={()=>desktop?.routineResearch(run.project_id).then(value=>{setResearch(value);if(!value)setError('Research has not completed yet.');}).catch(e=>setError(e.message))}>Research</button>}{run.status==='awaiting_voice'&&proj?.voice_path&&<button className="primary light" onClick={()=>resume(run.id)}>Continue</button>}{['failed','interrupted'].includes(run.status)&&<button className="soft-button" onClick={()=>resume(run.id)}>Resume</button>}</div></div>;}):<p className="muted small">No runs yet. Click + New run above to start one.</p>}
         </div>
       </div>
     </div>
