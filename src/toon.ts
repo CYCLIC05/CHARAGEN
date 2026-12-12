@@ -48,6 +48,27 @@ export function sceneFog(shot:{background?:string},look:RenderLook){
   return new THREE.Fog(new THREE.Color(shot.background||'#dce8e8'),13,42);
 }
 
+export function applyElementMotion(mesh:THREE.Object3D,data:{position:[number,number,number];scale?:[number,number,number];rotation?:[number,number,number];motionStart?:number;motion?:string;id?:string},local:number){
+  local=Math.max(0,local-Number(data.motionStart||0));
+  const p=data.position,r=data.rotation||[0,0,0],motion=data.motion||'none';
+  mesh.position.set(p[0],p[1],p[2]);mesh.rotation.set(r[0],r[1],r[2]);if(data.scale)mesh.scale.set(data.scale[0],data.scale[1],data.scale[2]);
+  if(motion==='spin')mesh.rotation.y+=local*.65;
+  else if(motion==='bob')mesh.position.y+=Math.sin(local*2)*.16;
+  else if(motion==='slide')mesh.position.x+=Math.sin(local*.7)*.35;
+  else if(motion==='walk-bob')mesh.position.y+=Math.abs(Math.sin(local*Math.PI*4.36))*.11;
+  else if(motion==='walk-leg-left'||motion==='walk-leg-right'||motion==='walk-arm-left'||motion==='walk-arm-right'){
+    const phase=Math.sin(local*Math.PI*4.36),reverse=motion.endsWith('right')? -1:1;
+    mesh.rotation.z+=phase*reverse*(motion.includes('arm')?.34:.48);
+    mesh.position.x+=phase*reverse*.04;
+  }else if(motion==='sit-body'||motion==='sit-head'||motion==='sit-limb'){
+    const t=Math.min(1,Math.max(0,local/.32)),settle=t*t*(3-2*t),bounce=Math.exp(-Math.pow((local-.46)/.075,2));
+    mesh.position.y-=settle*(motion==='sit-head'?.19:motion==='sit-limb'?.08:.22)-bounce*(motion==='sit-body'?.055:.025);
+    if(motion==='sit-limb'){const leg=data.id?.includes('leg');mesh.position.z+=settle*(leg?.12:.02);mesh.rotation.z+=(leg?.28:.18)*settle*(data.id?.includes('-1')?-1:1);}
+  }else if(motion==='jolt'){
+    const impulse=Math.exp(-Math.pow((local-.08)/.045,2));mesh.position.y+=.28*impulse;mesh.rotation.x+=.44*impulse;
+  }else if(motion==='blink'&&local>=.08&&local<=.16){mesh.scale.y=.012;}
+}
+
 export function castable(mesh:THREE.Mesh,look:RenderLook){
   if(look.shadows){mesh.castShadow=true;mesh.receiveShadow=true;}
 }

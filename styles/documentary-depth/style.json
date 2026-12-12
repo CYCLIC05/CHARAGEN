@@ -1,0 +1,11 @@
+{
+  "id": "documentary-depth",
+  "name": "3D Documentary",
+  "category": "Historical documentary",
+  "status": "experimental",
+  "format": "16:9",
+  "references": [
+    "https://youtu.be/KaTKYVhkxN0",
+    "https://youtu.be/OniSzYnQwSY"
+  ]
+}

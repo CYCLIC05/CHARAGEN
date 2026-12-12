@@ -4,6 +4,8 @@ const { app } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
+// Electron keeps its profile locked until exit, so sweep this tool's own leftovers (older than an hour) on start.
+for (const name of fs.readdirSync(os.tmpdir())) if (name.startsWith('creatorize-export-')) { const p = path.join(os.tmpdir(), name); try { if (Date.now() - fs.statSync(p).mtimeMs > 3600e3) fs.rmSync(p, { recursive: true, force: true }); } catch {} }
 app.setPath('userData', fs.mkdtempSync(path.join(os.tmpdir(), 'creatorize-export-')));
 app.commandLine.appendSwitch('enable-webgl');
 app.commandLine.appendSwitch('ignore-gpu-blocklist');

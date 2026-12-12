@@ -3,7 +3,7 @@
 // Renderer-independent authored story data. Unsupported actions are reported,
 // not silently replaced by unrelated animations.
 const VERSION = 1;
-const STYLES = new Set(['roblox-shorts', 'arcade-motiongraphics', 'motion-graphics-v3']);
+const STYLES = new Set(['roblox-shorts', 'arcade-motiongraphics', 'motion-graphics-v3', 'stickman', 'roblox-3d', 'pixel-art', 'vox-collage', 'flat-explainer']);
 const ACTIONS = new Set(['hold', 'walk', 'run', 'point', 'wave', 'sit', 'react', 'show', 'move', 'attach', 'detach']);
 const idPattern = /^[a-z][a-z0-9-]{0,63}$/;
 

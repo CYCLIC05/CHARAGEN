@@ -5,6 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'creatorize-audio-'));
+test.after(() => fs.rmSync(dir, { recursive: true, force: true })); // every run used to leave a folder in %TEMP%
 
 const scene = () => ({
   kit: 'flat',

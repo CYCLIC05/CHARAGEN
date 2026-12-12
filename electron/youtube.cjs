@@ -57,6 +57,16 @@ async function youtubeComments(videoId,token){
   const data=await youtubeJson(url,token);
   return (data.items||[]).map(item=>({id:item.id,text:item.snippet?.topLevelComment?.snippet?.textDisplay||'',likes:item.snippet?.topLevelComment?.snippet?.likeCount||0,publishedAt:item.snippet?.topLevelComment?.snippet?.publishedAt||''}));
 }
+async function youtubeDiscoverVideos(query,token){
+  const url=new URL('https://www.googleapis.com/youtube/v3/search');
+  const after=new Date(Date.now()-90*86400000).toISOString();
+  url.search=new URLSearchParams({part:'snippet',type:'video',q:String(query).slice(0,180),order:'viewCount',publishedAfter:after,maxResults:'25'}).toString();
+  const found=(await youtubeJson(url,token)).items||[];
+  const ids=found.map(item=>item.id?.videoId).filter(Boolean);if(!ids.length)return [];
+  const info=new URL('https://www.googleapis.com/youtube/v3/videos');info.search=new URLSearchParams({part:'snippet,statistics',id:ids.join(',')}).toString();
+  const videos=(await youtubeJson(info,token)).items||[];
+  return videos.map(video=>({id:video.id,title:video.snippet?.title||'',channel:video.snippet?.channelTitle||'',publishedAt:video.snippet?.publishedAt||'',views:Number(video.statistics?.viewCount||0)}));
+}
 async function youtubeRecentVideos(input,token){
   let value=String(input||'').trim();if(!value)throw new Error('Enter a YouTube channel URL, handle, or channel ID.');
   if(/^https?:\/\//i.test(value)){
@@ -142,4 +152,4 @@ async function uploadYouTube(file,token,metadata,sessionFile,onProgress=()=>{}) 
   }finally{await handle.close();}
   throw new Error('Upload ended without a YouTube response.');
 }
-module.exports={connectYouTube,accessToken,youtubeChannel,youtubeRecentVideos,youtubeComments,youtubeAnalytics,setYouTubeThumbnail,scheduleYouTubeVideo,publishYouTubeVideo,uploadYouTube};
+module.exports={connectYouTube,accessToken,youtubeChannel,youtubeRecentVideos,youtubeDiscoverVideos,youtubeComments,youtubeAnalytics,setYouTubeThumbnail,scheduleYouTubeVideo,publishYouTubeVideo,uploadYouTube};

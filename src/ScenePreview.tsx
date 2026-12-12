@@ -1,90 +1,23 @@
-import { useEffect, useRef } from 'react';
-import { drawRoblox2Caption, type StoryCaption } from './flat/roblox2-captions';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { Scene, Shot, Element3D } from './types';
-import { renderPolished, cameraGlide, sceneFog, castable, configureLook, type RenderLook } from './toon';
-import { FlatEngine, type FlatScene, type FlatShot } from './flat/engine';
-import { PaintEngine, PAINT_SIZE, type PaintScene } from './paint/engine';
-import { LowPolyEngine, type LpScene } from './lowpoly/engine';
-import { ScpEngine, SCP_SIZE, type ScpScene } from './scp/engine';
-import { Build3dEngine, type BScene } from './build3d/engine';
-import { drawGraphics, type GraphicScene } from './intelligence/graphics';
+import { renderPolished, cameraGlide, sceneFog, castable, configureLook, applyElementMotion, type RenderLook } from './toon';
+import { drawStickmanFrame } from './style-renderers/stickman';
+import { drawVoxFrame } from './style-renderers/vox';
+import { drawFlatFrame } from './style-renderers/flat';
+import { proceduralTexture } from './procedural-textures';
+import { loadLibraryModel, createModelInstance, createFallbackInstance, updateModelInstance, type ModelInstance } from './model-assets';
 
-function GraphicsPreview({scene,time}:{scene:Scene;time:number}){
+function BoardPreview({scene,time}:{scene:Scene;time:number}){
   const canvas=useRef<HTMLCanvasElement>(null);
-  useEffect(()=>{const ctx=canvas.current?.getContext('2d');if(ctx)drawGraphics(ctx,scene as unknown as GraphicScene,time,720,1280);},[scene,time]);
-  return <div className="scene-preview" style={{display:'flex',alignItems:'center',justifyContent:'center',background:'#0b0b0f'}}><canvas ref={canvas} width={720} height={1280} style={{maxWidth:'100%',maxHeight:'100%',aspectRatio:'9 / 16'}}/></div>;
+  useEffect(()=>{const ctx=canvas.current?.getContext('2d');if(!ctx)return;if(scene.kit==='vox-collage')drawVoxFrame(ctx,scene,time,720,1280);else drawFlatFrame(ctx,scene,time,720,1280);},[scene,time]);
+  return <div className="scene-preview" style={{display:'flex',alignItems:'center',justifyContent:'center',background:'#101210'}}><canvas ref={canvas} width={720} height={1280} style={{maxWidth:'100%',maxHeight:'100%',aspectRatio:'9 / 16'}}/></div>;
 }
 
-function Build3dPreview({scene,time}:{scene:Scene;time:number}){
-  const host=useRef<HTMLDivElement>(null),timeRef=useRef(time);
-  timeRef.current=time;
-  const current=shotAt(scene,time),wide=(scene as unknown as BScene).format==='wide';
-  useEffect(()=>{
-    const node=host.current;if(!node)return;
-    const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
-    Object.assign(renderer.domElement.style,{position:'absolute',top:'0',left:'50%',height:'100%',width:'auto',aspectRatio:wide?'16 / 9':'9 / 16',transform:'translateX(-50%)'});
-    node.appendChild(renderer.domElement);
-    const engine=new Build3dEngine(renderer);let frame=0,last=-1;
-    const fit=()=>{const h=Math.min(wide?720:960,Math.max(320,Math.round(node.clientHeight*Math.min(window.devicePixelRatio,1.5))));engine.setSize(Math.round(wide?h*16/9:h*9/16),h);last=-1;};
-    fit();engine.setScene(scene as unknown as BScene);
-    const resize=new ResizeObserver(fit);resize.observe(node);
-    const draw=()=>{if(timeRef.current!==last){last=timeRef.current;engine.renderFrame(last);}frame=requestAnimationFrame(draw);};
-    draw();
-    return()=>{cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();node.removeChild(renderer.domElement);};
-  },[scene,wide]);
-  return <div className="scene-preview" ref={host} style={{position:'relative',background:'#0b0b0f'}}>{current.shot&&<div className="preview-label">{current.shot.title}</div>}</div>;
-}
-
-function ScpPreview({scene,time}:{scene:Scene;time:number}){
-  const ref=useRef<HTMLCanvasElement>(null),timeRef=useRef(time);
-  timeRef.current=time;
-  const current=shotAt(scene,time);
-  useEffect(()=>{
-    const e=new ScpEngine();e.setScene(scene as unknown as ScpScene);let frame=0,last=-1,live=true;
-    const draw=()=>{const c=ref.current;if(c&&timeRef.current!==last){last=timeRef.current;e.render(c.getContext('2d')!,c.width,c.height,last);}if(live)frame=requestAnimationFrame(draw);};
-    draw();return()=>{live=false;cancelAnimationFrame(frame);};
-  },[scene]);
-  return <div className="scene-preview" style={{position:'relative',background:'#0b0b0f',display:'flex',alignItems:'center',justifyContent:'center'}}><canvas ref={ref} width={SCP_SIZE.width} height={SCP_SIZE.height} style={{maxWidth:'100%',maxHeight:'100%',aspectRatio:'16 / 9'}}/>{current.shot&&<div className="preview-label">{current.shot.title}</div>}</div>;
-}
-
-// Low poly scenes: the same three.js engine as the export, at a preview size.
-function LowPolyPreview({scene,time}:{scene:Scene;time:number}){
-  const host=useRef<HTMLDivElement>(null),timeRef=useRef(time);
-  timeRef.current=time;
-  const current=shotAt(scene,time);
-  useEffect(()=>{
-    const node=host.current;if(!node)return;
-    const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;
-    Object.assign(renderer.domElement.style,{position:'absolute',top:'0',left:'50%',height:'100%',width:'auto',aspectRatio:'9 / 16',transform:'translateX(-50%)'});
-    node.appendChild(renderer.domElement);
-    const engine=new LowPolyEngine(renderer);
-    const fit=()=>{const h=Math.min(960,Math.max(320,Math.round(node.clientHeight*Math.min(window.devicePixelRatio,1.5))));engine.setSize(Math.round(h*9/16),h);last=-1;};
-    let frame=0,last=-1;fit();engine.setScene(scene as unknown as LpScene);
-    const resize=new ResizeObserver(fit);resize.observe(node);
-    const draw=()=>{if(timeRef.current!==last){last=timeRef.current;engine.renderFrame(last);}frame=requestAnimationFrame(draw);};
-    draw();
-    return()=>{cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();node.removeChild(renderer.domElement);};
-  },[scene]);
-  return <div className="scene-preview" ref={host} style={{position:'relative',background:'#0b0b0f'}}>{current.shot&&<div className="preview-label">{current.shot.title}</div>}</div>;
-}
-
-// MS Paint scenes: the same 2D engine as the export, drawn at a preview size.
-function PaintPreview({scene,time}:{scene:Scene;time:number}){
-  const ref=useRef<HTMLCanvasElement>(null),engine=useRef<PaintEngine|null>(null),timeRef=useRef(time);
-  timeRef.current=time;
-  const vertical=(scene as unknown as PaintScene).format==='vertical',size=PAINT_SIZE[vertical?'vertical':'wide'];
-  const current=shotAt(scene,time);
-  useEffect(()=>{
-    const e=new PaintEngine();engine.current=e;let frame=0,last=-1,live=true;
-    e.setScene(scene as unknown as PaintScene).then(()=>{last=-1;});
-    const draw=()=>{const c=ref.current;if(c&&timeRef.current!==last){last=timeRef.current;e.render(c.getContext('2d')!,c.width,c.height,last);}if(live)frame=requestAnimationFrame(draw);};
-    draw();
-    return()=>{live=false;cancelAnimationFrame(frame);};
-  },[scene]);
-  return <div className="scene-preview" style={{position:'relative',background:'#0b0b0f',display:'flex',alignItems:'center',justifyContent:'center'}}><canvas ref={ref} width={size.width} height={size.height} style={{maxWidth:'100%',maxHeight:'100%',aspectRatio:vertical?'9 / 16':'16 / 9'}}/>{current.shot&&<div className="preview-label">{current.shot.title}</div>}</div>;
+function StickmanPreview({scene,time}:{scene:Scene;time:number}){
+  const canvas=useRef<HTMLCanvasElement>(null);
+  useEffect(()=>{const ctx=canvas.current?.getContext('2d');if(!ctx)return;drawStickmanFrame(ctx,scene,time,720,1280);},[scene,time]);
+  return <div className="scene-preview" style={{display:'flex',alignItems:'center',justifyContent:'center',background:'#0d0c0e'}}><canvas ref={canvas} width={720} height={1280} style={{maxWidth:'100%',maxHeight:'100%',aspectRatio:'9 / 16'}}/></div>;
 }
 
 export function shotAt(scene:Scene,time:number):{shot:Shot|null;local:number;index:number} {
@@ -93,50 +26,27 @@ export function shotAt(scene:Scene,time:number):{shot:Shot|null;local:number;ind
   return {shot:null,local:0,index:-1};
 }
 export const sceneDuration=(scene:Scene)=>scene.shots.reduce((sum,s)=>sum+(Number(s.duration)||0),0);
+
 export const flatLook:RenderLook={ink:true,grade:true,shadows:true,fog:true};
 const defaultLook:RenderLook=flatLook;
 
-// Same engine as the export, so what plays here is what renders. Drawn smaller than 1080p to stay responsive.
-function FlatPreview({scene,time}:{scene:Scene;time:number}){
-  const host=useRef<HTMLDivElement>(null),timeRef=useRef(time);
-  timeRef.current=time;
-  const current=shotAt(scene,time);
-  useEffect(()=>{
-    const node=host.current;if(!node)return;
-    const renderer=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});
-    renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
-    Object.assign(renderer.domElement.style,{position:'absolute',top:'0',left:'50%',height:'100%',width:'auto',aspectRatio:'9 / 16',transform:'translateX(-50%)'});
-    node.appendChild(renderer.domElement);
-    const overlay=document.createElement('canvas');
-    Object.assign(overlay.style,{position:'absolute',top:'0',left:'50%',height:'100%',width:'auto',aspectRatio:'9 / 16',transform:'translateX(-50%)',pointerEvents:'none'});
-    node.appendChild(overlay);
-    const overlayCtx=overlay.getContext('2d')!;
-    const engine=new FlatEngine(renderer);
-    let frame=0,last=-1;
-    const fit=()=>{const height=Math.min(960,Math.max(320,Math.round(node.clientHeight*Math.min(window.devicePixelRatio,1.5))));const width=Math.round(height*9/16);engine.setSize(width,height);overlay.width=width;overlay.height=height;last=-1;};
-    fit();engine.setScene(scene as FlatScene).then(()=>{last=-1;});
-    const resize=new ResizeObserver(fit);resize.observe(node);
-    const draw=()=>{
-      if(timeRef.current!==last){
-        last=timeRef.current;engine.renderFrame(last);
-        overlayCtx.clearRect(0,0,overlay.width,overlay.height);
-        if(scene.style==='roblox2')drawRoblox2Caption(overlayCtx,overlay.width,overlay.height,(scene as Scene & {captions?:StoryCaption[]}).captions||[],last);
-      }
-      frame=requestAnimationFrame(draw);
-    };
-    draw();
-    return()=>{cancelAnimationFrame(frame);resize.disconnect();engine.dispose();renderer.dispose();node.removeChild(renderer.domElement);node.removeChild(overlay);};
-  },[scene]);
-  return <div className="scene-preview" ref={host} style={{position:'relative',background:'#0b0b0f'}}>{current.shot&&<div className="preview-label">{current.shot.title}</div>}</div>;
+function DocumentaryPreview({scene,time}:{scene:Scene;time:number}){
+  // The real film page, live: the timeline time is sent to it and it paints that moment.
+  const filmDir=(scene as unknown as {filmDir?:string}).filmDir;
+  const [url,setUrl]=useState<string|null>(null);
+  const frame=useRef<HTMLIFrameElement>(null),host=useRef<HTMLDivElement>(null);
+  useEffect(()=>{let live=true;setUrl(null);if(filmDir&&window.creatorize?.documentaryPreview)window.creatorize.documentaryPreview(filmDir).then(u=>{if(live)setUrl(u);}).catch(()=>{});return()=>{live=false;};},[filmDir]);
+  useEffect(()=>{frame.current?.contentWindow?.postMessage({seek:time},'*');},[time,url]);
+  return <div className="scene-preview" ref={host} style={{position:'relative',overflow:'hidden',background:'#06161b'}}>
+    {url?<iframe ref={frame} src={url} title="Documentary preview" onLoad={()=>frame.current?.contentWindow?.postMessage({seek:time},'*')} style={{position:'absolute',left:'50%',top:'50%',width:1920,height:1080,border:0,transform:'translate(-50%,-50%) scale(0.35)',pointerEvents:'none'}}/>:null}
+    <div className="preview-label">{scene.shots[0]?.title} · live preview</div></div>;
 }
 
 export default function ScenePreview(props:{scene:Scene;time:number;onSelect?:(id:string)=>void;look?:RenderLook}){
-  if(props.scene.kit==='graphics'&&props.scene.shots.length)return <GraphicsPreview scene={props.scene} time={props.time}/>;
-  if(props.scene.kit==='build3d'&&props.scene.shots.length)return <Build3dPreview scene={props.scene} time={props.time}/>;
-  if(props.scene.kit==='scp'&&props.scene.shots.length)return <ScpPreview scene={props.scene} time={props.time}/>;
-  if(props.scene.kit==='lowpoly'&&props.scene.shots.length)return <LowPolyPreview scene={props.scene} time={props.time}/>;
-  if(props.scene.kit==='paint'&&props.scene.shots.length)return <PaintPreview scene={props.scene} time={props.time}/>;
-  return props.scene.kit==='flat'&&props.scene.shots.length?<FlatPreview scene={props.scene} time={props.time}/>:<StandardPreview {...props}/>;
+  if(props.scene.kit==='stickman'&&props.scene.shots.length)return <StickmanPreview scene={props.scene} time={props.time}/>;
+  if((props.scene.kit==='vox-collage'||props.scene.kit==='flat-explainer')&&props.scene.shots.length)return <BoardPreview scene={props.scene} time={props.time}/>;
+  if((props.scene.kit as string)==='documentary'&&props.scene.shots.length)return <DocumentaryPreview scene={props.scene} time={props.time}/>;
+  return <StandardPreview {...props}/>;
 }
 
 function StandardPreview({scene,time,onSelect,look=defaultLook}:{scene:Scene;time:number;onSelect?:(id:string)=>void;look?:RenderLook}) {
@@ -153,29 +63,45 @@ function StandardPreview({scene,time,onSelect,look=defaultLook}:{scene:Scene;tim
     configureLook(world,renderer,keyLight,look);
     const group=new THREE.Group();world.add(group);
     const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
-    let activeIndex=-1,objects:{mesh:THREE.Object3D;data:Element3D}[]=[];
-    const clear=()=>{group.traverse(obj=>{if(obj instanceof THREE.Mesh){obj.geometry.dispose();(obj.material as THREE.Material).dispose();}if(obj instanceof THREE.Sprite){(obj.material as THREE.SpriteMaterial).map?.dispose();(obj.material as THREE.Material).dispose();}});group.clear();objects=[];};
-    const setShot=(shot:Shot)=>{
+    let activeIndex=-1,shotToken=0,objects:{mesh:THREE.Object3D;data:Element3D;model?:ModelInstance}[]=[];
+    const clear=()=>{group.traverse(obj=>{if(obj.userData?.shared)return;if(obj instanceof THREE.Mesh){obj.geometry.dispose();(obj.material as THREE.Material).dispose();}if(obj instanceof THREE.Sprite){(obj.material as THREE.SpriteMaterial).map?.dispose();(obj.material as THREE.Material).dispose();}});group.clear();objects=[];};
+    const setShot=async(shot:Shot)=>{
+      const token=++shotToken;
       clear();world.background=new THREE.Color(shot.background||'#dce8e8');world.fog=sceneFog(shot,look);
-      const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:shot.background||'#dce8e8',roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.8;floor.receiveShadow=!!look.shadows;group.add(floor);
+      const floorMap=proceduralTexture(shot.floorTexture?`floor-${shot.floorTexture}`:undefined);const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:floorMap?'#ffffff':shot.background||'#dce8e8',map:floorMap,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.8;floor.receiveShadow=!!look.shadows;group.add(floor);
       shot.elements.forEach(item=>{
-        if(!item?.id||!Array.isArray(item.position))return;
+        if(!item?.id||!Array.isArray(item.position)||item.type==='model')return;
         let geometry:THREE.BufferGeometry;
         if(item.type==='sphere')geometry=new THREE.SphereGeometry(.7,24,16);
         else if(item.type==='cylinder')geometry=new THREE.CylinderGeometry(.55,.55,1.4,24);
+      else if(item.type==='tapered-cylinder')geometry=new THREE.CylinderGeometry(.42,.58,1.4,24,1,false);
+      else if(item.type==='capsule')geometry=new THREE.CapsuleGeometry(.44,.48,6,16);
         else if(item.type==='cone')geometry=new THREE.ConeGeometry(.7,1.5,24);
         else geometry=new THREE.BoxGeometry(1.4,1.4,1.4);
-        const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:item.color||'#90adb5',roughness:.76,metalness:.04}));
+        const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:item.texture?'#ffffff':item.color||'#90adb5',map:proceduralTexture(item.texture),roughness:item.texture==='brick'?.93:.76,metalness:.04}));
         mesh.position.set(...item.position);mesh.scale.set(...(item.scale||[1,1,1]));if(item.rotation)mesh.rotation.set(...item.rotation);mesh.userData.id=item.id;group.add(mesh);objects.push({mesh,data:item});castable(mesh,look);
         if(item.text){const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=256;const ctx=canvas.getContext('2d')!;ctx.fillStyle='#263238';ctx.font='bold 60px Arial';ctx.textAlign='center';ctx.fillText(item.text.slice(0,42),512,135,930);const texture=new THREE.CanvasTexture(canvas);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));label.position.copy(mesh.position).add(new THREE.Vector3(0,1.25,0));label.scale.set(5,1.25,1);group.add(label);}
       });
+      const modelItems=shot.elements.filter(item=>item.type==='model'&&item.asset);
+      if(!modelItems.length)return;
+      const built=await Promise.all(modelItems.map(async item=>{
+        try{
+          const master=await loadLibraryModel(item.asset!);
+          return {item,instance:createModelInstance(master,item)};
+        }catch(error){
+          console.warn(`Premade model ${item.asset} could not be loaded; using the primitive fallback.`,error);
+          return {item,instance:createFallbackInstance(item)};
+        }
+      }));
+      if(token!==shotToken)return; // a newer shot replaced this one while the models loaded
+      for(const {item,instance} of built){instance.wrapper.userData.id=item.id;group.add(instance.wrapper);objects.push({mesh:instance.wrapper,data:item,model:instance});}
     };
     const onClick=(event:MouseEvent)=>{const rect=renderer.domElement.getBoundingClientRect();mouse.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(mouse,camera);const hit=raycaster.intersectObjects(objects.map(o=>o.mesh))[0];if(hit)selectRef.current?.(hit.object.userData.id);};
     renderer.domElement.addEventListener('click',onClick);
     const resize=new ResizeObserver(()=>{if(!node.clientWidth||!node.clientHeight)return;camera.aspect=node.clientWidth/node.clientHeight;camera.updateProjectionMatrix();renderer.setSize(node.clientWidth,node.clientHeight);});resize.observe(node);
     let frame=0;
-    const draw=()=>{const {shot,index,local}=shotAt(scene,timeRef.current);if(shot&&index!==activeIndex){setShot(shot);activeIndex=index;}objects.forEach(({mesh,data})=>{if(data.motion==='spin')mesh.rotation.y=local*.65;if(data.motion==='bob')mesh.position.y=data.position[1]+Math.sin(local*2)*.16;if(data.motion==='slide')mesh.position.x=data.position[0]+Math.sin(local*.7)*.35;});if(shot)cameraGlide(shot,local,camera);renderPolished(renderer,world,camera,look);frame=requestAnimationFrame(draw);};draw();
-    return()=>{cancelAnimationFrame(frame);resize.disconnect();renderer.domElement.removeEventListener('click',onClick);clear();renderer.dispose();node.removeChild(renderer.domElement);};
+    const draw=()=>{const {shot,index,local}=shotAt(scene,timeRef.current);if(shot&&index!==activeIndex){activeIndex=index;void setShot(shot);}objects.forEach(({mesh,data,model})=>model?updateModelInstance(model,data,local):applyElementMotion(mesh,data,local));if(shot)cameraGlide(shot,local,camera);renderPolished(renderer,world,camera,look);frame=requestAnimationFrame(draw);};draw();
+    return()=>{shotToken++;cancelAnimationFrame(frame);resize.disconnect();renderer.domElement.removeEventListener('click',onClick);clear();renderer.dispose();node.removeChild(renderer.domElement);};
   },[scene,look]);
   return <div className="scene-preview" ref={host}>{!current.shot&&<div className="preview-empty"><span className="preview-mark">✦</span><strong>No scenes yet</strong><span>Build scenes with Claude to preview your video here.</span></div>}{current.shot&&<div className="preview-label">{current.shot.title}</div>}</div>;
 }

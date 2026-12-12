@@ -16,3 +16,6 @@ archive/
 tmp-*
 tsconfig.tsbuildinfo
 __pycache__/
+
+# Documentary Depth example films (photos/clips; source in references/documentary-depth/README.md)
+references/documentary-depth/films/

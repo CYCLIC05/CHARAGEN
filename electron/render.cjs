@@ -15,6 +15,12 @@ async function reloadShared(window){
   const url=process.env.VITE_DEV_SERVER_URL;
   if(url)await window.loadURL(new URL('/render.html',url).toString());
   else await window.loadFile(path.join(__dirname,'..','dist','render.html'));
+  const deadline=Date.now()+15000;
+  while(Date.now()<deadline){
+    if(await window.webContents.executeJavaScript('window.creatorizeRenderReady===true').catch(()=>false))break;
+    await new Promise(resolve=>setTimeout(resolve,30));
+  }
+  if(!await window.webContents.executeJavaScript('window.creatorizeRenderReady===true').catch(()=>false))throw new Error('Renderer fonts or frame engine did not finish loading.');
   sharedReady=true;
 }
 async function withRenderer(scene,fn,captionWords=[],vertical=false,look={}){
@@ -80,7 +86,7 @@ async function exportMp4(scene,dir,audio,onProgress=()=>{},fps=30,options={}){
   const duration=scene.shots.reduce((sum,shot)=>sum+Number(shot.duration||0),0);
   if(!duration)throw new Error('Scene duration must be positive.');
   // The flat kit renders natively at 9:16, so it is never cropped and is always saved as the main video.
-  const native=scene.kit==='flat'||scene.kit==='lowpoly'||scene.kit==='graphics'||(scene.kit==='build3d'&&scene.format!=='wide'),paintKit=scene.kit==='paint'||scene.kit==='scp'||(scene.kit==='build3d'&&scene.format==='wide');
+  const native=['flat','lowpoly','roblox-comparison','roblox-shorts','arcade-motiongraphics','motion-graphics-v3','face-kit','vox-collage','stickman','roblox-3d','three-uss'].includes(scene.kit)||(scene.kit==='build3d'&&scene.format!=='wide'),paintKit=scene.kit==='paint'||scene.kit==='scp'||(scene.kit==='build3d'&&scene.format==='wide');
   const file=path.join(dir,options.vertical&&!native&&!paintKit?'video-vertical.mp4':'video.mp4'),temp=path.join(dir,'video-exporting.mp4');
   const args=['-y','-loglevel','error','-f','image2pipe','-vcodec','mjpeg','-framerate',String(fps),'-i','pipe:0'];
   const hasVoice=!!(audio&&fs.existsSync(audio)),hasMusic=!!(options.music&&fs.existsSync(options.music)),hasSfx=!!(options.sfx&&fs.existsSync(options.sfx));
@@ -124,7 +130,12 @@ async function exportMp4(scene,dir,audio,onProgress=()=>{},fps=30,options={}){
       try{
         for(let i=0;i<total;i++){
           const data=await frame(Math.min(duration-0.001,i/fps));
-          if(!child.stdin.write(data))await new Promise((resolve,reject)=>{child.stdin.once('drain',resolve);child.stdin.once('error',reject);});
+          if(!child.stdin.write(data))await new Promise((resolve,reject)=>{
+            const cleanup=()=>{child.stdin.off('drain',onDrain);child.stdin.off('error',onError);};
+            const onDrain=()=>{cleanup();resolve();};
+            const onError=error=>{cleanup();reject(error);};
+            child.stdin.once('drain',onDrain);child.stdin.once('error',onError);
+          });
           if(i%fps===0)onProgress(i/total);
         }
         child.stdin.end();await done;
@@ -133,4 +144,4 @@ async function exportMp4(scene,dir,audio,onProgress=()=>{},fps=30,options={}){
     fs.rmSync(file,{force:true});fs.renameSync(temp,file);onProgress(1);return file;
   }catch(error){fs.rmSync(temp,{force:true});throw error;}
 }
-module.exports={renderKeyframes,renderFrames,exportMp4};
+module.exports={renderKeyframes,renderFrames,exportMp4,withRenderer};

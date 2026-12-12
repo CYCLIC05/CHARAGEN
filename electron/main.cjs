@@ -1,31 +1,45 @@
-const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, safeStorage, nativeImage, protocol } = require('electron');
 const { DatabaseSync } = require('node:sqlite');
 const { commandExists, runAI }=require('./ai.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const {cleanAudio,alignAudio}=require('./media.cjs');
-const {checkedFetch,elevenLabsSpeech,fishSpeech,geminiSpeech,localSpeech,falThumbnail}=require('./providers.cjs');
+const {checkedFetch,elevenLabsSpeech,fishSpeech,geminiSpeech,localSpeech}=require('./providers.cjs');
 const {renderKeyframes,renderFrames,exportMp4}=require('./render.cjs');
 const {narrationOnly,probeDuration}=require('./media.cjs');
-const flat3=require('./flat3.cjs');
-const roblox=require('./roblox.cjs');
-const roblox2=require('./roblox2.cjs');
-const paint=require('./paint.cjs');
-const flat2=require('./flat2.cjs');
-const cartoon3d=require('./cartoon3d.cjs');
-const lowpoly=require('./lowpoly.cjs');
-const scp=require('./scp.cjs');
-const build3d=require('./build3d.cjs');
-const doc3d=require('./doc3d.cjs');
-const localStyles=require('./local-style-planner.cjs');
+const styleScenes=require('./style-scenes.cjs');
+const styleBuildAgent=require('./style-build-agent.cjs');
+const imageGen=require('./image-gen.cjs');
+const sceneEdit=require('./scene-edit.cjs');
 const flatQA=require('./flat-qa.cjs');
 const flatAudio=require('./flat-audio.cjs');
 const extras=require('./export-extras.cjs');
+const documentary=require('./documentary-project.cjs');
+const documentarySpec=require('./documentary-spec.cjs');
+require('./documentary-render.cjs').enableDocumentaryFlags(app);
+const DOCUMENTARY_STYLE='Documentary Depth';
+const CARTOON_3D_STYLE='3D Cartoon Shorts';
+const ussEngine=require('./core/uss.cjs');
+const library=require('./library.cjs');
+library.registerScheme(protocol); // must run before app.ready
+const ussBlender=require('./core/blender/render.cjs'); // Legacy project export compatibility; new cartoon builds are Three.js only.
+// Graphics mode (Settings > System): 'software' disables GPU acceleration for weak
+// or misbehaving graphics. Must be decided before the app is ready; the setting is
+// read directly from the database here because the normal store opens later.
+try{
+  const settingsDb=new DatabaseSync(path.join(app.getPath('userData'),'workspace','creatorize.sqlite'),{readOnly:true});
+  const graphicsRow=settingsDb.prepare("SELECT value FROM settings WHERE key = 'graphics_mode'").get();
+  settingsDb.close();
+  if(graphicsRow&&graphicsRow.value==='software'){app.disableHardwareAcceleration();app.commandLine.appendSwitch('disable-gpu');}
+}catch{}
+
 // Burned captions: the scene's 2-4 word groups when it has them, without stray quote marks from the transcript.
 const cleanCaptions=list=>(list||[]).map(c=>({...c,text:String(c.text||'').split('"').join('').split('“').join('').split('”').join('').split(/\s+/).filter(Boolean).join(' ')})).filter(c=>c.text);
 const {spawnSync}=require('node:child_process');
 const ffmpegReady=(()=>{let known=null;return()=>known??(known=spawnSync('ffmpeg',['-version'],{windowsHide:true}).status===0);})();
-const {connectYouTube,accessToken,youtubeChannel,youtubeRecentVideos,youtubeComments,youtubeAnalytics,setYouTubeThumbnail,scheduleYouTubeVideo,publishYouTubeVideo,uploadYouTube}=require('./youtube.cjs');
+const {connectYouTube,accessToken,youtubeChannel,youtubeRecentVideos,youtubeDiscoverVideos,youtubeComments,youtubeAnalytics,setYouTubeThumbnail,scheduleYouTubeVideo,publishYouTubeVideo,uploadYouTube}=require('./youtube.cjs');
+const autoResearch=require('./auto-research.cjs');
 
 for (const stream of [process.stdout, process.stderr]) {
   stream && typeof stream.on==='function' && typeof stream.on('error',error=>{ if(!error||error.code!=='EPIPE')stream.removeAllListeners&&stream.removeAllListeners(); });
@@ -38,10 +52,8 @@ process.on('uncaughtException',error=>{
 let win, db, baseDir;
 const stages = ['script', 'voice', 'align', 'build', 'verify', 'fix', 'sound', 'mix', 'render', 'pack', 'thumbnail', 'upload','youtube-thumbnail','schedule','publish'];
 const safeName = value => String(value || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) || 'untitled';
-  const styleFolder = { '3D reconstruction':'3d-reconstruction', 'Pixel art':'pixel-art', 'Flat explainer 3':'flat-explainer-3', 'Flat explainer 2':'flat-explainer-2', '3D cartoon shorts':'cartoon-3d', 'Low poly shorts':'low-poly', 'SCP stories':'scp', '3D informational':'realistic-3d', 'Roblox story shorts':'roblox-shorts', 'Roblox 2':'roblox-2', 'Vox collage':'vox-collage', 'MS Paint stick figures':'ms-paint' };
-  function stylePack(name) { if(Object.hasOwn(localStyles.STYLE_NAMES,name))return null;try { return JSON.parse(fs.readFileSync(path.join(__dirname,'..','styles',styleFolder[name]||'3d-reconstruction','style.json'),'utf8')); } catch { return null; } }
-  const sceneTool = name => ({ roblox, roblox2, paint, flat2, cartoon3d, lowpoly, scp, build3d, doc3d })[stylePack(name)?.kit] || flat3;
-  const usesFlatKit = name => ['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(stylePack(name)?.kit); // Local plan/scene model: flat3.cjs
+  const stylePack = () => null;
+  const usesFlatKit = () => false;
 function renderLook(name) { const pack=stylePack(name); const t=pack&&pack.treatment; return {ink:!!(t&&t.ink),grade:!!(t&&t.grade),shadows:!!(t&&t.shadows),fog:!!(t&&t.fog)}; }
 const parse = value => { try { return JSON.parse(value); } catch { return null; } };
 const broadcast = data => win?.webContents.send('creatorize:change', data);
@@ -87,6 +99,7 @@ function initDb() {
     CREATE TABLE IF NOT EXISTS jobs (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT NOT NULL, stage TEXT NOT NULL, status TEXT NOT NULL, options_json TEXT DEFAULT '{}', log TEXT DEFAULT '', started_at TEXT, finished_at TEXT, error TEXT DEFAULT '', FOREIGN KEY(project_id) REFERENCES projects(id));
     CREATE TABLE IF NOT EXISTS memory (id INTEGER PRIMARY KEY AUTOINCREMENT, scope TEXT NOT NULL, project_id TEXT, rule TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS scene_edits (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT NOT NULL, previous_scene_json TEXT NOT NULL, instruction TEXT DEFAULT '', created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS routine_runs (id INTEGER PRIMARY KEY AUTOINCREMENT, project_id TEXT NOT NULL, status TEXT NOT NULL, stage_index INTEGER NOT NULL DEFAULT 0, options_json TEXT NOT NULL DEFAULT '{}', error TEXT DEFAULT '', started_at TEXT NOT NULL, updated_at TEXT NOT NULL);`);
   const columns=new Set(db.prepare('PRAGMA table_info(projects)').all().map(x=>x.name));
   for(const name of ['export_path','thumbnail_path','scheduled_at','music_path','format'])if(!columns.has(name))db.exec(`ALTER TABLE projects ADD COLUMN ${name} TEXT DEFAULT ''`);
@@ -96,14 +109,44 @@ function initDb() {
 }
 function projectDir(id) { return path.join(baseDir, 'projects', id); }
 const secretKeys=new Set(['elevenlabs_key','fish_key','gemini_key','fal_key','youtube_secret','youtube_tokens']);
-const bundledWhisper={whisper_bin:path.join(__dirname,'..','tools','whisper','whisper-cli.exe'),whisper_model:path.join(__dirname,'..','tools','whisper','ggml-base.en.bin')};
-function getSetting(key){const raw=db.prepare('SELECT value FROM settings WHERE key = ?').get(key)?.value;if(!raw)return bundledWhisper[key]&&fs.existsSync(bundledWhisper[key])?bundledWhisper[key]:'';if(!secretKeys.has(key))return raw;try{return safeStorage.decryptString(Buffer.from(raw,'base64'));}catch{return '';}}
-function setSetting(key,value){if(!/^(ai_provider|elevenlabs_key|elevenlabs_voice|fish_key|fish_voice|gemini_key|gemini_voice|fal_key|whisper_bin|whisper_model|youtube_client|youtube_secret|youtube_tokens)$/.test(key))throw new Error('Unknown setting');if(key==='ai_provider'&&!['claude','codex','opencode'].includes(value))throw new Error('Choose Claude Code, Codex or OpenCode.');const stored=secretKeys.has(key)?safeStorage.encryptString(String(value)).toString('base64'):String(value);db.prepare('INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,stored);}
-function publicSettings(){const result={ai_provider:getSetting('ai_provider')||'codex'};for(const key of ['elevenlabs_key','elevenlabs_voice','fish_key','fish_voice','gemini_key','gemini_voice','fal_key','whisper_bin','whisper_model','youtube_client','youtube_secret'])result[key]=secretKeys.has(key)?!!getSetting(key):getSetting(key);result.youtube_connected=!!getSetting('youtube_tokens');return result;}
+// Embeds a cached art asset into scene JSON as a compressed data URL so the
+// renderer can draw it from any context (preview page, offscreen export, DB row).
+function assetDataUrl(file){
+  const image=nativeImage.createFromPath(file);
+  if(image.isEmpty())throw new Error(`The generated image ${path.basename(file)} could not be read.`);
+  const {width,height}=image.getSize(),scale=Math.min(1,1024/Math.max(width,height));
+  const resized=scale<1?image.resize({width:Math.round(width*scale)}):image;
+  return `data:image/jpeg;base64,${resized.toJPEG(82).toString('base64')}`;
+}
+// Word timing defaults: a bundled Windows whisper.cpp build here, a PATH-installed
+// whisper-cli (for example `brew install whisper-cpp`) plus the bundled model on macOS.
+const bundledWhisper={
+  whisper_bin:process.platform==='darwin'?'whisper-cli':path.join(__dirname,'..','tools','whisper','whisper-cli.exe'),
+  whisper_model:path.join(__dirname,'..','tools','whisper','ggml-base.en.bin'),
+};
+const defaultYouTubeClient='954380541527-17v5o5vvco9a2aseqkcqnccku5l2f1rj.apps.googleusercontent.com';
+function getSetting(key){const raw=db.prepare('SELECT value FROM settings WHERE key = ?').get(key)?.value;if(!raw){if(key==='youtube_client')return defaultYouTubeClient;return bundledWhisper[key]&&(fs.existsSync(bundledWhisper[key])||!String(bundledWhisper[key]).includes(path.sep))?bundledWhisper[key]:'';}if(!secretKeys.has(key))return raw;try{return safeStorage.decryptString(Buffer.from(raw,'base64'));}catch{return '';}}
+function whisperReady(){const bin=getSetting('whisper_bin'),model=getSetting('whisper_model');if(!bin||!model)return false;return fs.existsSync(bin)||!bin.includes(path.sep);}
+function setSetting(key,value){if(!/^(ai_provider|elevenlabs_key|elevenlabs_voice|fish_key|fish_voice|gemini_key|gemini_voice|fal_key|whisper_bin|whisper_model|youtube_client|youtube_secret|youtube_tokens|image_provider|voice_provider|comfyui_url|graphics_mode|blender_bin|library_root)$/.test(key))throw new Error('Unknown setting');if(key==='ai_provider'&&!['claude','codex','opencode'].includes(value))throw new Error('Choose Claude Code, Codex or OpenCode.');const stored=secretKeys.has(key)?safeStorage.encryptString(String(value)).toString('base64'):String(value);db.prepare('INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,stored);}
+function publicSettings(){const result={ai_provider:getSetting('ai_provider')||'codex'};for(const key of ['elevenlabs_key','elevenlabs_voice','fish_key','fish_voice','gemini_key','gemini_voice','fal_key','whisper_bin','whisper_model','youtube_client','youtube_secret','image_provider','voice_provider','comfyui_url','graphics_mode','library_root'])result[key]=secretKeys.has(key)?!!getSetting(key):getSetting(key);result.youtube_connected=!!getSetting('youtube_tokens');return result;}
+// Premade CC0 asset library location (KayKit/Kenney GLB packs). The owner's
+// library lives at ~/Assets/LIBRARY by default; Settings can override it.
+function libraryRoot(){return getSetting('library_root')||library.defaultRoot();}
+function libraryIndex(){try{return library.loadIndex(libraryRoot());}catch{return {root:libraryRoot(),assets:[],byId:new Map(),licenses:{}};}}
 async function youtubeToken(){const tokens=JSON.parse(getSetting('youtube_tokens')||'null');return accessToken(tokens,getSetting('youtube_client'),getSetting('youtube_secret'),value=>setSetting('youtube_tokens',JSON.stringify(value)));}
 function writeContext(project) {
   const dir = projectDir(project.id); fs.mkdirSync(dir, { recursive: true });
   let context=`# Creatorize project\nTopic: ${project.topic}\nStyle: ${project.style}\nQuality: ${project.quality}\nDirections: ${project.directions || 'None'}\n\nReturn only the requested output. Do not modify project files. Scene objects must use stable ids.\n`;
+  if(project.style===DOCUMENTARY_STYLE){
+    const kit=path.join(__dirname,'..','styles','documentary-depth');
+    const guide=fs.readFileSync(path.join(kit,'STYLE.md'),'utf8');
+    const references=fs.readFileSync(path.join(kit,'REFERENCES.md'),'utf8');
+    context+=`\n## Documentary style kit\n${guide}\n\n## Documentary reference study\n${references}\n`;
+  }
+  if(project.style===CARTOON_3D_STYLE){
+    const caps=ussEngine.capabilities('3d-cartoon-shorts');
+    context+=`\n## 3D Cartoon Shorts scene contract\nReturn a USS v1 JSON document validated against this capability contract:\n${JSON.stringify(caps,null,2)}\nUse original characters and story-specific scenes.\n`;
+  }
   if(usesFlatKit(project.style))context+=`\nScripts contain only the spoken words: no headings, no sources, no notes.\n`;
   fs.writeFileSync(path.join(dir, 'CLAUDE.md'), context);
   fs.writeFileSync(path.join(dir, 'AGENTS.md'), context);
@@ -123,13 +166,13 @@ function assertScene(scene){
     if(typeof shot.id!=='string'||!shot.id||ids.has(shot.id))throw new Error('Shot IDs must be unique strings.');
     ids.add(shot.id);
     if(!Number.isFinite(shot.duration)||shot.duration<=0||shot.duration>600)throw new Error(`Invalid duration in ${shot.id}.`);
-    if(shot.flat||shot.paint||shot.lp||shot.scp||shot.b3||(scene.kit==='graphics'&&typeof shot.text==='string'))continue;
+    if(shot.flat||shot.paint||shot.lp||shot.scp||shot.b3||shot.doc)continue;
     if(!Array.isArray(shot.elements)||shot.elements.length>300)throw new Error(`Invalid elements in ${shot.id}.`);
     const elementIds=new Set();
     for(const item of shot.elements){
       if(typeof item.id!=='string'||!item.id||elementIds.has(item.id))throw new Error(`Duplicate element ID in ${shot.id}.`);
       elementIds.add(item.id);
-      if(!['box','sphere','cylinder','cone','text'].includes(item.type))throw new Error(`Unsupported element type in ${shot.id}.`);
+      if(!['box','sphere','cylinder','tapered-cylinder','capsule','cone','text','model'].includes(item.type))throw new Error(`Unsupported element type in ${shot.id}.`);
       for(const key of ['position','scale'])if(!Array.isArray(item[key])||item[key].length!==3||item[key].some(value=>!Number.isFinite(value)))throw new Error(`Invalid ${key} for ${item.id}.`);
     }
   }
@@ -139,18 +182,101 @@ function promptFor(project, stage, options = {}) {
   const pack=stylePack(project.style);
   const rules=db.prepare('SELECT rule FROM memory WHERE scope = ? OR project_id = ? ORDER BY id').all('global',project.id).map(x=>x.rule).join('\n');
   const intro = `You are building a faceless YouTube video about "${project.topic}". Style: ${project.style}. Style rules: ${pack?.rules || ''}. Palette: ${(Array.isArray(pack?.palette)?pack.palette:Object.values(pack?.palette||{}).flat()).join(', ')}. Camera: ${pack?.camera || ''}. Quality: ${options.quality || project.quality}. Direction: ${options.directions || project.directions || 'clear, factual, cinematic'}. Memory rules: ${rules || 'none'}. Duration target: ${project.duration} minutes.`;
-  if (stage === 'script') return `${intro}\nResearch and write a compelling narration script. Separate sections with Markdown ## headings. Keep sources in your notes, not in the script. Avoid inventing facts. Before writing, verify the key dates, numbers and names. ${pack?.script ? `Script formula from the style: ${pack.script}.` : ''} Return only Markdown.`;
+  if (stage === 'script') return `${intro}\nWrite an original, engaging narration script for the requested topic and duration. Return only words to be spoken, without headings, stage directions, citations or notes. For fictional topics tell a fictional story; for factual topics do not invent facts or claim research you did not perform. Keep language clear and suitable for voiceover.`;
+  if (stage === 'build'&&project.style===CARTOON_3D_STYLE) return cartoonUssPrompt(project,options);
   if (stage === 'build') return `${intro}\nNarration:\n${project.script.slice(0, 22000)}`;
   if (stage === 'verify') return `${intro}\nReview this scene JSON for offscreen objects, overlaps, unreadable text, or invalid shapes. Return ONLY a corrected JSON scene with the same schema and stable ids.\n${JSON.stringify(project.scene).slice(0, 32000)}`;
-  if (stage === 'fix' && ['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)) return sceneTool(project.style).fixPrompt({plan:project.scene.plan,request:`${options.target?`Scope: ${options.target}${options.shotId?` (${options.shotId})`:''}. `:''}${options.instruction||''}`,words:project.timing?.words||[]});
   if (stage === 'fix') return `${intro}\nEdit this scene JSON to satisfy the request. Scope: ${options.target || 'Whole video'}. Shot id: ${options.shotId || 'none'}. Element id: ${options.elementId || 'none'}. Request: ${options.instruction || ''}. Preserve stable ids and every shot except the ones that need the fix. Return ONLY the complete corrected JSON scene with the same schema.\n${JSON.stringify(project.scene).slice(0, 32000)}`;
   if (stage === 'pack') return `${intro}\nBased on the script, return ONLY JSON {"titles":["...","...","..."],"description":"...","thumbnailPrompt":"..."}.\n${project.script.slice(0, 12000)}`;
   return '';
+}
+function cartoonUssPrompt(project,options={}){
+  const caps=ussEngine.capabilities('3d-cartoon-shorts');
+  const timing=(project.timing?.words||[]).slice(0,1600).map(w=>`${Number(w.start).toFixed(2)}-${Number(w.end).toFixed(2)} ${w.text}`).join(' ');
+  const quality=String(options.quality||project.quality||'Standard');
+  const shotBudget=quality==='Ultra'?18:quality==='Verified'?14:quality==='Standard'?10:8;
+  const qualityDirection={Faster:'Keep staging economical: prefer readable medium and wide shots, one clear action per beat, and avoid unnecessary cast or set changes.',Standard:'Use a clear establishing, action, and reaction rhythm where the narration supports it. Keep the cast and visual details continuous.',Verified:'Before returning the plan, check that each important spoken event has a visible supported action, the action fits its shot duration, and camera framing shows the cause and reaction.',Ultra:'Art-direct each beat carefully: vary establishing, action, reaction, and meaningful prop insert shots; use supported walk, sit_down, jolt, and blink actions when motivated; keep silhouettes, color identity, eyelines, and camera continuity consistent. Never add unsupported objects or motion.'}[quality]||'';
+  const castCatalog=library.directorCatalog(libraryIndex());
+  return `You are the shot director for Creatorize's original 3D Cartoon Shorts renderer. Return only one valid USS v1 JSON document. Follow the exact supported vocabulary below; do not invent fields or actions.\n\nCapabilities:\n${JSON.stringify(caps,null,2)}\n\n${castCatalog?`${castCatalog}\n\n`:''}Film: ${project.title}\nTopic: ${project.topic}\nBuild quality: ${quality}. Aim for about ${shotBudget} shots, but use fewer if the narration does not support them. ${qualityDirection}\nTotal narration duration: ${Number(options.audioDuration).toFixed(3)} seconds. Create contiguous shots from 0 through exactly that end time; no gaps, overlaps, or guessed extra duration. Shots are normally 2-6 seconds, cut on meaningful narration beats.\nDirection: ${String(options.directions||project.directions||'clear, expressive, cinematic, colorful').slice(0,4000)}\nNarration script (spoken words only):\n${String(project.script||'').slice(0,18000)}\n\nWord timing (use as cut guidance; may be partial):\n${timing||'(not available)'}\n\nReturn this schema: {"uss":1,"style":"3d-cartoon-shorts","title":"...","fps":24,"width":720,"height":1280,"characters":[{"id":"short-lowercase","name":"...","shirt":[r,g,b],"skin":[r,g,b],"scale":1,"asset":"optional premade cast id"}],"environments":[{"id":"short-lowercase","kind":"park|street|room|empty"}],"shots":[{"id":"s01","start":0,"end":2.5,"environment":"...","lighting":"golden-hour|bright-day|overcast|night","camera":"wide|medium|close|two-shot","cast":[{"character":"...","at":[x,y,z],"face":0,"mood":"neutral|smile|worried|shocked","action":"idle|talk|walk|sit_down|jolt|blink","actionAt":0.0}],"caption":"short spoken phrase"}]}. Use only colors in 0..1. Keep characters original and visually recognizable through consistent color, silhouette, and face. Set optional actionAt in seconds from the shot start to align a blink, jolt, or movement with its spoken word timing. Direct an action when the narration requires visible movement: walk for travel, sit_down for a seat/contact beat, jolt for a fast surprise reaction, blink for a brief face pose change. Use talk only when speech is the visible event, and idle sparingly. Change camera framing with the story; keep each action readable in the shot. Do not copy any real creator's characters, scripts, assets, or signature scene designs.`;
+}
+async function renderCartoonPreview(uss,blenderBin,audio,dir,log,signal,music){
+  const proxy={...uss,fps:12,width:360,height:640};
+  const framesDir=path.join(dir,'blender-preview-frames');
+  fs.rmSync(framesDir,{recursive:true,force:true});
+  log(`Rendering a 360×640 Blender preview at 12 fps (${Math.ceil(proxy.shots.at(-1).end*12)} frames).\n`);
+  await ussBlender.renderUSS(blenderBin,proxy,{outDir:framesDir,samples:12,signal,onLog:log,assetRoot:dir});
+  const previewPath=path.join(dir,'blender-preview.mp4');
+  await ussBlender.encodeFrameSequence({framesDir,fps:proxy.fps,output:previewPath,audio,music,onLog:log,signal});
+  return previewPath;
+}
+function cartoonThreeScene(uss){
+  const characters=new Map(uss.characters.map(c=>[c.id,c]));
+  const backgrounds={park:'#8eb1a6',street:'#26383c',room:'#45504e',empty:'#61727a'};
+  const cameraFor=preset=>preset==='close'?[[0,2.2,6.2],[0,1.2,0]]:preset==='two-shot'?[[0,2.7,9],[0,1,0]]:preset==='wide'?[[0,3.4,12],[0,1,0]]:[[0,2.45,7.6],[0,1,0]];
+  const hex=color=>'#'+(color||[.55,.38,.28]).map(v=>Math.max(0,Math.min(255,Math.round(v*255))).toString(16).padStart(2,'0')).join('');
+  return {kit:'three-uss',style:'cartoon3d',format:'vertical',renderEngine:'threejs',quality:uss.quality||'Standard',uss,
+    shots:uss.shots.map(shot=>{const elements=[],env=uss.environments.find(e=>e.id===shot.environment)?.kind||'empty';
+      const piece=(id,type,position,scale,color,rotation,texture)=>elements.push({id:`${shot.id}-${id}`,type,position,scale,color,rotation,texture});
+      // Layered, reusable locations keep the cast grounded in a recognizable place.
+      if(env==='street'){
+        piece('shop-wall','box',[0,2.2,-3.5],[8,6,.35],'#ffffff',undefined,'brick');
+        piece('shop-sign','box',[-1.45,1.72,-3.25],[1.25,.58,.12],'#3b2d24');
+        piece('shop-window-left','box',[-1.45,2.9,-3.24],[1.25,1.35,.1],'#f6d891');
+        piece('window-frame-left','box',[-1.45,2.9,-3.12],[1.36,1.46,.08],'#d6b779');
+        piece('shop-window-right','box',[1.2,2.9,-3.24],[1.5,1.5,.1],'#9bb7b1');
+        piece('window-frame-right','box',[1.2,2.9,-3.12],[1.62,1.62,.08],'#c8b995');
+        piece('window-mullion','box',[1.2,2.9,-3.02],[.055,1.5,.045],'#352b29');
+        piece('shop-ledge','box',[0,1.75,-2.95],[7.5,.12,.42],'#8d7355');
+        piece('street-lamp-post','cylinder',[-2.7,1.8,-2.5],[.09,2.3,.09],'#28373b');piece('street-lamp-head','box',[-2.7,3.02,-2.48],[.42,.25,.32],'#f3c86d');
+        piece('barrier-foot','box',[1.72,.12,-1.95],[1.4,.18,.5],'#343b3b');piece('barrier-post-left','box',[1.05,.9,-1.95],[.12,1.65,.16],'#e9ded0');piece('barrier-post-right','box',[2.39,.9,-1.95],[.12,1.65,.16],'#e9ded0');piece('barrier-rail-top','box',[1.72,1.47,-1.95],[1.42,.26,.18],'#e6dbcb');piece('barrier-rail-low','box',[1.72,.62,-1.95],[1.42,.24,.18],'#e6dbcb');
+        for(let i=0;i<5;i++)piece(`barrier-stripe-${i}`,'box',[1.18+i*.27,1.47,-1.83],[.12,.28,.03],'#c95743',[0,0,-.45]);
+        piece('foreground-crate','box',[-1.9,.18,-.8],[1.35,.42,.78],'#ffffff',undefined,'wood');
+      }else if(env==='room'){
+        piece('room-wall','box',[0,2.1,-3.5],[8,6,.35],'#ffffff',undefined,'wood');piece('room-window','box',[-1.8,3,-3.2],[1.8,1.7,.1],'#e7c980');piece('window-frame','box',[-1.8,3,-3.08],[1.95,1.85,.08],'#ceb892');
+        piece('bookcase','box',[2.35,1.65,-2.7],[1.35,3.4,.35],'#493a32');for(let row=0;row<4;row++){piece(`shelf-${row}`,'box',[2.35,.45+row*.78,-2.45],[1.38,.09,.38],'#a77a52');for(let col=0;col<4;col++)piece(`book-${row}-${col}`,'box',[1.88+col*.3,.71+row*.78,-2.48],[.2,.48,.22],['#b35b48','#3e6b69','#d0ac62','#536587'][(row+col)%4]);}
+        piece('desk-top','box',[0,.58,-1.25],[3.1,.16,1.1],'#ffffff',undefined,'wood');piece('desk-leg-left','box',[-1.25,-.25,-1.2],[.16,1.5,.18],'#49392e');piece('desk-leg-right','box',[1.25,-.25,-1.2],[.16,1.5,.18],'#49392e');piece('desk-lamp-base','cylinder',[.82,.75,-.85],[.32,.08,.32],'#b78e55');piece('desk-lamp-stem','cylinder',[.82,1.03,-.85],[.07,.5,.07],'#b78e55');piece('desk-lamp-shade','cone',[.82,1.33,-.85],[.35,.3,.35],'#e0b45c');
+      }else if(env==='park'){
+        piece('distant-hill','box',[0,.8,-4],[8,2.1,.2],'#658e79');
+        for(const [i,x] of [-2.8,2.7].entries()){piece(`tree-${i}-trunk`,'cylinder',[x,.3,-2.8],[.24,1.8,.24],'#75533a');piece(`tree-${i}-crown`,'sphere',[x,1.85,-2.8],[1.05,1.15,.8],i?'#57856e':'#719774');piece(`tree-${i}-crown2`,'sphere',[x-.35,2.35,-2.72],[.74,.8,.72],'#84a87d');}
+        piece('bench-seat','box',[1.55,.25,-1.3],[1.65,.16,.52],'#79523c');piece('bench-back','box',[1.55,.72,-1.52],[1.65,.68,.14],'#916044');for(const x of [.95,2.15])piece(`bench-leg-${x}`,'box',[x,-.22,-1.28],[.12,.82,.18],'#4a4239');
+      }
+      for(const entry of shot.cast){const c=characters.get(entry.character);if(!c)continue;const [x,y,z]=entry.at||[0,0,0],scale=Number(c.scale)||1,skin=hex(c.skin),shirt=hex(c.shirt),prefix=`${shot.id}-${c.id}`;
+      const action=entry.action||'idle',actionStart=Number(entry.actionAt)||0;
+      // Premade library cast: one model element replaces the primitive build so
+      // the same rigged character is reused across every shot.
+      if(c.asset){
+        elements.push({id:`${prefix}-model`,type:'model',asset:c.asset,position:[x,y-.3*scale,z],scale:[scale,scale,scale],color:shirt,rotation:[0,(Number(entry.face)||0)*Math.PI/180,0],action,actionAt:actionStart});
+        continue;
+      }
+      const dark='#302c32',shoe='#272b30',mouth='#4b2930',hairColor=c.hair?hex(c.hair):'#3d2a24',trouser=c.trousers?hex(c.trousers):'#304858';
+      elements.push({id:`${prefix}-body`,type:'tapered-cylinder',position:[x,y+.82*scale,z],scale:[.63*scale,.76*scale,.48*scale],color:shirt,motionStart:actionStart,motion:action==='talk'?'bob':action==='walk'?'walk-bob':action==='sit_down'?'sit-body':'none'});
+      elements.push({id:`${prefix}-shirt-front`,type:'box',position:[x,y+.88*scale,z+.255*scale],scale:[.34*scale,.68*scale,.035*scale],color:shirt});elements.push({id:`${prefix}-collar`,type:'cone',position:[x,y+1.37*scale,z+.27*scale],scale:[.25*scale,.19*scale,.1*scale],color:'#eee4d3',rotation:[Math.PI,0,0]});
+      elements.push({id:`${prefix}-neck`,type:'cylinder',position:[x,y+1.34*scale,z],scale:[.17*scale,.25*scale,.17*scale],color:skin});
+      elements.push({id:`${prefix}-head`,type:'sphere',position:[x,y+1.72*scale,z],scale:[.45*scale,.49*scale,.4*scale],color:skin,motionStart:actionStart,motion:action==='jolt'?'jolt':action==='sit_down'?'sit-head':'none'});
+      elements.push({id:`${prefix}-hair-cap`,type:'sphere',position:[x,y+2.02*scale,z-.015*scale],scale:[.455*scale,.28*scale,.4*scale],color:hairColor});
+      for(const side of [-1,1]){
+        elements.push({id:`${prefix}-sideburn-${side}`,type:'box',position:[x+side*.39*scale,y+1.73*scale,z+.045*scale],scale:[.1*scale,.29*scale,.25*scale],color:hairColor});
+        elements.push({id:`${prefix}-ear-${side}`,type:'sphere',position:[x+side*.43*scale,y+1.7*scale,z+.025*scale],scale:[.12*scale,.16*scale,.12*scale],color:skin});
+        elements.push({id:`${prefix}-eye-white-${side}`,type:'sphere',position:[x+side*.155*scale,y+1.77*scale,z+.345*scale],scale:[.105*scale,.11*scale,.045*scale],color:'#fff1d9',motionStart:actionStart,motion:action==='blink'?'blink':'none'});
+        elements.push({id:`${prefix}-pupil-${side}`,type:'sphere',position:[x+side*.145*scale,y+1.765*scale,z+.386*scale],scale:[.038*scale,.058*scale,.024*scale],color:dark,motionStart:actionStart,motion:action==='blink'?'blink':'none'});
+        elements.push({id:`${prefix}-brow-${side}`,type:'box',position:[x+side*.155*scale,y+1.94*scale,z+.36*scale],scale:[.19*scale,.055*scale,.045*scale],color:hairColor,rotation:[0,0,entry.mood==='worried'?-side*.18:side*.04]});
+        elements.push({id:`${prefix}-arm-${side}`,type:'capsule',position:[x+side*.62*scale,y+.88*scale,z],scale:[.17*scale,.52*scale,.17*scale],rotation:[0,0,side*.22],color:shirt,motionStart:actionStart,motion:action==='walk'?(side<0?'walk-arm-left':'walk-arm-right'):action==='sit_down'?'sit-limb':'none'});
+        elements.push({id:`${prefix}-hand-${side}`,type:'sphere',position:[x+side*.68*scale,y+.52*scale,z+.02*scale],scale:[.13*scale,.15*scale,.13*scale],color:skin});
+        elements.push({id:`${prefix}-leg-${side}`,type:'capsule',position:[x+side*.22*scale,y+.05*scale,z],scale:[.2*scale,.55*scale,.2*scale],color:trouser,motionStart:actionStart,motion:action==='walk'?(side<0?'walk-leg-left':'walk-leg-right'):action==='sit_down'?'sit-limb':'none'});
+        elements.push({id:`${prefix}-shoe-${side}`,type:'box',position:[x+side*.23*scale,y-.27*scale,z+.1*scale],scale:[.32*scale,.17*scale,.48*scale],color:shoe});
+      }
+      elements.push({id:`${prefix}-nose`,type:'sphere',position:[x,y+1.68*scale,z+.43*scale],scale:[.065*scale,.085*scale,.075*scale],color:skin});
+      const mouthScale=entry.mood==='shocked'?[.15,.13,.04]:entry.mood==='smile'?[.14,.055,.035]:[.15,.035,.035];
+      elements.push({id:`${prefix}-mouth`,type:'sphere',position:[x,y+1.49*scale,z+.39*scale],scale:mouthScale.map(v=>v*scale),color:mouth,motionStart:actionStart,motion:action==='talk'?'bob':'none'});
+      if(entry.mood==='worried'||entry.mood==='shocked')elements.push({id:`${prefix}-sweat`,type:'sphere',position:[x+.46*scale,y+1.91*scale,z+.17*scale],scale:[.07*scale,.12*scale,.055*scale],color:'#9ed9ee'});
+      for(let button=0;button<3;button++)elements.push({id:`${prefix}-button-${button}`,type:'sphere',position:[x,y+1.08*scale-button*.19*scale,z+.295*scale],scale:[.027*scale,.027*scale,.018*scale],color:'#d9b978'});
+    }const [position,target]=cameraFor(shot.camera);return {id:shot.id,title:shot.caption||shot.id,duration:shot.end-shot.start,background:backgrounds[env]||'#61727a',floorTexture:env==='street'?'stone':env==='park'?'stone':'wood',camera:{position,target},elements};})};
 }
 const running = new Map();
 async function runStage(id, stage, options = {}, signal) {
   if (!stages.includes(stage)) throw new Error('Unknown stage');
   const project = getProject(id); if (!project) throw new Error('Project not found');
+  if(['Roblox story shorts','Roblox 2'].includes(project.style)&&['script','build','verify','fix'].includes(stage))throw new Error('This retired Roblox style has no active generation pipeline. Choose Roblox Shorts to use the supplied method.');
   // Export waits for a running build or review to finish instead of failing.
   if (stage === 'render' && running.has(id)) {
     broadcast({ type:'export-progress', projectId:id, value:0, remaining:null, waiting:true });
@@ -160,8 +286,10 @@ async function runStage(id, stage, options = {}, signal) {
   if (running.size >= 2) throw new Error('Two jobs are already running. Wait for one to finish.');
   const aiProvider=getSetting('ai_provider')||'codex';
   const launchAgent=(prompt,cwd,onLog)=>runAI(aiProvider,prompt,cwd,onLog);
-  const isLocalStyle=Object.hasOwn(localStyles.STYLE_NAMES,project.style);
-  const localFlatStep=(isLocalStyle&&['script','build','verify','fix'].includes(stage))||(usesFlatKit(project.style)&&((stage==='build'&&options.localOnly)||(stage==='verify'&&['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style))));
+  const isDocumentary=project.style===DOCUMENTARY_STYLE;
+  const isUssStyle=project.style===CARTOON_3D_STYLE;
+  const isLocalStyle=Object.hasOwn(styleScenes.IDS,project.style);
+  const localFlatStep=((isDocumentary||isLocalStyle)&&['build','verify','fix','pack'].includes(stage))||(isUssStyle&&['build','verify','fix'].includes(stage));
   if (['script','build','verify','fix','pack'].includes(stage)&&!localFlatStep){
     if(aiProvider==='claude'&&!claudeAvailable())throw new Error('Claude Code CLI was not found. Install it and sign in, or select Codex in Settings.');
     if(aiProvider==='codex'&&!codexAvailable())throw new Error('Codex CLI was not found. Install it and sign in, or select Claude Code in Settings.');
@@ -189,6 +317,41 @@ async function runStage(id, stage, options = {}, signal) {
       const audio=fs.existsSync(clean)?clean:project.voice_path;
       const timing=await alignAudio(audio,dir,getSetting('whisper_bin'),getSetting('whisper_model'),log,signal,project.script);
       log(`Aligned ${timing.words.length} words.\n`);saveProject(id,{status:'Editing'});
+    }else if(stage==='render'&&project.scene?.kit==='blender-uss'){
+      const base=project.scene.uss;
+      if(!base||base.style!=='3d-cartoon-shorts')throw new Error('This project has no valid Blender scene document. Rebuild its shots first.');
+      const blenderBin=require('./blender.cjs').resolveBlender(getSetting);
+      if(!blenderBin)throw new Error('Blender is required to export this film.');
+      const uss={...base,fps:project.quality==='Faster'?18:24,width:options.hd1080?1080:720,height:options.hd1080?1920:1280};
+      const renderDir=path.join(dir,'blender-final-frames');fs.rmSync(renderDir,{recursive:true,force:true});
+      log(`Rendering final Blender film: ${uss.width}×${uss.height} at ${uss.fps} fps. This renders every frame locally.\n`);
+      const expectedFrames=uss.shots.reduce((sum,s)=>sum+Math.max(2,Math.round((s.end-s.start)*uss.fps)),0),renderStarted=Date.now();let renderedFrames=0,lastRenderProgress=-1;
+      const samples=options.draft?8:project.quality==='Ultra'?24:project.quality==='Verified'?16:project.quality==='Faster'?8:12;
+      await ussBlender.renderUSS(blenderBin,uss,{outDir:renderDir,samples,signal,assetRoot:dir,onLog:piece=>{
+        const matches=piece.match(/Saved:.*f\d{5}\.png/g);if(matches?.length){renderedFrames=Math.min(expectedFrames,renderedFrames+matches.length);const value=Math.min(90,Math.floor(renderedFrames/expectedFrames*90));
+          broadcast({type:'export-progress',projectId:id,value,remaining:renderedFrames>4?Math.round((Date.now()-renderStarted)/1000*(expectedFrames-renderedFrames)/renderedFrames):null});
+          if(value>=lastRenderProgress+5||renderedFrames===expectedFrames){lastRenderProgress=value;log(`Blender rendered ${renderedFrames}/${expectedFrames} frames.\n`);}
+        }else log(piece);
+      }});
+      const outDir=path.join(dir,'out');fs.mkdirSync(outDir,{recursive:true});
+      const name=extras.safeFileName(options.fileName||project.title),finalFile=path.join(outDir,`${name}.mp4`);
+      const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
+      broadcast({type:'export-progress',projectId:id,value:95,remaining:null});
+      await ussBlender.encodeFrameSequence({framesDir:renderDir,fps:uss.fps,output:finalFile,audio,music:project.music_path,onLog:log,signal});
+      saveProject(id,{export_path:finalFile,status:'Ready'});log(`Saved ${path.relative(dir,finalFile)}\n`);
+      broadcast({type:'export-progress',projectId:id,value:100,remaining:0});
+      if(options.srt!==false&&project.timing?.words?.length)await extras.exportExtras({video:finalFile,outDir,name,scene:project.scene,words:project.timing.words,voice:audio,options:{srt:true,stems:false,uhd:false,clips:false},log});
+      try{const check=require('./export-check.cjs').checkExport(finalFile,uss.shots.at(-1)?.end||0,!!audio);log(check.issues.length?`Export check: ${check.issues.join('; ')}\n`:'Export check passed: full length, sound, picture.\n');}catch(error){log(`Export check skipped: ${error.message}\n`);}
+    }else if(stage==='render'&&project.scene?.kit==='documentary'){
+      const outDir=path.join(dir,'out');fs.mkdirSync(outDir,{recursive:true});
+      const name=extras.safeFileName(options.fileName||project.title);
+      const finalFile=path.join(outDir,`${name}.mp4`);let shown=-1;
+      log(options.draft?'Rendering every frame (draft: lighter motion blur)\n':'Rendering every frame with full motion blur. This takes a while: about one frame per second on this computer.\n');
+      const result=await documentary.exportDocumentary(dir,finalFile,{signal,draft:!!options.draft,height:options.hd1080?1080:720,onProgress:(i,n,seconds)=>{const value=Math.floor(i/n*100);if(value===shown)return;shown=value;broadcast({type:'export-progress',projectId:id,value,remaining:i>30?Math.round(seconds*(n-i)/i):null});if(value%10===0)log(`Export ${value}%\n`);}});
+      log(`Rendered ${result.frames} frames in ${Math.round(result.seconds/60)} min\n`);
+      saveProject(id,{export_path:finalFile,status:'Ready'});log(`Saved ${path.relative(dir,finalFile)}\n`);
+      if(options.srt!==false&&project.timing?.words?.length)await extras.exportExtras({video:finalFile,outDir,name,scene:project.scene,words:project.timing.words,voice:project.voice_path,options:{srt:true,stems:false,uhd:!!options.uhd,clips:false},log});
+      try{const check=require('./export-check.cjs').checkExport(finalFile,project.scene.duration,true);log(check.issues.length?`Export check: ${check.issues.join('; ')}\n`:'Export check passed: full length, sound, picture.\n');}catch(error){log(`Export check skipped: ${error.message}\n`);}
     }else if(stage==='render'){
       const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
       if(options.captions&&!project.timing?.words?.length)throw new Error('Run Words timed before exporting burned-in captions.');
@@ -197,7 +360,8 @@ async function runStage(id, stage, options = {}, signal) {
       let scorePath=null;
       if(['flat'].includes(project.scene?.kit)&&!project.music_path){try{scorePath=await flatAudio.renderSceneMusic(project.scene,dir,log);}catch(error){log(`Score skipped: ${error.message}\n`);}}
       if(['flat','paint','lowpoly','scp','build3d'].includes(project.scene?.kit)){try{sfxPath=await flatAudio.renderSceneAudio(project.scene,dir,log);}catch(error){log(`Sound design skipped: ${error.message}\n`);}}
-      const file=await exportMp4(project.scene,dir,audio,p=>{const value=Math.floor(p*100);if(value===shown)return;shown=value;const elapsed=(Date.now()-exportStarted)/1000;broadcast({type:'export-progress',projectId:id,value,remaining:value>2?Math.round(elapsed*(100-value)/value):null});if(value%10===0)log(`Export ${value}%\n`);},Number(options.fps)||30,{vertical:!!options.vertical,captionWords:options.captions?cleanCaptions(project.scene?.captions?.length?project.scene.captions:project.timing.words):[],music:project.music_path||scorePath,sfx:sfxPath,look:renderLook(project.style),loudness:['flat','paint','lowpoly','scp','build3d'].includes(project.scene?.kit)?-14:0});
+      const renderFps=project.scene?.kit==='three-uss'?({Faster:18,Standard:24,Verified:30,Ultra:30}[project.quality]||24):Number(options.fps)||30;
+      const file=await exportMp4(project.scene,dir,audio,p=>{const value=Math.floor(p*100);if(value===shown)return;shown=value;const elapsed=(Date.now()-exportStarted)/1000;broadcast({type:'export-progress',projectId:id,value,remaining:value>2?Math.round(elapsed*(100-value)/value):null});if(value%10===0)log(`Export ${value}%\n`);},renderFps,{vertical:!!options.vertical,captionWords:options.captions?cleanCaptions(project.scene?.captions?.length?project.scene.captions:project.timing.words):[],music:project.music_path||scorePath,sfx:sfxPath,look:renderLook(project.style),loudness:['flat','paint','lowpoly','scp','build3d'].includes(project.scene?.kit)?-14:0});
       const outDir=path.join(dir,'out');fs.mkdirSync(outDir,{recursive:true});
       const name=extras.safeFileName(options.fileName||project.title);
       const finalFile=path.join(outDir,`${name}.mp4`);fs.copyFileSync(file,finalFile);
@@ -207,8 +371,15 @@ async function runStage(id, stage, options = {}, signal) {
       if(['flat'].includes(project.scene?.kit))await flatQA.exportQA(finalFile,project.scene,dir,log);
       try{const sceneSeconds=project.scene.shots.reduce((t,x)=>t+Number(x.duration||0),0);const check=require('./export-check.cjs').checkExport(finalFile,sceneSeconds,!!audio);log(check.issues.length?`Export check: ${check.issues.join('; ')}\n`:'Export check passed: full length, sound, picture.\n');}catch(error){log(`Export check skipped: ${error.message}\n`);}
     }else if(stage==='thumbnail'){
-      const file=await falThumbnail(String(options.prompt||project.thumbnail_prompt||project.topic),dir,getSetting('fal_key'),log);
-      saveProject(id,{thumbnail_path:file,thumbnail_prompt:String(options.prompt||project.thumbnail_prompt||project.topic)});
+      if(!project.export_path||!fs.existsSync(project.export_path))throw new Error('Export the video first, then choose a frame for its thumbnail.');
+      const seconds=await probeDuration(project.export_path);
+      const requested=Number(options.time);
+      const at=Number.isFinite(requested)?Math.max(0,Math.min(requested,Math.max(0,seconds-0.1))):Math.max(0,seconds/2);
+      const file=path.join(dir,'creatorize-frame-thumbnail.jpg');
+      const result=spawnSync('ffmpeg',['-y','-loglevel','error','-ss',String(at),'-i',project.export_path,'-frames:v','1','-q:v','2',file],{windowsHide:true,encoding:'utf8'});
+      if(result.error||result.status!==0||!fs.existsSync(file))throw new Error(result.error?.message||result.stderr||'Could not extract a thumbnail frame.');
+      saveProject(id,{thumbnail_path:file});
+      log(`Saved a thumbnail frame at ${at.toFixed(1)} seconds.\n`);
     }else if(stage==='upload'){
       if(!options.confirmed)throw new Error('Review the video and confirm upload first.');
       const token=await youtubeToken();
@@ -236,11 +407,8 @@ async function runStage(id, stage, options = {}, signal) {
       const prepared=await cleanAudio(project.voice_path,dir,log,'ffmpeg','ffprobe',signal,{tightenPauses:tighten});
       if(options.tighten){for(const name of ['timing.json','voice-whisper.wav'])fs.rmSync(path.join(dir,name),{force:true});saveProject(id,{export_path:''});log('Silences trimmed. Time the words again before building.\n');}
       log(`Cleaned narration: ${prepared.clean}\n`);
-    }else if(stage==='mix'&&isLocalStyle&&project.scene?.kit==='graphics'){
-      if(!project.scene?.shots?.length)throw new Error('Build the scenes before mixing.');
-      fs.mkdirSync(path.join(dir,'audio'),{recursive:true});
-      fs.writeFileSync(path.join(dir,'audio','mixed.json'),JSON.stringify({at:new Date().toISOString()}));
-      log('Voiceover and chosen music will be mixed during export.\n');
+    }else if(stage==='mix'&&isLocalStyle&&project.scene?.shots?.length){
+      log('Narration, music and style effects are combined during local export.\n');
     }else if(stage==='mix'){
       if(!['flat'].includes(project.scene?.kit)||!project.scene?.shots?.length)throw new Error('Build the scenes first: the sound design follows every shot.');
       log('Reading where every shot starts and ends\n');
@@ -248,148 +416,183 @@ async function runStage(id, stage, options = {}, signal) {
       const sfx=await flatAudio.renderSceneAudio(project.scene,dir,log);
       log(sfx?'Sound effects placed on their moments.\n':'No sound effects needed.\n');
       fs.writeFileSync(path.join(dir,'audio','mixed.json'),JSON.stringify({at:new Date().toISOString()}));
-    }else if(stage==='script'&&isLocalStyle){
-      throw new Error('Paste your own narration in the script editor. These testing styles do not generate scripts.');
-    }else if((stage==='verify'||stage==='fix')&&isLocalStyle){
-      throw new Error('Automatic review and edits are not available for these testing styles. Review the preview and edit the script before rebuilding.');
-    }else if (stage === 'script' && usesFlatKit(project.style)) {
-      log('Writing the voiceover script\n');
-      output=(await launchAgent(sceneTool(project.style).scriptPrompt({topic:project.topic,direction:options.directions||project.directions,seconds:Math.round((project.duration||1)*60)}),dir,log)).trim();
-      fs.writeFileSync(path.join(dir,'script.md'),output);saveProject(id,{script:output,status:'Editing'});
-    }else if (stage === 'script') {
-      const scriptPack=stylePack(project.style);
-      const wordsPerMinute=scriptPack?.wordsPerSecond?Math.round(scriptPack.wordsPerSecond*60):150;
-      const context = `Topic: ${project.topic}\nTarget length: ${project.duration} minutes at about ${wordsPerMinute} spoken words per minute, so about ${project.duration*wordsPerMinute} words.\nDirections: ${project.directions || 'Clear and engaging'}.${scriptPack?.script?`\nScript formula for this style, which every draft must follow: ${scriptPack.script}`:''}`;
-      log('\n[1/4] Researching the topic\n');
-      const research = await launchAgent(`${context}\nResearch this topic. Gather 3 to 5 relevant primary sources with exact URLs where possible. Keep research focused: once the central claim is supported or its uncertainty is clear, return your notes rather than continuing to search. Keep notes under 1200 words. List useful facts and uncertainties. Do not invent citations or force an unsupported premise to be true. If sources are inaccessible, explicitly say what could not be verified. Return Markdown notes.`,dir,log);
-      fs.writeFileSync(path.join(dir,'research.md'),research);
-      log('\n[2/4] Drafting the narration\n');
-      const draft = await launchAgent(`${context}\nResearch notes:\n${research.slice(0,22000)}\nWrite a complete narration script as plain spoken paragraphs. Keep it within 10% of the target word count. Use plain, conversational language. Write only the words to be spoken: no headings, no sources, no notes, no brackets, no stage directions. Mark uncertain claims.`,dir,log);
-      fs.writeFileSync(path.join(dir,'script-draft.md'),draft);
-      saveProject(id,{script:draft,status:'Writing'});
+    }else if(stage==='script'){
+      log(`Writing narration with ${aiProvider}.\n`);
+      const draft=String(await launchAgent(promptFor(project,'script',options),dir,log)).trim().replace(/^\x60{3}(?:\w+)?\s*/,'').replace(/\s*\x60{3}$/,'').trim();
+      if(!draft)throw new Error('The assistant returned an empty script. Please try again.');
+      saveProject(id,{script:draft,status:'Editing'});
       broadcast({type:'script-draft',projectId:id,stage:'script',text:draft});
-      log('\n[3/4] Independent fact review\n');
-      const review = await launchAgent(`${context}\nAct as an independent fact checker. Review this draft against the research notes. Identify every claim that is unsupported, likely wrong or too certain. Give a corrected phrasing for each. Do not assume a source confirms a claim without evidence.\nRESEARCH:\n${research.slice(0,20000)}\nDRAFT:\n${draft.slice(0,23000)}`,dir,log);
-      fs.writeFileSync(path.join(dir,'fact-review.md'),review);
-      log('\n[4/4] Humanizing the final script\n');
-      output = await launchAgent(`${context}\nRewrite the draft into a natural spoken narration. Apply the fact review. Return only the spoken narration as plain paragraphs: no headings, no SOURCES section, no fact-check notes, no brackets or stage directions. Remove unsupported claims when no correction is possible. Return only the final Markdown script.\nDRAFT:\n${draft.slice(0,23000)}\nFACT REVIEW:\n${review.slice(0,15000)}`,dir,log);
-      fs.writeFileSync(path.join(dir, 'script.md'), output);saveProject(id,{script:output,status:'Editing'});
+      log('Script ready to review. If you already added narration, replace or retime it to match.\n');
+    }else if(stage==='verify'&&project.scene?.kit==='blender-uss'){
+      if(!project.scene.preview_path||!fs.existsSync(project.scene.preview_path))throw new Error('Build the Blender preview before reviewing it.');
+      const folder=path.join(dir,'verification');fs.mkdirSync(folder,{recursive:true});const issues=[];
+      for(let i=0;i<project.scene.shots.length;i++){
+        const shot=project.scene.shots[i],at=project.scene.shots.slice(0,i).reduce((sum,s)=>sum+s.duration,0)+shot.duration*.5;
+        const image=path.join(folder,`blender-shot-${String(i+1).padStart(3,'0')}.jpg`);
+        const raw=spawnSync('ffmpeg',['-y','-v','error','-ss',String(at),'-i',project.scene.preview_path,'-vf','scale=96:160','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','pipe:1'],{windowsHide:true,maxBuffer:1024*1024});
+        if(raw.status!==0||!raw.stdout?.length){issues.push({shotId:shot.id,severity:'error',description:'Could not extract a review frame.'});continue;}
+        const stats=flatQA.frameStats(raw.stdout)[0];
+        if(!stats||stats.mean<0.035)issues.push({shotId:shot.id,severity:'warning',description:'The midpoint frame is unusually dark; review its lighting and framing.'});
+        const jpg=spawnSync('ffmpeg',['-y','-v','error','-ss',String(at),'-i',project.scene.preview_path,'-frames:v','1','-q:v','3',image],{windowsHide:true});
+        if(jpg.status!==0)issues.push({shotId:shot.id,severity:'warning',description:'Could not save the review still.'});
+      }
+      const review={summary:`Checked ${project.scene.shots.length} rendered shot midpoints for missing or very dark frames. Review the saved stills and motion yourself.`,issues};
+      fs.writeFileSync(path.join(folder,'review.json'),JSON.stringify(review,null,2));log(`${review.summary}\n`);broadcast({type:'project',project:getProject(id)});output=JSON.stringify(review);
+    }else if(stage==='fix'&&project.scene?.kit==='blender-uss'){
+      if(!commandExists(aiProvider))throw new Error(`The ${aiProvider} CLI is not available. Install and sign in, then try again.`);
+      const instruction=String(options.instruction||options.target||'').trim();if(!instruction)throw new Error('Describe the shot change you want.');
+      const scene=project.scene,old=scene.uss;if(!old)throw new Error('This project has no saved USS document.');
+      const shotId=typeof options.shotId==='string'?options.shotId:'';
+      const prompt=`Edit this Creatorize 3D Cartoon Shorts USS v1 scene plan. Return ONLY the complete USS JSON. Keep the original characters and style, preserve every shot id and exact start/end time, and change only what the request requires. Only use the schema's supported fields and vocabularies. Do not copy third-party characters or assets. Scope: ${String(options.target||'Whole video')}; selected shot: ${shotId||'none'}. Request: ${instruction.slice(0,3000)}\n\nUSS:\n${JSON.stringify(old)}`;
+      const edited=extractJson(String(await launchAgent(prompt,dir,log))),checked=ussEngine.validateUSS(edited);
+      if(!checked.ok)throw new Error(`The edit did not match the Blender scene contract:\n${checked.errors.slice(0,10).map(e=>`${e.path||'(root)'}: ${e.message}`).join('\n')}`);
+      if(checked.value.shots.length!==old.shots.length||checked.value.shots.some((s,i)=>s.id!==old.shots[i].id||Math.abs(s.start-old.shots[i].start)>.001||Math.abs(s.end-old.shots[i].end)>.001))throw new Error('The edit changed the shot timeline. Ask for a visual change without changing timing.');
+      const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
+      const blenderBin=require('./blender.cjs').resolveBlender(getSetting);if(!blenderBin)throw new Error('Blender is required to apply this edit.');
+      const previewPath=await renderCartoonPreview(checked.value,blenderBin,audio,dir,log,signal,project.music_path);
+      db.prepare('INSERT INTO scene_edits (project_id,previous_scene_json,instruction,created_at) VALUES (?,?,?,?)').run(id,JSON.stringify(scene),instruction.slice(0,500),new Date().toISOString());
+      const updatedScene={...scene,uss:checked.value,preview_path:previewPath};
+      fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(updatedScene,null,2));saveProject(id,{scene_json:JSON.stringify(updatedScene),status:'Editing',export_path:''});
+      log('Blender scene updated and preview rerendered. Use Undo to restore the previous version.\n');broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:updatedScene.shots.length});
+    }else if(stage==='verify'&&isLocalStyle){
+      if(!project.scene?.shots?.length)throw new Error('Build the scenes before checking the frames.');
+      const frames=await renderKeyframes(project.scene,dir,()=>{},renderLook(project.style));
+      const issues=[];
+      for(const frame of frames){
+        const raw=spawnSync('ffmpeg',['-v','error','-i',frame.file,'-vf','scale=180:320','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','pipe:1'],{windowsHide:true,maxBuffer:1024*1024});
+        if(raw.status!==0)throw new Error('Could not inspect a rendered frame.');
+        const stat=flatQA.frameStats(raw.stdout)[0];
+        if(!stat||stat.mean<0.04)issues.push({shotId:frame.shotId,severity:'warning',description:`Frame at ${frame.time.toFixed(1)}s is unusually dark; inspect it.`});
+      }
+      const review={summary:`Checked ${frames.length} frames for unusually dark images. Visual and story quality still need your review.`,issues};
+      fs.writeFileSync(path.join(dir,'verification','review.json'),JSON.stringify(review,null,2));
+      log(`${review.summary}\n`);
+      broadcast({type:'project',project:getProject(id)});output=JSON.stringify(review);
+    }else if(stage==='fix'&&isLocalStyle){
+      // Click-to-change: the assistant patches the scene plan inside the style's vocabulary.
+      const instruction=String(options.instruction||options.target||'').trim();
+      if(!instruction)throw new Error('Describe the change you want in the assistant panel.');
+      if(!project.scene?.shots?.length)throw new Error('Build the scenes before editing them.');
+      const provider=String(getSetting('ai_provider')||'codex');
+      if(!commandExists(provider))throw new Error(`The ${provider} CLI is not available. Install and sign in, then try again.`);
+      const patched=assertScene(await sceneEdit.editScene(provider,project.scene,instruction,dir,log,{shotId:typeof options.shotId==='string'?options.shotId:undefined,elementId:typeof options.elementId==='string'?options.elementId:undefined}));
+      if(patched.plan){const { assertStory } = require('./story-model.cjs');assertStory(patched.plan);}
+      db.prepare('INSERT INTO scene_edits (project_id,previous_scene_json,instruction,created_at) VALUES (?,?,?,?)').run(id,JSON.stringify(project.scene),instruction.slice(0,500),new Date().toISOString());
+      saveProject(id,{scene_json:JSON.stringify(patched),status:'Editing',export_path:''});
+      fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(patched,null,2));
+      log(`Applied the change with ${provider}. Use Undo scene edit to revert.\n`);
+      broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:patched.shots.length});
+    }else if(stage==='pack'&&isLocalStyle){
+      const pack={titles:[project.title],description:project.script.trim(),thumbnailPrompt:''};
+      output=JSON.stringify(pack);log('Prepared the supplied title and narration for review.\n');
+    } else if(stage==='build'&&project.style===CARTOON_3D_STYLE){
+      if(!project.script.trim())throw new Error('Write or paste the narration before building 3D Cartoon Shorts.');
+      if(!commandExists(aiProvider))throw new Error(`The ${aiProvider} CLI is not available. Install and sign in, then try again.`);
+      const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
+      if(!audio||!fs.existsSync(audio))throw new Error('Add a narration recording and clean it before building this style.');
+      const engine='threejs';
+      const duration=await probeDuration(audio);
+      log(`Planning a 3D cartoon film with ${aiProvider}; narration is ${duration.toFixed(1)} seconds.\n`);
+      const raw=extractJson(String(await launchAgent(cartoonUssPrompt(project,{...options,audioDuration:duration}),dir,log)));
+      const assetIds=new Set(libraryIndex().byId.keys());
+      const kit=ussEngine.validateUSS(raw,{assetIds});
+      if(!kit.ok)throw new Error(`The scene plan did not match the Three.js engine contract:\n${kit.errors.slice(0,12).map(e=>`${e.path||'(root)'}: ${e.message}`).join('\n')}`);
+      const uss=kit.value;
+      const requestedDuration=uss.shots.at(-1)?.end||0;
+      if(!requestedDuration||Math.abs(requestedDuration-duration)>Math.max(0.75,duration*0.025))throw new Error(`The shot plan ends at ${requestedDuration.toFixed(2)}s, but the cleaned narration is ${duration.toFixed(2)}s. Rebuild with a plan that covers the audio.`);
+      uss.shots[uss.shots.length-1].end=duration;
+      const assetsCheck=ussEngine.validateUSS(uss,{assetIds});if(!assetsCheck.ok)throw new Error(`Generated set assets failed validation: ${assetsCheck.errors.map(e=>e.message).join('; ')}`);
+      const flowPrompts=uss.environments.map(env=>{const matching=uss.shots.filter(s=>s.environment===env.id).slice(0,5);const beats=matching.map(s=>`${s.start.toFixed(1)}-${s.end.toFixed(1)}s: ${s.caption||s.id}; ${s.camera} framing, cast ${s.cast.map(c=>uss.characters.find(ch=>ch.id===c.character)?.name||c.character).join(', ')}`).join('\n');return `ENVIRONMENT: ${env.id} (${env.kind})\nCreate one original, richly detailed 3D cartoon film set for “${project.title}” about ${project.topic}. ${String(options.directions||project.directions||'').slice(0,500)}\nVisual continuity: polished stylized 3D feature-animation lighting, tactile materials, strong depth layers, vertical 9:16 composition, clear central stage for animated characters, no visible people, no writing, no logos, no watermark.\nShot beats using this set:\n${beats}`;}).join('\n\n------------------------------\n\n');
+      const flowPromptPath=path.join(dir,'flow-shot-prompts.txt');fs.writeFileSync(flowPromptPath,flowPrompts,'utf8');
+      let scene;
+      scene=cartoonThreeScene(uss);scene.duration=duration;scene.flow_prompt_path=flowPromptPath;
+      log(`Three.js scene ready: ${uss.shots.length} shots. Flow environment prompts saved to flow-shot-prompts.txt.\n`);
+      fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));
+      saveProject(id,{scene_json:JSON.stringify(scene),status:'Editing',export_path:''});
+      log(`Three.js scene ready: ${scene.shots.length} shots, ${duration.toFixed(1)} seconds. Review it in the editor, then export the film.\n`);
+      broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:scene.shots.length});
+    } else if(stage==='build'&&isDocumentary){
+      const researchFile=path.join(dir,'research.json');
+      const research=fs.existsSync(researchFile)?parse(fs.readFileSync(researchFile,'utf8'))||{}:{};
+      const voicePath=project.voice_path&&fs.existsSync(project.voice_path)?project.voice_path:null;
+      const duration=voicePath?await probeDuration(voicePath):Math.max(10,Number(project.duration||3)*60);
+      const blenderBin=require('./blender.cjs').resolveBlender(getSetting);
+      const built=await documentary.buildNativeDocumentary(dir,{script:project.script,title:project.title,topic:project.topic,duration,sources:research.sources||[],claims:research.claims||[],assets:research.assets||[],voicePath,words:project.timing?.words||[],blenderBin,quality:project.quality,signal,log});
+      const scene=assertScene(built.scene);
+      fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));
+      fs.writeFileSync(path.join(dir,'timing.json'),JSON.stringify({words:scene.captions},null,2));
+      saveProject(id,{scene_json:JSON.stringify(scene),voice_path:built.voice,status:'Editing',export_path:''});
+      log('Built the procedural 3D documentary. Illustrative visuals are labeled; add sourced archive assets for evidence shots. Scrub the preview, then export.\n');
+      broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:scene.shots.length});
+    }else if(stage==='verify'&&isDocumentary){
+      const planFile=path.join(dir,'documentary-plan.json');if(!fs.existsSync(planFile))throw new Error('Build the documentary before reviewing it.');
+      const plan=documentarySpec.upgradeDocumentaryPlan(parse(fs.readFileSync(planFile,'utf8'))),issues=[];
+      const attached=new Set(plan.assets.map(asset=>asset.id));
+      for(const shot of plan.shots){
+        const sources=shot.claimIds.flatMap(claimId=>plan.claims.find(claim=>claim.id===claimId)?.sourceIds||[]);
+        if(!shot.assetIds.some(id=>attached.has(id)))issues.push({shotId:shot.id,severity:'warning',description:'Illustrative procedural shot; no sourced image is attached.'});
+        if(shot.claimIds.length&&!sources.length)issues.push({shotId:shot.id,severity:'error',description:'Claim link has no source record.'});
+      }
+      for(const asset of plan.assets){const file=path.resolve(dir,asset.path);if(!file.startsWith(path.resolve(dir)+path.sep)||!fs.existsSync(file))issues.push({shotId:plan.shots.find(s=>s.assetIds.includes(asset.id))?.id||asset.id,severity:'error',description:`Source image is missing: ${asset.title||asset.id}.`});}
+      const review={summary:`Checked ${plan.shots.length} documentary shots for source-image attachments and valid claim links. This is a structural check, not visual fact verification.`,issues};
+      const reviewDir=path.join(dir,'verification');fs.mkdirSync(reviewDir,{recursive:true});fs.writeFileSync(path.join(reviewDir,'review.json'),JSON.stringify(review,null,2));log(`${review.summary}\n`);broadcast({type:'project',project:getProject(id)});output=JSON.stringify(review);
+    }else if(stage==='fix'&&isDocumentary){
+      if(!commandExists(aiProvider))throw new Error(`The ${aiProvider} CLI is not available. Install and sign in, then try again.`);
+      const instruction=String(options.instruction||'').trim();if(!instruction)throw new Error('Describe the documentary change you want.');
+      const planFile=path.join(dir,'documentary-plan.json');if(!fs.existsSync(planFile))throw new Error('Build the documentary before editing shots.');
+      const before=documentarySpec.upgradeDocumentaryPlan(parse(fs.readFileSync(planFile,'utf8'))),shotId=String(options.shotId||'');
+      if(shotId&&!before.shots.some(shot=>shot.id===shotId))throw new Error(`Unknown documentary shot ${shotId}.`);
+      const prompt=`Edit this documentary direction plan. Return ONLY one complete JSON plan that passes the v2 documentary schema. Only alter visual direction fields: purpose, mode, camera, lighting, transition, soundCue. Preserve every shot ID, timing, narration, claimIds, assetIds, plus all sources, claims and assets exactly. Use only supported modes archive_table/map/reconstruction; camera framing wide/medium/close/overhead; and camera moves slow_push_in/slow_pull_out/pan_left/pan_right/tilt_up/tilt_down/static. ${shotId?`Only edit shot ${shotId}; leave all other shots byte-for-byte unchanged.`:'Apply the instruction to the smallest number of shots necessary.'} Do not invent sourced facts or asset references.\nREQUEST: ${instruction.slice(0,2500)}\nPLAN:\n${JSON.stringify(before)}`;
+      const edited=documentarySpec.validateDocumentaryPlan(extractJson(String(await launchAgent(prompt,dir,log))));
+      const locked=['version','sources','claims','assets'];for(const key of locked)if(JSON.stringify(edited[key])!==JSON.stringify(before[key]))throw new Error(`The edit changed protected ${key}. Please retry with a visual-only request.`);
+      if(edited.shots.length!==before.shots.length)throw new Error('The edit changed the shot count.');
+      for(let i=0;i<before.shots.length;i++){const a=before.shots[i],b=edited.shots[i];for(const key of ['id','start','end','narration','claimIds','assetIds','characterIds','image'])if(JSON.stringify(a[key])!==JSON.stringify(b[key]))throw new Error(`The edit changed protected ${key} in ${a.id}.`);if(shotId&&a.id!==shotId&&JSON.stringify(a)!==JSON.stringify(b))throw new Error(`The edit changed unselected shot ${a.id}.`);for(const key of Object.keys(b))if(!['id','start','end','narration','claimIds','assetIds','characterIds','purpose','mode','camera','lighting','soundCue','transition','image'].includes(key))throw new Error(`Unsupported field ${key} in ${b.id}.`);}
+      const priorPlan=fs.readFileSync(planFile,'utf8'),priorScene=project.scene;
+      try{
+        const words=project.timing?.words||[];const built=await documentary.renderNativePlan(dir,{plan:edited,title:project.title,topic:project.topic,duration:project.scene.duration||Number(project.duration)*60,voicePath:project.voice_path,words,log});
+        const scene=assertScene(built.scene);db.prepare('INSERT INTO scene_edits (project_id,previous_scene_json,instruction,created_at) VALUES (?,?,?,?)').run(id,JSON.stringify(priorScene),instruction.slice(0,500),new Date().toISOString());
+        fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));saveProject(id,{scene_json:JSON.stringify(scene),status:'Editing',export_path:''});log('Documentary shot plan updated and the preview refreshed. Use Undo to restore the previous shot plan.\n');broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:scene.shots.length});
+      }catch(error){fs.writeFileSync(planFile,priorPlan);fs.writeFileSync(path.join(dir,'film','film','film.js'),require('./documentary-native.cjs').buildFilmSource(before,project.title,project.topic));throw error;}
     } else if(stage==='build'&&isLocalStyle){
       if(!project.script.trim())throw new Error('Paste your narration script before building.');
       if(!project.voice_path)throw new Error('Add your voiceover before building.');
       if(!project.timing?.words?.length)throw new Error('Clean and time your voiceover before building.');
       const clean=path.join(dir,'voice-clean.wav'),audio=fs.existsSync(clean)?clean:project.voice_path;
       const duration=await probeDuration(audio);
-      const scene=assertScene(localStyles.buildLocalStyle(project.style,project.timing,duration));
-      if(project.scene?.shots?.length)fs.writeFileSync(path.join(dir,`scene-before-${Date.now()}.json`),JSON.stringify(project.scene,null,2));
+      const provider=String(getSetting('ai_provider')||'codex');
+      let scene=null;
+      if(styleBuildAgent.supports(project.style,provider)){
+        try{
+          scene=assertScene(await styleBuildAgent.buildStyleScene(project.style,project,duration,dir,log,provider));
+          log(`Built with ${provider} art direction inside the supplied ${project.style} rules. Review the scene before exporting.\n`);
+        }catch(error){
+          log(`Assistant planning failed: ${error.message}\nFalling back to the local planner.\n`);
+        }
+      }
+      if(!scene){
+        scene=assertScene(styleScenes.buildStyleScene(project.style,project,duration));
+        log(`Built locally with the supplied ${project.style} rules. Review the scene before exporting.\n`);
+      }
+      // Scene art the assistant requested: generate or load from the project cache.
+      const imageBeats=(scene.plan?.beats||[]).filter(beat=>beat.image);
+      if(imageBeats.length){
+        scene.plan.assets=scene.plan.assets||[];
+        const imageProvider=String(getSetting('image_provider')||'fal');
+        for(const beat of imageBeats){
+          try{
+            const {file,cached}=await imageGen.generateImage({provider:imageProvider,prompt:beat.image,dir,onLog:log,signal:options.signal,format:scene.format==='wide'?'wide':'vertical',falKey:getSetting('fal_key')||'',geminiKey:getSetting('gemini_key')||'',comfyUrl:getSetting('comfyui_url')||''});
+            scene.plan.assets.push({src:assetDataUrl(file),label:String(beat.image).slice(0,60)});
+            beat.assetIndex=scene.plan.assets.length-1;
+            log(`${cached?'Reused cached':'Generated'} scene art ${scene.plan.assets.length}/${imageBeats.length}.\n`);
+          }catch(error){ log(`Scene art skipped: ${error.message}\n`); }
+        }
+      }
       fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));
       saveProject(id,{scene_json:JSON.stringify(scene),status:'Editing',export_path:''});
-      log('Built locally. Testing style: visuals and staging are limited; review the result before export.\n');
-      broadcast({type:'project',project:getProject(id)});output=JSON.stringify(scene);
-    }else if (stage === 'build') {
-      if (!project.script.trim()) throw new Error('Write or paste a script before building scenes.');
-      if (usesFlatKit(project.style)) {
-        const tool=sceneTool(project.style),expectedKit=tool===paint?'paint':tool===lowpoly?'lowpoly':tool===scp?'scp':tool===build3d||tool===doc3d?'build3d':'flat';
-        const memory=db.prepare('SELECT rule FROM memory WHERE scope = ? OR project_id = ? ORDER BY id').all('global',project.id).map(x=>x.rule).join('\n');
-        const clean=path.join(dir,'voice-clean.wav');
-        const audio=fs.existsSync(clean)?clean:project.voice_path;
-        const audioDuration=audio&&fs.existsSync(audio)?await probeDuration(audio):0;
-        if (project.scene?.kit !== expectedKit && project.scene?.shots?.length) fs.writeFileSync(path.join(dir,`scene-before-${Date.now()}.json`),JSON.stringify(project.scene,null,2));
-        const resume=project.status==='Building';
-        saveProject(id,{status:'Building'});
-        if(!project.timing?.words?.length)throw new Error('Click "Clean and time" on the voiceover first: this style times every shot to the words.');
-        log(options.localOnly?'Rebuilding the saved plan locally (no AI call)\n':'Directing the scene plan (one AI call)\n');
-        const planPath=path.join(dir,'scene-plan.json');
-        if(options.localOnly&&!project.scene?.plan)throw new Error('This project has no saved scene plan. Use Build to create one first.');
-        let plan=options.localOnly?project.scene.plan:resume&&fs.existsSync(planPath)?parse(fs.readFileSync(planPath,'utf8')):null;
-        if(!(plan?.shots?.length||plan?.scenes?.length)){const direction=[options.directions||project.directions,memory].filter(Boolean).join('\n');plan=tool.planChunks?await tool.planChunks({words:project.timing.words,direction,ask:prompt=>launchAgent(prompt,dir,log),extract:extractJson,log}):extractJson(await launchAgent(tool.planPrompt({direction,words:project.timing.words}),dir,log));fs.writeFileSync(planPath,JSON.stringify(plan,null,2));}
-        log('Building sets, camera and acting from the plan\n');
-        const scene=tool.buildScene(plan,project.timing,audioDuration,log,{format:project.format});
-        if(tool.resolveAssets)await tool.resolveAssets(scene,dir,log);
-        log(scene.report.length?`${scene.report.length} framing notes (see Check).\n`:'Camera geometry checks passed. Watch the preview to judge the acting and story.\n');
-        assertScene(scene);
-        if(project.scene?.shots?.length)fs.writeFileSync(path.join(dir,`scene-before-${Date.now()}.json`),JSON.stringify(project.scene,null,2));
-        fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));
-        saveProject(id,{scene_json:JSON.stringify(scene),status:scene.report.length?'Review':'Editing',export_path:''});
-        fs.mkdirSync(path.join(dir,'verification'),{recursive:true});
-        fs.writeFileSync(path.join(dir,'verification','review.json'),JSON.stringify({issues:scene.report.map(r=>({shotId:`shot-${r.shot}`,severity:'medium',description:r.issue,time:r.time})),rendered:false},null,2));
-        broadcast({type:'project',project:getProject(id)});
-        output=JSON.stringify(scene);
-      } else {
-      const context=promptFor(project,'build',options);
-      const planPath=path.join(dir,'build-plan.json');
-      let plan;
-      if (fs.existsSync(planPath) && project.status === 'Building') plan=parse(fs.readFileSync(planPath,'utf8'));
-      if (!plan?.shots?.length) {
-        log('\nPlanning the shot sequence\n');
-        plan=extractJson(await launchAgent(`${context}\nCreate a shot plan. Return ONLY JSON {"shots":[{"id":"shot-1","title":"...","duration":12,"summary":"visual event"}]}. Make 6-12 shots. Durations must be positive and together roughly cover ${project.duration*60} seconds. No scene elements yet.`,dir,log));
-        if (!Array.isArray(plan.shots) || !plan.shots.length) throw new Error('The AI provider returned an empty shot plan.');
-        fs.writeFileSync(planPath,JSON.stringify(plan,null,2));
-      }
-      const existing=project.status==='Building' && project.scene?.shots?.length ? project.scene.shots : [];
-      const scene={shots:[...existing]};
-      if (!existing.length && project.scene?.shots?.length) fs.writeFileSync(path.join(dir,`scene-before-${Date.now()}.json`),JSON.stringify(project.scene,null,2));
-      saveProject(id,{scene_json:JSON.stringify(scene),status:'Building'});
-      for (let i=0;i<plan.shots.length;i++) {
-        const item=plan.shots[i];
-        if (scene.shots.some(s=>s.id===item.id)) continue;
-        log(`\nBuilding shot ${i+1}/${plan.shots.length}: ${item.title}\n`);
-        const shotText=await launchAgent(`${context}\nBuild ONLY shot ${i+1} of ${plan.shots.length}. Plan: ${JSON.stringify(item)}. Previous shot titles: ${scene.shots.map(s=>s.title).join(', ')}. Return ONLY one JSON object {"id":"${item.id}","title":"...","duration":${Math.max(1,Number(item.duration)||8)},"background":"#dce9ed","camera":{"position":[0,3,10],"target":[0,0,0],"move":[0,2.5,8]},"elements":[{"id":"element-1","type":"box|sphere|cylinder|cone","position":[0,0,0],"scale":[1,1,1],"color":"#87a6b6","text":"optional label","rotation":[0,0,0],"motion":"none|spin|bob|slide"}]}. The optional "move" is where the camera should arrive by the end of the shot; make it a slow continuous glide (or a gentle push-in toward the target if you omit it) instead of a hard cut. Use only these element types and give every element a stable unique id. Keep text brief.`,dir,log);
-        const shot=extractJson(shotText);
-        if (!Array.isArray(shot.elements)) throw new Error(`Shot ${i+1} has no elements array.`);
-        shot.id=String(item.id||`shot-${i+1}`);shot.duration=Math.max(1,Number(item.duration)||8);
-        assertScene({shots:[shot]});scene.shots.push(shot);
-        fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));
-        saveProject(id,{scene_json:JSON.stringify(scene),status:'Building'});
-      }
-      output=JSON.stringify(scene);
-      saveProject(id,{status:'Editing'});
-      }
-    } else if(stage==='verify'&&['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)){
-      const tool=sceneTool(project.style);
-      const report=tool.checkScene(project.scene);
-      for(const r of report)log(`Shot ${r.shot}: ${r.issue}\n`);
-      const folder=path.join(dir,'verification');fs.mkdirSync(folder,{recursive:true});
-      const times=tool.reviewTimes(project.scene);
-      log(`Rendering ${times.length} camera and acting samples locally (no AI call).\n`);
-      const manifest=await renderFrames(project.scene,folder,times);
-      fs.writeFileSync(path.join(folder,'manifest.json'),JSON.stringify(manifest,null,2));
-      fs.writeFileSync(path.join(folder,'review.json'),JSON.stringify({issues:report.map(r=>({shotId:`shot-${r.shot}`,severity:'medium',description:r.issue,time:r.time})),rendered:true,frames:manifest.length},null,2));
-      saveProject(id,{status:report.length?'Review':'Editing'});
-      log(report.length?`${report.length} framing notes.\n`:'Camera geometry checks passed.\n');
-      log('Rendered samples saved in verification. Watch the preview with sound and muted; geometry checks do not judge story or acting.\n');
-    } else if(stage==='verify'){
-      let candidate=assertScene(project.scene);
-      const review=async()=>{
-        const manifest=await renderKeyframes(candidate,dir,p=>log(`Rendered verification frames ${Math.round(p*100)}%\n`),renderLook(project.style));
-        const raw=await launchAgent(`You are an independent visual reviewer. Inspect every PNG in this manifest with your image-reading tool. Check only what is visible: clipping, overlaps, unreadable labels, and floating props. Return ONLY JSON {"issues":[{"shotId":"...","severity":"high|medium|low","description":"..."}],"summary":"..."}. If there are no visible problems return an empty issues array. Do not edit any files or scene data.\n${JSON.stringify(manifest)}`,dir,log);
-        const result=extractJson(raw);
-        if(!Array.isArray(result.issues))throw new Error('Visual reviewer did not return an issues array.');
-        return result;
-      };
-      let report=await review();
-      fs.writeFileSync(path.join(dir,'verification','review-before.json'),JSON.stringify(report,null,2));
-      if(report.issues.length){
-        log(`Found ${report.issues.length} visual issues; repairing scenes.\n`);
-        const raw=await launchAgent(`Repair the following visual issues in this scene. Preserve all shot and element IDs where possible. Return ONLY the complete corrected scene JSON. Do not modify files.\nISSUES:\n${JSON.stringify(report.issues)}\nSCENE:\n${JSON.stringify(candidate).slice(0,80000)}`,dir,log);
-        const repaired=assertScene(extractJson(raw));
-        fs.writeFileSync(path.join(dir,`scene-before-verification-${Date.now()}.json`),JSON.stringify(candidate,null,2));
-        fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(repaired,null,2));
-        candidate=repaired;saveProject(id,{scene_json:JSON.stringify(repaired)});
-        report=await review();
-      }
-      fs.writeFileSync(path.join(dir,'verification','review.json'),JSON.stringify(report,null,2));
-      saveProject(id,{status:report.issues.length?'Review':'Editing'});
-      log(report.issues.length?`${report.issues.length} issues still need manual review.\n`:'Visual review passed.\n');
-    } else if(['fix','pack'].includes(stage))output = await launchAgent(promptFor(project, stage, options), dir, log);
-    if (stage === 'fix') {
-      const parsed=extractJson(output);
-      let scene;
-        if(['flat3','roblox','roblox2','paint','flat2','cartoon3d','lowpoly','scp','build3d','doc3d'].includes(project.scene?.style)){const clean=path.join(dir,'voice-clean.wav');const audio=fs.existsSync(clean)?clean:project.voice_path;const audioDuration=audio&&fs.existsSync(audio)?await probeDuration(audio):0;fs.writeFileSync(path.join(dir,'scene-plan.json'),JSON.stringify(parsed,null,2));{const tool=sceneTool(project.style);const built=tool.buildScene(parsed,project.timing,audioDuration,log,{format:project.format});if(tool.resolveAssets)await tool.resolveAssets(built,dir,log);scene=assertScene(built);}}
-      else scene=assertScene(parsed);
-      if (stage === 'fix' || stage === 'verify') fs.writeFileSync(path.join(dir,`scene-before-${Date.now()}.json`),JSON.stringify(project.scene,null,2));
-      fs.writeFileSync(path.join(dir, 'scene.json'), JSON.stringify(scene,null,2)); saveProject(id, { scene_json: JSON.stringify(scene), status:'Editing' });
-    }
+      broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:scene.shots.length});
+    }else if(['build','verify','fix'].includes(stage)){
+      throw new Error('This legacy generation method has been removed.');
+    }else if(stage==='pack')output=await launchAgent(promptFor(project,stage,options),dir,log);
     if (stage === 'pack') { const pack = extractJson(output); fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify(pack,null,2)); saveProject(id, { thumbnail_prompt: pack.thumbnailPrompt || '' }); }
     db.prepare("UPDATE jobs SET status = 'complete', finished_at = ? WHERE id = ?").run(new Date().toISOString(), job.lastInsertRowid);
   } catch (error) {
@@ -422,6 +625,33 @@ async function executeRoutine(id){
   db.prepare("UPDATE routine_runs SET status = 'running', error = '', updated_at = ? WHERE id = ?").run(new Date().toISOString(),id);
   broadcast({type:'routine',run:routineRow(id)});
   try{
+    if(run.options.auto && run.stage_index===0){
+      const project=getProject(run.project_id),dir=projectDir(run.project_id),researchFile=path.join(dir,'auto-research.json');
+      if(!project)throw new Error('Routine project was deleted.');
+      if(!fs.existsSync(researchFile)){
+        broadcast({type:'job-log',projectId:project.id,stage:'research',text:'Searching recent YouTube videos for comparable audience interests.\n'});
+        const token=await youtubeToken();
+        const query=`${project.topic} ${project.style}`;
+        const discovered=await youtubeDiscoverVideos(query,token);
+        let channelVideos=[];
+        if(project.style==='Roblox Shorts'){
+          const channel=await youtubeRecentVideos('@Offline_Hearts',token);
+          channelVideos=channel.videos.map(video=>({...video,channel:channel.channel.title}));
+        }
+        const cutoff=Date.now()-90*86400000,recent=video=>Date.parse(video.publishedAt)>=cutoff;
+        const videos=project.style==='Roblox Shorts'?autoResearch.rankBalancedVideos(channelVideos.filter(recent),discovered.filter(recent)):autoResearch.rankVideos(discovered.filter(recent));
+        if(!videos.length)throw new Error('No comparable recent YouTube videos were found. Try a broader topic.');
+        const provider=getSetting('ai_provider')||'codex';
+        if(!commandExists(provider))throw new Error(`The selected ${provider} assistant is not available. Check Settings.`);
+        const response=await runAI(provider,autoResearch.researchPrompt(project.style,project.topic,videos),dir,text=>broadcast({type:'job-log',projectId:project.id,stage:'research',text}));
+        const concept=autoResearch.parseConcept(response,videos);
+        fs.writeFileSync(researchFile,JSON.stringify({version:1,query,seedChannels:project.style==='Roblox Shorts'?['https://www.youtube.com/@Offline_Hearts']:[],checkedAt:new Date().toISOString(),videos,concept,originalDirections:project.directions||''},null,2),{flag:'wx'});
+      }
+      const research=parse(fs.readFileSync(researchFile,'utf8'));
+      if(!research?.concept?.title||!research?.concept?.angle)throw new Error('The saved research is incomplete.');
+      if(!project.script.trim())saveProject(project.id,{topic:research.concept.title,title:research.concept.title,directions:[research.originalDirections,research.concept.angle].filter(Boolean).join('\n')});
+      broadcast({type:'project',project:getProject(project.id)});
+    }
     for(let index=run.stage_index;index<routineStages.length;index++){
       const stage=routineStages[index],project=getProject(run.project_id);
       if(!project)throw new Error('Routine project was deleted.');
@@ -432,6 +662,7 @@ async function executeRoutine(id){
           broadcast({type:'job-log',projectId:project.id,stage:'align',text:'Audio cleaned. Optional word timing skipped: no Whisper setup. Continuing without word-timed captions.\n'});
       }
       if(stage==='voice'&&!project.voice_path){
+        if(run.options.auto){await runStage(run.project_id,'voice',{provider:String(getSetting('voice_provider')||'local')});db.prepare('UPDATE routine_runs SET stage_index = ?, updated_at = ? WHERE id = ?').run(index+1,new Date().toISOString(),id);broadcast({type:'routine',run:routineRow(id)});continue;}
         db.prepare("UPDATE routine_runs SET status = 'awaiting_voice', stage_index = ?, updated_at = ? WHERE id = ?").run(index,new Date().toISOString(),id);
         broadcast({type:'routine',run:routineRow(id)});
         return;
@@ -448,7 +679,8 @@ async function executeRoutine(id){
   }finally{activeRoutines.delete(id);broadcast({type:'routine',run:routineRow(id)});}
 }
 function startRoutine(projectId,options={}){
-  if(!getProject(projectId))throw new Error('Choose a project for this routine.');
+  const project=getProject(projectId);if(!project)throw new Error('Choose a project for this routine.');
+  if(options.auto&&!Object.hasOwn(styleScenes.IDS,project.style))throw new Error('Automatic mode is not available for this style yet; it requires a prepared film folder.');
   if(db.prepare("SELECT id FROM routine_runs WHERE project_id = ? AND status IN ('running','queued','awaiting_voice')").get(projectId))throw new Error('A routine is already in progress for this project.');
   const now=new Date().toISOString();
   const result=db.prepare('INSERT INTO routine_runs (project_id,status,stage_index,options_json,started_at,updated_at) VALUES (?,?,?,?,?,?)').run(projectId,'queued',0,JSON.stringify(options),now,now);
@@ -491,17 +723,82 @@ async function importRecording(id){
 
 app.whenReady().then(() => {
   initDb();
+  library.registerHandler(protocol, libraryRoot);
+  ipcMain.handle('library:list', () => library.listPayload(libraryIndex()));
+  ipcMain.handle('library:refresh', () => {
+    const index = library.loadIndex(libraryRoot(), { refresh: true });
+    return library.listPayload(index);
+  });
   ipcMain.handle('projects:list', listProjects);
+  ipcMain.handle('research:read',(_e,id)=>{
+    if(!getProject(id))throw new Error('Project not found.');
+    const file=path.join(projectDir(id),'research.json');
+    if(!fs.existsSync(file))return {sources:[],claims:[],assets:[]};
+    const record=parse(fs.readFileSync(file,'utf8'))||{};
+    return {sources:Array.isArray(record.sources)?record.sources:[],claims:Array.isArray(record.claims)?record.claims:[],assets:Array.isArray(record.assets)?record.assets:[]};
+  });
+  ipcMain.handle('research:save',(_e,id,record)=>{
+    if(!getProject(id))throw new Error('Project not found.');
+    const sources=record?.sources,claims=record?.claims,assets=record?.assets||[];
+    if(!Array.isArray(sources)||sources.length>100||!Array.isArray(claims)||claims.length>500||!Array.isArray(assets)||assets.length>500)throw new Error('Research needs valid source, claim, and asset lists.');
+    const sourceIds=new Set();
+    for(const source of sources){
+      if(!source||typeof source.id!=='string'||sourceIds.has(source.id)||typeof source.title!=='string'||!source.title.trim()||typeof source.creator!=='string'||typeof source.license!=='string'||typeof source.url!=='string')throw new Error('Each source needs a unique ID, title, creator, rights note, and URL.');
+      let url;try{url=new URL(source.url);}catch{throw new Error(`Invalid URL for ${source.title}.`);}if(!['http:','https:'].includes(url.protocol))throw new Error('Source URLs must use http or https.');sourceIds.add(source.id);
+    }
+    const claimIds=new Set();
+    for(const claim of claims){if(!claim||typeof claim.id!=='string'||claimIds.has(claim.id)||typeof claim.text!=='string'||!claim.text.trim()||!Array.isArray(claim.sourceIds)||!claim.sourceIds.length||(claim.shotId&&!/^doc-shot-\d+$/.test(claim.shotId)))throw new Error('Each factual claim needs text, a valid optional shot, and at least one linked source.');for(const sourceId of claim.sourceIds)if(!sourceIds.has(sourceId))throw new Error(`Claim cites unknown source ${sourceId}.`);claimIds.add(claim.id);}
+    for(const asset of assets){if(!asset||typeof asset.id!=='string'||typeof asset.path!=='string'||!asset.path||path.isAbsolute(asset.path)||asset.path.split(/[\\/]/).includes('..')||!sourceIds.has(asset.sourceId)||typeof asset.shotId!=='string'||!/^doc-shot-\d+$/.test(asset.shotId)||typeof asset.license!=='string')throw new Error('Each documentary asset needs a valid project path, shot, source and rights note.');}
+    const data={version:1,sources,claims,assets};const dir=projectDir(id);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'research.json'),JSON.stringify(data,null,2));return data;
+  });
+  ipcMain.handle('research:openverse-images',async(_e,query)=>{
+    const q=String(query||'').trim();if(q.length<2||q.length>200)throw new Error('Enter an image search between 2 and 200 characters.');
+    const endpoint=new URL('https://api.openverse.org/v1/images/');endpoint.searchParams.set('q',q);endpoint.searchParams.set('page_size','12');endpoint.searchParams.set('license_type','commercial');endpoint.searchParams.set('mature','false');
+    const response=await checkedFetch(endpoint.toString(),{headers:{Accept:'application/json'},timeout:20000});const result=await response.json();
+    return (Array.isArray(result.results)?result.results:[]).map(item=>({id:String(item.id||''),url:String(item.url||''),thumbnail:String(item.thumbnail||''),title:String(item.title||'Untitled image'),creator:String(item.creator||'unknown'),creatorUrl:String(item.creator_url||''),landingUrl:String(item.foreign_landing_url||''),license:String(item.license||'unknown'),licenseVersion:String(item.license_version||''),licenseUrl:String(item.license_url||''),attribution:String(item.attribution||'')})).filter(item=>item.id&&item.url&&item.landingUrl);
+  });
+  ipcMain.handle('documentary:asset:add',async(_e,id,sourceId,shotId)=>{
+    const project=getProject(id);if(!project||project.style!==DOCUMENTARY_STYLE)throw new Error('Choose a 3D Documentary project.');
+    if(!/^doc-shot-\d+$/.test(String(shotId)))throw new Error('Choose a valid documentary shot.');
+    const file=path.join(projectDir(id),'research.json');const record=fs.existsSync(file)?parse(fs.readFileSync(file,'utf8'))||{}:{sources:[],claims:[],assets:[]};
+    const source=(record.sources||[]).find(item=>item.id===sourceId);if(!source)throw new Error('Add and select a source before attaching its image.');
+    const picked=await dialog.showOpenDialog(win,{properties:['openFile'],filters:[{name:'Image files',extensions:['png','jpg','jpeg','webp']} ]});
+    if(picked.canceled||!picked.filePaths[0])return record;
+    if(fs.statSync(picked.filePaths[0]).size>25*1024*1024)throw new Error('Choose an image smaller than 25 MB.');
+    const ext=path.extname(picked.filePaths[0]).toLowerCase();if(!['.png','.jpg','.jpeg','.webp'].includes(ext))throw new Error('Choose a PNG, JPG, or WebP image.');const assetId=`doc-asset-${require('node:crypto').randomBytes(8).toString('hex')}`;const name=`${assetId}${ext}`;const assetDir=path.join(projectDir(id),'film','assets');fs.mkdirSync(assetDir,{recursive:true});fs.copyFileSync(picked.filePaths[0],path.join(assetDir,name));
+    const asset={id:assetId,path:path.join('film','assets',name),sourceId,license:source.license||'unknown',shotId,title:path.basename(picked.filePaths[0])};record.assets=[...(record.assets||[]),asset];fs.writeFileSync(file,JSON.stringify(record,null,2));return record;
+  });
+  ipcMain.handle('video:url', (_e,id,preview=false) => {
+    const project = getProject(id);
+    const file = preview ? project?.scene?.preview_path : project?.export_path;
+    if(preview&&file){const resolved=path.resolve(file),root=path.resolve(projectDir(id));if(!resolved.startsWith(root+path.sep))throw new Error('Preview file is outside the project folder.');}
+    return file && fs.existsSync(file) ? pathToFileURL(file).href : null;
+  });
   ipcMain.handle('projects:create', (_e, input) => {
     const id = `${safeName(input.title || input.topic)}-${Date.now().toString(36)}`;
     const now = new Date().toISOString();
-    db.prepare('INSERT INTO projects (id,title,topic,style,quality,duration,channel,directions,script,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)').run(id,input.title || input.topic,input.topic,input.style || '3D reconstruction',input.quality || 'Standard',Number(input.duration)||5,input.channel||'',input.directions||'',input.script||'',now,now);
-    if(input.format)saveProject(id,{format:input.format==='wide'?'wide':'vertical'});
+    const projectStyle = input.style === '3D Documentary' ? DOCUMENTARY_STYLE : input.style || '3D reconstruction';
+    db.prepare('INSERT INTO projects (id,title,topic,style,quality,duration,channel,directions,script,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)').run(id,input.title || input.topic,input.topic,projectStyle,input.quality || 'Standard',Number(input.duration)||5,input.channel||'',input.directions||'',input.script||'',now,now);
+    if(input.format||input.style==='3D Documentary')saveProject(id,{format:input.style==='3D Documentary'||input.format==='wide'?'wide':'vertical'});
     if(input.voiceFile&&fs.existsSync(input.voiceFile)){const dir=projectDir(id);fs.mkdirSync(dir,{recursive:true});const target=path.join(dir,`voice${path.extname(input.voiceFile).toLowerCase()}`);fs.copyFileSync(input.voiceFile,target);saveProject(id,{voice_path:target});}
     writeContext(getProject(id)); broadcast({ type:'project', project:getProject(id) }); return getProject(id);
   });
   ipcMain.handle('audio:pick',async()=>{const result=await dialog.showOpenDialog(win,{properties:['openFile'],filters:[{name:'Audio',extensions:['wav','mp3','m4a','flac','ogg']}]});if(result.canceled||!result.filePaths[0])return null;return {path:result.filePaths[0],name:path.basename(result.filePaths[0])};});
   ipcMain.handle('projects:update', (_e,id,fields) => saveProject(id,fields));
+  ipcMain.handle('documentary:preview',(_e,filmDir)=>{
+    const dir=path.resolve(String(filmDir||''));const projects=path.resolve(baseDir,'projects');
+    if(!dir.startsWith(projects+path.sep)||path.basename(dir)!=='film')throw new Error('Not a project film folder.');
+    return require('./documentary-render.cjs').previewUrl(dir);
+  });
+  ipcMain.handle('documentary:import',async(_e,id)=>{
+    const project=getProject(id);if(!project)throw new Error('Project not found.');
+    if(running.has(id))throw new Error('Wait for the current step to finish.');
+    const result=await dialog.showOpenDialog(win,{title:'Choose a Documentary Depth film folder',properties:['openDirectory']});
+    if(result.canceled||!result.filePaths[0])return null;
+    const imported=documentary.importFilm(result.filePaths[0],projectDir(id));
+    const saved=saveProject(id,{script:imported.script,scene_json:JSON.stringify({shots:[]}),export_path:'',status:'Editing'});
+    broadcast({type:'project',project:saved});return {title:imported.title};
+  });
   ipcMain.handle('projects:open', (_e,id) => shell.openPath(projectDir(id)));
   ipcMain.handle('projects:delete', (_e,id) => {
     const project=getProject(id);if(!project)throw new Error('This project no longer exists.');
@@ -514,11 +811,31 @@ app.whenReady().then(() => {
   });
   ipcMain.handle('jobs:run', (_e,id,stage,options) => runStage(id,stage,options));
   ipcMain.handle('routines:list',listRoutines);
+  ipcMain.handle('routines:research',(_e,id)=>{const project=getProject(id);if(!project)throw new Error('Project not found.');const file=path.join(projectDir(id),'auto-research.json');return fs.existsSync(file)?parse(fs.readFileSync(file,'utf8')):null;});
   ipcMain.handle('routines:start',(_e,projectId,options)=>startRoutine(projectId,options));
   ipcMain.handle('routines:resume',(_e,id)=>{const run=routineRow(id);if(!run||!['failed','interrupted','awaiting_voice'].includes(run.status))throw new Error('This routine cannot be resumed.');if(run.status==='awaiting_voice'&&!getProject(run.project_id)?.voice_path)throw new Error('Add voiceover before continuing the routine.');setTimeout(()=>executeRoutine(id),0);return run;});
-    ipcMain.handle('system:status', () => ({ ffmpeg:ffmpegReady(), whisper:!!getSetting('whisper_bin')&&fs.existsSync(getSetting('whisper_bin'))&&!!getSetting('whisper_model')&&fs.existsSync(getSetting('whisper_model')), claude:claudeAvailable(), codex:codexAvailable(), opencode:opencodeAvailable(), provider:getSetting('ai_provider')||'codex', workspace:baseDir, platform:process.platform }));
+    ipcMain.handle('system:status', () => ({ ffmpeg:ffmpegReady(), whisper:whisperReady(), blender:!!require('./blender.cjs').resolveBlender(getSetting), claude:claudeAvailable(), codex:codexAvailable(), opencode:opencodeAvailable(), provider:getSetting('ai_provider')||'codex', workspace:baseDir, platform:process.platform }));
   ipcMain.handle('settings:get', publicSettings);
   ipcMain.handle('settings:set', (_e,key,value) => { setSetting(key,value);if(key==='ai_provider')broadcast({type:'settings',provider:value});return publicSettings(); });
+  ipcMain.handle('media:open-flow', () => shell.openExternal('https://labs.google/fx/tools/flow'));
+  ipcMain.handle('flow:import-images',async(_e,id)=>{
+    const project=getProject(id);if(!project||project.style!==CARTOON_3D_STYLE)throw new Error('Open a 3D Cartoon Shorts project first.');
+    if(project.scene?.kit!=='blender-uss'||!project.scene?.uss)throw new Error('Build this project with Blender before importing Flow environment images.');
+    const result=await dialog.showOpenDialog(win,{title:'Import Google Flow environment PNGs',properties:['openFile','multiSelections'],filters:[{name:'PNG images',extensions:['png']}]});
+    if(result.canceled||!result.filePaths.length)return null;
+    const dir=projectDir(id),assetDir=path.join(dir,'assets');fs.mkdirSync(assetDir,{recursive:true});
+    const scene=project.scene,uss=scene.uss,targets=uss.environments.slice(0,result.filePaths.length);
+    for(let i=0;i<Math.min(result.filePaths.length,targets.length);i++){
+      const image=nativeImage.createFromPath(result.filePaths[i]);if(image.isEmpty())throw new Error(`Could not read Flow image ${path.basename(result.filePaths[i])}.`);
+      const name=`flow-environment-${String(i+1).padStart(2,'0')}.png`;fs.writeFileSync(path.join(assetDir,name),image.toPNG());targets[i].backdrop=`assets/${name}`;
+    }
+    const checked=ussEngine.validateUSS(uss);if(!checked.ok)throw new Error(`Flow assets could not be attached: ${checked.errors.map(x=>x.message).join('; ')}`);
+    fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));saveProject(id,{scene_json:JSON.stringify(scene),export_path:''});
+    const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
+    const blenderBin=require('./blender.cjs').resolveBlender(getSetting);
+    if(blenderBin&&audio){const preview=await renderCartoonPreview(uss,blenderBin,audio,dir,(text)=>broadcast({type:'stage-log',projectId:id,text}),undefined,project.music_path);scene.preview_path=preview;fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));saveProject(id,{scene_json:JSON.stringify(scene)});}
+    broadcast({type:'project',project:getProject(id)});return getProject(id);
+  });
   ipcMain.handle('youtube:connect', async()=>{
     const tokens=await connectYouTube(getSetting('youtube_client'),getSetting('youtube_secret'),url=>shell.openExternal(url));
     setSetting('youtube_tokens',JSON.stringify(tokens));
@@ -581,7 +898,41 @@ app.whenReady().then(() => {
     return saveProject(id,{music_path:target,export_path:''});
   });
   ipcMain.handle('audio:read', (_e,id) => { const p=getProject(id);const clean=path.join(projectDir(id),'voice-clean.wav');const audio=p?.audio_cleaned?clean:p?.voice_path;return audio&&fs.existsSync(audio)?[...fs.readFileSync(audio)]:null; });
-  ipcMain.handle('thumbnail:read', (_e,id) => { const file=getProject(id)?.thumbnail_path;return file&&fs.existsSync(file)?`data:image/png;base64,${fs.readFileSync(file).toString('base64')}`:null; });
+  ipcMain.handle('thumbnail:read', (_e,id) => { const file=getProject(id)?.thumbnail_path;const mime=/\.jpe?g$/i.test(file||'')?'image/jpeg':'image/png';return file&&fs.existsSync(file)?`data:${mime};base64,${fs.readFileSync(file).toString('base64')}`:null; });
+  ipcMain.handle('image:generate', async (_e,id,prompt) => {
+    if(typeof prompt!=='string'||!prompt.trim()||prompt.length>500)throw new Error('Describe the image to generate in a short prompt.');
+    const project=getProject(id);if(!project)throw new Error('Project not found.');
+    const provider=String(getSetting('image_provider')||'fal');
+    const {file}=await imageGen.generateImage({provider,prompt,dir:projectDir(id),falKey:getSetting('fal_key')||'',geminiKey:getSetting('gemini_key')||'',comfyUrl:getSetting('comfyui_url')||''});
+    return {file,dataUrl:assetDataUrl(file)};
+  });
+  ipcMain.handle('scene:undo', (_e,id) => {
+    const row=db.prepare('SELECT * FROM scene_edits WHERE project_id = ? ORDER BY id DESC').get(id);
+    if(!row)throw new Error('Nothing to undo.');
+    const scene=JSON.parse(row.previous_scene_json);
+    if(getProject(id)?.style===DOCUMENTARY_STYLE&&scene.documentaryPlan){
+      const plan=documentarySpec.upgradeDocumentaryPlan(scene.documentaryPlan);const dir=projectDir(id);fs.writeFileSync(path.join(dir,'documentary-plan.json'),JSON.stringify(plan,null,2));fs.writeFileSync(path.join(dir,'film','film','film.js'),require('./documentary-native.cjs').buildFilmSource(plan,getProject(id).title,getProject(id).topic));
+    }
+    db.prepare('DELETE FROM scene_edits WHERE id = ?').run(row.id);
+    fs.writeFileSync(path.join(projectDir(id),'scene.json'),JSON.stringify(scene,null,2));
+    return saveProject(id,{scene_json:row.previous_scene_json,status:'Editing',export_path:''});
+  });
+  ipcMain.handle('scene:edit-history', (_e,id) => db.prepare('SELECT id,instruction,created_at FROM scene_edits WHERE project_id = ? ORDER BY id DESC LIMIT 20').all(id));
+  ipcMain.handle('thumbnail:frame', async (_e,id,time) => {
+    const project=getProject(id);if(!project?.export_path||!fs.existsSync(project.export_path))throw new Error('Export a video or choose a reference image first.');
+    const seconds=await probeDuration(project.export_path),at=Number.isFinite(time)?Math.max(0,Math.min(time,Math.max(0,seconds-0.1))):0;
+    const result=spawnSync('ffmpeg',['-v','error','-ss',String(at),'-i',project.export_path,'-frames:v','1','-f','image2pipe','-vcodec','mjpeg','pipe:1'],{windowsHide:true,maxBuffer:12*1024*1024});
+    if(result.error||result.status!==0||!result.stdout?.length)throw new Error(result.error?.message||'Could not extract a video frame.');
+    return `data:image/jpeg;base64,${result.stdout.toString('base64')}`;
+  });
+  ipcMain.handle('thumbnail:save', (_e,id,bytes) => {
+    if(!getProject(id))throw new Error('Select a project first.');
+    if(!Array.isArray(bytes)||bytes.length<8||bytes.length>10*1024*1024||bytes.some(b=>!Number.isInteger(b)||b<0||b>255))throw new Error('Invalid thumbnail image.');
+    const data=Buffer.from(bytes);if(!data.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))throw new Error('Thumbnail must be a PNG image.');
+    const dir=projectDir(id);fs.mkdirSync(dir,{recursive:true});
+    const file=path.join(dir,`thumbnail-${Date.now()}-${require('node:crypto').randomBytes(4).toString('hex')}.png`);fs.writeFileSync(file,data,{flag:'wx'});
+    return saveProject(id,{thumbnail_path:file});
+  });
   ipcMain.handle('video:save', async (_e,id,bytes) => {
     const result = await dialog.showSaveDialog(win,{defaultPath:path.join(projectDir(id),`${safeName(getProject(id).title)}.webm`),filters:[{name:'WebM video',extensions:['webm']}]});
     if (result.canceled || !result.filePath) return null;

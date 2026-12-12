@@ -21,10 +21,12 @@ Rename-Item (Join-Path $dest 'electron.exe') 'Creatorize.exe'
 Remove-Item (Join-Path $dest 'resources\default_app.asar') -Force -ErrorAction SilentlyContinue
 
 $app = Join-Path $dest 'resources\app'
-foreach ($folder in 'dist', 'styles', 'tools') { robocopy (Join-Path $root $folder) (Join-Path $app $folder) /E /NFL /NDL /NJH /NJS /NP | Out-Null }
+foreach ($folder in 'dist', 'styles', 'tools', 'documentary') { robocopy (Join-Path $root $folder) (Join-Path $app $folder) /E /NFL /NDL /NJH /NJS /NP | Out-Null }
 robocopy (Join-Path $root 'electron') (Join-Path $app 'electron') /E /XF *.test.cjs flat-e2e.cjs flat-render-test.cjs build-video.cjs /NFL /NDL /NJH /NJS /NP | Out-Null
 # The bespoke-code checker (electron/bespoke-check.cjs) runs three.js in the main process.
 robocopy (Join-Path $root 'node_modules\three') (Join-Path $app 'node_modules\three') /E /NFL /NDL /NJH /NJS /NP | Out-Null
+# The documentary renderer serves GSAP to its film page.
+robocopy (Join-Path $root 'node_modules\gsap') (Join-Path $app 'node_modules\gsap') /E /NFL /NDL /NJH /NJS /NP | Out-Null
 Get-ChildItem $app -Recurse -File | ForEach-Object { $_.Attributes = 'Normal' }
 
 # Keep the package name unchanged: Electron stores projects under %APPDATA%\<name>, so a new name would hide them.
