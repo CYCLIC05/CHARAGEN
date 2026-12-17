@@ -50,3 +50,24 @@ export const Scissors = (props: IconProps) => <Icon name="Scissors" {...props} /
 export const Music = (props: IconProps) => <Icon name="Music" {...props} />;
 export const ListOrdered = (props: IconProps) => <Icon name="ListOrdered" {...props} />;
 export const Type = (props: IconProps) => <Icon name="Type" {...props} />;
+
+/** Bespoke Orbital Desk vector emblem (orbital ring + satellite node + play prism). */
+export function OrbitalLogo({ size = 20, className }: { size?: number; className?: string }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 256 256" fill="none" className={className} aria-hidden="true">
+      <defs>
+        <linearGradient id="od-ring-ui" x1="34" y1="170" x2="222" y2="86" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#a1a1aa" stopOpacity="0.45" />
+          <stop offset="55%" stopColor="#f4f4f6" stopOpacity="0.98" />
+          <stop offset="100%" stopColor="#34d399" />
+        </linearGradient>
+      </defs>
+      <circle cx="128" cy="128" r="78" stroke="#3f3f46" strokeWidth="4" strokeDasharray="8 10" />
+      <g transform="rotate(-24 128 128)">
+        <ellipse cx="128" cy="128" rx="94" ry="40" stroke="url(#od-ring-ui)" strokeWidth="14" strokeLinecap="round" />
+      </g>
+      <path d="M104 88.5C104 83.2 109.8 79.9 114.3 82.6L173.8 118.1C178.2 120.7 178.2 127.3 173.8 129.9L114.3 165.4C109.8 168.1 104 164.8 104 159.5V88.5Z" fill="#f4f4f6" />
+      <circle cx="196" cy="86" r="15" fill="#34d399" stroke="#18181c" strokeWidth="5" />
+    </svg>
+  );
+}

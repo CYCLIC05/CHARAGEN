@@ -51,15 +51,23 @@ function codexMessage(line){
   return event.type==='item.completed'&&event.item?.type==='agent_message'&&typeof event.item.text==='string'?event.item.text:null;
 }
 
-function runClaude(prompt,cwd,onLog=()=>{}){
+function runClaude(prompt,cwd,onLog=()=>{},options={}){
   return new Promise((resolve,reject)=>{
-    const child=launch('claude',['-p','Follow the complete task in the piped input. Return only the requested output.','--output-format','text'],cwd);
+    const args=['-p','Follow the complete task in the piped input. Return only the requested output.','--output-format','text'];
+    if(options.disableTools)args.push('--tools','');
+    const child=launch('claude',args,cwd);
     let output='',error='';
+    let settled=false;
+    const finish=(err,result)=>{if(settled)return;settled=true;clearTimeout(deadline);err?reject(err):resolve(result);};
+    const deadline=setTimeout(()=>{
+      finish(new Error('Claude Code exceeded the time limit for this step.'));
+      child.kill();
+    },options.timeoutMs??600000);
     child.stdout.on('data',chunk=>{const part=chunk.toString();output+=part;onLog(part);});
     child.stderr.on('data',chunk=>{const part=chunk.toString();error+=part;onLog(part);});
-    child.once('error',reject);
-    child.stdin.on('error',reject);
-    child.once('close',code=>code===0?resolve(output):reject(new Error(error.slice(-2000)||`Claude Code exited with code ${code}`)));
+    child.once('error',err=>finish(err));
+    child.stdin.on('error',err=>finish(err));
+    child.once('close',code=>code===0?finish(null,output):finish(new Error(error.slice(-2000)||`Claude Code exited with code ${code}`)));
     child.stdin.end(prompt);
   });
 }
@@ -111,7 +119,9 @@ function openCodeText(line){
 
 function runOpenCode(prompt,cwd,onLog=()=>{},options={}){
   return new Promise((resolve,reject)=>{
-    const args=['run','--format','json','Follow this task and return only the requested output. Do not modify files.',prompt];
+    const args=['run','--format','json'];
+    if(options.readOnly)args.push('--agent','plan');
+    args.push('Follow this task and return only the requested output. Do not modify files.',prompt);
     const child=launch('opencode',args,cwd);
     // opencode waits for stdin EOF when its stdin is a pipe; close it so `run` starts immediately.
     child.stdin.end();
@@ -153,10 +163,10 @@ function runOpenCode(prompt,cwd,onLog=()=>{},options={}){
   });
 }
 
-function runAI(provider,prompt,cwd,onLog){
-  if(provider==='codex')return runCodex(prompt,cwd,onLog);
-  if(provider==='claude')return runClaude(prompt,cwd,onLog);
-  if(provider==='opencode')return runOpenCode(prompt,cwd,onLog);
+function runAI(provider,prompt,cwd,onLog=()=>{},options={}){
+  if(provider==='codex')return runCodex(prompt,cwd,onLog,options);
+  if(provider==='claude')return runClaude(prompt,cwd,onLog,options);
+  if(provider==='opencode')return runOpenCode(prompt,cwd,onLog,options);
   throw new Error('Choose Claude Code, Codex or OpenCode in Settings.');
 }
 module.exports={commandExists,resolveCommand,codexMessage,openCodeText,runAI,runClaude,runCodex,runOpenCode};

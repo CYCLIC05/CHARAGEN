@@ -33,6 +33,8 @@ const ACTION_CLIPS = {
   walk: ['Walking_A', 'walk', 'Walk', 'Walking_B'],
   sit_down: ['Sit_Chair_Down', 'Sit_Chair_Idle', 'sit', 'Sitting'],
   jolt: ['Hit_A', 'Hit_B', 'hit', 'Hit'],
+  throw: ['Throw', 'throw'],
+  pick_up: ['PickUp', 'pick-up', 'Pickup'],
   blink: [],
 };
 
@@ -210,7 +212,7 @@ function directorCatalog(index, limit = 24) {
   const menu = castMenu(index, limit);
   if (!menu.length) return '';
   const lines = menu.map(asset => {
-    const supported = ['idle', 'talk', 'walk', 'sit_down', 'jolt']
+    const supported = ['idle', 'talk', 'walk', 'sit_down', 'jolt', 'throw', 'pick_up']
       .map(action => [action, hasActionClip(asset.animations, action)])
       .filter(([, clip]) => clip)
       .map(([action, clip]) => `${action}=${clip}`);

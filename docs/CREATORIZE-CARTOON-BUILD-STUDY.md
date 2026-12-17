@@ -28,3 +28,7 @@ The build prompt now includes quality-specific art-direction checks and encourag
 5. Render a representative short, inspect keyframes from each action, and adjust measured timing/scale before calling the style kit production ready.
 
 The tutorial is a workflow and animation-measurement reference. Keep characters, scripts, assets, and scene designs original.
+
+## Three.js baseline render, 2026-12-17
+
+Rendered an original 6.2-second, two-shot scene with the app's offscreen Three.js renderer and CC0 KayKit rigged character assets. Six deterministic keyframes were inspected. The renderer can load a reusable rig, play its walk/hit clips, dolly the camera, and compose a vertical scene from timed shot data. The current benchmark still has primitive background dressing, awkward/cropped character framing, limited lighting depth, and in-place character movement rather than a path or prop contact. This is a baseline, not a representative finished animation or quality-parity result. Review output was kept outside the project tree under the session workspace.

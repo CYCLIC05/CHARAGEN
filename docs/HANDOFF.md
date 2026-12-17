@@ -1,5 +1,53 @@
 # Handoff
 
+## Current status — Studio frame review and original animation baseline, 2026-12-17
+
+- Completed: added a Review step to the Studio pipeline and a 3D Cartoon frame board. It shows one midpoint still per shot, displays dark-frame warnings, and seeks the timeline when a still is selected. Scene edits invalidate the saved review. The board does not rate animation quality.
+- Verified: `npm test` (82 passed, 1 skipped), `npm run typecheck`, `npm run build`, and the review reader against an isolated six-frame render. Packaged and updated Orbital Desk at `%LOCALAPPDATA%\Programs\Orbital Desk`; installed renderer index and main JS bundle match the workspace build. The previous installation is retained as a timestamped sibling backup. Inspected both benchmark shots; primitive set dressing, imperfect framing, in-place movement, and no contact choreography remain. This is not quality parity.
+- In progress: interactively verify Review on a real 3D Cartoon project; the installed workspace showed zero projects and remained on Overview after navigation/New Project input.
+- Blocked: owner authorized an original project and AI-assisted build, but the app UI did not respond, so no project or model request was started. A subsequent launch attempt was interrupted and the window was not confirmed. Reopen Orbital Desk or provide a reviewable project before continuing. No commit was made because the worktree already contains unrelated changes.
+- Next three tasks: (1) open Orbital Desk and provide a 3D Cartoon project (or continue the authorized temporary build); (2) verify the Review modal and timeline seeking; (3) improve original scene composition and model root-motion/contact, then inspect another short render. No quality-parity claim.
+
+## Current status — Provider proof, YouTube analytics, and ordered Pipelines, 2026-12-17
+
+- Completed: Settings now distinguishes installed CLI from a tested model response, explains that choosing a provider affects later AI-assisted stages, and offers an explicit one-request test. Tests use an isolated temporary directory with provider-specific read-only/tool restrictions. Added account-level YouTube lifetime and recent analytics, daily views, top videos, and reconnect visibility while retaining per-video insights. Replaced the decorative Pipelines floorplan with a numbered 3-phase / 9-stage board driven by existing run progress.
+- Verified: `npm test` (79 pass / 1 skip), `npm run typecheck`, `npm run build`, and `git diff --check`; browser-checked the pipeline board, Settings controls, and disconnected YouTube state. No live model request, Google OAuth, or connected-channel analytics was performed.
+- In progress: owner must approve YouTube OAuth in Settings or Channels, then verify live account analytics; explicitly test the desired AI provider and use it on a real script/build stage. Later, analyze additional owner-provided animation/UI videos as technical references and turn selected observations into original engine/UI improvements; no training or exact copying.
+- Blocked: live YouTube data requires owner sign-in; provider test intentionally consumes one model request and awaits an explicit click. Analytics API availability/account response remains unverified against a connected channel. The Windows packager was not run because it force-stops apps by process name and recursively replaces the installed app directory.
+- Next three tasks: (1) connect YouTube in the app and confirm channel totals/recent analytics; (2) run Test model for the chosen CLI, select it, and execute a real AI-assisted stage; (3) run a pipeline and verify stage-state progression with a real project. No commit made.
+
+## Current status — Rigged prop contact slice, 2026-12-17
+
+- Completed: added validated shot-local paper release/landing/optional pickup cues in `electron/core/uss.cjs`; mapped them into the 3D Cartoon USS scene; and shared deterministic hand-position/orientation evaluation between `src/ScenePreview.tsx` and the offscreen export renderer in `src/render.ts`. Missing models, clips, and hand bones emit explicit warnings. Documented that other styles require separate renderer implementations.
+- Verified: `npm test` (76 pass / 1 skip), `npm run typecheck`, `npm run build`, and an isolated 3.5-second H.264 export through the offscreen Electron renderer. Inspected sample frames at hold, release, landing, and pickup moments. No full project export or package run; current sample assets have weapon/shield occlusion and do not establish quality parity.
+- In progress: test the cue in a real original 3D Cartoon project and refine asset/hand clearance in `electron/main.cjs` and `src/model-assets.ts`.
+- Blocked: no infrastructure blocker; the available rigged library's existing held equipment can obscure small paper props.
+- Next three tasks: (1) run an original in-app throw/pick-up shot with selected library characters and inspect the complete sequence; (2) improve prop visibility/hand selection where existing gear causes occlusion; (3) render and inspect a full export and measure resource use before extending interaction cues to other styles. No commit made.
+
+## Current status — Pipelines framing & sleek scrollbars, 2026-12-12
+
+- Completed: fixed `Pipelines` isometric floorplan clipping in `src/RoutinePanel.tsx` (`viewBox="-190 -185 955 700"`, `preserveAspectRatio="xMidYMid meet"`) so the entire cutaway studio fits without cropping, increased `.routine-studio` height to `580px` so all 9 `SPACES` fit cleanly without an inner scrollbar, and added global sleek `6px` dark-zinc scrollbar styling in `src/styles.css`.
+- Verified: visually inspected the live Electron `Pipelines` screenshot; running `npm test` and `.\package-app.ps1`.
+- Next three tasks: (1) swap `public/style-previews/cartoon-3d.jpg` (and any user-uploaded replacements for `pixel-art.jpg`, `stick-stories.jpg`, `vox-collage.jpg`) once quota resets or images are supplied; (2) test `Autopilot` and `Pipelines` end-to-end with an active project; (3) resume 3D Documentary / style pipeline work.
+
+## Current status — Pro-desktop Overview refinement & Settings redesign, 2026-12-12
+
+- Completed: removed the marketing-style hero, spinning emblem, and generic stat tiles from `Overview` (`src/App.tsx`, `src/styles.css`) and replaced them with a focused desktop studio layout: compact header with inline status line, quick-idea composer + 4 format/workflow quick-starts (`9:16 Short`, `16:9 Documentary`, `From Voiceover`, `Cover Studio`), `Recent projects`, 4-column `Visual Kits` strip, and `Environment & Readiness` + `Workspace Spaces` bottom grid. Also rebuilt `src/SettingsPanel.tsx` earlier in the session.
+- Verified: visually inspected the live Electron `Overview` screenshot; running `npm test` and `.\package-app.ps1`.
+- Next three tasks: (1) swap `public/style-previews/cartoon-3d.jpg` (and any user-uploaded replacements for `pixel-art.jpg`, `stick-stories.jpg`, `vox-collage.jpg`) once quota resets or images are supplied; (2) test `Autopilot` and `Pipelines` end-to-end with an active project; (3) resume 3D Documentary / style pipeline work.
+
+## Current status — Settings components redesign & packaging, 2026-12-12
+
+- Completed: rebuilt `src/SettingsPanel.tsx` and `.settings-*` styles in `src/styles.css` with interactive 3-column CLI provider cards (`Claude Code CLI`, `OpenAI Codex CLI`, `OpenCode CLI` with direct `Use provider` / `Active` switching), a `Refresh checks` header action, icon-badged `Local Engine & Storage` cards (`Blender 3D Renderer`, `FFmpeg Audio & Export`, `Whisper Word Timing`, and `Workspace & Asset Pool` with `Refresh pool`), and aligned `Media & Publishing` cards (`Google Flow`, `YouTube Account`).
+- Verified: visually inspected the live Electron `Settings` screenshot; running `npm test` and `.\package-app.ps1`.
+- Next three tasks: (1) swap `public/style-previews/cartoon-3d.jpg` (and any user-uploaded replacements for `pixel-art.jpg`, `stick-stories.jpg`, `vox-collage.jpg`) once quota resets or images are supplied; (2) test `Autopilot` and `Pipelines` end-to-end with an active project; (3) resume 3D Documentary / style pipeline work.
+
+## Current status — Orbital Desk logo & Overview redesign, 2026-12-12
+
+- Completed: created the **Orbital Desk** logo (`public/icon.svg`, `public/icon.png`, `public/icon.ico`, and `<OrbitalLogo />` in `src/icons.tsx`) and wired it into the sidebar, HTML favicons, `BrowserWindow` icon (`electron/main.cjs`), and Windows shortcut icons (`package-app.ps1`). Redesigned **Overview** (`src/App.tsx`, `src/styles.css`) with a command hero + interactive quick-idea prompt bar, animated orbital emblem, 4-tile live telemetry strip (`Projects`, `AI Brain`, `Local Engine`, `Asset Pool`), 2-column `Recent projects` + `Visual Kits` quick-launch strip, and `Studio readiness` + quick-space rail.
+- Verified: visually inspected the live Electron `Overview` screenshot; running `npm test` and `.\package-app.ps1`.
+- Next three tasks: (1) swap `public/style-previews/cartoon-3d.jpg` (and any user-uploaded replacements for `pixel-art.jpg`, `stick-stories.jpg`, `vox-collage.jpg`) once quota resets or images are supplied; (2) test `Autopilot` and `Pipelines` end-to-end with an active project; (3) resume 3D Documentary / style pipeline work.
+
 ## Current status — Vault Automatic Asset Pool simplification & Orbital Desk packaging, 2026-12-12
 
 - Completed: replaced the raw Premade CC0 KayKit asset card grid in `Vault` (`src/App.tsx`) with a single compact `AUTOMATIC ASSET POOL` status strip (`Connected · <counts> · reused automatically during builds` + `Configure folder`), since the engine handles character/set reuse automatically without exposing raw asset cards.

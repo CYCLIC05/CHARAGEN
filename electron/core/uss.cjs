@@ -14,7 +14,8 @@ const STYLES = {
     moods: ['neutral', 'smile', 'worried', 'shocked'],
     // Actions are implemented by the Three.js cartoon scene adapter and kept
     // deterministic so they can be timed from spoken beats.
-    actions: ['idle', 'talk', 'walk', 'sit_down', 'jolt', 'blink'],
+    actions: ['idle', 'talk', 'walk', 'sit_down', 'jolt', 'blink', 'throw', 'pick_up'],
+    props: true,
     cameraPresets: ['wide', 'medium', 'close', 'two-shot'],
     lightingPresets: ['golden-hour', 'bright-day', 'overcast', 'night'],
     environmentKinds: ['park', 'street', 'room', 'empty'],
@@ -61,8 +62,16 @@ function capabilities(styleId) {
     },
     shots: {
       timing: 'start/end seconds; non-overlapping; contiguous for this style',
-      castFields: ['character', 'at', 'face', 'mood', 'action', 'actionAt'],
+      castFields: ['character', 'at', 'face', 'mood', 'action', 'actionAt', 'travel'],
       actionAt: 'optional action start in seconds relative to shot start; range must stay within the shot',
+      travel: 'optional deterministic root travel for a rigged walker: destination [x,y,z], shot-local startAt and duration; align actionAt with startAt',
+      props: 'optional paper props attached to a rigged cast member hand, released on a timed cue, and optionally picked up by another rigged cast member',
+      propFields: ['id', 'kind', 'character', 'hand', 'releaseAt', 'flightDuration', 'landing', 'offset', 'rotationOffset', 'pickup'],
+      propTiming: 'releaseAt, pickup.startAt, and pickup.duration are local shot seconds; landing is the resting prop world position; offsets are hand-local vectors',
+      propRotation: 'optional hand-local Euler rotationOffset in radians; defaults to [0,0,0]',
+      propConstraints: 'kind is paper; throw and pick_up actors must be rigged premade characters present in the shot; pickup begins after landing',
+      propDirection: 'When a paper handoff or drop is important to the script, add it to that shot props array and align throw/pick_up actionAt with releaseAt/pickup.startAt. Keep coordinates and timing consistent with the set and shot.',
+      propExample: { id: 'paper-note', kind: 'paper', character: 'thrower-id', hand: 'right', releaseAt: 1.1, flightDuration: 0.6, landing: [0, -0.4, 0], offset: [0, 0, 0], rotationOffset: [0, 0, 0], pickup: { character: 'receiver-id', hand: 'left', startAt: 2, duration: 0.4, offset: [0, 0, 0], rotationOffset: [0, 0, 0] } },
       face: 'yaw in degrees (-180..180); camera side handled per preset',
       camera: 'preset name, or explicit position/target plus push (0..0.15)',
       captions: 'not rendered in-engine; composited at export',
@@ -320,16 +329,154 @@ function validateUSS(doc, options = {}) {
             if (c.action !== undefined) {
               if (kit && kit.actions.includes(c.action)) entry.action = c.action;
               else bad(`${cat}.action`, `unknown action ${JSON.stringify(c.action)}; supported: ${kit ? kit.actions.join(', ') : ''}`);
+              if (['throw', 'pick_up'].includes(c.action)) {
+                const character = value.characters.find(item => item.id === c.character);
+                if (!character || !character.asset) bad(`${cat}.action`, `${c.action} requires a rigged premade character asset`);
+              }
             }
             if (c.actionAt !== undefined) {
               const shotDuration = isNum(shot.start) && isNum(shot.end) ? shot.end - shot.start : 0;
               if (isNum(c.actionAt) && c.actionAt >= 0 && c.actionAt <= shotDuration && entry.action) entry.actionAt = c.actionAt;
               else bad(`${cat}.actionAt`, 'actionAt must be seconds from shot start, within the shot, and requires a supported action');
             }
+            if (c.travel !== undefined) {
+              const travel = c.travel;
+              const shotDuration = isNum(shot.start) && isNum(shot.end) ? shot.end - shot.start : 0;
+              const character = value.characters.find(item => item.id === c.character);
+              if (!travel || typeof travel !== 'object' || Array.isArray(travel)) {
+                bad(`${cat}.travel`, 'travel must be an object with to, startAt, and duration');
+              } else {
+                const validTo = isVec3(travel.to);
+                const validStart = isNum(travel.startAt) && travel.startAt >= 0;
+                const validDuration = isNum(travel.duration) && travel.duration >= 0.1;
+                if (!validTo) bad(`${cat}.travel.to`, 'travel destination must be [x,y,z]');
+                if (!validStart) bad(`${cat}.travel.startAt`, 'travel startAt must be non-negative seconds from shot start');
+                if (!validDuration) bad(`${cat}.travel.duration`, 'travel duration must be at least 0.1 seconds');
+                if (validStart && validDuration && travel.startAt + travel.duration > shotDuration + 1e-6) {
+                  bad(`${cat}.travel`, 'travel must finish within the shot');
+                }
+                if (entry.action !== 'walk') bad(`${cat}.travel`, 'root travel requires the walk action');
+                if (!character?.asset) bad(`${cat}.travel`, 'root travel requires a rigged premade character asset');
+                if (validTo && validStart && validDuration && travel.startAt + travel.duration <= shotDuration + 1e-6 && entry.action === 'walk' && character?.asset) {
+                  if (entry.actionAt !== undefined && Math.abs(entry.actionAt - travel.startAt) > 0.05) {
+                    bad(`${cat}.travel.startAt`, 'travel startAt must match actionAt so the walk clip stays in sync');
+                  } else {
+                    entry.travel = { to: [...travel.to], startAt: travel.startAt, duration: travel.duration };
+                    entry.actionAt = travel.startAt;
+                  }
+                }
+                for (const key of Object.keys(travel)) {
+                  if (!['to', 'startAt', 'duration'].includes(key)) bad(`${cat}.travel.${key}`, 'unsupported travel field');
+                }
+              }
+            }
             for (const key of Object.keys(c)) {
-              if (!['character', 'at', 'face', 'mood', 'pose', 'action', 'actionAt'].includes(key)) bad(`${cat}.${key}`, 'unsupported cast field');
+              if (!['character', 'at', 'face', 'mood', 'pose', 'action', 'actionAt', 'travel'].includes(key)) bad(`${cat}.${key}`, 'unsupported cast field');
             }
             norm.cast.push(entry);
+          });
+        }
+      }
+
+      if (shot.props !== undefined) {
+        if (!kit || !kit.props) bad(`${at}.props`, 'props are unsupported by this style');
+        if (!Array.isArray(shot.props)) bad(`${at}.props`, 'props must be an array');
+        else {
+          norm.props = [];
+          const propIds = new Set();
+          const castEntry = id => (norm.cast || []).find(entry => entry.character === id);
+          const validateHolder = (holderId, action, field) => {
+            const cast = castEntry(holderId);
+            if (!cast) bad(field, 'must reference a character present in this shot');
+            else if (cast.action !== action) bad(field, `the character must use the ${action} action`);
+            const character = value.characters.find(item => item.id === holderId);
+            if (!character || !character.asset) bad(field, 'requires a rigged premade character asset');
+          };
+          shot.props.forEach((prop, j) => {
+            const pat = `${at}.props[${j}]`;
+            if (!prop || typeof prop !== 'object' || Array.isArray(prop)) {
+              bad(pat, 'prop must be an object');
+              return;
+            }
+            if (typeof prop.id !== 'string' || !/^[a-z][a-z0-9_-]{0,31}$/.test(prop.id)) bad(`${pat}.id`, 'prop id must be a short lowercase slug');
+            else if (propIds.has(prop.id)) bad(`${pat}.id`, `duplicate prop id ${prop.id}`);
+            else propIds.add(prop.id);
+            if (prop.kind !== 'paper') bad(`${pat}.kind`, 'supported prop kind is paper');
+            if (typeof prop.character !== 'string' || !charIds.has(prop.character)) bad(`${pat}.character`, 'must reference a defined character id');
+            else validateHolder(prop.character, 'throw', `${pat}.character`);
+            const hand = prop.hand === undefined ? 'right' : prop.hand;
+            if (!['left', 'right'].includes(hand)) bad(`${pat}.hand`, 'hand must be left or right');
+            if (!isNum(prop.releaseAt) || prop.releaseAt < 0 || !isNum(shot.end) || prop.releaseAt > shot.end - shot.start) {
+              bad(`${pat}.releaseAt`, 'releaseAt must be seconds from shot start and stay within the shot');
+            }
+            const releaseActor = castEntry(prop.character);
+            if (releaseActor && isNum(releaseActor.actionAt) && isNum(prop.releaseAt) && prop.releaseAt < releaseActor.actionAt) {
+              bad(`${pat}.releaseAt`, 'releaseAt cannot happen before the throw action starts');
+            }
+            if (!isNum(prop.flightDuration) || prop.flightDuration < 0.1 || prop.flightDuration > 3) bad(`${pat}.flightDuration`, 'flightDuration must be between 0.1 and 3 seconds');
+            if (isNum(prop.releaseAt) && isNum(prop.flightDuration) && isNum(shot.end) && prop.releaseAt + prop.flightDuration > shot.end - shot.start) {
+              bad(`${pat}.flightDuration`, 'the prop must land within the shot');
+            }
+            if (!isVec3(prop.landing)) bad(`${pat}.landing`, 'landing must be a [x,y,z] scene position');
+            const offset = prop.offset === undefined ? [0, 0, 0] : prop.offset;
+            if (!isVec3(offset)) bad(`${pat}.offset`, 'offset must be [x,y,z] in hand-local coordinates');
+            const rotationOffset = prop.rotationOffset === undefined ? [0, 0, 0] : prop.rotationOffset;
+            if (!isVec3(rotationOffset)) bad(`${pat}.rotationOffset`, 'rotationOffset must be [x,y,z] Euler radians in hand-local coordinates');
+            const normalized = {
+              id: prop.id,
+              kind: prop.kind,
+              character: prop.character,
+              hand,
+              releaseAt: prop.releaseAt,
+              flightDuration: prop.flightDuration,
+              landing: isVec3(prop.landing) ? [...prop.landing] : undefined,
+              offset: isVec3(offset) ? [...offset] : [0, 0, 0],
+              rotationOffset: isVec3(rotationOffset) ? [...rotationOffset] : [0, 0, 0],
+            };
+            if (prop.pickup !== undefined) {
+              const pickup = prop.pickup;
+              if (!pickup || typeof pickup !== 'object' || Array.isArray(pickup)) {
+                bad(`${pat}.pickup`, 'pickup must be an object');
+              } else {
+                const pickupHand = pickup.hand === undefined ? 'right' : pickup.hand;
+                if (typeof pickup.character !== 'string' || !charIds.has(pickup.character)) bad(`${pat}.pickup.character`, 'must reference a defined character id');
+                else validateHolder(pickup.character, 'pick_up', `${pat}.pickup.character`);
+                if (!['left', 'right'].includes(pickupHand)) bad(`${pat}.pickup.hand`, 'hand must be left or right');
+                if (!isNum(pickup.startAt) || pickup.startAt < 0 || !isNum(shot.end) || pickup.startAt > shot.end - shot.start) {
+                  bad(`${pat}.pickup.startAt`, 'startAt must be seconds from shot start and stay within the shot');
+                }
+                if (!isNum(pickup.duration) || pickup.duration < 0.1 || pickup.duration > 2) bad(`${pat}.pickup.duration`, 'duration must be between 0.1 and 2 seconds');
+                if (isNum(pickup.startAt) && isNum(pickup.duration) && isNum(shot.end) && pickup.startAt + pickup.duration > shot.end - shot.start) {
+                  bad(`${pat}.pickup.duration`, 'pickup must finish within the shot');
+                }
+                if (isNum(prop.releaseAt) && isNum(prop.flightDuration) && isNum(pickup.startAt) && pickup.startAt < prop.releaseAt + prop.flightDuration) {
+                  bad(`${pat}.pickup.startAt`, 'pickup must begin after the prop has landed');
+                }
+                const pickupActor = castEntry(pickup.character);
+                if (pickupActor && isNum(pickupActor.actionAt) && isNum(pickup.startAt) && pickup.startAt < pickupActor.actionAt) {
+                  bad(`${pat}.pickup.startAt`, 'pickup cannot begin before the pick_up action starts');
+                }
+                const pickupOffset = pickup.offset === undefined ? [0, 0, 0] : pickup.offset;
+                if (!isVec3(pickupOffset)) bad(`${pat}.pickup.offset`, 'offset must be [x,y,z] in hand-local coordinates');
+                const pickupRotationOffset = pickup.rotationOffset === undefined ? [0, 0, 0] : pickup.rotationOffset;
+                if (!isVec3(pickupRotationOffset)) bad(`${pat}.pickup.rotationOffset`, 'rotationOffset must be [x,y,z] Euler radians in hand-local coordinates');
+                normalized.pickup = {
+                  character: pickup.character,
+                  hand: pickupHand,
+                  startAt: pickup.startAt,
+                  duration: pickup.duration,
+                  offset: isVec3(pickupOffset) ? [...pickupOffset] : [0, 0, 0],
+                  rotationOffset: isVec3(pickupRotationOffset) ? [...pickupRotationOffset] : [0, 0, 0],
+                };
+                for (const key of Object.keys(pickup)) {
+                  if (!['character', 'hand', 'startAt', 'duration', 'offset', 'rotationOffset'].includes(key)) bad(`${pat}.pickup.${key}`, 'unsupported pickup field');
+                }
+              }
+            }
+            for (const key of Object.keys(prop)) {
+              if (!['id', 'kind', 'character', 'hand', 'releaseAt', 'flightDuration', 'landing', 'offset', 'rotationOffset', 'pickup'].includes(key)) bad(`${pat}.${key}`, 'unsupported prop field');
+            }
+            norm.props.push(normalized);
           });
         }
       }
@@ -339,7 +486,7 @@ function validateUSS(doc, options = {}) {
         else bad(`${at}.caption`, 'caption must be a string of at most 200 characters');
       }
       for (const key of Object.keys(shot)) {
-        if (!['id', 'start', 'end', 'environment', 'lighting', 'camera', 'cast', 'caption'].includes(key)) {
+        if (!['id', 'start', 'end', 'environment', 'lighting', 'camera', 'cast', 'props', 'caption'].includes(key)) {
           bad(`${at}.${key}`, 'unsupported shot field');
         }
       }

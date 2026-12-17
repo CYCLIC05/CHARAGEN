@@ -6,7 +6,7 @@ import { drawStickmanFrame } from './style-renderers/stickman';
 import { drawVoxFrame } from './style-renderers/vox';
 import { drawFlatFrame } from './style-renderers/flat';
 import { proceduralTexture } from './procedural-textures';
-import { loadLibraryModel, createModelInstance, createFallbackInstance, updateModelInstance, preloadSceneModels, type ModelInstance } from './model-assets';
+import { loadLibraryModel, createModelInstance, createFallbackInstance, updateModelInstance, preloadSceneModels, preparePropAttachment, updatePropAttachment, type ModelInstance, type PropAttachmentRuntime } from './model-assets';
 // Reused 2D compositing surface for the canvas styles; allocating a canvas per
 // frame stalled long exports with GC pressure.
 let paintCanvas:HTMLCanvasElement|null=null;
@@ -20,7 +20,7 @@ const captionCanvas=document.createElement('canvas');captionCanvas.width=1024;ca
 const keyLight=new THREE.DirectionalLight(0xffffff,2.4);keyLight.position.set(5,9,6);keyLight.shadow.camera.left=-20;keyLight.shadow.camera.right=20;keyLight.shadow.camera.top=20;keyLight.shadow.camera.bottom=-20;
 world.add(new THREE.HemisphereLight(0xffffff,0x8493a0,2));world.add(keyLight);
 const group=new THREE.Group();world.add(group);
-let scene:Scene={shots:[]},active=-1,objects:{mesh:THREE.Object3D;data:Element3D;model?:ModelInstance}[]=[],captionWords:{text:string;start:number;end:number}[]=[],captionVertical=false,look:RenderLook={};
+let scene:Scene={shots:[]},active=-1,objects:{mesh:THREE.Object3D;data:Element3D;model?:ModelInstance;attachment?:PropAttachmentRuntime}[]=[],captionWords:{text:string;start:number;end:number}[]=[],captionVertical=false,look:RenderLook={};
 let shotToken=0;
 function clear(){group.traverse(obj=>{if(obj.userData?.shared)return;if(obj instanceof THREE.Mesh){obj.geometry.dispose();(obj.material as THREE.Material).dispose();}if(obj instanceof THREE.Sprite){(obj.material as THREE.SpriteMaterial).map?.dispose();(obj.material as THREE.Material).dispose();}});group.clear();objects=[];}
 async function loadShot(shot:Shot){
@@ -28,7 +28,7 @@ async function loadShot(shot:Shot){
   clear();world.background=new THREE.Color(shot.background||'#dce8e8');world.fog=sceneFog(shot,look);
   const floorMap=proceduralTexture(shot.floorTexture?`floor-${shot.floorTexture}`:undefined);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:floorMap?'#ffffff':shot.background||'#dce8e8',map:floorMap,roughness:1}));
-  floor.rotation.x=-Math.PI/2;floor.position.y=-1.8;floor.receiveShadow=!!look.shadows;group.add(floor);
+  floor.rotation.x=-Math.PI/2;floor.position.y=-.42;floor.receiveShadow=!!look.shadows;group.add(floor);
   for(const item of shot.elements||[]){
     if(!item?.id||!Array.isArray(item.position)||item.type==='model')continue;
     let geometry:THREE.BufferGeometry;
@@ -43,18 +43,20 @@ async function loadShot(shot:Shot){
     if(item.text){const labelCanvas=document.createElement('canvas');labelCanvas.width=1024;labelCanvas.height=256;const ctx=labelCanvas.getContext('2d')!;ctx.fillStyle='#263238';ctx.font='bold 60px Arial';ctx.textAlign='center';ctx.fillText(item.text.slice(0,42),512,135,930);const texture=new THREE.CanvasTexture(labelCanvas);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));label.position.copy(mesh.position).add(new THREE.Vector3(0,1.25,0));label.scale.set(5,1.25,1);group.add(label);}
   }
   const modelItems=(shot.elements||[]).filter(item=>item.type==='model'&&item.asset);
-  if(!modelItems.length)return;
-  const built=await Promise.all(modelItems.map(async item=>{
-    try{
-      const master=await loadLibraryModel(item.asset!);
-      return {item,instance:createModelInstance(master,item)};
-    }catch(error){
-      console.warn(`Premade model ${item.asset} could not be loaded; using the primitive fallback.`,error);
-      return {item,instance:createFallbackInstance(item)};
-    }
-  }));
-  if(token!==shotToken)return; // a newer shot/scene took over while the models loaded
-  for(const {item,instance} of built){group.add(instance.wrapper);objects.push({mesh:instance.wrapper,data:item,model:instance});}
+  if(modelItems.length){
+    const built=await Promise.all(modelItems.map(async item=>{
+      try{
+        const master=await loadLibraryModel(item.asset!);
+        return {item,instance:createModelInstance(master,item)};
+      }catch(error){
+        console.warn(`Premade model ${item.asset} could not be loaded; using the primitive fallback.`,error);
+        return {item,instance:createFallbackInstance(item)};
+      }
+    }));
+    if(token!==shotToken)return; // a newer shot/scene took over while the models loaded
+    for(const {item,instance} of built){group.add(instance.wrapper);objects.push({mesh:instance.wrapper,data:item,model:instance});if(['throw','pick_up'].includes(item.action||'')&&!instance.actionAvailable)console.warn(`Rigged model ${item.asset} does not contain a clip for the requested ${item.action} action.`);}
+  }
+  for(const object of objects)if(object.data.attachment)object.attachment=preparePropAttachment(object.data,objects);
 }
 declare global { interface Window { setCreatorizeScene:(value:Scene)=>void|Promise<unknown>; setCreatorizeLook:(value:RenderLook)=>void; setCreatorizeCaptions:(words:{text:string;start:number;end:number}[],vertical?:boolean)=>void; renderCreatorizeFrame:(time:number,format?:'jpeg'|'png')=>string|Promise<string>; measureCreatorizeFrame:()=>unknown; creatorizeRenderReady:boolean } }
 window.setCreatorizeScene=(value:Scene)=>{scene=value;active=-1;shotToken++;
@@ -85,7 +87,8 @@ window.renderCreatorizeFrame=async (time:number,format='jpeg')=>{
   const {shot,index,local}=shotAt(scene,time);
   if(!shot)throw new Error('Scene has no shots.');
   if(index!==active){active=index;await loadShot(shot);}
-  for(const {mesh,data,model} of objects){if(model)updateModelInstance(model,data,local);else applyElementMotion(mesh,data,local);}
+  for(const {data,model} of objects)if(model)updateModelInstance(model,data,local);
+  for(const {mesh,data,model,attachment} of objects)if(!model){applyElementMotion(mesh,data,local);if(attachment)updatePropAttachment(mesh,data,attachment,local);}
   cameraGlide(shot,local,camera);
   renderPolished(renderer,world,camera,(look as {ink?:boolean;grade?:boolean})||{});
   if(captionWords.length){

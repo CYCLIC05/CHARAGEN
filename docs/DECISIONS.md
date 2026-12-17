@@ -1,5 +1,32 @@
 # Decisions
 
+## 2026-12-17 — Make rendered review visible and keep its limits explicit
+
+- Add a real Review stage for projects with an implemented verifier. For 3D Cartoon Shorts, save three deterministic stills per shot and show the middle still in a Studio frame board; selecting it seeks the project timeline. Scene edits invalidate the prior review.
+- Automated checks only flag unusually dark frames. They do not grade story clarity, acting, staging, or animation quality; the interface must make that limitation explicit.
+- Use an original, isolated render to measure the current Three.js baseline. CC0 rigged assets can supply consistent models, but the inspected two-shot result still has simple set geometry, imperfect framing, in-place motion, and no contact choreography. Treat quality parity as unproven.
+- Windows packaging now stages the new build and retains the prior Orbital Desk install as a timestamped rollback folder. It refuses to terminate a running app and does not delete the previous installation during update.
+
+## 2026-12-17 — Use future animation videos as technical study, not training data
+
+- The owner plans to provide more animation and UI videos later. Analyze their general production techniques—timing, staging, camera, character motion, environments, editing, and workflow—and use those observations to improve original local systems and the existing interface.
+- The target is comparable animation capability and visual quality, including the ability to produce similarly sophisticated kinds of motion and scenes with original characters, stories, and assets. Treat quality parity as an aspiration to measure through rendered results, not a guarantee.
+- Do not train or fine-tune models on the videos, reproduce their exact shots, or copy protected characters/assets. Aim for original work informed by technical study, not a duplicate of another app's output.
+- The initial pause on implementation was superseded when the owner approved an original benchmark and visible render-review workflow. Keep subsequent implementation focused on measured gaps from inspected output.
+
+## 2026-12-17 — Make provider use, YouTube analytics, and pipeline order explicit
+
+- Provider presence means only that a CLI is installed. Settings now labels selection as the provider for future AI-assisted stages and offers an explicit one-request model test; tests run in an isolated temporary directory with Claude tools disabled, Codex read-only, and OpenCode in plan mode. Do not equate selection or installation with a successful model response.
+- YouTube remains user-authorized OAuth. Extend the existing scopes and APIs to show channel lifetime totals plus recent 28-day analytics, daily views, and top videos; keep the existing per-upload insights. Require the owner to approve sign-in in Google's browser and show reconnect/API errors instead of claiming connection success.
+- Replace the decorative Pipelines floorplan with a numbered three-phase, nine-stage board that reports ready, queued, running, waiting, failed, and completed states from the existing routine run. Keep run setup, inspector, and project data intact.
+
+## 2026-12-17 — Timed rigged prop contacts in the Three.js cartoon path
+
+- Reuse local CC0 rigged GLB characters and their existing `Throw` / `PickUp` clips; do not generate character geometry or rigs for this feature. USS v1 validates shot-local release, flight, landing, optional pickup, and hand-local position/rotation offsets.
+- Share deterministic attachment evaluation between the live Three.js preview and the offscreen export renderer so arbitrary frame seeking and final output use the same scene behavior. Missing action clips, models, or hand bones are reported rather than silently treated as successful contacts.
+- Keep this renderer approach limited to compatible 3D styles. 2D and collage styles need their own contact/motion implementations while reusing scene timing concepts; this slice is experimental and is not a quality-parity claim.
+- Verified with tests, typecheck, production build, and sampled offscreen render frames. Hand/prop clearance still needs review in original scenes, especially where a rig already holds a shield or weapon.
+
 ## 2026-12-12 — Rebrand visible UI to Orbital Desk while preserving package identity
 
 - Renamed the user-facing brand to **Orbital Desk** (`index.html`, `src/App.tsx`, `src/SettingsPanel.tsx`, `src/RoutinePanel.tsx`) and differentiated section names (`Overview`, `Autopilot`, `Studio`, `Visual Kits`, `Vault`, `Playbook`, `Covers`, `Pipelines`, `Exports`) while keeping the dark studio layout.

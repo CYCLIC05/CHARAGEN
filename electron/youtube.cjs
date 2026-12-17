@@ -42,9 +42,15 @@ async function accessToken(tokens,clientId,clientSecret,saveTokens) {
   saveTokens(updated);return updated.access_token;
 }
 async function youtubeChannel(token) {
-  const response=await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true',{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(30000)});
+  const response=await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true',{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(30000)});
   const data=await response.json();if(!response.ok)throw new Error(data.error?.message||'Could not read YouTube channel.');
-  return (data.items||[]).map(x=>({id:x.id,title:x.snippet?.title||'YouTube channel'}));
+  return (data.items||[]).map(x=>({
+    id:x.id,
+    title:x.snippet?.title||'YouTube channel',
+    viewCount:Number(x.statistics?.viewCount||0),
+    subscriberCount:x.statistics?.hiddenSubscriberCount?null:Number(x.statistics?.subscriberCount||0),
+    videoCount:Number(x.statistics?.videoCount||0),
+  }));
 }
 async function youtubeJson(url,token){
   const response=await fetch(url,{headers:{Authorization:`Bearer ${token}`},signal:AbortSignal.timeout(30000)});
@@ -100,6 +106,55 @@ async function youtubeAnalytics(videoId,token,startDate,endDate){
   const retention=await youtubeJson(retentionUrl,token);
   return {summary:summary.rows?.[0]||null,retention:retention.rows||[]};
 }
+async function youtubeChannelAnalytics(channelId,token,startDate,endDate){
+  const report=async({metrics,dimensions,sort,maxResults})=>{
+    const url=new URL('https://youtubeanalytics.googleapis.com/v2/reports');
+    const params={ids:`channel==${channelId}`,startDate,endDate,metrics};
+    if(dimensions)params.dimensions=dimensions;
+    if(sort)params.sort=sort;
+    if(maxResults)params.maxResults=String(maxResults);
+    url.search=new URLSearchParams(params).toString();
+    return youtubeJson(url,token);
+  };
+  const [totals,daily,ranked]=await Promise.all([
+    report({metrics:'views,estimatedMinutesWatched,averageViewDuration,subscribersGained,subscribersLost'}),
+    report({metrics:'views,subscribersGained,subscribersLost',dimensions:'day',sort:'day'}),
+    report({metrics:'views,estimatedMinutesWatched',dimensions:'video',sort:'-views',maxResults:5}),
+  ]);
+  const rows=ranked.rows||[];
+  const ids=rows.map(row=>String(row[0]||'')).filter(Boolean);
+  let titleById=new Map();
+  if(ids.length){
+    const url=new URL('https://www.googleapis.com/youtube/v3/videos');
+    url.search=new URLSearchParams({part:'snippet',id:ids.join(',')}).toString();
+    const videos=(await youtubeJson(url,token)).items||[];
+    titleById=new Map(videos.map(video=>[video.id,video.snippet?.title||'Untitled video']));
+  }
+  const summary=totals.rows?.[0]||[];
+  return {
+    startDate,
+    endDate,
+    summary:{
+      views:Number(summary[0]||0),
+      watchMinutes:Number(summary[1]||0),
+      averageViewSeconds:Number(summary[2]||0),
+      subscribersGained:Number(summary[3]||0),
+      subscribersLost:Number(summary[4]||0),
+    },
+    daily:(daily.rows||[]).map(row=>({
+      date:String(row[0]||''),
+      views:Number(row[1]||0),
+      subscribersGained:Number(row[2]||0),
+      subscribersLost:Number(row[3]||0),
+    })),
+    topVideos:rows.map(row=>({
+      id:String(row[0]||''),
+      title:titleById.get(String(row[0]||''))||'Video',
+      views:Number(row[1]||0),
+      watchMinutes:Number(row[2]||0),
+    })),
+  };
+}
 async function setYouTubeThumbnail(videoId,file,token){
   if(!file||!fs.existsSync(file))throw new Error('Generate a thumbnail before uploading it.');
   const url=`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}&uploadType=media`;
@@ -152,4 +207,4 @@ async function uploadYouTube(file,token,metadata,sessionFile,onProgress=()=>{}) 
   }finally{await handle.close();}
   throw new Error('Upload ended without a YouTube response.');
 }
-module.exports={connectYouTube,accessToken,youtubeChannel,youtubeRecentVideos,youtubeDiscoverVideos,youtubeComments,youtubeAnalytics,setYouTubeThumbnail,scheduleYouTubeVideo,publishYouTubeVideo,uploadYouTube};
+module.exports={connectYouTube,accessToken,youtubeChannel,youtubeChannelAnalytics,youtubeRecentVideos,youtubeDiscoverVideos,youtubeComments,youtubeAnalytics,setYouTubeThumbnail,scheduleYouTubeVideo,publishYouTubeVideo,uploadYouTube};

@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 
-function harness({installed=true,reply='',code=0,stderr='',spawnError=false,hang=false}={}){
+function harness({installed=true,provider='codex',reply='',code=0,stderr='',spawnError=false,hang=false}={}){
   const calls=[];
   const child=new EventEmitter();child.stdout=new PassThrough();child.stderr=new PassThrough();child.stdin=new PassThrough();
   child.kill=()=>{child.killed=true;};
@@ -18,7 +18,7 @@ function harness({installed=true,reply='',code=0,stderr='',spawnError=false,hang
   const module={exports:{}};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'ai.cjs'),'utf8'),{
     module,__dirname,setTimeout,clearTimeout,process:{platform:'win32',arch:'x64',env:{APPDATA:'C:\\User Space\\AppData',LOCALAPPDATA:'C:\\Local'}},
-    require(name){if(name==='node:fs')return {existsSync:file=>installed&&file.endsWith('codex.exe')};if(name==='node:child_process')return {spawn:(...args)=>{calls.push(args);return child;},spawnSync:()=>({status:1})};return require(name);}
+    require(name){if(name==='node:fs')return {existsSync:file=>installed&&provider==='codex'&&file.endsWith('codex.exe')};if(name==='node:child_process')return {spawn:(...args)=>{calls.push(args);return child;},spawnSync:(_command,args)=>installed&&args?.[0]===provider?{status:0,stdout:`C:\\Tools\\${provider}.exe`}:{status:1}};return require(name);}
   });
   return {api:module.exports,calls,child,input:()=>input};
 }
@@ -65,4 +65,16 @@ test('forwards research activity and connection errors',async()=>{
   await harness({reply}).api.runCodex('Write','C:\\Project',text=>logs.push(text));
   assert.match(logs.join(''),/Searching sources: primary sources/);
   assert.match(logs.join(''),/Reconnecting/);
+});
+test('provider model checks disable Claude tools and use OpenCode plan mode',async()=>{
+  const marker='CREATORIZE_AI_TEST_OK';
+  const claude=harness({provider:'claude',reply:marker});
+  assert.equal(await claude.api.runAI('claude',marker,'C:\\Temp',()=>{},{timeoutMs:1000,disableTools:true,readOnly:true}),marker);
+  assert.equal(claude.calls[0][1].at(-2),'--tools');
+  assert.equal(claude.calls[0][1].at(-1),'');
+
+  const openCode=harness({provider:'opencode',reply:JSON.stringify({type:'text',part:{text:marker}})+'\n'});
+  assert.equal(await openCode.api.runAI('opencode',marker,'C:\\Temp',()=>{},{timeoutMs:1000,disableTools:true,readOnly:true}),marker);
+  assert.equal(openCode.calls[0][1][3],'--agent');
+  assert.equal(openCode.calls[0][1][4],'plan');
 });

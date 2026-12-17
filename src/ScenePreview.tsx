@@ -6,7 +6,7 @@ import { drawStickmanFrame } from './style-renderers/stickman';
 import { drawVoxFrame } from './style-renderers/vox';
 import { drawFlatFrame } from './style-renderers/flat';
 import { proceduralTexture } from './procedural-textures';
-import { loadLibraryModel, createModelInstance, createFallbackInstance, updateModelInstance, type ModelInstance } from './model-assets';
+import { loadLibraryModel, createModelInstance, createFallbackInstance, updateModelInstance, preparePropAttachment, updatePropAttachment, type ModelInstance, type PropAttachmentRuntime } from './model-assets';
 
 function BoardPreview({scene,time}:{scene:Scene;time:number}){
   const canvas=useRef<HTMLCanvasElement>(null);
@@ -53,6 +53,7 @@ function StandardPreview({scene,time,onSelect,look=defaultLook}:{scene:Scene;tim
   const host=useRef<HTMLDivElement>(null),timeRef=useRef(time),selectRef=useRef(onSelect);
   timeRef.current=time;selectRef.current=onSelect;
   const current=shotAt(scene,time);
+  type PreviewObject={mesh:THREE.Object3D;data:Element3D;model?:ModelInstance;attachment?:PropAttachmentRuntime};
   useEffect(()=>{
     const node=host.current;if(!node||!scene.shots.length)return;
     const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
@@ -63,12 +64,12 @@ function StandardPreview({scene,time,onSelect,look=defaultLook}:{scene:Scene;tim
     configureLook(world,renderer,keyLight,look);
     const group=new THREE.Group();world.add(group);
     const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
-    let activeIndex=-1,shotToken=0,objects:{mesh:THREE.Object3D;data:Element3D;model?:ModelInstance}[]=[];
+    let activeIndex=-1,shotToken=0,objects:PreviewObject[]=[];
     const clear=()=>{group.traverse(obj=>{if(obj.userData?.shared)return;if(obj instanceof THREE.Mesh){obj.geometry.dispose();(obj.material as THREE.Material).dispose();}if(obj instanceof THREE.Sprite){(obj.material as THREE.SpriteMaterial).map?.dispose();(obj.material as THREE.Material).dispose();}});group.clear();objects=[];};
     const setShot=async(shot:Shot)=>{
       const token=++shotToken;
       clear();world.background=new THREE.Color(shot.background||'#dce8e8');world.fog=sceneFog(shot,look);
-      const floorMap=proceduralTexture(shot.floorTexture?`floor-${shot.floorTexture}`:undefined);const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:floorMap?'#ffffff':shot.background||'#dce8e8',map:floorMap,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.8;floor.receiveShadow=!!look.shadows;group.add(floor);
+      const floorMap=proceduralTexture(shot.floorTexture?`floor-${shot.floorTexture}`:undefined);const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:floorMap?'#ffffff':shot.background||'#dce8e8',map:floorMap,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.42;floor.receiveShadow=!!look.shadows;group.add(floor);
       shot.elements.forEach(item=>{
         if(!item?.id||!Array.isArray(item.position)||item.type==='model')return;
         let geometry:THREE.BufferGeometry;
@@ -83,24 +84,26 @@ function StandardPreview({scene,time,onSelect,look=defaultLook}:{scene:Scene;tim
         if(item.text){const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=256;const ctx=canvas.getContext('2d')!;ctx.fillStyle='#263238';ctx.font='bold 60px Arial';ctx.textAlign='center';ctx.fillText(item.text.slice(0,42),512,135,930);const texture=new THREE.CanvasTexture(canvas);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));label.position.copy(mesh.position).add(new THREE.Vector3(0,1.25,0));label.scale.set(5,1.25,1);group.add(label);}
       });
       const modelItems=shot.elements.filter(item=>item.type==='model'&&item.asset);
-      if(!modelItems.length)return;
-      const built=await Promise.all(modelItems.map(async item=>{
-        try{
-          const master=await loadLibraryModel(item.asset!);
-          return {item,instance:createModelInstance(master,item)};
-        }catch(error){
-          console.warn(`Premade model ${item.asset} could not be loaded; using the primitive fallback.`,error);
-          return {item,instance:createFallbackInstance(item)};
-        }
-      }));
-      if(token!==shotToken)return; // a newer shot replaced this one while the models loaded
-      for(const {item,instance} of built){instance.wrapper.userData.id=item.id;group.add(instance.wrapper);objects.push({mesh:instance.wrapper,data:item,model:instance});}
+      if(modelItems.length){
+        const built=await Promise.all(modelItems.map(async item=>{
+          try{
+            const master=await loadLibraryModel(item.asset!);
+            return {item,instance:createModelInstance(master,item)};
+          }catch(error){
+            console.warn(`Premade model ${item.asset} could not be loaded; using the primitive fallback.`,error);
+            return {item,instance:createFallbackInstance(item)};
+          }
+        }));
+        if(token!==shotToken)return; // a newer shot replaced this one while the models loaded
+        for(const {item,instance} of built){instance.wrapper.userData.id=item.id;group.add(instance.wrapper);objects.push({mesh:instance.wrapper,data:item,model:instance});if(['throw','pick_up'].includes(item.action||'')&&!instance.actionAvailable)console.warn(`Rigged model ${item.asset} does not contain a clip for the requested ${item.action} action.`);}
+      }
+      for(const object of objects)if(object.data.attachment)object.attachment=preparePropAttachment(object.data,objects);
     };
     const onClick=(event:MouseEvent)=>{const rect=renderer.domElement.getBoundingClientRect();mouse.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(mouse,camera);const hit=raycaster.intersectObjects(objects.map(o=>o.mesh))[0];if(hit)selectRef.current?.(hit.object.userData.id);};
     renderer.domElement.addEventListener('click',onClick);
     const resize=new ResizeObserver(()=>{if(!node.clientWidth||!node.clientHeight)return;camera.aspect=node.clientWidth/node.clientHeight;camera.updateProjectionMatrix();renderer.setSize(node.clientWidth,node.clientHeight);});resize.observe(node);
     let frame=0;
-    const draw=()=>{const {shot,index,local}=shotAt(scene,timeRef.current);if(shot&&index!==activeIndex){activeIndex=index;void setShot(shot);}objects.forEach(({mesh,data,model})=>model?updateModelInstance(model,data,local):applyElementMotion(mesh,data,local));if(shot)cameraGlide(shot,local,camera);renderPolished(renderer,world,camera,look);frame=requestAnimationFrame(draw);};draw();
+    const draw=()=>{const {shot,index,local}=shotAt(scene,timeRef.current);if(shot&&index!==activeIndex){activeIndex=index;void setShot(shot);}objects.forEach(({data,model})=>{if(model)updateModelInstance(model,data,local);});objects.forEach(object=>{if(object.model)return;applyElementMotion(object.mesh,object.data,local);if(object.attachment)updatePropAttachment(object.mesh,object.data,object.attachment,local);});if(shot)cameraGlide(shot,local,camera);renderPolished(renderer,world,camera,look);frame=requestAnimationFrame(draw);};draw();
     return()=>{shotToken++;cancelAnimationFrame(frame);resize.disconnect();renderer.domElement.removeEventListener('click',onClick);clear();renderer.dispose();node.removeChild(renderer.domElement);};
   },[scene,look]);
   return <div className="scene-preview" ref={host}>{!current.shot&&<div className="preview-empty"><span className="preview-mark">✦</span><strong>No scenes yet</strong><span>Build scenes with Claude to preview your video here.</span></div>}{current.shot&&<div className="preview-label">{current.shot.title}</div>}</div>;

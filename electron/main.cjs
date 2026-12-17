@@ -3,6 +3,7 @@ const { DatabaseSync } = require('node:sqlite');
 const { commandExists, runAI }=require('./ai.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
+const os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const {cleanAudio,alignAudio}=require('./media.cjs');
 const {checkedFetch,elevenLabsSpeech,fishSpeech,geminiSpeech,localSpeech}=require('./providers.cjs');
@@ -21,6 +22,7 @@ require('./documentary-render.cjs').enableDocumentaryFlags(app);
 const DOCUMENTARY_STYLE='Documentary Depth';
 const CARTOON_3D_STYLE='3D Cartoon Shorts';
 const ussEngine=require('./core/uss.cjs');
+const {readReviewFrames}=require('./core/review.cjs');
 const library=require('./library.cjs');
 library.registerScheme(protocol); // must run before app.ready
 const ussBlender=require('./core/blender/render.cjs'); // Legacy project export compatibility; new cartoon builds are Three.js only.
@@ -38,7 +40,7 @@ try{
 const cleanCaptions=list=>(list||[]).map(c=>({...c,text:String(c.text||'').split('"').join('').split('“').join('').split('”').join('').split(/\s+/).filter(Boolean).join(' ')})).filter(c=>c.text);
 const {spawnSync}=require('node:child_process');
 const ffmpegReady=(()=>{let known=null;return()=>known??(known=spawnSync('ffmpeg',['-version'],{windowsHide:true}).status===0);})();
-const {connectYouTube,accessToken,youtubeChannel,youtubeRecentVideos,youtubeDiscoverVideos,youtubeComments,youtubeAnalytics,setYouTubeThumbnail,scheduleYouTubeVideo,publishYouTubeVideo,uploadYouTube}=require('./youtube.cjs');
+const {connectYouTube,accessToken,youtubeChannel,youtubeChannelAnalytics,youtubeRecentVideos,youtubeDiscoverVideos,youtubeComments,youtubeAnalytics,setYouTubeThumbnail,scheduleYouTubeVideo,publishYouTubeVideo,uploadYouTube}=require('./youtube.cjs');
 const autoResearch=require('./auto-research.cjs');
 
 for (const stream of [process.stdout, process.stderr]) {
@@ -54,12 +56,27 @@ const stages = ['script', 'voice', 'align', 'build', 'verify', 'fix', 'sound', '
 const safeName = value => String(value || 'untitled').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 64) || 'untitled';
   const stylePack = () => null;
   const usesFlatKit = () => false;
-function renderLook(name) { const pack=stylePack(name); const t=pack&&pack.treatment; return {ink:!!(t&&t.ink),grade:!!(t&&t.grade),shadows:!!(t&&t.shadows),fog:!!(t&&t.fog)}; }
+function renderLook(name) {
+  if (name === CARTOON_3D_STYLE) return { ink: true, grade: true, shadows: true, fog: true };
+  const pack=stylePack(name),t=pack&&pack.treatment;
+  return {ink:!!(t&&t.ink),grade:!!(t&&t.grade),shadows:!!(t&&t.shadows),fog:!!(t&&t.fog)};
+}
 const parse = value => { try { return JSON.parse(value); } catch { return null; } };
 const broadcast = data => win?.webContents.send('creatorize:change', data);
 const claudeAvailable = () => commandExists('claude');
 const codexAvailable = () => commandExists('codex');
 const opencodeAvailable = () => commandExists('opencode');
+async function testAIProvider(provider){
+  if(!['claude','codex','opencode'].includes(provider))throw new Error('Choose a supported AI provider.');
+  if(!commandExists(provider))throw new Error(`The ${provider} CLI is not installed.`);
+  const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'creatorize-ai-test-'));
+  try{
+    const marker='CREATORIZE_AI_TEST_OK';
+    const response=await runAI(provider,`Reply with exactly ${marker}. Do not use tools or read or change files.`,cwd,()=>{},{timeoutMs:60000,disableTools:true,readOnly:true});
+    if(!String(response).includes(marker))throw new Error('The model responded, but its reply did not pass the connection check. Try again.');
+    return {provider,reply:marker};
+  }finally{fs.rmSync(cwd,{recursive:true,force:true});}
+}
 
 function projectRow(row) {
   if (!row) return null;
@@ -197,7 +214,7 @@ function cartoonUssPrompt(project,options={}){
   const shotBudget=quality==='Ultra'?18:quality==='Verified'?14:quality==='Standard'?10:8;
   const qualityDirection={Faster:'Keep staging economical: prefer readable medium and wide shots, one clear action per beat, and avoid unnecessary cast or set changes.',Standard:'Use a clear establishing, action, and reaction rhythm where the narration supports it. Keep the cast and visual details continuous.',Verified:'Before returning the plan, check that each important spoken event has a visible supported action, the action fits its shot duration, and camera framing shows the cause and reaction.',Ultra:'Art-direct each beat carefully: vary establishing, action, reaction, and meaningful prop insert shots; use supported walk, sit_down, jolt, and blink actions when motivated; keep silhouettes, color identity, eyelines, and camera continuity consistent. Never add unsupported objects or motion.'}[quality]||'';
   const castCatalog=library.directorCatalog(libraryIndex());
-  return `You are the shot director for Creatorize's original 3D Cartoon Shorts renderer. Return only one valid USS v1 JSON document. Follow the exact supported vocabulary below; do not invent fields or actions.\n\nCapabilities:\n${JSON.stringify(caps,null,2)}\n\n${castCatalog?`${castCatalog}\n\n`:''}Film: ${project.title}\nTopic: ${project.topic}\nBuild quality: ${quality}. Aim for about ${shotBudget} shots, but use fewer if the narration does not support them. ${qualityDirection}\nTotal narration duration: ${Number(options.audioDuration).toFixed(3)} seconds. Create contiguous shots from 0 through exactly that end time; no gaps, overlaps, or guessed extra duration. Shots are normally 2-6 seconds, cut on meaningful narration beats.\nDirection: ${String(options.directions||project.directions||'clear, expressive, cinematic, colorful').slice(0,4000)}\nNarration script (spoken words only):\n${String(project.script||'').slice(0,18000)}\n\nWord timing (use as cut guidance; may be partial):\n${timing||'(not available)'}\n\nReturn this schema: {"uss":1,"style":"3d-cartoon-shorts","title":"...","fps":24,"width":720,"height":1280,"characters":[{"id":"short-lowercase","name":"...","shirt":[r,g,b],"skin":[r,g,b],"scale":1,"asset":"optional premade cast id"}],"environments":[{"id":"short-lowercase","kind":"park|street|room|empty"}],"shots":[{"id":"s01","start":0,"end":2.5,"environment":"...","lighting":"golden-hour|bright-day|overcast|night","camera":"wide|medium|close|two-shot","cast":[{"character":"...","at":[x,y,z],"face":0,"mood":"neutral|smile|worried|shocked","action":"idle|talk|walk|sit_down|jolt|blink","actionAt":0.0}],"caption":"short spoken phrase"}]}. Use only colors in 0..1. Keep characters original and visually recognizable through consistent color, silhouette, and face. Set optional actionAt in seconds from the shot start to align a blink, jolt, or movement with its spoken word timing. Direct an action when the narration requires visible movement: walk for travel, sit_down for a seat/contact beat, jolt for a fast surprise reaction, blink for a brief face pose change. Use talk only when speech is the visible event, and idle sparingly. Change camera framing with the story; keep each action readable in the shot. Do not copy any real creator's characters, scripts, assets, or signature scene designs.`;
+  return `You are the shot director for Creatorize's original 3D Cartoon Shorts renderer. Return only one valid USS v1 JSON document. Follow the exact supported vocabulary below; do not invent fields or actions.\n\nCapabilities:\n${JSON.stringify(caps,null,2)}\n\n${castCatalog?`${castCatalog}\n\n`:''}Film: ${project.title}\nTopic: ${project.topic}\nBuild quality: ${quality}. Aim for about ${shotBudget} shots, but use fewer if the narration does not support them. ${qualityDirection}\nTotal narration duration: ${Number(options.audioDuration).toFixed(3)} seconds. Create contiguous shots from 0 through exactly that end time; no gaps, overlaps, or guessed extra duration. Shots are normally 2-6 seconds, cut on meaningful narration beats.\nDirection: ${String(options.directions||project.directions||'clear, expressive, cinematic, colorful').slice(0,4000)}\nNarration script (spoken words only):\n${String(project.script||'').slice(0,18000)}\n\nWord timing (use as cut guidance; may be partial):\n${timing||'(not available)'}\n\nReturn this schema: {"uss":1,"style":"3d-cartoon-shorts","title":"...","fps":24,"width":720,"height":1280,"characters":[{"id":"short-lowercase","name":"...","shirt":[r,g,b],"skin":[r,g,b],"scale":1,"asset":"optional premade cast id"}],"environments":[{"id":"short-lowercase","kind":"park|street|room|empty"}],"shots":[{"id":"s01","start":0,"end":2.5,"environment":"...","lighting":"golden-hour|bright-day|overcast|night","camera":"wide|medium|close|two-shot","cast":[{"character":"...","at":[x,y,z],"face":0,"mood":"neutral|smile|worried|shocked","action":"idle|talk|walk|sit_down|jolt|blink","actionAt":0.0,"travel":{"to":[x,y,z],"startAt":0.5,"duration":2.0}}],"caption":"short spoken phrase"}]}. Use only colors in 0..1. Keep characters original and visually recognizable through consistent color, silhouette, and face. Set optional actionAt in seconds from the shot start to align a blink, jolt, or movement with its spoken word timing. Direct an action when the narration requires visible movement: walk for travel, sit_down for a seat/contact beat, jolt for a fast surprise reaction, blink for a brief face pose change. Root travel only works with a rigged asset and a walk action; keep travel.startAt equal to actionAt and finish the path before the shot ends. Use talk only when speech is the visible event, and idle sparingly. Change camera framing with the story; keep each action readable in the shot. Do not copy any real creator's characters, scripts, assets, or signature scene designs.`;
 }
 async function renderCartoonPreview(uss,blenderBin,audio,dir,log,signal,music){
   const proxy={...uss,fps:12,width:360,height:640};
@@ -245,7 +262,7 @@ function cartoonThreeScene(uss){
       // Premade library cast: one model element replaces the primitive build so
       // the same rigged character is reused across every shot.
       if(c.asset){
-        elements.push({id:`${prefix}-model`,type:'model',asset:c.asset,position:[x,y-.3*scale,z],scale:[scale,scale,scale],color:shirt,rotation:[0,(Number(entry.face)||0)*Math.PI/180,0],action,actionAt:actionStart});
+        elements.push({id:`${prefix}-model`,type:'model',asset:c.asset,position:[x,y-.3*scale,z],scale:[scale,scale,scale],color:shirt,rotation:[0,(Number(entry.face)||0)*Math.PI/180,0],action,actionAt:entry.travel?.startAt??actionStart,travel:entry.travel});
         continue;
       }
       const dark='#302c32',shoe='#272b30',mouth='#4b2930',hairColor=c.hair?hex(c.hair):'#3d2a24',trouser=c.trousers?hex(c.trousers):'#304858';
@@ -270,7 +287,8 @@ function cartoonThreeScene(uss){
       elements.push({id:`${prefix}-mouth`,type:'sphere',position:[x,y+1.49*scale,z+.39*scale],scale:mouthScale.map(v=>v*scale),color:mouth,motionStart:actionStart,motion:action==='talk'?'bob':'none'});
       if(entry.mood==='worried'||entry.mood==='shocked')elements.push({id:`${prefix}-sweat`,type:'sphere',position:[x+.46*scale,y+1.91*scale,z+.17*scale],scale:[.07*scale,.12*scale,.055*scale],color:'#9ed9ee'});
       for(let button=0;button<3;button++)elements.push({id:`${prefix}-button-${button}`,type:'sphere',position:[x,y+1.08*scale-button*.19*scale,z+.295*scale],scale:[.027*scale,.027*scale,.018*scale],color:'#d9b978'});
-    }const [position,target]=cameraFor(shot.camera);return {id:shot.id,title:shot.caption||shot.id,duration:shot.end-shot.start,background:backgrounds[env]||'#61727a',floorTexture:env==='street'?'stone':env==='park'?'stone':'wood',camera:{position,target},elements};})};
+    }for(const prop of shot.props||[]){const attachment={holderId:`${shot.id}-${prop.character}-model`,hand:prop.hand,releaseAt:prop.releaseAt,flightDuration:prop.flightDuration,offset:prop.offset,rotationOffset:prop.rotationOffset};if(prop.pickup)attachment.pickup={holderId:`${shot.id}-${prop.pickup.character}-model`,hand:prop.pickup.hand,startAt:prop.pickup.startAt,duration:prop.pickup.duration,offset:prop.pickup.offset,rotationOffset:prop.pickup.rotationOffset};elements.push({id:`${shot.id}-${prop.id}`,type:'box',position:prop.landing,scale:[.3,.012,.22],color:'#f0ead8',rotation:[0,0,0],attachment});}
+    const [position,target]=cameraFor(shot.camera);return {id:shot.id,title:shot.caption||shot.id,duration:shot.end-shot.start,background:backgrounds[env]||'#61727a',floorTexture:env==='street'?'stone':env==='park'?'stone':'wood',camera:{position,target},elements};})};
 }
 const running = new Map();
 async function runStage(id, stage, options = {}, signal) {
@@ -454,7 +472,7 @@ async function runStage(id, stage, options = {}, signal) {
       const updatedScene={...scene,uss:checked.value,preview_path:previewPath};
       fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(updatedScene,null,2));saveProject(id,{scene_json:JSON.stringify(updatedScene),status:'Editing',export_path:''});
       log('Blender scene updated and preview rerendered. Use Undo to restore the previous version.\n');broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:updatedScene.shots.length});
-    }else if(stage==='verify'&&isLocalStyle){
+    }else if(stage==='verify'&&(isLocalStyle||isUssStyle)){
       if(!project.scene?.shots?.length)throw new Error('Build the scenes before checking the frames.');
       const frames=await renderKeyframes(project.scene,dir,()=>{},renderLook(project.style));
       const issues=[];
@@ -464,7 +482,7 @@ async function runStage(id, stage, options = {}, signal) {
         const stat=flatQA.frameStats(raw.stdout)[0];
         if(!stat||stat.mean<0.04)issues.push({shotId:frame.shotId,severity:'warning',description:`Frame at ${frame.time.toFixed(1)}s is unusually dark; inspect it.`});
       }
-      const review={summary:`Checked ${frames.length} frames for unusually dark images. Visual and story quality still need your review.`,issues};
+      const review={summary:`Rendered ${frames.length} stills across ${project.scene.shots.length} shots. Automated checks only flag unusually dark images; review story, framing and motion yourself.`,issues};
       fs.writeFileSync(path.join(dir,'verification','review.json'),JSON.stringify(review,null,2));
       log(`${review.summary}\n`);
       broadcast({type:'project',project:getProject(id)});output=JSON.stringify(review);
@@ -774,6 +792,11 @@ app.whenReady().then(() => {
     if(preview&&file){const resolved=path.resolve(file),root=path.resolve(projectDir(id));if(!resolved.startsWith(root+path.sep))throw new Error('Preview file is outside the project folder.');}
     return file && fs.existsSync(file) ? pathToFileURL(file).href : null;
   });
+  ipcMain.handle('scene:review-frames',(_e,id)=>{
+    const project=getProject(id);
+    if(!project)throw new Error('Project not found.');
+    return readReviewFrames(projectDir(id),project.scene?.kit,project.verification);
+  });
   ipcMain.handle('projects:create', (_e, input) => {
     const id = `${safeName(input.title || input.topic)}-${Date.now().toString(36)}`;
     const now = new Date().toISOString();
@@ -817,6 +840,7 @@ app.whenReady().then(() => {
     ipcMain.handle('system:status', () => ({ ffmpeg:ffmpegReady(), whisper:whisperReady(), blender:!!require('./blender.cjs').resolveBlender(getSetting), claude:claudeAvailable(), codex:codexAvailable(), opencode:opencodeAvailable(), provider:getSetting('ai_provider')||'codex', workspace:baseDir, platform:process.platform }));
   ipcMain.handle('settings:get', publicSettings);
   ipcMain.handle('settings:set', (_e,key,value) => { setSetting(key,value);if(key==='ai_provider')broadcast({type:'settings',provider:value});return publicSettings(); });
+    ipcMain.handle('ai:test-provider',(_e,provider)=>testAIProvider(provider));
   ipcMain.handle('media:open-flow', () => shell.openExternal('https://labs.google/fx/tools/flow'));
   ipcMain.handle('flow:import-images',async(_e,id)=>{
     const project=getProject(id);if(!project||project.style!==CARTOON_3D_STYLE)throw new Error('Open a 3D Cartoon Shorts project first.');
@@ -846,6 +870,16 @@ app.whenReady().then(() => {
     const tokens=JSON.parse(getSetting('youtube_tokens')||'null');
     const token=await accessToken(tokens,getSetting('youtube_client'),getSetting('youtube_secret'),value=>setSetting('youtube_tokens',JSON.stringify(value)));
     return youtubeChannel(token);
+  });
+  ipcMain.handle('youtube:channel-analytics',async(_e,channelId)=>{
+    const id=String(channelId||'').trim();
+    if(!id)throw new Error('Choose a connected YouTube channel.');
+    const token=await youtubeToken();
+    const channels=await youtubeChannel(token);
+    if(!channels.some(channel=>channel.id===id))throw new Error('That channel is not connected to this YouTube account.');
+    const end=new Date(Date.now()-2*86400000),start=new Date(end);
+    start.setUTCDate(start.getUTCDate()-27);
+    return youtubeChannelAnalytics(id,token,start.toISOString().slice(0,10),end.toISOString().slice(0,10));
   });
   ipcMain.handle('youtube:insights', async(_e,id)=>{
     const project=getProject(id);if(!project?.youtube_id)throw new Error('This project has not been uploaded to YouTube.');
@@ -939,7 +973,8 @@ app.whenReady().then(() => {
     fs.writeFileSync(result.filePath,Buffer.from(bytes));
     saveProject(id,{status:'Ready'}); return result.filePath;
   });
-  win = new BrowserWindow({ width:1600, height:980, minWidth:1100, minHeight:700, backgroundColor:'#111315', webPreferences:{ preload:path.join(__dirname,'preload.cjs'), contextIsolation:true, nodeIntegration:false } });
+  const appIconPath = [path.join(__dirname, '../dist/icon.png'), path.join(__dirname, '../public/icon.png')].find((p) => fs.existsSync(p));
+  win = new BrowserWindow({ width:1600, height:980, minWidth:1100, minHeight:700, backgroundColor:'#111315', ...(appIconPath ? { icon: appIconPath } : {}), webPreferences:{ preload:path.join(__dirname,'preload.cjs'), contextIsolation:true, nodeIntegration:false } });
   const devUrl = process.env.VITE_DEV_SERVER_URL || 'http://127.0.0.1:5173';
   const distPath = path.join(__dirname,'../dist/index.html');
   if (process.env.NODE_ENV === 'development' || !fs.existsSync(distPath)) win.loadURL(devUrl); else win.loadFile(distPath);

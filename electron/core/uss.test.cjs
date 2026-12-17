@@ -123,6 +123,7 @@ test('capabilities expose the real vocabulary for director prompts', () => {
   assert.deepStrictEqual(caps.vocabularies.moods, ['neutral', 'smile', 'worried', 'shocked']);
   assert.deepStrictEqual(caps.vocabularies.cameraPresets, ['wide', 'medium', 'close', 'two-shot']);
   assert.ok(caps.characters.fields.includes('asset'));
+  assert.ok(caps.shots.propFields.includes('rotationOffset'));
   assert.strictEqual(capabilities('nope'), null);
   assert.strictEqual(styleKit('3d-cartoon-shorts').requiresContiguousShots, true);
   assert.ok(STYLES['3d-cartoon-shorts']);
@@ -144,5 +145,112 @@ test('accepts a premade character asset and validates it against the library', (
   const bad = validateUSS(malformed);
   assert.strictEqual(bad.ok, false);
   assert.match(bad.errors.map(e => e.path).join('\n'), /characters\[0\]\.asset/);
+});
+
+test('validates and normalizes timed rigged paper release and pickup cues', () => {
+  const doc = baseDoc();
+  const throwerAsset = 'kaykit/kaykit-character-pack-adventures-1-0/barbarian';
+  const pickerAsset = 'kaykit/kaykit-character-pack-adventures-1-0/knight';
+  doc.characters[0].asset = throwerAsset;
+  doc.characters.push({ id: 'mira', name: 'Mira', asset: pickerAsset });
+  doc.shots[0].cast[0].action = 'throw';
+  doc.shots[0].cast[0].actionAt = 0.4;
+  doc.shots[0].cast.push({ character: 'mira', at: [-0.5, 0.2, 0], action: 'pick_up', actionAt: 1.2 });
+  doc.shots[0].props = [{
+    id: 'paper-note',
+    kind: 'paper',
+    character: 'nico',
+    hand: 'right',
+    releaseAt: 0.7,
+    flightDuration: 0.4,
+    landing: [0.2, -0.4, 0.1],
+    rotationOffset: [0, 0.2, 0],
+    pickup: { character: 'mira', hand: 'left', startAt: 1.2, duration: 0.4, rotationOffset: [0.1, 0, 0] },
+  }];
+
+  const result = validateUSS(doc, { assetIds: new Set([throwerAsset, pickerAsset]) });
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.deepStrictEqual(result.value.shots[0].props[0], {
+    id: 'paper-note',
+    kind: 'paper',
+    character: 'nico',
+    hand: 'right',
+    releaseAt: 0.7,
+    flightDuration: 0.4,
+    landing: [0.2, -0.4, 0.1],
+    offset: [0, 0, 0],
+    rotationOffset: [0, 0.2, 0],
+    pickup: {
+      character: 'mira',
+      hand: 'left',
+      startAt: 1.2,
+      duration: 0.4,
+      offset: [0, 0, 0],
+      rotationOffset: [0.1, 0, 0],
+    },
+  });
+});
+
+test('rejects prop cues without rigged actors or valid action timing', () => {
+  const doc = baseDoc();
+  doc.shots[0].cast[0].action = 'throw';
+  doc.shots[0].props = [{
+    id: 'paper-note', kind: 'paper', character: 'nico', releaseAt: 0.2,
+    flightDuration: 0.4, landing: [0, -0.4, 0],
+  }];
+  const noAsset = validateUSS(doc);
+  assert.strictEqual(noAsset.ok, false);
+  assert.match(noAsset.errors.map(error => error.message).join('\n'), /rigged premade character asset/);
+
+  doc.characters[0].asset = 'kaykit/kaykit-character-pack-adventures-1-0/barbarian';
+  doc.shots[0].cast[0].actionAt = 0.5;
+  doc.shots[0].props[0].releaseAt = 0.2;
+  doc.shots[0].props[0].pickup = {
+    character: 'nico', startAt: 0.4, duration: 0.4,
+  };
+  const mistimed = validateUSS(doc);
+  assert.strictEqual(mistimed.ok, false);
+  const messages = mistimed.errors.map(error => error.message).join('\n');
+  assert.match(messages, /releaseAt cannot happen before the throw action starts/);
+  assert.match(messages, /pickup must begin after the prop has landed/);
+
+  doc.shots[0].cast[0].actionAt = 0;
+  doc.shots[0].props[0].releaseAt = 3.2;
+  doc.shots[0].props[0].flightDuration = 0.5;
+  delete doc.shots[0].props[0].pickup;
+  const outOfShot = validateUSS(doc);
+  assert.strictEqual(outOfShot.ok, false);
+  assert.match(outOfShot.errors.map(error => error.message).join('\n'), /prop must land within the shot/);
+});
+
+test('validates timed root travel for a rigged walker and syncs its walk action', () => {
+  const doc = baseDoc();
+  const asset = 'kenney/mini-dungeon/character-human';
+  doc.characters[0].asset = asset;
+  doc.shots[0].cast[0].action = 'walk';
+  doc.shots[0].cast[0].travel = { to: [1.4, 0, -0.5], startAt: 0.4, duration: 2.2 };
+  const result = validateUSS(doc, { assetIds: new Set([asset]) });
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.deepStrictEqual(result.value.shots[0].cast[0].travel, {
+    to: [1.4, 0, -0.5], startAt: 0.4, duration: 2.2,
+  });
+  assert.strictEqual(result.value.shots[0].cast[0].actionAt, 0.4);
+});
+
+test('rejects travel without a rigged walker or with a path beyond the shot', () => {
+  const doc = baseDoc();
+  doc.shots[0].cast[0].action = 'walk';
+  doc.shots[0].cast[0].travel = { to: [1, 0, 0], startAt: 2, duration: 2 };
+  const invalidPath = validateUSS(doc);
+  assert.strictEqual(invalidPath.ok, false);
+  assert.match(invalidPath.errors.map(error => error.message).join('\n'), /travel requires a rigged premade character asset/);
+  assert.match(invalidPath.errors.map(error => error.message).join('\n'), /travel must finish within the shot/);
+
+  doc.characters[0].asset = 'kenney/mini-dungeon/character-human';
+  doc.shots[0].cast[0].travel = { to: [1, 0, 0], startAt: 0.4, duration: 2 };
+  doc.shots[0].cast[0].actionAt = 0.8;
+  const mismatch = validateUSS(doc);
+  assert.strictEqual(mismatch.ok, false);
+  assert.match(mismatch.errors.map(error => error.message).join('\n'), /travel startAt must match actionAt/);
 });
 
