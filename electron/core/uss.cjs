@@ -54,17 +54,16 @@ function capabilities(styleId) {
     style: styleId,
     engine: kit.engine,
     characters: {
-      // Characters are either the primitive mannequin (shirt/skin/scale) or a
-      // premade CC0 library model selected with `asset`. Hair/clothing detail
-      // and Meshy imports are future extensions and rejected in v1.
+      // The new cartoon path draws original 2D cutouts; `asset` remains
+      // optional for legacy rigged scenes and prop-contact validation.
       fields: ['id', 'name', 'shirt', 'skin', 'scale', 'asset'],
-      constraints: 'shirt and skin are [r,g,b] in 0..1; scale 0.6..1.4; asset is an optional premade-library id, kept the same for that character in every shot',
+      constraints: 'shirt and skin are [r,g,b] in 0..1; scale 0.6..1.4; asset is optional and reserved for legacy rigged scenes',
     },
     shots: {
       timing: 'start/end seconds; non-overlapping; contiguous for this style',
       castFields: ['character', 'at', 'face', 'mood', 'action', 'actionAt', 'travel'],
       actionAt: 'optional action start in seconds relative to shot start; range must stay within the shot',
-      travel: 'optional deterministic root travel for a rigged walker: destination [x,y,z], shot-local startAt and duration; align actionAt with startAt',
+      travel: 'optional deterministic root travel for a walker: destination [x,y,z], shot-local startAt and duration; align actionAt with startAt',
       props: 'optional paper props attached to a rigged cast member hand, released on a timed cue, and optionally picked up by another rigged cast member',
       propFields: ['id', 'kind', 'character', 'hand', 'releaseAt', 'flightDuration', 'landing', 'offset', 'rotationOffset', 'pickup'],
       propTiming: 'releaseAt, pickup.startAt, and pickup.duration are local shot seconds; landing is the resting prop world position; offsets are hand-local vectors',
@@ -356,8 +355,8 @@ function validateUSS(doc, options = {}) {
                   bad(`${cat}.travel`, 'travel must finish within the shot');
                 }
                 if (entry.action !== 'walk') bad(`${cat}.travel`, 'root travel requires the walk action');
-                if (!character?.asset) bad(`${cat}.travel`, 'root travel requires a rigged premade character asset');
-                if (validTo && validStart && validDuration && travel.startAt + travel.duration <= shotDuration + 1e-6 && entry.action === 'walk' && character?.asset) {
+                if (!character) bad(`${cat}.travel`, 'root travel requires a defined cast character');
+                if (validTo && validStart && validDuration && travel.startAt + travel.duration <= shotDuration + 1e-6 && entry.action === 'walk' && character) {
                   if (entry.actionAt !== undefined && Math.abs(entry.actionAt - travel.startAt) > 0.05) {
                     bad(`${cat}.travel.startAt`, 'travel startAt must match actionAt so the walk clip stays in sync');
                   } else {

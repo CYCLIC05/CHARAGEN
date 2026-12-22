@@ -1,0 +1,11 @@
+Using the exact character design from Image 1 (Character Sheet) and the exact environment style and lighting from Image 2 (Environment Plate):
+
+ACTION & POSE (VARIABLE): sitting by a campfire, calm smile
+CAMERA & FRAMING (VARIABLE): eye-level medium shot
+
+STRICT CONSISTENCY LOCKS:
+- Character must match Image 1's exact proportions, outfit, none, and polished voxel 3D, pixel-textured surfaces, soft studio lighting.
+- Environment must match Image 2's neutral studio backdrop and clean voxel surfaces, pixel textures.
+- Lighting must strictly follow: Key light soft key from upper left, neutral white, Rim/Fill gentle fill, faint cyan glow from sword, Shadows soft contact shadows only.
+- Do not alter the character's art medium to match the background if Image 1 is 2D and Image 2 is 3D; preserve the exact hybrid contrast.
+

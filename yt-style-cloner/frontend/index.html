@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Style Cloner</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>YouTube Style Cloner</h1>
+    <p class="sub">Any animation, exactly how it was in the video — characters, environments, lighting, props, branding.</p>
+  </div>
+  <div class="rule">Face rule: every expression keeps the face features (mustache, hair, glasses)</div>
+</header>
+
+<main>
+  <aside id="left">
+    <section class="panel">
+      <h2>1 · Video or channel</h2>
+      <label>YouTube video URL, channel @handle, or channel name
+        <input id="yt-input" type="text" placeholder="https://youtube.com/watch?v=…  ·  @Channel  ·  Rick's Clips">
+      </label>
+      <div class="row">
+        <label class="small">Videos
+          <input id="yt-count" type="number" min="1" max="10" value="1">
+        </label>
+        <label class="small">Tab
+          <select id="yt-tab">
+            <option value="videos">Videos</option>
+            <option value="shorts">Shorts</option>
+            <option value="streams">Streams</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <button id="run-btn" class="primary">Run</button>
+        <button id="list-btn">List only</button>
+      </div>
+      <label class="upload">…or upload a video / image
+        <input id="file-input" type="file" accept="video/*,image/*">
+      </label>
+      <p class="hint">Exact reproduction is for videos you own or have permission to use.</p>
+      <h3>Progress</h3>
+      <pre id="log">Idle. Paste a link or upload a file, then Run.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>Workspaces</h2>
+      <div id="workspaces"></div>
+    </section>
+  </aside>
+
+  <section id="canvas">
+    <div id="empty" class="empty">
+      <h2>Canvas</h2>
+      <p>Run a video and its keyframes — clustered by location — palette,
+      sheets and verification will appear here, beside the spec editor.</p>
+      <p>Between steps, the Antigravity agent (or Muse, if you send the
+      video/link) views the keyframes, fills the spec, and generates the
+      panels. You check every panel against the source here.</p>
+    </div>
+    <div id="detail" hidden>
+      <div class="detail-head">
+        <h2 id="detail-title"></h2>
+        <div class="row">
+          <button id="generate-btn">Stitch / refresh sheets</button>
+          <a id="report-link" class="button" target="_blank" rel="noopener">Open report.html</a>
+          <a id="zip-link" class="button">Download workspace zip</a>
+        </div>
+      </div>
+      <div id="palette"></div>
+      <h3>Source keyframes by location</h3>
+      <div id="clusters"></div>
+      <h3>Generated sheets</h3>
+      <div id="sheets" class="grid"></div>
+      <h3>Panels — upload generated panels, compare, score</h3>
+      <div id="panels"></div>
+    </div>
+  </section>
+
+  <aside id="right">
+    <section class="panel">
+      <h2>2 · Spec (master_sheet.json)</h2>
+      <p class="hint">The agent fills this from the keyframes. Edit and save
+      to validate + re-render every prompt.</p>
+      <textarea id="spec" rows="18" spellcheck="false" placeholder="Run a video first…"></textarea>
+      <div class="row">
+        <button id="save-spec" class="primary">Save + validate spec</button>
+      </div>
+      <p id="spec-msg" class="hint"></p>
+    </section>
+
+    <section class="panel">
+      <h2>3 · Prompts</h2>
+      <select id="prompt-select"></select>
+      <textarea id="prompt-text" rows="10" readonly></textarea>
+      <div class="row"><button id="copy-prompt">Copy prompt</button></div>
+      <details>
+        <summary>agent_task.md (packet for the Antigravity agent)</summary>
+        <pre id="agent-task" class="scroll"></pre>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Verification log</h2>
+      <div id="verify-summary" class="hint">No workspace selected.</div>
+      <div id="verify-list" class="scroll"></div>
+    </section>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+Using the exact character design from Image 1 (Character Sheet) and the exact environment style and lighting from Image 2 (Environment Plate):
+
+ACTION & POSE (VARIABLE): {new_action_and_expression}
+CAMERA & FRAMING (VARIABLE): {new_camera_angle}
+
+STRICT CONSISTENCY LOCKS:
+- Character must match Image 1's exact proportions, outfit, {character_spec.line_art}, and {character_spec.shading_style}.
+- Environment must match Image 2's {environment_spec.setting} and {environment_spec.texture_detail}.
+- Lighting must strictly follow: Key light {lighting_spec.key_light}, Rim/Fill {lighting_spec.rim_and_fill}, Shadows {lighting_spec.shadow_quality}.
+- Do not alter the character's art medium to match the background if Image 1 is 2D and Image 2 is 3D; preserve the exact hybrid contrast.
+- FACE RULE: every expression keeps the face features (mustache, hair, glasses) — identical to the character sheet; only mouth, brows and eyelids change.
+- Compare the result against the source keyframe before accepting it: face features, outfit, proportions, palette and medium must all match.
+
+EXACT REPRODUCTION (top rule): exactly how it was in the video, whatever the animation style — no beautifying, no proportion changes, no outfit simplification, no medium conversion (a flat stick character stays flat even inside a 3D environment). Obey the exact rendering traits: proportions in head-units, line weight/colour, shading model, texture/grain, eye/mouth construction, face features (mustache, hair, glasses, hat), outfit details and exact hex colours, environment construction, lighting direction/temperature/shadow hardness. Use ALL attached source keyframes as reference; the verified hero panel is the identity anchor for every other panel.

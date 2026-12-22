@@ -1,0 +1,8 @@
+# Optional extras — install only the lines for features you actually use.
+# None of these are needed for the Antigravity-agent flow.
+pydantic>=2.0             # optional schema models in config/schemas.py
+# scenedetect>=0.6        # alternative scene detection (built-in histogram cuts work without it)
+# opencv-python>=4.8      # not required; sharpness/clustering use numpy
+# torch + transformers    # CLIP verification (stage 4 --metric clip) — large download
+# insightface + onnxruntime  # ArcFace verification (stage 4 --metric arcface)
+# rembg                   # 2D background removal (blueprint branch A)

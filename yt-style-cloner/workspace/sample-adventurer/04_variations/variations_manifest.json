@@ -1,0 +1,19 @@
+{
+  "video_id": "sample-adventurer",
+  "provider": "none",
+  "hybrid": false,
+  "variations": [
+    {
+      "action": "running forward, sword raised, laughing",
+      "camera": "eye-level medium shot",
+      "prompt_path": "/home/hatch/workspace/your_files/yt-style-cloner/workspace/sample-adventurer/04_variations/variation_00_running-forward-sword-raised-laughing_prompt.txt",
+      "image_path": null
+    },
+    {
+      "action": "sitting by a campfire, calm smile",
+      "camera": "eye-level medium shot",
+      "prompt_path": "/home/hatch/workspace/your_files/yt-style-cloner/workspace/sample-adventurer/04_variations/variation_01_sitting-by-a-campfire-calm-smile_prompt.txt",
+      "image_path": null
+    }
+  ]
+}

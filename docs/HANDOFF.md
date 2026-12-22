@@ -1,5 +1,62 @@
 # Handoff
 
+## Current status — Hybrid renderer direction, 2026-12-22
+
+- Completed: Prototyped `nocodehack/animation-engine` in an isolated checkout and venv. The five-second code-built 3D patrol-soldier wave is at `out/animation-engine-soldier-prototype-20261222/`; no app renderer/UI was changed and no paid API/key was used. Engine doctor passed on Intel UHD Graphics 620 / OpenGL 3.3; the silent H.264 output is 540×960, 30 fps, 150 frames, and was visually inspected.
+- Direction requested: The finished app should let its agent select or recommend Three.js, Python/ModernGL, or explicit use of both for a scene. The app should validate selections against renderer capabilities and use structured scene data; this is a future target, not implemented or yet authorized for integration.
+- In progress: No renderer integration has started. The prototype is a code-built approximation, not an image-to-mesh conversion. Its source checkout is `%TEMP%\creatorize-animation-engine-prototype-20261222`.
+- Blocked/limits: Same-scene quality, render-time, and memory comparisons are not measured; only 540×960 Windows rendering is verified. macOS packaging/support and any combined-renderer composition path are untested. The engine's video check requires audio, which this silent prototype lacks.
+- Next three tasks: (1) define the shared scene description and renderer capability/selection rules; (2) render the same scene in both engines and compare visuals, time, and memory; (3) integrate only after review, then verify packaged Windows and macOS workflows.
+
+## Current status — Code-driven patrol wave, 2026-12-22
+
+- Completed: Created a five-second vertical trench animation using the supplied soldier's fixed head/body artwork and code-drawn, time-driven limbs; no skeleton, rig, cutout deformation or image-to-video generation is used. Scene, renderer and exports are in `out/wwi-patrol-soldier-code-wave-20261222-0859/`.
+- Verified: Rendered and inspected 100 frames at 20 fps. MP4 is H.264, 720×1280, exactly 5 seconds; GIF is 100 frames and 5000 ms. `npm run build`, `npm run typecheck`, `npm test` (85 passed, 1 skipped) and `git diff --check` passed. No commit was made.
+- In progress: Superseded by the request to prototype the ModernGL engine above; the earlier MP4/GIF remain available.
+- Blocked: None.
+- Next three tasks: (1) review the delivered animation; (2) adjust framing or hand motion if requested; (3) decide whether to reuse the source-texture preset in another scene.
+
+## Current status — Muse panels and patrol-soldier rig, 2026-12-22
+
+- Completed: recorded Muse's scores and notes for all 71 imported panels while keeping every status `pending` (Muse reported 24 “pass” and 47 “NOT EXACT”). Built 13 library assets, all pending review. Added source-derived head/torso cutouts and separate FK limb parts to the patrol-soldier 2D rig; rendered and visually inspected the smile pose and a five-frame FK wave loop at `yt-style-cloner/asset_library/assets/character_trench-patrol-soldiers/rig2d/previews/`. Built the workspace report at `yt-style-cloner/workspace/The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_/report.html`.
+- Verified: `verify_status` reports 71 pending, zero pass/fail; all 13 assets are pending; the patrol 2D rig has 18 bones, 19 saved part slots and no missing part files. `python -m unittest discover tests` passed (59 tests). No application source code changed and no commit was made.
+- In progress: human review of Muse panels and art-to-source matching. The other two character 2D rigs remain scaffolds without separated art. The 3D packages provide armatures/references/scripts, not modeled 3D characters.
+- Blocked: do not use any of the pending assets for animation until reviewed; 47 Muse verdicts are NOT EXACT. No Blender character mesh has been modeled.
+- Next three tasks: (1) review pending panels against source keyframes and record human verdicts; (2) prepare art parts for the other character rigs; (3) model and rig a 3D character in Blender only if needed, then rebuild the report and test a shot using approved assets. The earlier FK wave preview was superseded for the requested animation by the no-rig render above.
+
+## Current status — Generated-output cleanup and frame archive, 2026-12-21
+
+- Completed: removed the three selected documentary test-render folders, `out/shot-image-documentary-demo`, and the empty failed `uvpU0esK` workspace. Preserved all other `out` projects and app/UI assets. Removed unused `Quick` and `ChannelDashboard` duration declarations, plus unused CreateModal state setters.
+- Delivered: `yt-style-cloner/workspace/_exports/all-frame-workspaces-with-source-video-2026-12-21.zip` contains both populated cloner workspaces and the supplied source MP4 (350 entries; 63 keyframe/crop/cluster image files and 2 contact sheets). Removed the earlier incomplete intermediate archive.
+- Verified: `npm run typecheck`, `npm test` (85 passed, 1 skipped), TypeScript `noUnusedLocals`/`noUnusedParameters`, and `git diff --check` all passed.
+- In progress: no broader Electron/CommonJS dead-code audit has been performed; preserve those files until unused call paths can be confirmed.
+- Blocked: none.
+- Next three tasks: (1) audit Electron/CommonJS for provably unused code before any removals; (2) review remaining `out` project renders only if Samuel requests further cleanup; (3) upload the archive to Muse and wait for its returned panels ZIP.
+
+## Current status — Muse generation-pack handoff, 2026-12-21
+
+- Completed: ingested the owner-authorized local video into workspace `The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_`; visually inspected keyframes and saved the 2D-character/3D-environment spec. Exported and verified a generation pack with 12 keyframes, contact sheet, spec, prompts, manifest and `GENERATE_ME.md`; 71 expected panels, including day/night/snow/rain environment and lighting variants. No images were generated here and Muse was not contacted.
+- Verified: 14 scenes, 3 location clusters, palette `#392E38 #311B1C #EEE5D7 #AB7E57 #AEB5C9`; the ZIP exists at `yt-style-cloner/workspace/_exports/The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_-generation-pack.zip`. Local-file ingest provided no title/channel metadata.
+- In progress: waiting for Samuel to upload the generation-pack ZIP to Muse and return Muse's panels ZIP.
+- Blocked: none.
+- Next three tasks: (1) import Samuel's returned panels ZIP with `import_generated_panels`; (2) report imported/missing/extra/duplicate/rejected panels and record Muse's scores as pending review; (3) after review, build the asset library, rigs and report.
+
+## Current status — Local yt-style-cloner MCP server, 2026-12-21
+
+- Completed: created `yt-style-cloner/mcp_server.py` (Python stdlib-only stdio JSON-RPC 2.0 server, stderr logging, 25 tools wrapping the existing pipeline modules plus new asset-library, rig, shot-plan and asset-pack functions) and `yt-style-cloner/.venv` from `requirements.txt`. Registered `yt-style-cloner` in `opencode.json` (repo root, local command/args shape) and in `%USERPROFILE%\.gemini\config\mcp_config.json` (preserving existing `context`/`paper` entries). No API keys or secrets were written.
+- Verified: existing suite `.venv\Scripts\python.exe -m unittest discover tests` → 17 tests OK; isolated full self-test of all 25 tools, error paths, import/export, rigs, shots, panels, spec and report passed; direct MCP handshake (protocol `2025-11-25`, `yt-style-cloner 2.0.0`, ping OK, `tools/list` = 25); `opencode mcp list` shows `yt-style-cloner connected`; a live OpenCode call to `list_workspaces` returned the existing `sample-adventurer` workspace. ffmpeg/ffprobe 9.0.1 were already installed. `check_first_run.py` and `INTEGRATION.md` do not exist in the repo.
+- In progress: none for this task.
+- Blocked: none.
+- Next three tasks: (1) run one real end-to-end ingest/render flow in the app or via MCP when the owner provides a video; (2) add `check_first_run.py`/`INTEGRATION.md` only if the owner wants them; (3) commit the new MCP server and config changes when the owner authorizes it (no commit was made; worktree also had unrelated pre-existing changes).
+
+## Current status — First 2D-in-3D character slice, 2026-12-17
+
+- Completed: connected original CanvasTexture sprite characters to new 3D Cartoon Shorts builds, live Three.js preview and offscreen export; enabled asset-free walk travel and updated the director prompt to exclude 3D cast/contact beats. Legacy model scenes remain supported.
+- Verified: `npm test` (85 passed, 1 skipped), `npm run typecheck`, `npm run build`, and a nine-frame renderer smoke. Inspected frames show the flat character grounded in the dimensional park set, traveling, and settling after the walk. Packaged Orbital Desk at `%LOCALAPPDATA%\Programs\Orbital Desk`; the previous installation is retained as a timestamped sibling backup. This is an experimental baseline, not quality parity. A small accidental line across the face was found in frame inspection and fixed.
+- In progress: build and inspect a real original 3D Cartoon Shorts project in Orbital Desk; improve character art and staging from that review.
+- Blocked: no AI-generated project or installed-app UI review was run. The temporary smoke used a hand-authored scene; no real project data was changed.
+- Next three tasks: (1) open Orbital Desk and render one original one-character/one-action project; (2) review the full shot in the app and refine sprite art/set framing from observed issues; (3) add contact choreography only after the simple action slice is visually convincing.
+
 ## Current status — Studio frame review and original animation baseline, 2026-12-17
 
 - Completed: added a Review step to the Studio pipeline and a 3D Cartoon frame board. It shows one midpoint still per shot, displays dark-frame warnings, and seeks the timeline when a still is selected. Scene edits invalidate the saved review. The board does not rate animation quality.

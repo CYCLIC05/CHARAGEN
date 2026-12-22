@@ -12,7 +12,7 @@ const out = path.resolve(output), dist = path.resolve(__dirname, '../dist');
 fs.mkdirSync(path.join(out, 'frames'), { recursive: true });
 const token = crypto.randomBytes(16).toString('hex');
 let status = { state: 'waiting', frames: 0 }, encoding = false;
-const html = mode => `<!doctype html><html><head><title>Creatorize — animation sample</title><style>body{margin:0;background:#10121b;color:#edf0f8;font:16px Arial;text-align:center}h1{font-size:20px;margin:16px}iframe{width:450px;height:800px;border:0;max-height:85vh}#status{margin:10px}</style></head><body><h1>The Question Fee · 8-second animation sample</h1><div id="status">Loading the renderer…</div><iframe src="/render.html"></iframe><script>
+const html = mode => `<!doctype html><html><head><title>Creatorize Renderer Preview</title><style>body{margin:0;background:#10121b;color:#edf0f8;font:16px Arial;text-align:center}h1{font-size:20px;margin:16px}iframe{width:450px;height:800px;border:0;max-height:85vh}#status{margin:10px}</style></head><body><h1>Scene frame preview</h1><div id="status">Loading the renderer…</div><iframe src="/render.html"></iframe><script>
 const scene=${JSON.stringify(scene).replace(/</g, '\\u003c')};
 const token=${JSON.stringify(token)}, mode=${JSON.stringify(mode)};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -24,7 +24,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  w.document.querySelector('canvas').style.cssText='width:100%;height:auto;display:block';
  const times=mode==='video'?Array.from({length:240},(_,i)=>i/30):[0,1.5,3.2,3.5,4,4.6,5.6,6.6,7.6];
  for(let i=0;i<times.length;i++){
-  const time=times[i],data=w.renderCreatorizeFrame(time,'jpeg');
+  const time=times[i],data=await w.renderCreatorizeFrame(time,'jpeg');
   const response=await fetch('/'+token+'/frame/'+(mode==='video'?i:Math.round(time*1000)),{method:'POST',headers:{'Content-Type':'text/plain'},body:data});
   if(!response.ok)throw new Error(await response.text());
   document.getElementById('status').textContent='Rendering '+(i+1)+' / '+times.length;

@@ -1,0 +1,10 @@
+# Core — everything needed for the no-API-key pipeline, including YouTube
+# input (video URL, channel URL/@handle, or plain channel name).
+# Also install ffmpeg separately (system package): https://ffmpeg.org/download.html
+# For YouTube downloads yt-dlp may also want a JS runtime (deno) — without
+# one some formats can be missing; metadata/channel listing still works.
+Pillow>=10.0
+numpy>=1.24
+PyYAML>=6.0
+requests>=2.31
+yt-dlp>=2024.0

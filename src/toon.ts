@@ -28,6 +28,7 @@ void main(){
   c=mix(c,vec3(.015,.012,.02),min(edge,1.));
   c*=1.-.14*smoothstep(.4,.85,distance(vUv,vec2(.5)));
   gl_FragColor=vec4(c,1.);
+  #include <colorspace_fragment>
 }`;
 const vertexShader=`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`;
 

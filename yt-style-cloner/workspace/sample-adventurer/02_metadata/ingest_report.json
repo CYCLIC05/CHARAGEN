@@ -1,0 +1,24 @@
+{
+  "video_id": "sample-adventurer",
+  "source": "/home/hatch/workspace/your_files/character-sheet/character-sheet.webp",
+  "workspace": "/home/hatch/workspace/your_files/yt-style-cloner/workspace/sample-adventurer",
+  "candidates_sampled": 1,
+  "scenes_detected": 1,
+  "keyframes": [
+    {
+      "scene": 0,
+      "source_frame": "/home/hatch/workspace/your_files/character-sheet/character-sheet.webp",
+      "sharpness": 586.55,
+      "blurry": false,
+      "candidates_in_scene": 1,
+      "keyframe": "/home/hatch/workspace/your_files/yt-style-cloner/workspace/sample-adventurer/01_raw_frames/keyframe_000.jpg"
+    }
+  ],
+  "dominant_hex_palette": [
+    "#F6F5F3",
+    "#E6E1DC",
+    "#998E85",
+    "#2D221E",
+    "#5B5C59"
+  ]
+}

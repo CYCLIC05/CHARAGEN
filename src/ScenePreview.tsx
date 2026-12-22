@@ -5,6 +5,7 @@ import { renderPolished, cameraGlide, sceneFog, castable, configureLook, applyEl
 import { drawStickmanFrame } from './style-renderers/stickman';
 import { drawVoxFrame } from './style-renderers/vox';
 import { drawFlatFrame } from './style-renderers/flat';
+import { createSpriteCharacter, updateSpriteCharacter, type SpriteCharacterInstance } from './sprite-character';
 import { proceduralTexture } from './procedural-textures';
 import { loadLibraryModel, createModelInstance, createFallbackInstance, updateModelInstance, preparePropAttachment, updatePropAttachment, type ModelInstance, type PropAttachmentRuntime } from './model-assets';
 
@@ -53,7 +54,7 @@ function StandardPreview({scene,time,onSelect,look=defaultLook}:{scene:Scene;tim
   const host=useRef<HTMLDivElement>(null),timeRef=useRef(time),selectRef=useRef(onSelect);
   timeRef.current=time;selectRef.current=onSelect;
   const current=shotAt(scene,time);
-  type PreviewObject={mesh:THREE.Object3D;data:Element3D;model?:ModelInstance;attachment?:PropAttachmentRuntime};
+  type PreviewObject={mesh:THREE.Object3D;data:Element3D;model?:ModelInstance;sprite?:SpriteCharacterInstance;attachment?:PropAttachmentRuntime};
   useEffect(()=>{
     const node=host.current;if(!node||!scene.shots.length)return;
     const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
@@ -71,6 +72,11 @@ function StandardPreview({scene,time,onSelect,look=defaultLook}:{scene:Scene;tim
       clear();world.background=new THREE.Color(shot.background||'#dce8e8');world.fog=sceneFog(shot,look);
       const floorMap=proceduralTexture(shot.floorTexture?`floor-${shot.floorTexture}`:undefined);const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:floorMap?'#ffffff':shot.background||'#dce8e8',map:floorMap,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.42;floor.receiveShadow=!!look.shadows;group.add(floor);
       shot.elements.forEach(item=>{
+        if(item.type==='sprite-character'){
+          const sprite=createSpriteCharacter(item);
+          group.add(sprite.group);objects.push({mesh:sprite.group,data:item,sprite});
+          return;
+        }
         if(!item?.id||!Array.isArray(item.position)||item.type==='model')return;
         let geometry:THREE.BufferGeometry;
         if(item.type==='sphere')geometry=new THREE.SphereGeometry(.7,24,16);
@@ -103,7 +109,7 @@ function StandardPreview({scene,time,onSelect,look=defaultLook}:{scene:Scene;tim
     renderer.domElement.addEventListener('click',onClick);
     const resize=new ResizeObserver(()=>{if(!node.clientWidth||!node.clientHeight)return;camera.aspect=node.clientWidth/node.clientHeight;camera.updateProjectionMatrix();renderer.setSize(node.clientWidth,node.clientHeight);});resize.observe(node);
     let frame=0;
-    const draw=()=>{const {shot,index,local}=shotAt(scene,timeRef.current);if(shot&&index!==activeIndex){activeIndex=index;void setShot(shot);}objects.forEach(({data,model})=>{if(model)updateModelInstance(model,data,local);});objects.forEach(object=>{if(object.model)return;applyElementMotion(object.mesh,object.data,local);if(object.attachment)updatePropAttachment(object.mesh,object.data,object.attachment,local);});if(shot)cameraGlide(shot,local,camera);renderPolished(renderer,world,camera,look);frame=requestAnimationFrame(draw);};draw();
+    const draw=()=>{const {shot,index,local}=shotAt(scene,timeRef.current);if(shot&&index!==activeIndex){activeIndex=index;void setShot(shot);}objects.forEach(({data,model,sprite})=>{if(model)updateModelInstance(model,data,local);else if(sprite)updateSpriteCharacter(sprite,data,local);});objects.forEach(object=>{if(object.model||object.sprite)return;applyElementMotion(object.mesh,object.data,local);if(object.attachment)updatePropAttachment(object.mesh,object.data,object.attachment,local);});if(shot)cameraGlide(shot,local,camera);renderPolished(renderer,world,camera,look);frame=requestAnimationFrame(draw);};draw();
     return()=>{shotToken++;cancelAnimationFrame(frame);resize.disconnect();renderer.domElement.removeEventListener('click',onClick);clear();renderer.dispose();node.removeChild(renderer.domElement);};
   },[scene,look]);
   return <div className="scene-preview" ref={host}>{!current.shot&&<div className="preview-empty"><span className="preview-mark">✦</span><strong>No scenes yet</strong><span>Build scenes with Claude to preview your video here.</span></div>}{current.shot&&<div className="preview-label">{current.shot.title}</div>}</div>;

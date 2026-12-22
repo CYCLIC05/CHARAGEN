@@ -23,11 +23,11 @@ Build the Creatorize-like user flow around one 16:9 documentary style before bro
 
 This target supersedes the earlier proposal to make Lemo-Opuscar the production backend. The owner later directed complete removal; its code, vendor library, and style assets have been removed from the product and packaging. Existing project folders remain untouched, although Lemo-formatted projects are no longer supported by the app.
 
-### Current style target — 3D Cartoon Shorts, 2026-11-16
+### Current style target — 3D Cartoon Shorts, corrected 2026-12-17
 
-The owner resumed the Ricks Clips / Creatorize workflow study and asked to connect the demonstrated style path. For this implementation, the target is inferred to be the right-hand Creatorize 3D recreation in the tutorial; keep characters, scripts, sets and assets original. The style is a vertical branch on the existing modular pipeline: the selected agent writes a validated USS shot plan, then Three.js renders locally and FFmpeg muxes narration/music. Blender toon generation is retired for new builds; legacy cartoon projects remain export-compatible and Documentary retains its Blender renderer.
+The owner clarified that the first animation target is a flat 2D character staged inside a dimensional 3D world, not the fully modeled 3D characters previously inferred from the tutorial's right-hand comparison. Preserve the existing `3D Cartoon Shorts` identifier for project compatibility. Keep the Three.js environment, camera and FFmpeg export path, and replace the new-build cast with original depth-aware 2D cutout/vector characters. Start with one character and one simple readable action before adding complex interaction. Existing 3D-model scenes remain readable/exportable.
 
-The current Three.js cast and environments are still primitive. This is a renderer restart, not quality parity with the tutorial. Google Flow's signed-in browser workflow, model/effort and time-limit controls, a Solid/Look toggle, richer custom cast/prop rigs and full visual QA remain future work. Do not describe Flow as connected or Ultra as equivalent to the tutorial's Ultra Edit.
+The first vertical slice now renders original CanvasTexture cutout characters as depth-aware sprites in both Three.js preview and export, with deterministic walk travel and basic expression/action changes. New builds use sprites rather than premade character models; existing 3D-model scenes remain compatible. This is an experimental baseline, not a quality-parity claim: richer art, contact choreography and full visual QA remain future work. Google Flow's signed-in browser workflow, model/effort and time-limit controls, and a Solid/Look toggle also remain future work. Do not describe Flow as connected or Ultra as equivalent to the tutorial's Ultra Edit.
 
 ## New direction — 2026-11-11
 

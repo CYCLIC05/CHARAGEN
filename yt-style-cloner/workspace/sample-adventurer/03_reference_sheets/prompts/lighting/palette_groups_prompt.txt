@@ -1,0 +1,9 @@
+Create a lighting reference sheet for this video's style, based strictly on the attached source keyframe(s).
+LAYOUT: top row — the main environment (neutral studio backdrop) shown three ways: key light only, key + fill, full lighting with rim. Bottom row — a colour palette bar with exact colours #C75124, #3F7A3A, #B8BEC2, #6B4630, #53D8E8, and three labelled swatch groups: base colours, highlight colours, shadow colours sampled from the source.
+LIGHTING LOCK: key light soft key from upper left, neutral white; rim/fill gentle fill, faint cyan glow from sword; shadow quality soft contact shadows only.
+Character medium 3D_stylized, environment medium 3D_stylized — if hybrid, show the flat character lighting and the environment lighting separately and label which is which.
+Match the source keyframe's light direction, colour temperature and shadow hardness exactly. No extra characters, no watermark.
+
+EXACT REPRODUCTION (top rule): exactly how it was in the video, whatever the animation style — no beautifying, no proportion changes, no outfit simplification, no medium conversion (a flat stick character stays flat even inside a 3D environment). Obey the exact rendering traits: proportions in head-units, line weight/colour, shading model, texture/grain, eye/mouth construction, face features (mustache, hair, glasses, hat), outfit details and exact hex colours, environment construction, lighting direction/temperature/shadow hardness. Use ALL attached source keyframes as reference; the verified hero panel is the identity anchor for every other panel.
+
+THIS PANEL ONLY: Palette groups. Base / highlight / shadow colour swatch groups from the source.

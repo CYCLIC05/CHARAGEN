@@ -1,0 +1,180 @@
+{
+  "character_medium": "2D illustrated stick-figure/cutout characters (flat, outlined 2D artwork)",
+  "environment_medium": "3D stylized game-like environment",
+  "character_spec": {
+    "archetype": "A group of simplified WWI-era soldiers; the prominent commander is the mustached, spiked-helmet officer. Names are not shown in the sampled frames.",
+    "proportions": "Large circular heads over compact rounded or capsule-shaped torsos, with very long thin dark stick arms and legs. Preserve individual head-to-body proportions from each source frame.",
+    "line_art": "Bold dark brown/near-black outlines around pale circular faces and uniform silhouettes; slender dark limbs. Keep clean, simple face marks.",
+    "shading_style": "Flat illustrated 2D character shapes with restrained soft shading, staged against dimensional 3D scenery. Do not convert characters into fully modeled 3D figures.",
+    "face_and_hair": "Commander: pale round face, small dark oval eyes, heavy angled black brows and a large curved dark moustache with gray highlights. No hair or eyewear is visible. Other soldiers have simple dot/oval eyes and small varied mouths; retain each visible expression and face detail.",
+    "outfit_and_accessories": "Commander wears a dark domed helmet with gold piping, side trim and a tall gold spike; slate blue-gray coat with red collar/front, gold buttons and a dark belt. Other soldiers wear source-specific olive/khaki or blue-gray uniforms, simple belts/pouches and green or steel-gray helmets. Do not standardize variants or invent exact hex values beyond the extracted palette."
+  },
+  "environment_spec": {
+    "setting": "Stylized World War I battlefield centered on an unusual blasted, cut tree and connected trench positions, plus an interior field command room.",
+    "architecture_and_props": "Open battlefield: tall deeply grooved broken tree trunk, shell-scarred earth, low trench revetments, stacked sandbags, stakes and barbed wire, distant structures and smoke. Command room: warm plank walls and beams, corrugated roof, bare hanging bulb, notices, shelves, benches and a large map table with miniature markers. Preserve the single framed battlefield-display insert as a distinct source shot.",
+    "camera_lens": "Vertical 9:16 short-form composition; varied low and eye-level views, close character/map shots and wider establishing views. Preserve each keyframe crop and perspective rather than imposing a new camera.",
+    "texture_detail": "Dimensional 3D wood grain and deeply striated bark, rough earth, individually shaped sandbags, timber/reed trench lining, metal wire and stakes; warm worn wood inside. Stylized, clearly rendered materials rather than photorealistic documentary footage."
+  },
+  "lighting_spec": {
+    "key_light": "Outdoor scenes range from bright cool daylight under blue-gray clouds to low warm sunset; one night view has a cool blue sky and bright moon-like light. Interior scenes use warm overhead practical light.",
+    "rim_and_fill": "Cool sky fill outdoors with warm low-angle highlights on bark, sandbags and uniforms; warm localized ceiling-bulb fill in the command room.",
+    "shadow_quality": "Directional soft-to-moderate shadows outdoors with visible contact shadows; stronger warm/cool contrast at night; interior shadows fall from ceiling beams and table furniture.",
+    "dominant_hex_palette": [
+      "#392E38",
+      "#311B1C",
+      "#EEE5D7",
+      "#AB7E57",
+      "#AEB5C9"
+    ]
+  },
+  "characters": [
+    {
+      "name": "Mustached spiked-helmet commander",
+      "archetype": "Prominent field commander at the map table and in the battlefield; source does not provide a name.",
+      "proportions": "Oversized circular head, compact rounded torso and very long thin stick limbs; retain the large helmet-to-head silhouette.",
+      "face_features": "Pale circular face, small dark oval eyes, heavy angled brows, thick curved dark moustache with gray highlights. No visible hair or glasses. Keep moustache and helmet details through every expression.",
+      "outfit_and_accessories": "Dark charcoal domed helmet, gold brim piping and side trim, tall gold spike; blue-gray coat, red collar/front panel, gold buttons and dark belt.",
+      "signature_detail": "The large curved moustache beneath the black-and-gold spiked helmet.",
+      "rendering_traits": "Flat 2D illustrated/cutout character with thick dark outline, placed in 3D sets; restrained shading on helmet and coat; preserve exact face-feature placement and silhouette.",
+      "expressions": [
+        "stern",
+        "angry",
+        "speaking",
+        "grimacing"
+      ],
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ]
+    },
+    {
+      "name": "Trench patrol soldiers",
+      "archetype": "Recurring supporting soldiers shown in groups in and around the trench.",
+      "proportions": "Circular heads, short rounded uniform torsos, narrow belts and long thin stick limbs; proportions vary slightly between figures.",
+      "face_features": "Pale circular faces with simple dark eyes, brows and small distinct mouths; some show teeth or worried expressions. Do not add moustaches, hair or glasses unless visible on a specific source figure.",
+      "outfit_and_accessories": "Source-specific olive/khaki or blue-gray tunics, simple dark belts/pouches, and green or steel-gray rounded helmets. Keep each soldier design and uniform color distinct.",
+      "signature_detail": "Simple outlined round faces and compact uniforms with belt details.",
+      "rendering_traits": "Flat illustrated 2D figures with dark outlines against textured 3D battlefield environments.",
+      "expressions": [
+        "neutral",
+        "alert",
+        "smiling",
+        "worried",
+        "gritting teeth"
+      ],
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ]
+    },
+    {
+      "name": "Sword-bearing olive-uniform soldier",
+      "archetype": "Single visible soldier beside the blasted tree.",
+      "proportions": "Large round head over a narrow rounded tunic body; long thin dark legs and arms.",
+      "face_features": "Pale circular face, dark angled brows and a gritted-teeth mouth; no moustache, hair or eyewear visible.",
+      "outfit_and_accessories": "Olive helmet and mustard/olive uniform with small chest and belt details; holds a slender curved sword aloft.",
+      "signature_detail": "Raised curved sword and olive helmet.",
+      "rendering_traits": "Flat outlined 2D character placed in a 3D battlefield shot; preserve the raised-arm pose and source silhouette.",
+      "expressions": [
+        "strained",
+        "gritting teeth"
+      ],
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ]
+    }
+  ],
+  "environments": [
+    {
+      "name": "Blasted tree and open trench battlefield",
+      "setting": "Open WWI-style battlefield around a huge broken, deeply grooved tree, with trench positions and distant war-scarred terrain.",
+      "architecture_and_props": "Tall bare/cut tree trunk; shell-scarred muddy ground; stacked tan sandbags; wood or reed trench revetments; stakes, barbed wire, distant structures and occasional smoke. Retain the wide horizon and battlefield scale.",
+      "camera_lens": "Vertical 9:16 frames ranging from low-angle tree views to eye-level soldier shots and wider trench views.",
+      "texture_detail": "Rugged striated bark, irregular earth and crater textures, woven/wood trench lining, rough sandbags, metal wire and stakes; stylized 3D surface detail.",
+      "rendering_traits": "3D stylized environment, warm earth and timber against blue-gray skies; geometry and composition stay fixed across lighting/weather variants.",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ]
+    },
+    {
+      "name": "Wooden field command room",
+      "setting": "Interior wooden field office/bunker where the commander briefs soldiers over a battlefield map.",
+      "architecture_and_props": "Horizontal plank walls, heavy timber beams, corrugated roof, hanging bare bulb, paper notices and shelves; large map table, small model soldiers/markers, flags, rulers and a pencil holder; benches and timber floor.",
+      "camera_lens": "Vertical close and medium views centered on the officer and map table; preserve the crowded, enclosed framing.",
+      "texture_detail": "Warm worn wood grain, dark beam seams, paper maps and notices, simple metal light fitting and small painted map pieces.",
+      "rendering_traits": "Dimensional 3D wooden set with warm overhead light; keep the map-table layout and room geometry consistent.",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ]
+    },
+    {
+      "name": "Framed battlefield-display insert",
+      "setting": "Single insert shot showing the blasted-tree battlefield inside a dark-edged rectangular display/frame; physical context is ambiguous in this one frame.",
+      "architecture_and_props": "Large gray rectangular housing with a thick dark frame and an inset view of the same tree and battlefield; preserve the framing as shown rather than inventing additional room details.",
+      "camera_lens": "Tight vertical insert focused on the framed landscape with part of the battlefield visible around it.",
+      "texture_detail": "Smooth gray housing and dark bezel against textured battlefield terrain.",
+      "rendering_traits": "3D stylized framed insert; use the source image as authority and do not infer a different device or location.",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "name": "Blasted cut tree",
+      "description": "Very tall, broken/cut trunk with dramatic deeply grooved vertical bark and exposed jagged top; central landmark of the battlefield.",
+      "owner": "set dressing"
+    },
+    {
+      "name": "Trench parapets and sandbags",
+      "description": "Low trench lines with layered tan irregular sandbags, timber/reed revetments and stakes.",
+      "owner": "set dressing"
+    },
+    {
+      "name": "Barbed-wire defenses",
+      "description": "Thin dark wire strung across rows of slender stakes in the open battlefield.",
+      "owner": "set dressing"
+    },
+    {
+      "name": "Field map table",
+      "description": "Large pale paper map with red and blue route/front lines, small colored markers, miniature soldiers/flags, rulers and a wooden pencil holder.",
+      "owner": "command room"
+    },
+    {
+      "name": "Curved sword",
+      "description": "Slender curved blade raised by the olive-uniform soldier in the tree scene; preserve its narrow silhouette and source pose.",
+      "owner": "Sword-bearing olive-uniform soldier"
+    },
+    {
+      "name": "Framed battlefield display",
+      "description": "Gray rectangular housing with thick dark bezel and an inset image/view of the blasted tree battlefield; context uncertain from one frame.",
+      "owner": "set dressing"
+    }
+  ],
+  "branding": {
+    "present": false,
+    "name": "",
+    "description": "No channel logo or watermark is apparent in the inspected keyframes. Burned-in subtitles are visible but are captions, not identified as branding."
+  },
+  "lighting_variants": [
+    "day",
+    "night",
+    "snow",
+    "rain"
+  ]
+}

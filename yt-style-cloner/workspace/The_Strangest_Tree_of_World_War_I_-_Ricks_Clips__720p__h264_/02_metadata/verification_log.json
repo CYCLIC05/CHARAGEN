@@ -1,0 +1,2564 @@
+{
+  "version": 2,
+  "required_source_comparison": true,
+  "face_features_rule": "every expression keeps the face features (mustache, hair, glasses)",
+  "exactness_rule": "EXACT REPRODUCTION: generate the sheet exactly how it was in the video, for any animation style it sees. No beautifying, no proportion changes, no outfit simplification, no medium conversion (a flat stick character stays flat even inside a 3D environment). Capture and obey the exact rendering traits: proportions in head-units, line weight and colour, shading model, texture/grain, eye and mouth construction, face features (mustache, hair, glasses, hat), outfit details and exact hex colours, environment construction, lighting direction, temperature and shadow hardness. Use multiple source keyframes per character/location as references, generate the hero panel first, verify it against the source, and lock it as the identity anchor for every other panel.",
+  "instruction": "Side-by-side source-vs-generated comparison for EVERY panel. Score each check 0-5 (face features, proportions, outfit, palette, line/shading, medium; 5 = indistinguishable from the source). A panel passes only when every check scores >=4. On fail, regenerate ONLY that panel with a correction note naming the exact drift appended to its prompt, up to 3 regenerations. A panel still failing after the cap is flagged not_exact in the report \u2014 never silently accepted.",
+  "panels": [
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "hero",
+      "label": "Hero pose",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/hero.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "fail",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 3.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Mustache smaller/thinner than huge downturned source mustache in full-body cells.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "turnaround_front",
+      "label": "Turnaround \u2014 front",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/turnaround_front.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "fail",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 3.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Mustache smaller/thinner than huge downturned source mustache in full-body cells.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "turnaround_3q",
+      "label": "Turnaround \u2014 3/4",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/turnaround_3q.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "fail",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 3.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Mustache smaller/thinner than huge downturned source mustache in full-body cells.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "turnaround_side",
+      "label": "Turnaround \u2014 side profile",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/turnaround_side.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "fail",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 3.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Side mustache tiny vs source.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "turnaround_back",
+      "label": "Turnaround \u2014 back",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/turnaround_back.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "expression_neutral",
+      "label": "Expression \u2014 neutral",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/expression_neutral.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Mustache thicker/straighter than source but face features kept.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "expression_happy",
+      "label": "Expression \u2014 happy",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/expression_happy.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "fail",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 3.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Mustache lifted to show mouth; source mustache covers mouth.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "expression_angry",
+      "label": "Expression \u2014 angry",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/expression_angry.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "expression_shocked",
+      "label": "Expression \u2014 shocked",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/expression_shocked.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "fail",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 3.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Eyes enlarged round vs small oval source eyes.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "signature_detail",
+      "label": "Signature detail close-up",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/signature_detail.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_mustached-spiked-helmet-commander",
+      "panel_id": "palette_bar",
+      "label": "Palette bar",
+      "subject": "Mustached spiked-helmet commander",
+      "candidate": "03_reference_sheets/panels/character_mustached-spiked-helmet-commander/palette_bar.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 5.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.29,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Rendered programmatically from character colours.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "hero",
+      "label": "Hero pose",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/hero.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Representative patrol soldier (smiling olive design) chosen for group sheet; hero/front/3q near-identical poses.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "turnaround_front",
+      "label": "Turnaround \u2014 front",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/turnaround_front.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Representative patrol soldier (smiling olive design) chosen for group sheet; hero/front/3q near-identical poses.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:48+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "turnaround_3q",
+      "label": "Turnaround \u2014 3/4",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/turnaround_3q.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Representative patrol soldier (smiling olive design) chosen for group sheet; hero/front/3q near-identical poses.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "turnaround_side",
+      "label": "Turnaround \u2014 side profile",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/turnaround_side.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "fail",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 3.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Single stick leg line in profile.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "turnaround_back",
+      "label": "Turnaround \u2014 back",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/turnaround_back.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Representative patrol soldier (smiling olive design) chosen for group sheet; hero/front/3q near-identical poses.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "expression_neutral",
+      "label": "Expression \u2014 neutral",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/expression_neutral.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Representative patrol soldier (smiling olive design) chosen for group sheet; hero/front/3q near-identical poses.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "expression_happy",
+      "label": "Expression \u2014 happy",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/expression_happy.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Representative patrol soldier (smiling olive design) chosen for group sheet; hero/front/3q near-identical poses.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "expression_angry",
+      "label": "Expression \u2014 angry",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/expression_angry.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "fail",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 3.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Angry cell grins instead of scowling.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "expression_shocked",
+      "label": "Expression \u2014 shocked",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/expression_shocked.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Representative patrol soldier (smiling olive design) chosen for group sheet; hero/front/3q near-identical poses.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "signature_detail",
+      "label": "Signature detail close-up",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/signature_detail.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "fail",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 3.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Split stacked helmet/belt close-ups instead of one combined detail.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_trench-patrol-soldiers",
+      "panel_id": "palette_bar",
+      "label": "Palette bar",
+      "subject": "Trench patrol soldiers",
+      "candidate": "03_reference_sheets/panels/character_trench-patrol-soldiers/palette_bar.png",
+      "source_keyframes": [
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_008.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 5.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.29,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Rendered programmatically from character colours.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "hero",
+      "label": "Hero pose",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/hero.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "turnaround_front",
+      "label": "Turnaround \u2014 front",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/turnaround_front.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "turnaround_3q",
+      "label": "Turnaround \u2014 3/4",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/turnaround_3q.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:49+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "turnaround_side",
+      "label": "Turnaround \u2014 side profile",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/turnaround_side.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "turnaround_back",
+      "label": "Turnaround \u2014 back",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/turnaround_back.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "expression_neutral",
+      "label": "Expression \u2014 neutral",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/expression_neutral.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "expression_happy",
+      "label": "Expression \u2014 happy",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/expression_happy.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "fail",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 3.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Closed arc eyes differ from source eye construction.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "expression_angry",
+      "label": "Expression \u2014 angry",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/expression_angry.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "expression_shocked",
+      "label": "Expression \u2014 shocked",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/expression_shocked.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.14,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Flat 2D design matches source; minor proportion simplification.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "signature_detail",
+      "label": "Signature detail close-up",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/signature_detail.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "fail",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 3.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 3.86,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Helmet cropped at cell edge in sword close-up.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "character_sword-bearing-olive-uniform-soldier",
+      "panel_id": "palette_bar",
+      "label": "Palette bar",
+      "subject": "Sword-bearing olive-uniform soldier",
+      "candidate": "03_reference_sheets/panels/character_sword-bearing-olive-uniform-soldier/palette_bar.png",
+      "source_keyframes": [
+        "keyframe_000.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 5.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.29,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Rendered programmatically from character colours.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "environment_blasted-tree-and-open-trench-battlefield",
+      "panel_id": "empty_plate",
+      "label": "Empty environment plate",
+      "subject": "Blasted tree and open trench battlefield",
+      "candidate": "03_reference_sheets/panels/environment_blasted-tree-and-open-trench-battlefield/empty_plate.png",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Leans photoreal vs stylized 3D source; faint industrial skyline added; weather cells add sandbag foreground not in day plate.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "environment_blasted-tree-and-open-trench-battlefield",
+      "panel_id": "angle_wide",
+      "label": "Wide establishing angle",
+      "subject": "Blasted tree and open trench battlefield",
+      "candidate": "03_reference_sheets/panels/environment_blasted-tree-and-open-trench-battlefield/angle_wide.png",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Leans photoreal vs stylized 3D source; faint industrial skyline added; weather cells add sandbag foreground not in day plate.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "environment_blasted-tree-and-open-trench-battlefield",
+      "panel_id": "angle_close",
+      "label": "Close detail angle",
+      "subject": "Blasted tree and open trench battlefield",
+      "candidate": "03_reference_sheets/panels/environment_blasted-tree-and-open-trench-battlefield/angle_close.png",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Leans photoreal vs stylized 3D source; faint industrial skyline added; weather cells add sandbag foreground not in day plate.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:50+00:00"
+    },
+    {
+      "sheet_id": "environment_blasted-tree-and-open-trench-battlefield",
+      "panel_id": "angle_reverse",
+      "label": "Reverse angle",
+      "subject": "Blasted tree and open trench battlefield",
+      "candidate": "03_reference_sheets/panels/environment_blasted-tree-and-open-trench-battlefield/angle_reverse.png",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Leans photoreal vs stylized 3D source; faint industrial skyline added; weather cells add sandbag foreground not in day plate.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_blasted-tree-and-open-trench-battlefield",
+      "panel_id": "lighting_day",
+      "label": "Lighting variant \u2014 day",
+      "subject": "Blasted tree and open trench battlefield",
+      "candidate": "03_reference_sheets/panels/environment_blasted-tree-and-open-trench-battlefield/lighting_day.png",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Leans photoreal vs stylized 3D source; faint industrial skyline added; weather cells add sandbag foreground not in day plate.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_blasted-tree-and-open-trench-battlefield",
+      "panel_id": "lighting_night",
+      "label": "Lighting variant \u2014 night",
+      "subject": "Blasted tree and open trench battlefield",
+      "candidate": "03_reference_sheets/panels/environment_blasted-tree-and-open-trench-battlefield/lighting_night.png",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Leans photoreal vs stylized 3D source; faint industrial skyline added; weather cells add sandbag foreground not in day plate.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_blasted-tree-and-open-trench-battlefield",
+      "panel_id": "lighting_snow",
+      "label": "Lighting variant \u2014 snow",
+      "subject": "Blasted tree and open trench battlefield",
+      "candidate": "03_reference_sheets/panels/environment_blasted-tree-and-open-trench-battlefield/lighting_snow.png",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Leans photoreal vs stylized 3D source; faint industrial skyline added; weather cells add sandbag foreground not in day plate.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_blasted-tree-and-open-trench-battlefield",
+      "panel_id": "lighting_rain",
+      "label": "Lighting variant \u2014 rain",
+      "subject": "Blasted tree and open trench battlefield",
+      "candidate": "03_reference_sheets/panels/environment_blasted-tree-and-open-trench-battlefield/lighting_rain.png",
+      "source_keyframes": [
+        "keyframe_000.jpg",
+        "keyframe_001.jpg",
+        "keyframe_002.jpg",
+        "keyframe_003.jpg",
+        "keyframe_004.jpg",
+        "keyframe_006.jpg",
+        "keyframe_010.jpg",
+        "keyframe_011.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Leans photoreal vs stylized 3D source; faint industrial skyline added; weather cells add sandbag foreground not in day plate.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_wooden-field-command-room",
+      "panel_id": "empty_plate",
+      "label": "Empty environment plate",
+      "subject": "Wooden field command room",
+      "candidate": "03_reference_sheets/panels/environment_wooden-field-command-room/empty_plate.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Wood rendering somewhat photoreal; tight crop cuts roof/bulb in plate; snow/rain share snowy window. Sheet regenerated once for variant order.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_wooden-field-command-room",
+      "panel_id": "angle_wide",
+      "label": "Wide establishing angle",
+      "subject": "Wooden field command room",
+      "candidate": "03_reference_sheets/panels/environment_wooden-field-command-room/angle_wide.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Wood rendering somewhat photoreal; tight crop cuts roof/bulb in plate; snow/rain share snowy window. Sheet regenerated once for variant order.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_wooden-field-command-room",
+      "panel_id": "angle_close",
+      "label": "Close detail angle",
+      "subject": "Wooden field command room",
+      "candidate": "03_reference_sheets/panels/environment_wooden-field-command-room/angle_close.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Wood rendering somewhat photoreal; tight crop cuts roof/bulb in plate; snow/rain share snowy window. Sheet regenerated once for variant order.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_wooden-field-command-room",
+      "panel_id": "angle_reverse",
+      "label": "Reverse angle",
+      "subject": "Wooden field command room",
+      "candidate": "03_reference_sheets/panels/environment_wooden-field-command-room/angle_reverse.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Wood rendering somewhat photoreal; tight crop cuts roof/bulb in plate; snow/rain share snowy window. Sheet regenerated once for variant order.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_wooden-field-command-room",
+      "panel_id": "lighting_day",
+      "label": "Lighting variant \u2014 day",
+      "subject": "Wooden field command room",
+      "candidate": "03_reference_sheets/panels/environment_wooden-field-command-room/lighting_day.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Wood rendering somewhat photoreal; tight crop cuts roof/bulb in plate; snow/rain share snowy window. Sheet regenerated once for variant order.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_wooden-field-command-room",
+      "panel_id": "lighting_night",
+      "label": "Lighting variant \u2014 night",
+      "subject": "Wooden field command room",
+      "candidate": "03_reference_sheets/panels/environment_wooden-field-command-room/lighting_night.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Wood rendering somewhat photoreal; tight crop cuts roof/bulb in plate; snow/rain share snowy window. Sheet regenerated once for variant order.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_wooden-field-command-room",
+      "panel_id": "lighting_snow",
+      "label": "Lighting variant \u2014 snow",
+      "subject": "Wooden field command room",
+      "candidate": "03_reference_sheets/panels/environment_wooden-field-command-room/lighting_snow.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Wood rendering somewhat photoreal; tight crop cuts roof/bulb in plate; snow/rain share snowy window. Sheet regenerated once for variant order.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:51+00:00"
+    },
+    {
+      "sheet_id": "environment_wooden-field-command-room",
+      "panel_id": "lighting_rain",
+      "label": "Lighting variant \u2014 rain",
+      "subject": "Wooden field command room",
+      "candidate": "03_reference_sheets/panels/environment_wooden-field-command-room/lighting_rain.png",
+      "source_keyframes": [
+        "keyframe_007.jpg",
+        "keyframe_008.jpg",
+        "keyframe_009.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Wood rendering somewhat photoreal; tight crop cuts roof/bulb in plate; snow/rain share snowy window. Sheet regenerated once for variant order.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "environment_framed-battlefield-display-insert",
+      "panel_id": "empty_plate",
+      "label": "Empty environment plate",
+      "subject": "Framed battlefield-display insert",
+      "candidate": "03_reference_sheets/panels/environment_framed-battlefield-display-insert/empty_plate.png",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Painterly but background spire/city ruins invented; display boxier/more upright than source insert.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "environment_framed-battlefield-display-insert",
+      "panel_id": "angle_wide",
+      "label": "Wide establishing angle",
+      "subject": "Framed battlefield-display insert",
+      "candidate": "03_reference_sheets/panels/environment_framed-battlefield-display-insert/angle_wide.png",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Painterly but background spire/city ruins invented; display boxier/more upright than source insert.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "environment_framed-battlefield-display-insert",
+      "panel_id": "angle_close",
+      "label": "Close detail angle",
+      "subject": "Framed battlefield-display insert",
+      "candidate": "03_reference_sheets/panels/environment_framed-battlefield-display-insert/angle_close.png",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 4.0,
+        "medium": 4.0
+      },
+      "score_average": 4.0,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 1; note: Frame corner + tree/sky image inside matches source insert closely.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "environment_framed-battlefield-display-insert",
+      "panel_id": "angle_reverse",
+      "label": "Reverse angle",
+      "subject": "Framed battlefield-display insert",
+      "candidate": "03_reference_sheets/panels/environment_framed-battlefield-display-insert/angle_reverse.png",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Painterly but background spire/city ruins invented; display boxier/more upright than source insert.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "environment_framed-battlefield-display-insert",
+      "panel_id": "lighting_day",
+      "label": "Lighting variant \u2014 day",
+      "subject": "Framed battlefield-display insert",
+      "candidate": "03_reference_sheets/panels/environment_framed-battlefield-display-insert/lighting_day.png",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Painterly but background spire/city ruins invented; display boxier/more upright than source insert.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "environment_framed-battlefield-display-insert",
+      "panel_id": "lighting_night",
+      "label": "Lighting variant \u2014 night",
+      "subject": "Framed battlefield-display insert",
+      "candidate": "03_reference_sheets/panels/environment_framed-battlefield-display-insert/lighting_night.png",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Painterly but background spire/city ruins invented; display boxier/more upright than source insert.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "environment_framed-battlefield-display-insert",
+      "panel_id": "lighting_snow",
+      "label": "Lighting variant \u2014 snow",
+      "subject": "Framed battlefield-display insert",
+      "candidate": "03_reference_sheets/panels/environment_framed-battlefield-display-insert/lighting_snow.png",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Painterly but background spire/city ruins invented; display boxier/more upright than source insert.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "environment_framed-battlefield-display-insert",
+      "panel_id": "lighting_rain",
+      "label": "Lighting variant \u2014 rain",
+      "subject": "Framed battlefield-display insert",
+      "candidate": "03_reference_sheets/panels/environment_framed-battlefield-display-insert/lighting_rain.png",
+      "source_keyframes": [
+        "keyframe_005.jpg"
+      ],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Painterly but background spire/city ruins invented; display boxier/more upright than source insert.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "lighting",
+      "panel_id": "key_only",
+      "label": "Key light only",
+      "subject": "lighting",
+      "candidate": "03_reference_sheets/panels/lighting/key_only.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Fairly realistic 3D render vs stylized source; hedgehog obstacles invented; tree top cropped. Sheet regenerated once for photoreal drift.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "lighting",
+      "panel_id": "key_fill",
+      "label": "Key + fill",
+      "subject": "lighting",
+      "candidate": "03_reference_sheets/panels/lighting/key_fill.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Fairly realistic 3D render vs stylized source; hedgehog obstacles invented; tree top cropped. Sheet regenerated once for photoreal drift.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:52+00:00"
+    },
+    {
+      "sheet_id": "lighting",
+      "panel_id": "full_lighting",
+      "label": "Full lighting with rim",
+      "subject": "lighting",
+      "candidate": "03_reference_sheets/panels/lighting/full_lighting.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Fairly realistic 3D render vs stylized source; hedgehog obstacles invented; tree top cropped. Sheet regenerated once for photoreal drift.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "lighting",
+      "panel_id": "palette_groups",
+      "label": "Palette groups",
+      "subject": "lighting",
+      "candidate": "03_reference_sheets/panels/lighting/palette_groups.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "pass",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "pass",
+        "medium": "pass"
+      },
+      "scores": {
+        "source_comparison": 4.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 5.0,
+        "line_shading": 4.0,
+        "medium": 5.0
+      },
+      "score_average": 4.29,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: pass; attempts: 2; note: Flat scene-colour swatch groups, no text.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "lighting",
+      "panel_id": "lighting_day",
+      "label": "Lighting variant \u2014 day",
+      "subject": "lighting",
+      "candidate": "03_reference_sheets/panels/lighting/lighting_day.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Fairly realistic 3D render vs stylized source; hedgehog obstacles invented; tree top cropped. Sheet regenerated once for photoreal drift.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "lighting",
+      "panel_id": "lighting_night",
+      "label": "Lighting variant \u2014 night",
+      "subject": "lighting",
+      "candidate": "03_reference_sheets/panels/lighting/lighting_night.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Fairly realistic 3D render vs stylized source; hedgehog obstacles invented; tree top cropped. Sheet regenerated once for photoreal drift.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "lighting",
+      "panel_id": "lighting_snow",
+      "label": "Lighting variant \u2014 snow",
+      "subject": "lighting",
+      "candidate": "03_reference_sheets/panels/lighting/lighting_snow.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Fairly realistic 3D render vs stylized source; hedgehog obstacles invented; tree top cropped. Sheet regenerated once for photoreal drift.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "lighting",
+      "panel_id": "lighting_rain",
+      "label": "Lighting variant \u2014 rain",
+      "subject": "lighting",
+      "candidate": "03_reference_sheets/panels/lighting/lighting_rain.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 2; note: Fairly realistic 3D render vs stylized source; hedgehog obstacles invented; tree top cropped. Sheet regenerated once for photoreal drift.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "props",
+      "panel_id": "blasted-cut-tree",
+      "label": "Prop \u2014 Blasted cut tree",
+      "subject": "props",
+      "candidate": "03_reference_sheets/panels/props/blasted-cut-tree.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Realistic 3D product-render style vs stylized game asset in source.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "props",
+      "panel_id": "trench-parapets-and-sandbags",
+      "label": "Prop \u2014 Trench parapets and sandbags",
+      "subject": "props",
+      "candidate": "03_reference_sheets/panels/props/trench-parapets-and-sandbags.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Realistic 3D product-render style vs stylized game asset in source.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "props",
+      "panel_id": "barbed-wire-defenses",
+      "label": "Prop \u2014 Barbed-wire defenses",
+      "subject": "props",
+      "candidate": "03_reference_sheets/panels/props/barbed-wire-defenses.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Realistic 3D product-render style vs stylized game asset in source.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "props",
+      "panel_id": "field-map-table",
+      "label": "Prop \u2014 Field map table",
+      "subject": "props",
+      "candidate": "03_reference_sheets/panels/props/field-map-table.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "fail",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 2.0,
+        "face_features": 4.0,
+        "proportions": 3.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.29,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Map table cropped by cell edge; realistic render style.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "props",
+      "panel_id": "curved-sword",
+      "label": "Prop \u2014 Curved sword",
+      "subject": "props",
+      "candidate": "03_reference_sheets/panels/props/curved-sword.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Realistic 3D product-render style vs stylized game asset in source.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:53+00:00"
+    },
+    {
+      "sheet_id": "props",
+      "panel_id": "framed-battlefield-display",
+      "label": "Prop \u2014 Framed battlefield display",
+      "subject": "props",
+      "candidate": "03_reference_sheets/panels/props/framed-battlefield-display.png",
+      "source_keyframes": [],
+      "status": "pending",
+      "checks": {
+        "source_comparison": "fail",
+        "face_features": "pass",
+        "proportions": "pass",
+        "outfit": "pass",
+        "palette": "pass",
+        "line_shading": "fail",
+        "medium": "fail"
+      },
+      "scores": {
+        "source_comparison": 3.0,
+        "face_features": 4.0,
+        "proportions": 4.0,
+        "outfit": 4.0,
+        "palette": 4.0,
+        "line_shading": 3.0,
+        "medium": 3.0
+      },
+      "score_average": 3.57,
+      "max_regenerations": 3,
+      "correction_note": "Muse-reported verdict: NOT EXACT; attempts: 1; note: Realistic 3D product-render style vs stylized game asset in source.. Awaiting human review; not auto-passed.",
+      "attempts": 1,
+      "updated_at": "2026-12-22T07:19:54+00:00"
+    }
+  ],
+  "summary": {
+    "pending": 71,
+    "pending_review": 0,
+    "pass": 0,
+    "fail": 0,
+    "not_exact": 0,
+    "total": 71,
+    "all_passed": false
+  }
+}

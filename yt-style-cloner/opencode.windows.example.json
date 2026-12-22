@@ -1,0 +1,1 @@
+{"$schema":"https://opencode.ai/config.json","mcp":{"yt-style-cloner":{"command":[".venv\\Scripts\\python.exe","mcp_server.py"],"enabled":true,"timeout":600000,"type":"local"}}}

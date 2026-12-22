@@ -1,5 +1,45 @@
 # Decisions
 
+## 2026-12-22 — Prototype the open-source ModernGL engine before integration
+
+- Compare its local, code-built 3D characters, lighting, camera and quality checks through an isolated prototype before changing Creatorize's renderer or UI. Do not copy the full engine into the app until the owner reviews the result and chooses an integration path.
+- Prototype source: `nocodehack/animation-engine`, commit `6f317821e63c1afcaac873d3973aebe5cab3b87d`, Apache-2.0. Preserve its LICENSE and NOTICE if redistributing the engine; its bundled Fredoka font has a separate OFL license. The prototype uses no voice API or key.
+
+## 2026-12-22 — Agent-directed renderer selection as a future target
+
+- The app should eventually support both its Three.js renderer and the Python/ModernGL engine. The agent may select or recommend a renderer per scene based on scene needs; a capability-aware app resolver must validate that choice, report unsupported features, and provide an explicit fallback or user override.
+- Keep the app and project data as the orchestrator. Pass a validated, engine-neutral scene description to renderer adapters rather than executing unrestricted agent-authored code. Use one renderer per scene by default; combine renderers only when a scene explicitly needs layered or cross-engine composition.
+- This is a product direction, not an integration authorization or a verified implementation. The prototype currently proves only a 540×960 Windows render; same-scene visual/performance comparison, packaging, and macOS support remain untested.
+
+## 2026-12-22 — Code-driven patrol animation without rigging
+
+- For the requested five-second soldier wave, keep the supplied head and torso as static source-art textures and compute limb positions and hand motion directly from scene time. Do not use the earlier FK rig, a skeleton, deforming cutouts or image-to-video.
+- Keep this as a flat sprite in the local Three.js trench scene. The delivered render is 100 frames at 20 fps, with MP4 and GIF exports. This supersedes the earlier rig-based approach for this animation only.
+
+## 2026-12-22 — Keep Muse verification pending and render a source-art 2D rig pose
+
+- Record all 71 Muse scores and notes, but keep every panel and all 13 library assets pending human review. Muse's 24 “pass” and 47 “NOT EXACT” labels are preserved as Muse verdicts, not automatic approvals.
+- For the patrol soldier, use cleaned head/torso cutouts from the supplied hero art plus separate FK-driven limb parts matching its simple line style; the inspected five-frame wave preview uses the smiling identity-anchor face. Other character art remains unsplit.
+- The generated 3D rig packages are armature/reference packages only; they do not contain modeled characters. Pending assets must not be used by `plan_shot` until reviewed and approved.
+
+## 2026-12-21 — Local yt-style-cloner MCP server
+
+- Implemented the local MCP server as a stdlib-only Python stdio JSON-RPC 2.0 process (`yt-style-cloner/mcp_server.py`) with the exact 25-tool surface requested; project pipeline modules are imported lazily and all diagnostics go to stderr so stdout stays valid JSON-RPC.
+- Asset library lives under `yt-style-cloner/workspace/_asset_library/` (`library.json`, `assets/<id>/v<N>/`, `shots/`, `exports/`); versions are fingerprinted from metadata, files and prompt. Asset tools never fabricate missing results and preserve the exact-reproduction and face-feature rules.
+- Registered with OpenCode via repo-root `opencode.json` (`mcp.<name>`, `type: "local"`, absolute venv Python command array, `enabled: true`, numeric timeout) and with Antigravity in `%USERPROFILE%\.gemini\config\mcp_config.json`, preserving existing entries. No API keys or secrets are stored in either config.
+- Verified by handshake, tool listing, existing unit tests, an isolated 25-tool self-test, and one live OpenCode `list_workspaces` call. No commit was made because the owner did not authorize one and the worktree contains unrelated changes.
+
+## 2026-12-17 — Correct the Ricks Clips animation target
+
+- The owner clarified that the first animation target is a flat 2D character staged inside a dimensional 3D world, not fully modeled 3D characters. The recent KayKit 3D-character benchmark followed the wrong target and must not be presented or packaged as the requested result.
+- Keep the existing Three.js environment, camera and export pipeline, but render an original 2D cutout/vector character as a depth-aware layer within the 3D scene. Start with one character and one simple readable action; do not expand to multi-character contact choreography until this vertical slice is visually convincing.
+- Preserve the existing `3D Cartoon Shorts` UI/style identifier for project compatibility. Reference videos guide broad staging and animation principles only; keep all new character art and scene content original.
+
+## 2026-12-17 — Implement the first 2D-in-3D character slice
+
+- New 3D Cartoon Shorts builds render original CanvasTexture sprites in the existing Three.js set, preview and export paths. The current action slice is deterministic idle/talk movement, walk travel, simple crouch, jolt and blink; sprite travel does not require a rigged model.
+- Keep optional premade rigged models for legacy scene compatibility and prop-contact validation, but do not offer model-based cast or handoff cues in the new sprite build prompt. The inspected smoke frames prove a functional renderer path only; they do not establish quality parity.
+
 ## 2026-12-17 — Make rendered review visible and keep its limits explicit
 
 - Add a real Review stage for projects with an implemented verifier. For 3D Cartoon Shorts, save three deterministic stills per shot and show the middle still in a Studio frame board; selecting it seeks the project timeline. Scene edits invalidate the prior review.

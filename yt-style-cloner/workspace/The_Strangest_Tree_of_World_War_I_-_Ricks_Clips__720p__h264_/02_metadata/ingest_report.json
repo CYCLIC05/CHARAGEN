@@ -1,0 +1,259 @@
+{
+  "video_id": "The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_",
+  "source": "C:\\Users\\OWNER\\Downloads\\The Strangest Tree of World War I - Ricks Clips (720p, h264).mp4",
+  "workspace": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_",
+  "title": null,
+  "channel": null,
+  "candidates_sampled": 133,
+  "scenes_detected": 14,
+  "keyframes": [
+    {
+      "scene": 0,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00001.jpg",
+      "sharpness": 2996.81,
+      "blurry": false,
+      "candidates_in_scene": 12,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_000.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 1,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00015.jpg",
+      "sharpness": 1127.69,
+      "blurry": false,
+      "candidates_in_scene": 8,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_001.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 2,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00022.jpg",
+      "sharpness": 1464.62,
+      "blurry": false,
+      "candidates_in_scene": 5,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_002.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 3,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00037.jpg",
+      "sharpness": 1536.93,
+      "blurry": false,
+      "candidates_in_scene": 21,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_003.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 5,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00051.jpg",
+      "sharpness": 1013.97,
+      "blurry": false,
+      "candidates_in_scene": 7,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_004.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 6,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00055.jpg",
+      "sharpness": 340.05,
+      "blurry": false,
+      "candidates_in_scene": 1,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_005.jpg",
+      "cluster": "location_02"
+    },
+    {
+      "scene": 7,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00061.jpg",
+      "sharpness": 943.97,
+      "blurry": false,
+      "candidates_in_scene": 7,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_006.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 8,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00064.jpg",
+      "sharpness": 1157.39,
+      "blurry": false,
+      "candidates_in_scene": 7,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_007.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 9,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00072.jpg",
+      "sharpness": 1060.0,
+      "blurry": false,
+      "candidates_in_scene": 5,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_008.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 10,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00075.jpg",
+      "sharpness": 1214.5,
+      "blurry": false,
+      "candidates_in_scene": 11,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_009.jpg",
+      "cluster": "location_03"
+    },
+    {
+      "scene": 12,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00108.jpg",
+      "sharpness": 2123.88,
+      "blurry": false,
+      "candidates_in_scene": 41,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_010.jpg",
+      "cluster": "location_01"
+    },
+    {
+      "scene": 13,
+      "source_frame": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\_candidates\\cand_00133.jpg",
+      "sharpness": 1103.87,
+      "blurry": false,
+      "candidates_in_scene": 6,
+      "keyframe": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_011.jpg",
+      "cluster": "location_01"
+    }
+  ],
+  "clusters": [
+    {
+      "label": "location_01",
+      "keyframes": [
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_000.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_001.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_002.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_003.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_004.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_006.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_007.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_008.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_010.jpg",
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_011.jpg"
+      ],
+      "scenes": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        12,
+        13
+      ],
+      "palette": [
+        "#A6B1CD",
+        "#8B5439",
+        "#A97A55",
+        "#2F1818",
+        "#76422D"
+      ],
+      "folder": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\clusters\\location_01"
+    },
+    {
+      "label": "location_02",
+      "keyframes": [
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_005.jpg"
+      ],
+      "scenes": [
+        6
+      ],
+      "palette": [
+        "#3756B3",
+        "#443535",
+        "#756263",
+        "#5A4440",
+        "#989BAC"
+      ],
+      "folder": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\clusters\\location_02"
+    },
+    {
+      "label": "location_03",
+      "keyframes": [
+        "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\keyframe_009.jpg"
+      ],
+      "scenes": [
+        10
+      ],
+      "palette": [
+        "#FFFFF3",
+        "#241623",
+        "#B78D54",
+        "#E9DFC9",
+        "#BCB7AC"
+      ],
+      "folder": "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\clusters\\location_03"
+    }
+  ],
+  "crops": {
+    "keyframe_000.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_000_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_000_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_000_crop_02.jpg"
+    ],
+    "keyframe_001.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_001_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_001_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_001_crop_02.jpg"
+    ],
+    "keyframe_002.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_002_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_002_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_002_crop_02.jpg"
+    ],
+    "keyframe_003.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_003_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_003_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_003_crop_02.jpg"
+    ],
+    "keyframe_004.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_004_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_004_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_004_crop_02.jpg"
+    ],
+    "keyframe_005.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_005_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_005_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_005_crop_02.jpg"
+    ],
+    "keyframe_006.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_006_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_006_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_006_crop_02.jpg"
+    ],
+    "keyframe_007.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_007_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_007_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_007_crop_02.jpg"
+    ],
+    "keyframe_008.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_008_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_008_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_008_crop_02.jpg"
+    ],
+    "keyframe_009.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_009_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_009_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_009_crop_02.jpg"
+    ],
+    "keyframe_010.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_010_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_010_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_010_crop_02.jpg"
+    ],
+    "keyframe_011.jpg": [
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_011_crop_00.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_011_crop_01.jpg",
+      "C:\\Users\\OWNER\\Creatorize Clone\\yt-style-cloner\\workspace\\The_Strangest_Tree_of_World_War_I_-_Ricks_Clips__720p__h264_\\01_raw_frames\\crops\\keyframe_011_crop_02.jpg"
+    ]
+  },
+  "dominant_hex_palette": [
+    "#392E38",
+    "#311B1C",
+    "#EEE5D7",
+    "#AB7E57",
+    "#AEB5C9"
+  ]
+}

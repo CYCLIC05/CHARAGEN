@@ -60,4 +60,4 @@ The main gap is the scene-and-character asset library and shot-specific staging.
 
 The reference is a desktop screen recording, and the finished animation is often a small preview inside the app. It does not expose the source scene, character rig, action curves, exact camera values, asset provenance, prompts or uncompressed final render. The frame pass can describe composition, palette, continuity and visible poses; it cannot reliably recover subtle motion or the production prompt.
 
-The video presents two looks side by side. Before implementing the style kit, confirm whether the target is the Ricks Clips source look (left) or the Creatorize dimensional recreation (right). The latter is the better fit for the app's current 3D Cartoon Shorts direction.
+The video presents two looks side by side. On 2026-12-17 the owner clarified the first target: use an original flat 2D character staged in a dimensional 3D world. This supersedes the earlier assumption that the fully modeled Creatorize recreation on the right was the target. Treat the mixed 2D/3D implementation as a technical direction, not a claim that the source exposes its exact production method.

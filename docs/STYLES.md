@@ -2,9 +2,9 @@
 
 ## 3D Cartoon Shorts — experimental
 
-The owner resumed analysis of the Creatorize workflow tutorial on 2026-11-16. The connected implementation target is inferred to be the Creatorize 3D recreation shown on the right side of its comparison. Visual findings, full-frame processing limits, and the exact app gaps are documented in `docs/RICKSCLIPS-STYLE-STUDY.md`. Original cast and story content only.
+The owner clarified on 2026-12-17 that the first target is a flat 2D character staged inside a dimensional 3D world, not the fully modeled 3D character recreation previously inferred from the right side of the comparison. The first implementation should use an original 2D cutout/vector character with depth-aware placement in the existing Three.js environment.
 
-This style now routes new USS v1 shot plans through the Three.js renderer. Blender cartoon generation is retired; legacy Blender cartoon projects remain export-compatible. It remains experimental: its visible cast rig and sets are still simple primitives, and the sampled tutorial workflow's richer cast, environment art, custom props, Solid/Look review, and Ultra Edit are not integrated or verified.
+The existing USS and Three.js renderer remain the scene, preview and export path. New builds use an original CanvasTexture cutout sprite with deterministic walk travel, idle/talk movement, simple crouch, jolt and blink; the Three.js set stays dimensional. Legacy rigged-model scenes remain readable/exportable, and Blender cartoon generation is retired. The first rendered smoke scene verified sprite depth, ground placement and travel, but the art and set are still an experimental baseline, not quality parity. Keep the existing UI/style identifier and all reference-inspired art original.
 
 The owner requested a clean slate on 2026-11-11. Style skills and reference material were removed; await further direction.
 

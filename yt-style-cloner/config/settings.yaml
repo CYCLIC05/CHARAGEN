@@ -1,0 +1,41 @@
+# yt-style-cloner settings (v2).
+# API keys are NEVER stored here. They are read from environment variables only:
+#   GEMINI_API_KEY (or GOOGLE_API_KEY), OPENAI_API_KEY, COMFYUI_URL (default http://127.0.0.1:8188)
+# The Antigravity-agent flow needs NO keys at all: the agent is the vision
+# model and image generator. See .agents/skills/youtube-style-cloner/SKILL.md.
+
+youtube:
+  max_height: 1080         # download resolution cap (Shorts included)
+  channel_count: 1         # videos to take from a channel input by default
+  channel_tab: videos      # videos | shorts | streams
+
+ingest:
+  sample_fps: 2.0          # candidate frames sampled per second of video
+  max_candidates: 240      # hard cap on sampled candidate frames
+  max_keyframes: 12        # sharpest keyframes kept (one per detected scene, best first)
+  scene_threshold: 0.35    # histogram distance (0-1) above which a cut is declared
+  cluster_threshold: 0.62  # best-match centroid similarity at/above which keyframes share a location (0.72 over-split: 10 clusters/12 frames on the Ricks Clips test)
+  crops_per_keyframe: 3    # character-crop candidates per keyframe
+  min_sharpness: 5.0       # Laplacian-variance floor; frames below are flagged blurry
+
+analysis:
+  provider: manual         # manual (agent fills JSON) | gemini | openai
+  gemini_model: gemini-2.5-pro
+  openai_model: gpt-4o
+  max_frames_to_vlm: 5
+
+generation:
+  provider: none           # none (Antigravity agent / prompts) | comfyui | openai
+  openai_image_model: gpt-image-1
+  image_size: 1024x1024
+  comfyui_workflow: ""     # path to a ComfyUI API-format workflow JSON containing {{PROMPT}}
+  comfyui_timeout_s: 600
+
+verify:
+  similarity_threshold: 0.75   # pass mark for whichever similarity metric runs
+  metric: auto                 # auto | histogram | clip | arcface
+  require_source_comparison: true   # every panel compared with its source keyframe
+  max_regenerations: 3              # per failing panel before asking Samuel
+
+output:
+  workspace_dir: workspace     # per-video output root, relative to project root

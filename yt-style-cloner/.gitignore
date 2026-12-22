@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+workspace/*/_candidates/
+workspace/*/00_source/
+.env
+asset_library/
+asset_library_demo/
+asset_pack*.zip

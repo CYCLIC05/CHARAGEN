@@ -237,13 +237,29 @@ test('validates timed root travel for a rigged walker and syncs its walk action'
   assert.strictEqual(result.value.shots[0].cast[0].actionAt, 0.4);
 });
 
-test('rejects travel without a rigged walker or with a path beyond the shot', () => {
+test('validates timed root travel for a sprite walker without a rigged asset', () => {
   const doc = baseDoc();
+  doc.shots[0].cast[0].action = 'walk';
+  doc.shots[0].cast[0].travel = { to: [1.4, 0, -0.5], startAt: 0.4, duration: 2.2 };
+  const result = validateUSS(doc);
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.deepStrictEqual(result.value.shots[0].cast[0].travel, {
+    to: [1.4, 0, -0.5], startAt: 0.4, duration: 2.2,
+  });
+  assert.strictEqual(result.value.shots[0].cast[0].actionAt, 0.4);
+});
+
+test('rejects sprite travel without a walk action or with a path beyond the shot', () => {
+  const doc = baseDoc();
+  doc.shots[0].cast[0].travel = { to: [1, 0, 0], startAt: 0.4, duration: 2 };
+  const invalidAction = validateUSS(doc);
+  assert.strictEqual(invalidAction.ok, false);
+  assert.match(invalidAction.errors.map(error => error.message).join('\n'), /root travel requires the walk action/);
+
   doc.shots[0].cast[0].action = 'walk';
   doc.shots[0].cast[0].travel = { to: [1, 0, 0], startAt: 2, duration: 2 };
   const invalidPath = validateUSS(doc);
   assert.strictEqual(invalidPath.ok, false);
-  assert.match(invalidPath.errors.map(error => error.message).join('\n'), /travel requires a rigged premade character asset/);
   assert.match(invalidPath.errors.map(error => error.message).join('\n'), /travel must finish within the shot/);
 
   doc.characters[0].asset = 'kenney/mini-dungeon/character-human';

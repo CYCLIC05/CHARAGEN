@@ -1,0 +1,30 @@
+{
+  "character_medium": "3D_stylized",
+  "environment_medium": "3D_stylized",
+  "character_spec": {
+    "archetype": "young voxel adventurer hero",
+    "proportions": "about 3 heads tall, oversized blocky head, short sturdy body",
+    "line_art": "none",
+    "shading_style": "polished voxel 3D, pixel-textured surfaces, soft studio lighting",
+    "face_and_hair": "green eyes, orange-red hair in a high ponytail, light skin",
+    "outfit_and_accessories": "flowing red scarf #C1272D, green tunic #3F7A3A, silver chest armour and shoulder guards #B8BEC2, brown belt with gold buckle, brown trousers, silver armoured boots, glowing cyan ice sword #53D8E8 in right hand"
+  },
+  "environment_spec": {
+    "setting": "neutral studio backdrop",
+    "architecture_and_props": "plain light background, faint blueprint grid, flat ground line",
+    "camera_lens": "eye-level, 35mm, full body",
+    "texture_detail": "clean voxel surfaces, pixel textures"
+  },
+  "lighting_spec": {
+    "key_light": "soft key from upper left, neutral white",
+    "rim_and_fill": "gentle fill, faint cyan glow from sword",
+    "shadow_quality": "soft contact shadows only",
+    "dominant_hex_palette": [
+      "#C75124",
+      "#3F7A3A",
+      "#B8BEC2",
+      "#6B4630",
+      "#53D8E8"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "video_id": "sample-adventurer",
+  "reference": "/home/hatch/workspace/your_files/yt-style-cloner/workspace/sample-adventurer/01_raw_frames/keyframe_000.jpg",
+  "candidate": "workspace/sample-adventurer/01_raw_frames/keyframe_000.jpg",
+  "metric": "histogram",
+  "score": 1.0,
+  "threshold": 0.75,
+  "passed": true,
+  "note": "Colour-histogram intersection (local proxy, not identity verification)."
+}

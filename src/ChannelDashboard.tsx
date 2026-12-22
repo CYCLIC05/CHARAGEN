@@ -3,11 +3,6 @@ import { ShieldCheck, Youtube } from './icons';
 import type { DesktopApi, YouTubeChannel, YouTubeChannelAnalytics } from './types';
 
 const number = (value: number) => new Intl.NumberFormat().format(value);
-const duration = (seconds: number) => {
-  const total = Math.round(seconds);
-  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
-};
-
 export default function ChannelDashboard({ desktop }: { desktop: DesktopApi | undefined }) {
   const [channels, setChannels] = useState<YouTubeChannel[]>([]);
   const [channelId, setChannelId] = useState('');

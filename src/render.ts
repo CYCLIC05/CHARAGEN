@@ -5,6 +5,7 @@ import { configureLook, renderPolished, cameraGlide, sceneFog, castable, applyEl
 import { drawStickmanFrame } from './style-renderers/stickman';
 import { drawVoxFrame } from './style-renderers/vox';
 import { drawFlatFrame } from './style-renderers/flat';
+import { createSpriteCharacter, updateSpriteCharacter, type SpriteCharacterInstance } from './sprite-character';
 import { proceduralTexture } from './procedural-textures';
 import { loadLibraryModel, createModelInstance, createFallbackInstance, updateModelInstance, preloadSceneModels, preparePropAttachment, updatePropAttachment, type ModelInstance, type PropAttachmentRuntime } from './model-assets';
 // Reused 2D compositing surface for the canvas styles; allocating a canvas per
@@ -20,7 +21,7 @@ const captionCanvas=document.createElement('canvas');captionCanvas.width=1024;ca
 const keyLight=new THREE.DirectionalLight(0xffffff,2.4);keyLight.position.set(5,9,6);keyLight.shadow.camera.left=-20;keyLight.shadow.camera.right=20;keyLight.shadow.camera.top=20;keyLight.shadow.camera.bottom=-20;
 world.add(new THREE.HemisphereLight(0xffffff,0x8493a0,2));world.add(keyLight);
 const group=new THREE.Group();world.add(group);
-let scene:Scene={shots:[]},active=-1,objects:{mesh:THREE.Object3D;data:Element3D;model?:ModelInstance;attachment?:PropAttachmentRuntime}[]=[],captionWords:{text:string;start:number;end:number}[]=[],captionVertical=false,look:RenderLook={};
+let scene:Scene={shots:[]},active=-1,objects:{mesh:THREE.Object3D;data:Element3D;model?:ModelInstance;sprite?:SpriteCharacterInstance;attachment?:PropAttachmentRuntime}[]=[],captionWords:{text:string;start:number;end:number}[]=[],captionVertical=false,look:RenderLook={};
 let shotToken=0;
 function clear(){group.traverse(obj=>{if(obj.userData?.shared)return;if(obj instanceof THREE.Mesh){obj.geometry.dispose();(obj.material as THREE.Material).dispose();}if(obj instanceof THREE.Sprite){(obj.material as THREE.SpriteMaterial).map?.dispose();(obj.material as THREE.Material).dispose();}});group.clear();objects=[];}
 async function loadShot(shot:Shot){
@@ -30,6 +31,11 @@ async function loadShot(shot:Shot){
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:floorMap?'#ffffff':shot.background||'#dce8e8',map:floorMap,roughness:1}));
   floor.rotation.x=-Math.PI/2;floor.position.y=-.42;floor.receiveShadow=!!look.shadows;group.add(floor);
   for(const item of shot.elements||[]){
+    if(item.type==='sprite-character'){
+      const sprite=createSpriteCharacter(item);
+      group.add(sprite.group);objects.push({mesh:sprite.group,data:item,sprite});
+      continue;
+    }
     if(!item?.id||!Array.isArray(item.position)||item.type==='model')continue;
     let geometry:THREE.BufferGeometry;
     if(item.type==='sphere')geometry=new THREE.SphereGeometry(.7,24,16);
@@ -87,8 +93,8 @@ window.renderCreatorizeFrame=async (time:number,format='jpeg')=>{
   const {shot,index,local}=shotAt(scene,time);
   if(!shot)throw new Error('Scene has no shots.');
   if(index!==active){active=index;await loadShot(shot);}
-  for(const {data,model} of objects)if(model)updateModelInstance(model,data,local);
-  for(const {mesh,data,model,attachment} of objects)if(!model){applyElementMotion(mesh,data,local);if(attachment)updatePropAttachment(mesh,data,attachment,local);}
+  for(const {data,model,sprite} of objects){if(model)updateModelInstance(model,data,local);else if(sprite)updateSpriteCharacter(sprite,data,local);}
+  for(const {mesh,data,model,sprite,attachment} of objects)if(!model&&!sprite){applyElementMotion(mesh,data,local);if(attachment)updatePropAttachment(mesh,data,attachment,local);}
   cameraGlide(shot,local,camera);
   renderPolished(renderer,world,camera,(look as {ink?:boolean;grade?:boolean})||{});
   if(captionWords.length){
