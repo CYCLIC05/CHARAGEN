@@ -2,9 +2,11 @@
 
 ## 3D Cartoon Shorts — experimental
 
-The owner clarified on 2026-12-17 that the first target is a flat 2D character staged inside a dimensional 3D world, not the fully modeled 3D character recreation previously inferred from the right side of the comparison. The first implementation should use an original 2D cutout/vector character with depth-aware placement in the existing Three.js environment.
+The current target is code-drawn 2D characters staged in a dimensional 3D world. The existing USS and Three.js renderer remain the scene, preview and export path. Teal Friend, Stripe Friend, and Sash Friend are drawn and animated by app code using the supplied images only as design references; no character cutouts or expression crops are bundled. These are the only code-built cast entries offered to new builds. Other compatible installed GLB assets remain available, and legacy scene render paths are retained for existing project compatibility.
 
-The existing USS and Three.js renderer remain the scene, preview and export path. New builds use an original CanvasTexture cutout sprite with deterministic walk travel, idle/talk movement, simple crouch, jolt and blink; the Three.js set stays dimensional. Legacy rigged-model scenes remain readable/exportable, and Blender cartoon generation is retired. The first rendered smoke scene verified sprite depth, ground placement and travel, but the art and set are still an experimental baseline, not quality parity. Keep the existing UI/style identifier and all reference-inspired art original.
+New code-built environment sets and lighting are based on the supplied city/taxi, crash-counter storefront, taxi-cabin, control-room, spacecraft restroom/cockpit, and WWI observation-tree/trench sheets. The director selects from this fixed set vocabulary, and shot lighting is shared by preview and export. Camera movement and the validated USS shot-path behavior are unchanged. These are experimental presets; inspect rendered scenes before making quality claims.
+
+The script and scene prompts load the concise hook and directing rules from [docs/visual-direction/](./visual-direction/). USS camera settings reach both preview and export: preset or explicit framing, push/truck/static moves, and validated shot-local camera paths. Paths use fixed world-space position/target keyframes; automatic subject tracking and direct pan/orbit controls remain unsupported. See the guide for details and review limitations.
 
 The owner requested a clean slate on 2026-11-11. Style skills and reference material were removed; await further direction.
 

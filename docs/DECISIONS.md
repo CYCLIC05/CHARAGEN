@@ -1,15 +1,78 @@
 # Decisions
 
+## 2026-12-24 — Keep the gravity benchmark scoped to the supplied hook
+
+- Use the existing Three.js preview/export path for the supplied four-second gravity-hook beat. A code-built open mug should expose its coffee surface, and the camera should show enough of the opening for the prop to read clearly.
+- The hook render is a manually authored visual proof with one-off local narration, not evidence that the full script-to-director workflow is complete. Keep the remaining story and production voice-provider path unclaimed until separately supplied and tested.
+
+## 2026-12-24 — Prove one Three.js animation path before expanding engines
+
+- The owner clarified that Three.js is suitable for polished animation, Blender remains appropriate for more intensive shots, and the Python prototype demonstrated appealing code-built character design. Keep those roles distinct; do not treat them as competing choices.
+- For the next vertical-slice proof, use Creatorize's current Three.js scene/preview/export path end to end. Do not integrate another renderer or remove engine-related folders until this path has been judged from an actual rendered short.
+- The first proof should isolate one small scripted interaction, verify framing, character identity, actions, and expressions in rendered frames, and report any missing voiceover/director connection as an explicit limitation.
+
+## 2026-12-24 — Keep only the supplied code-built cast and build sheet-derived environments
+
+- Use the supplied character sheets as design references for procedural code-drawn Teal Friend, Stripe Friend, and Sash Friend. Do not bundle the character images as cutouts or expression overlays; keep the original source images untouched.
+- Offer only those three code-built characters for new builds. Build reusable local geometry for the supplied city/taxi, storefront, spacecraft/control-room, and WWI battlefield/trench environment sheets, with their day/night/snow/rain, sunrise/sunset/moonlight, and sci-fi lighting variants connected to both preview and export.
+- Keep older non-sheet character/environment render paths out of new-build capabilities while retaining legacy rendering where needed for saved projects. Preserve user projects and outputs; do not delete unrelated installed GLB assets.
+
+## Superseded 2026-12-23 — Direct character-art integration experiment
+
+- A trial bundled supplied character cutouts and expression crops. The owner clarified that the sheets are references for code-built characters, not app artwork; the trial files and image-backed renderer path were removed on 2026-12-24. The source images remain untouched.
+
+## 2026-12-23 — Use the bundled code assets for the requested short
+
+- Superseded by the later request to integrate the supplied source characters directly into the app. The previous standalone `skier`/`dew`/`ren` render is a separate prototype, not the requested app-integrated result.
+- Preserve its original Apache-2.0 `LICENSE` and `NOTICE`; do not represent that prototype as the app's selected cast.
+- Preserve the bundled Apache-2.0 `LICENSE` and `NOTICE`. Do not call a voice API without supplied audio or explicit authorization; this render uses a silent placeholder with locally generated score and sound cues.
+
+## 2026-12-23 — Add validated camera paths to 3D Cartoon Shorts
+
+- Let the shot director express a motivated continuous camera move as 2..12 shot-local world-space position/target keys, beginning at zero and ending at shot duration. Reject malformed, unordered, out-of-range, or conflicting path settings before render.
+- Keep camera paths limited to the Three.js 3D Cartoon Shorts adapter and run them through the same deterministic camera evaluator in preview and export. They are fixed camera landmarks, not automatic subject tracking; other styles remain unchanged.
+- Apply the tutorial's staging and timing lessons only. Do not reuse its scenes, characters, assets, prompts, or footage.
+
+## 2026-12-23 — Connect verified visual-direction guidance to script and scene planning
+
+- Keep the reusable study in `docs/visual-direction/`; load only the concise script-hook and scene-directing guides into 3D Cartoon Shorts script/build prompts. The installed app must package those runtime documents with the code that reads them.
+- Continue to treat validated USS as the director/renderer boundary. Camera movement is limited to implemented presets, explicit framing, push, truck, static, and validated timed paths; do not prompt for automatic subject tracking or undocumented moves.
+- Use the cited screenwriting, cinematography, continuity, and cinematographer interview sources as practical heuristics, not guaranteed quality claims. Require rendered-preview review because schema validation cannot prove readable staging or emotional impact.
+
 ## 2026-12-22 — Prototype the open-source ModernGL engine before integration
 
 - Compare its local, code-built 3D characters, lighting, camera and quality checks through an isolated prototype before changing Creatorize's renderer or UI. Do not copy the full engine into the app until the owner reviews the result and chooses an integration path.
 - Prototype source: `nocodehack/animation-engine`, commit `6f317821e63c1afcaac873d3973aebe5cab3b87d`, Apache-2.0. Preserve its LICENSE and NOTICE if redistributing the engine; its bundled Fredoka font has a separate OFL license. The prototype uses no voice API or key.
+
+## 2026-12-22 — Build the supplied animation characters in code
+
+- For the owner's requested three-character animation, treat the supplied sheets as design references, not character cutouts to animate. Build characters with procedural geometry and code-driven poses, then compare rendered frames with the corresponding reference before expanding the cast.
+- This is scoped to the requested animation experiment; it does not change the app-wide 3D Cartoon Shorts direction or authorize integrating the isolated renderer. The first striped-character pass uses the prototype engine's `CharacterSpec`/`knit` style and still needs proportion and footwear refinement.
+- The owner chose a reusable code/render bundle at `out/premade-assets/characters/stripe-friend/`, including the engine source and required notices. It is not a GLB and is not indexed in the app's premade asset pool.
+- The earlier cutout-sprite snowball clip was rejected by the owner and is superseded, not an accepted result.
+- On 2026-12-23, built the remaining teal left character and brown-haired navy/orange-sash right character as separate procedural ModernGL scenes under `out/premade-assets/characters/`, using a shared source/license bundle and matching-pose comparison boards. All three are first-pass code/render assets; keep them out of the app cast catalog until a compatible adapter exists and likenesses are reviewed.
+
+## 2026-12-23 — Study camera and slap staging from supplied clips
+
+- Use the supplied character turnaround and slap/fall videos only to study orientation, staging, timing, and camera language. Apply those lessons to original procedural scenes; do not reuse their footage, source characters, or assets.
+- The Teal/Stripe study now uses a wide setup, a closer impact/reaction shot, full-body turns, and a low follow camera for the fall. It remains an isolated prototype, not an app renderer or automatic directing feature.
+
+## 2026-12-22 — Select the cast automatically from the generated script
+
+- After script generation, the 3D Cartoon director automatically matches visible characters to suitable animated GLBs in the configured cast catalog, stores the exact asset ID in USS, and reuses it across shots. The owner does not manually choose characters. Only actions listed for each asset are directed; if nothing fits, retain the original built-in character fallback.
+- Implement this in phases: first enable automatic selection and rendering for the existing animated GLB pool; later add the code-built Stripe Friend and other procedural characters after they have a compatible app asset/renderer adapter. The current Python/ModernGL bundle is not yet a selectable app asset.
 
 ## 2026-12-22 — Agent-directed renderer selection as a future target
 
 - The app should eventually support both its Three.js renderer and the Python/ModernGL engine. The agent may select or recommend a renderer per scene based on scene needs; a capability-aware app resolver must validate that choice, report unsupported features, and provide an explicit fallback or user override.
 - Keep the app and project data as the orchestrator. Pass a validated, engine-neutral scene description to renderer adapters rather than executing unrestricted agent-authored code. Use one renderer per scene by default; combine renderers only when a scene explicitly needs layered or cross-engine composition.
 - This is a product direction, not an integration authorization or a verified implementation. The prototype currently proves only a 540×960 Windows render; same-scene visual/performance comparison, packaging, and macOS support remain untested.
+
+## 2026-12-22 — Apply the animation-engine tutorial as technical study
+
+- Apply general techniques only: align shot events to recorded word timings, specify camera movement with timed landmarks, prototype the hardest shot early, and turn recurring visual critiques into measurable checks paired with human review.
+- Treat the video's renderer comparison and performance claims as hypotheses. Compare equivalent scenes on Creatorize's target hardware before selecting an engine.
+- Do not copy the creator's stories, characters, assets, prompts, or signature visuals. The tutorial does not authorize renderer integration, make coding agents a runtime requirement, or change the validated-scene-data architecture. Study notes: `docs/ANIMATION-ENGINE-TUTORIAL-STUDY.md`.
 
 ## 2026-12-22 — Code-driven patrol animation without rigging
 

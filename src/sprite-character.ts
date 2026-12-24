@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import type { Element3D } from './types';
+import { drawProceduralCharacter, isProceduralCharacterPreset } from './procedural-character';
+import { sampleCharacterPath } from '../electron/core/code-character-motion.mjs';
 
 const WIDTH = 512;
 const HEIGHT = 768;
@@ -42,6 +44,29 @@ function limb(ctx: CanvasRenderingContext2D, start: [number, number], end: [numb
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
   ctx.stroke();
+}
+
+function drawSkis(ctx: CanvasRenderingContext2D, color: string, braking: boolean) {
+  const skis: [number, number, number, number][] = braking
+    ? [[-116, 718, -25, 748], [116, 718, 25, 748]]
+    : [[-111, 718, -58, 748], [111, 718, 58, 748]];
+  for (const [x1, y1, x2, y2] of skis) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo(x1 * 0.7, y1 + 12, x2, y2);
+    ctx.strokeStyle = OUTLINE;
+    ctx.lineWidth = 27;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.quadraticCurveTo(x1 * 0.7, y1 + 12, x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 17;
+    ctx.stroke();
+    ctx.fillStyle = '#e9eff2';
+    ctx.fillRect((x1 + x2) * 0.5 - 8, y1 + 11, 16, 5);
+  }
 }
 
 function drawPatrolSoldier(
@@ -156,6 +181,10 @@ function drawCharacter(ctx: CanvasRenderingContext2D, item: Element3D, time: num
     drawPatrolSoldier(ctx, item, time, instance.headTexture, instance.bodyTexture);
     return;
   }
+  if (isProceduralCharacterPreset(item.characterPreset)) {
+    drawProceduralCharacter(ctx, item, time);
+    return;
+  }
 
   ctx.clearRect(0, 0, WIDTH, HEIGHT);
   const skin = item.skin || '#e9b38d';
@@ -165,10 +194,22 @@ function drawCharacter(ctx: CanvasRenderingContext2D, item: Element3D, time: num
   const action = item.action || 'idle';
   const phase = Math.max(0, time - Number(item.actionAt || 0));
   const active = time >= Number(item.actionAt || 0);
+  const travelMotion = sampleCharacterPath(item.position, item.travel, time, action);
+  const skiing = action === 'ski' && active;
+  const braking = action === 'brake' && active;
+  const waving = action === 'wave' && active;
+  const wave = waving ? Math.sin(phase * 7) : 0;
   const travelEnd = item.travel ? item.travel.startAt + item.travel.duration : Infinity;
   const gaitBlend = item.travel ? smooth((time - item.travel.startAt) / 0.18) * smooth((travelEnd - time) / 0.18) : 1;
-  const gait = action === 'walk' && active ? Math.sin(phase * 9) * gaitBlend : 0;
-  const bounce = action === 'walk' && active ? Math.abs(Math.sin(phase * 9)) * 8 * gaitBlend : Math.sin(time * 2.2) * 2;
+  const travelDistance = item.travel
+    ? Math.hypot(item.travel.to[0] - item.position[0], item.travel.to[2] - item.position[2])
+    : 0;
+  const gaitPhase = item.travel
+    ? travelMotion.progress * Math.max(1, Math.round(travelDistance * 1.25)) * Math.PI * 2
+    : phase * 4.5;
+  const gait = action === 'walk' && active ? Math.sin(gaitPhase) * gaitBlend : 0;
+  const bounce = action === 'walk' && active ? Math.abs(Math.sin(phase * 9)) * 8 * gaitBlend
+    : skiing || braking ? 0 : Math.sin(time * 2.2) * 2;
   const talk = action === 'talk' && active ? Math.sin(phase * 7) : 0;
   const crouch = action === 'sit_down' && active ? smooth(phase / 0.45) * 46 : 0;
   const jolt = action === 'jolt' && active ? Math.exp(-Math.pow((phase - 0.08) / 0.12, 2)) : 0;
@@ -185,14 +226,34 @@ function drawCharacter(ctx: CanvasRenderingContext2D, item: Element3D, time: num
 
   ctx.save();
   ctx.translate(center, bodyY - jolt * 14);
+  if (skiing || braking) {
+    ctx.translate(0, 450);
+    ctx.rotate(skiing ? -0.1 + travelMotion.bank : 0.035);
+    ctx.translate(0, -450);
+  }
   ctx.rotate(-jolt * 0.05);
 
   const leftArm = [-118 + gait * 27, 445 + bodyY + talk * 8] as [number, number];
   const rightArm = [118 - gait * 27, 445 + bodyY - talk * 8] as [number, number];
-  const leftElbow = [-102 - gait * 25, 505 + bodyY] as [number, number];
-  const rightElbow = [102 + gait * 25, 505 + bodyY] as [number, number];
-  const leftHand = [-95 - gait * 37, 558 + bodyY - talk * 18] as [number, number];
-  const rightHand = [95 + gait * 37, 558 + bodyY + talk * 18] as [number, number];
+  const leftElbow = skiing || braking ? [-132, 455 + bodyY] as [number, number] : [-102 - gait * 25, 505 + bodyY] as [number, number];
+  const rightElbow = waving ? [101, 305 + wave * 7] as [number, number]
+    : skiing || braking ? [132, 455 + bodyY] as [number, number] : [102 + gait * 25, 505 + bodyY] as [number, number];
+  const leftHand = skiing || braking ? [-164, 492 + bodyY] as [number, number] : [-95 - gait * 37, 558 + bodyY - talk * 18] as [number, number];
+  const rightHand = waving ? [77 + wave * 13, 184 + Math.abs(wave) * 7] as [number, number]
+    : skiing || braking ? [164, 492 + bodyY] as [number, number] : [95 + gait * 37, 558 + bodyY + talk * 18] as [number, number];
+  if (skiing || braking) {
+    for (const [hand, side] of [[leftHand, -1], [rightHand, 1]] as const) {
+      ctx.beginPath();
+      ctx.moveTo(hand[0], hand[1]);
+      ctx.lineTo(side * 202, 717);
+      ctx.strokeStyle = OUTLINE;
+      ctx.lineWidth = 13;
+      ctx.stroke();
+      ctx.strokeStyle = '#d7e3e8';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    }
+  }
   limb(ctx, [leftArm[0] * 0.72, leftArm[1] - 52], leftElbow, shirt, 42);
   limb(ctx, [rightArm[0] * 0.72, rightArm[1] - 52], rightElbow, shirt, 42);
   limb(ctx, leftElbow, leftHand, shirt, 36);
@@ -200,14 +261,15 @@ function drawCharacter(ctx: CanvasRenderingContext2D, item: Element3D, time: num
 
   const leftHip: [number, number] = [-48, 552 + bodyY];
   const rightHip: [number, number] = [48, 552 + bodyY];
-  const leftKnee: [number, number] = [-55 + gait * 23, 640 - crouch * 0.35];
-  const rightKnee: [number, number] = [55 - gait * 23, 640 - crouch * 0.35];
-  const leftFoot: [number, number] = [-72 + gait * 34, 716 - crouch * 0.25];
-  const rightFoot: [number, number] = [72 - gait * 34, 716 - crouch * 0.25];
+  const leftKnee: [number, number] = [-55 + gait * 23 - (skiing ? 8 : 0), (skiing ? 625 : 640) - crouch * 0.35];
+  const rightKnee: [number, number] = [55 - gait * 23 + (skiing ? 8 : 0), (skiing ? 625 : 640) - crouch * 0.35];
+  const leftFoot: [number, number] = [-72 + gait * 34 - (braking ? 8 : 0), 716 - crouch * 0.25];
+  const rightFoot: [number, number] = [72 - gait * 34 + (braking ? 8 : 0), 716 - crouch * 0.25];
   limb(ctx, leftHip, leftKnee, '#46505d', 43);
   limb(ctx, rightHip, rightKnee, '#46505d', 43);
   limb(ctx, leftKnee, leftFoot, '#46505d', 36);
   limb(ctx, rightKnee, rightFoot, '#46505d', 36);
+  if (skiing || braking) drawSkis(ctx, '#d58c4c', braking);
   ctx.fillStyle = OUTLINE;
   ctx.beginPath();
   ctx.ellipse(leftFoot[0] - 4, leftFoot[1] + 3, 42, 19, -0.08, 0, Math.PI * 2);
@@ -284,6 +346,18 @@ function drawCharacter(ctx: CanvasRenderingContext2D, item: Element3D, time: num
   ctx.ellipse(-92, headY + 8, 24, 64, 0.08, 0, Math.PI * 2);
   ctx.ellipse(92, headY + 10, 22, 59, -0.08, 0, Math.PI * 2);
   ctx.fill();
+  if (skiing || braking) {
+    ctx.fillStyle = OUTLINE;
+    ctx.beginPath();
+    ctx.roundRect(-108, headY - 127, 216, 92, 40);
+    ctx.fill();
+    ctx.fillStyle = shirt;
+    ctx.beginPath();
+    ctx.roundRect(-101, headY - 122, 202, 78, 35);
+    ctx.fill();
+    ctx.fillStyle = '#f2c56b';
+    ctx.fillRect(-62, headY - 117, 124, 9);
+  }
 
   ctx.fillStyle = skin;
   ctx.beginPath();
@@ -328,6 +402,25 @@ function drawCharacter(ctx: CanvasRenderingContext2D, item: Element3D, time: num
     }
     ctx.strokeStyle = hair;
     ctx.lineWidth = 9;
+  }
+
+  if (skiing || braking) {
+    ctx.fillStyle = OUTLINE;
+    ctx.beginPath();
+    ctx.roundRect(-82, eyeY - 19, 164, 42, 18);
+    ctx.fill();
+    ctx.fillStyle = '#8fc8d3';
+    ctx.beginPath();
+    ctx.roundRect(-74, eyeY - 12, 148, 28, 12);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.55)';
+    ctx.fillRect(-61, eyeY - 9, 26, 4);
+    ctx.strokeStyle = '#f2c56b';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(0, eyeY - 8);
+    ctx.lineTo(0, eyeY + 12);
+    ctx.stroke();
   }
 
   ctx.fillStyle = '#b87560';
@@ -407,18 +500,13 @@ export function createSpriteCharacter(item: Element3D): SpriteCharacterInstance 
 
 export function updateSpriteCharacter(instance: SpriteCharacterInstance, item: Element3D, local: number) {
   const scale = Math.max(0.1, Number(item.scale?.[1]) || 1);
-  const origin = new THREE.Vector3(...item.position);
+  const motion = sampleCharacterPath(item.position, item.travel, local, item.action);
+  const origin = new THREE.Vector3(...motion.position);
   origin.y -= 0.42;
-  if (item.travel) {
-    const destination = new THREE.Vector3(...item.travel.to);
-    destination.y -= 0.42;
-    const t = clamp((local - item.travel.startAt) / item.travel.duration);
-    origin.lerp(destination, smooth(t));
-  }
   instance.group.position.copy(origin);
-  instance.sprite.scale.set(1.58 * scale, 2.36 * scale, 1);
+  instance.sprite.scale.set((WIDTH / HEIGHT) * 2.36 * scale, 2.36 * scale, 1);
   instance.shadow.scale.set(1.05 * scale, 0.42 * scale, 1);
-  const frame = Math.floor(local * 30);
+  const frame = Math.floor(local * 60);
   if (frame !== instance.lastFrame) {
     drawCharacter(instance.context, item, local, instance);
     instance.texture.needsUpdate = true;

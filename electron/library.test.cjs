@@ -71,16 +71,44 @@ test('builds a compact cast menu with the clips each action maps to', () => {
   library._resetForTests();
   const index = library.loadIndex(root, { refresh: true });
   const menu = library.castMenu(index, 3);
-  assert.strictEqual(menu.length, 3);
-  assert.strictEqual(new Set(menu.map(asset => asset.pack)).size, 3);
+  const models = menu.filter(asset => !asset.procedural);
+  const codeBuilt = menu.filter(asset => asset.procedural);
+  assert.strictEqual(models.length, 3);
+  assert.strictEqual(new Set(models.map(asset => asset.pack)).size, 3);
+  assert.deepStrictEqual(codeBuilt.map(asset => asset.id), [
+    'creatorize/teal-friend', 'creatorize/stripe-friend', 'creatorize/sash-friend',
+  ]);
 
   const catalog = library.directorCatalog(index, 3);
-  assert.match(catalog, /Premade cast library/);
+  assert.match(catalog, /Animation cast catalog \(local Creatorize and installed premade assets\)/);
   assert.match(catalog, /kaykit\/adventures\/barbarian/);
   assert.match(catalog, /walk=Walking_A/);
   assert.match(catalog, /sit_down=Sit_Chair_Down/);
   assert.match(catalog, /jolt=Hit_A/);
+  assert.match(catalog, /automatically match each visible story character/);
+  assert.match(catalog, /do not ask the owner to choose/);
+  assert.match(catalog, /creatorize\/teal-friend.*controls: mood, gaze, body\/head rotation, hand\/foot positions, root offset/);
+  assert.match(catalog, /creatorize\/teal-friend.*actions: idle, talk, walk, wave, sit_down, jolt, blink/);
+  assert.doesNotMatch(catalog, /creatorize\/(77-skier|dew|ren)/);
   assert.doesNotMatch(catalog, /kenney\/nature-kit\/tree/);
+});
+
+test('excludes animated character assets that have no supported idle clip', () => {
+  const root = fixture();
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
+  manifest.assets.push({
+    id: 'kenney/animated-characters/attack-only',
+    name: 'Attack Only',
+    source: 'Kenney',
+    pack: 'animated-characters',
+    kind: 'character',
+    file: 'Kenney/animated-characters/attack-only.glb',
+    animations: ['Attack'],
+  });
+  const index = library.buildIndex(manifest, root);
+
+  assert.strictEqual(library.castMenu(index).some(asset => asset.id.endsWith('/attack-only')), false);
+  assert.doesNotMatch(library.directorCatalog(index), /attack-only/);
 });
 
 test('tolerates a missing manifest by scanning the folder', () => {
@@ -112,5 +140,11 @@ test('never throws when the library root does not exist', () => {
   const payload = library.listPayload(index);
   assert.strictEqual(payload.exists, false);
   assert.strictEqual(payload.counts.assets, 0);
-  assert.strictEqual(library.directorCatalog(index), '');
+  assert.deepStrictEqual(
+    library.castMenu(index).filter(asset => asset.procedural).map(asset => asset.id),
+    [
+      'creatorize/teal-friend', 'creatorize/stripe-friend', 'creatorize/sash-friend',
+    ],
+  );
+  assert.doesNotMatch(library.directorCatalog(index), /creatorize\/(77-skier|dew|ren)/);
 });

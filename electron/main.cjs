@@ -22,6 +22,9 @@ require('./documentary-render.cjs').enableDocumentaryFlags(app);
 const DOCUMENTARY_STYLE='Documentary Depth';
 const CARTOON_3D_STYLE='3D Cartoon Shorts';
 const ussEngine=require('./core/uss.cjs');
+const {cartoonThreeScene}=require('./core/cartoon-scene.cjs');
+const providedEnvironments=require('./core/provided-environments.cjs');
+const visualDirection=require('./core/visual-direction.cjs');
 const {readReviewFrames}=require('./core/review.cjs');
 const library=require('./library.cjs');
 library.registerScheme(protocol); // must run before app.ready
@@ -189,7 +192,7 @@ function assertScene(scene){
     for(const item of shot.elements){
       if(typeof item.id!=='string'||!item.id||elementIds.has(item.id))throw new Error(`Duplicate element ID in ${shot.id}.`);
       elementIds.add(item.id);
-      if(!['box','sphere','cylinder','tapered-cylinder','capsule','cone','text','model'].includes(item.type))throw new Error(`Unsupported element type in ${shot.id}.`);
+      if(!['box','sphere','cylinder','tapered-cylinder','capsule','cone','text','model','sprite-character','code-character'].includes(item.type))throw new Error(`Unsupported element type in ${shot.id}.`);
       for(const key of ['position','scale'])if(!Array.isArray(item[key])||item[key].length!==3||item[key].some(value=>!Number.isFinite(value)))throw new Error(`Invalid ${key} for ${item.id}.`);
     }
   }
@@ -199,7 +202,10 @@ function promptFor(project, stage, options = {}) {
   const pack=stylePack(project.style);
   const rules=db.prepare('SELECT rule FROM memory WHERE scope = ? OR project_id = ? ORDER BY id').all('global',project.id).map(x=>x.rule).join('\n');
   const intro = `You are building a faceless YouTube video about "${project.topic}". Style: ${project.style}. Style rules: ${pack?.rules || ''}. Palette: ${(Array.isArray(pack?.palette)?pack.palette:Object.values(pack?.palette||{}).flat()).join(', ')}. Camera: ${pack?.camera || ''}. Quality: ${options.quality || project.quality}. Direction: ${options.directions || project.directions || 'clear, factual, cinematic'}. Memory rules: ${rules || 'none'}. Duration target: ${project.duration} minutes.`;
-  if (stage === 'script') return `${intro}\nWrite an original, engaging narration script for the requested topic and duration. Return only words to be spoken, without headings, stage directions, citations or notes. For fictional topics tell a fictional story; for factual topics do not invent facts or claim research you did not perform. Keep language clear and suitable for voiceover.`;
+  if (stage === 'script') {
+    const hookGuidance=project.style===CARTOON_3D_STYLE?`\nOpening and story hook guidance:\n${visualDirection.readPromptGuidance('hooks',app.getAppPath())}`:'';
+    return `${intro}${hookGuidance}\nWrite an original, engaging narration script for the requested topic and duration. Return only words to be spoken, without headings, stage directions, citations or notes. For fictional topics tell a fictional story; for factual topics do not invent facts or claim research you did not perform. Keep language clear and suitable for voiceover.`;
+  }
   if (stage === 'build'&&project.style===CARTOON_3D_STYLE) return cartoonUssPrompt(project,options);
   if (stage === 'build') return `${intro}\nNarration:\n${project.script.slice(0, 22000)}`;
   if (stage === 'verify') return `${intro}\nReview this scene JSON for offscreen objects, overlaps, unreadable text, or invalid shapes. Return ONLY a corrected JSON scene with the same schema and stable ids.\n${JSON.stringify(project.scene).slice(0, 32000)}`;
@@ -207,24 +213,30 @@ function promptFor(project, stage, options = {}) {
   if (stage === 'pack') return `${intro}\nBased on the script, return ONLY JSON {"titles":["...","...","..."],"description":"...","thumbnailPrompt":"..."}.\n${project.script.slice(0, 12000)}`;
   return '';
 }
-function cartoonUssPrompt(project,options={}){
+function cartoonUssPrompt(project,options={},castIndex=libraryIndex()){
   const caps=ussEngine.capabilities('3d-cartoon-shorts');
-  caps.characters.fields=['id','name','shirt','skin','scale'];
-  caps.characters.constraints='shirt and skin are [r,g,b] in 0..1; scale 0.6..1.4; new builds render an original 2D cutout character in the Three.js world; do not emit asset';
-  caps.shots.travel='optional deterministic world-space travel for a 2D cutout walker: destination [x,y,z], shot-local startAt and duration; align actionAt with startAt';
-  caps.shots.props='not supported for the 2D cutout build path; omit props';
+  caps.characters.fields=['id','name','shirt','skin','scale','asset'];
+  caps.characters.constraints='shirt and skin are [r,g,b] in 0..1; scale 0.6..1.4; asset must be an exact id from the cast catalog; select a suitable code-built character or animated model automatically and keep its catalog appearance';
+  caps.shots.travel='optional eased world-space travel for walk on a code-built character: destination [x,y,z], shot-local startAt and duration; align actionAt with startAt and keep the destination continuous across shot cuts';
+  caps.shots.props='not supported in this build path; omit props';
   delete caps.shots.propFields;
   delete caps.shots.propTiming;
   delete caps.shots.propRotation;
   delete caps.shots.propConstraints;
   delete caps.shots.propDirection;
   delete caps.shots.propExample;
-  caps.vocabularies.actions=caps.vocabularies.actions.filter(action=>!['throw','pick_up'].includes(action));
+  caps.vocabularies.actions=caps.vocabularies.actions.filter(action=>!['throw','pick_up','ski','brake'].includes(action));
   const timing=(project.timing?.words||[]).slice(0,1600).map(w=>`${Number(w.start).toFixed(2)}-${Number(w.end).toFixed(2)} ${w.text}`).join(' ');
   const quality=String(options.quality||project.quality||'Standard');
   const shotBudget=quality==='Ultra'?18:quality==='Verified'?14:quality==='Standard'?10:8;
-  const qualityDirection={Faster:'Keep staging economical: prefer readable medium and wide shots, one clear action per beat, and avoid unnecessary cast or set changes.',Standard:'Use a clear establishing, action, and reaction rhythm where the narration supports it. Keep the cast and visual details continuous.',Verified:'Before returning the plan, check that each important spoken event has a visible supported action, the action fits its shot duration, and camera framing shows the cause and reaction.',Ultra:'Art-direct each beat carefully: vary establishing, action, reaction, and meaningful prop insert shots; use supported walk, sit_down, jolt, and blink actions when motivated; keep silhouettes, color identity, eyelines, and camera continuity consistent. Never add unsupported objects or motion.'}[quality]||'';
-  return `You are the shot director for Creatorize's 2D-character-in-3D-world cartoon renderer. Return only one valid USS v1 JSON document. Follow the exact supported vocabulary below; do not invent fields or actions.\n\nThe character is flat original 2D cutout art placed as a depth-aware plane in a real 3D environment. Do not create or request fully modeled 3D characters. Start with one clear action per beat; use foreground, subject and background depth, and keep the character fully inside portrait framing. Current actions are walk/root travel, idle bob, talk bob, simple crouch, jolt and blink; do not imply seat or hand contact. Do not direct prop handoffs yet.\n\nCapabilities:\n${JSON.stringify(caps,null,2)}\n\nFilm: ${project.title}\nTopic: ${project.topic}\nBuild quality: ${quality}. Aim for about ${shotBudget} shots, but use fewer if the narration does not support them. ${qualityDirection}\nTotal narration duration: ${Number(options.audioDuration).toFixed(3)} seconds. Create contiguous shots from 0 through exactly that end time; no gaps, overlaps, or guessed extra duration. Shots are normally 2-6 seconds, cut on meaningful narration beats.\nDirection: ${String(options.directions||project.directions||'clear, expressive, cinematic, colorful').slice(0,4000)}\nNarration script (spoken words only):\n${String(project.script||'').slice(0,18000)}\n\nWord timing (use as cut guidance; may be partial):\n${timing||'(not available)'}\n\nReturn this schema: {"uss":1,"style":"3d-cartoon-shorts","title":"...","fps":24,"width":720,"height":1280,"characters":[{"id":"short-lowercase","name":"...","shirt":[r,g,b],"skin":[r,g,b],"scale":1}],"environments":[{"id":"short-lowercase","kind":"park|street|room|empty"}],"shots":[{"id":"s01","start":0,"end":2.5,"environment":"...","lighting":"golden-hour|bright-day|overcast|night","camera":"wide|medium|close|two-shot","cast":[{"character":"...","at":[x,y,z],"face":0,"mood":"neutral|smile|worried|shocked","action":"idle|talk|walk|sit_down|jolt|blink","actionAt":0.0,"travel":{"to":[x,y,z],"startAt":0.5,"duration":2.0}}],"caption":"short spoken phrase"}]}. Use only colors in 0..1. Keep characters visually recognizable through consistent clothing, hair, face and palette. Set optional actionAt in seconds from the shot start to align a blink, reaction or movement with its spoken beat. Direct one supported action when the narration requires visible movement. Root travel works with a 2D cutout and walk action; keep travel.startAt equal to actionAt and finish the path before the shot ends. Use talk only when speech is the visible event, and idle sparingly. Change camera framing with the story; keep each action readable in the shot. Do not copy any real creator's characters, scripts, assets, or signature scene designs.`;
+  const qualityDirection={Faster:'Keep staging economical: prefer readable medium and wide shots, one clear action per beat, and avoid unnecessary cast or set changes.',Standard:'Use a clear establishing, action, and reaction rhythm where the narration supports it. Keep the cast and visual details continuous.',Verified:'Before returning the plan, check that each important spoken event has a visible supported action, the action fits its shot duration, and camera framing shows the cause and reaction.',Ultra:'Art-direct each beat carefully: vary establishing, action, and reaction framing; use supported walk, wave, sit_down, jolt, and blink actions when motivated; keep silhouettes, color identity, eyelines, and camera continuity consistent. Never add unsupported objects or motion.'}[quality]||'';
+  const castCatalog=library.directorCatalog(castIndex,library.DIRECTOR_CAST_LIMIT);
+  const castInstructions=castCatalog
+    ? `${castCatalog}\n\nUse a suitable animated model when it clearly fits the narrated character. The only code-built Creatorize cast available for new scenes is Teal Friend, Stripe Friend, and Sash Friend. Match these three by the script's named character or role; do not invent another code-built character. If no model is a good fit, choose one of these exact code-built catalog IDs. Keep each chosen identity stable across shots.`
+    : 'Use only Teal Friend, Stripe Friend, or Sash Friend as code-built characters; do not invent another design or omit their asset IDs.';
+  const environmentGuidance=providedEnvironments.ENVIRONMENT_GUIDANCE;
+  const directingGuidance=visualDirection.readPromptGuidance('scene',app.getAppPath());
+  return `You are the shot director for Creatorize's cartoon renderer. Return only one valid USS v1 JSON document. Follow the exact supported vocabulary below; do not invent fields or actions.\n\nRead the generated narration and automatically decide which visible characters are needed. Choose a suitable animated model from the premade catalog when it clearly fits the narrated character; add its exact catalog id and reuse that identity across shots. Do not ask the owner to select a character. Otherwise choose one of the three supplied-reference, code-built Creatorize characters from the catalog and use its exact asset id. Do not invent a fourth code-built character or fall back to a generic unlisted design. Keep all characters fully inside portrait framing. Code-built characters support walk, wave, idle, talk, sit_down, jolt, and blink. Use only environments in the provided-reference environment vocabulary; their structures are built locally from code. Prop handoffs are not supported in this build path; omit props.\n\nVisual-direction knowledge:\n${directingGuidance}\n\nSupplied-reference environment sets:\n${environmentGuidance}\n\nPremade cast catalog:\n${castInstructions}\n\nCapabilities:\n${JSON.stringify(caps,null,2)}\n\nFilm: ${project.title}\nTopic: ${project.topic}\nBuild quality: ${quality}. Aim for about ${shotBudget} shots, but use fewer if the narration does not support them. ${qualityDirection}\nTotal narration duration: ${Number(options.audioDuration).toFixed(3)} seconds. Create contiguous shots from 0 through exactly that end time; no gaps, overlaps, or guessed extra duration. Shots are normally 2-6 seconds, cut on meaningful narration beats.\nDirection: ${String(options.directions||project.directions||'clear, expressive, cinematic, colorful').slice(0,4000)}\nNarration script (spoken words only):\n${String(project.script||'').slice(0,18000)}\n\nWord timing (use as cut guidance; may be partial):\n${timing||'(not available)'}\n\nReturn this schema: {"uss":1,"style":"3d-cartoon-shorts","title":"...","fps":24,"width":720,"height":1280,"characters":[{"id":"short-lowercase","name":"...","asset":"exact catalog id from the cast catalog","shirt":[r,g,b],"skin":[r,g,b],"scale":1}],"environments":[{"id":"short-lowercase","kind":"city-street|storefront|taxi-interior|command-center|spacecraft-restroom|spacecraft-cockpit|wwi-no-mans-land|wwi-trench|empty"}],"shots":[{"id":"s01","start":0,"end":2.5,"environment":"...","lighting":"daylight|night|snow|rain|sunset|moonlight|sunrise|sci-fi-blue","camera":"wide|medium|close|two-shot","cast":[{"character":"...","at":[x,y,z],"face":0,"mood":"neutral|smile|worried|shocked","action":"idle|talk|walk|wave|sit_down|jolt|blink","actionAt":0.0,"travel":{"to":[x,y,z],"startAt":0.5,"duration":2.0}}],"caption":"short spoken phrase"}]}. Choose a lighting preset to match the supplied environment sheets: daylight, night, snow, and rain for city/taxi scenes; sunrise, sunset, or moonlight for WWI scenes; sci-fi-blue for spacecraft interiors. For motivated movement, camera may instead be {"preset":"wide|medium|close|two-shot","move":"push|truck|static","push":0.05,"lens":50}; use push only with move "push". For a continuous camera move that needs reframing within one shot, use {"path":[{"at":0,"position":[x,y,z],"target":[x,y,z]},{"at":2.5,"position":[x,y,z],"target":[x,y,z]}],"lens":50}. Path times are seconds from that shot's start, must begin at 0 and end at the shot duration, and need 2..12 ordered world-space keys. Do not combine path with preset, explicit framing, move, or push; path keys are fixed camera positions/targets, not automatic subject tracking. Use only when the spoken action benefits from a continuous follow or reveal; otherwise use simple framing or a supported modest move. Use exact asset ids and colors in 0..1. Keep the same character identity across the film. Set optional actionAt in seconds from the shot start to align reactions and movement with spoken beats. Root travel works with walk; keep travel.startAt equal to actionAt and finish before the shot ends. Use talk only when speech is the visible event, and idle sparingly. Change framing with the story; keep each action readable. Do not request unsupported subject tracking or undocumented camera moves. Do not copy any real creator's characters, scripts, assets, or signature scene designs.`;
 }
 async function renderCartoonPreview(uss,blenderBin,audio,dir,log,signal,music){
   const proxy={...uss,fps:12,width:360,height:640};
@@ -235,43 +247,6 @@ async function renderCartoonPreview(uss,blenderBin,audio,dir,log,signal,music){
   const previewPath=path.join(dir,'blender-preview.mp4');
   await ussBlender.encodeFrameSequence({framesDir,fps:proxy.fps,output:previewPath,audio,music,onLog:log,signal});
   return previewPath;
-}
-function cartoonThreeScene(uss){
-  const characters=new Map(uss.characters.map(c=>[c.id,c]));
-  const backgrounds={park:'#8eb1a6',street:'#26383c',room:'#45504e',empty:'#61727a'};
-  const cameraFor=preset=>preset==='close'?[[0,2.2,6.2],[0,1.2,0]]:preset==='two-shot'?[[0,2.7,9],[0,1,0]]:preset==='wide'?[[0,3.4,12],[0,1,0]]:[[0,2.45,7.6],[0,1,0]];
-  const hex=color=>'#'+(color||[.55,.38,.28]).map(v=>Math.max(0,Math.min(255,Math.round(v*255))).toString(16).padStart(2,'0')).join('');
-  return {kit:'three-uss',style:'cartoon3d',format:'vertical',renderEngine:'threejs',quality:uss.quality||'Standard',uss,
-    shots:uss.shots.map(shot=>{const elements=[],env=uss.environments.find(e=>e.id===shot.environment)?.kind||'empty';
-      const piece=(id,type,position,scale,color,rotation,texture)=>elements.push({id:`${shot.id}-${id}`,type,position,scale,color,rotation,texture});
-      // Layered, reusable locations keep the cast grounded in a recognizable place.
-      if(env==='street'){
-        piece('shop-wall','box',[0,2.2,-3.5],[8,6,.35],'#ffffff',undefined,'brick');
-        piece('shop-sign','box',[-1.45,1.72,-3.25],[1.25,.58,.12],'#3b2d24');
-        piece('shop-window-left','box',[-1.45,2.9,-3.24],[1.25,1.35,.1],'#f6d891');
-        piece('window-frame-left','box',[-1.45,2.9,-3.12],[1.36,1.46,.08],'#d6b779');
-        piece('shop-window-right','box',[1.2,2.9,-3.24],[1.5,1.5,.1],'#9bb7b1');
-        piece('window-frame-right','box',[1.2,2.9,-3.12],[1.62,1.62,.08],'#c8b995');
-        piece('window-mullion','box',[1.2,2.9,-3.02],[.055,1.5,.045],'#352b29');
-        piece('shop-ledge','box',[0,1.75,-2.95],[7.5,.12,.42],'#8d7355');
-        piece('street-lamp-post','cylinder',[-2.7,1.8,-2.5],[.09,2.3,.09],'#28373b');piece('street-lamp-head','box',[-2.7,3.02,-2.48],[.42,.25,.32],'#f3c86d');
-        piece('barrier-foot','box',[1.72,.12,-1.95],[1.4,.18,.5],'#343b3b');piece('barrier-post-left','box',[1.05,.9,-1.95],[.12,1.65,.16],'#e9ded0');piece('barrier-post-right','box',[2.39,.9,-1.95],[.12,1.65,.16],'#e9ded0');piece('barrier-rail-top','box',[1.72,1.47,-1.95],[1.42,.26,.18],'#e6dbcb');piece('barrier-rail-low','box',[1.72,.62,-1.95],[1.42,.24,.18],'#e6dbcb');
-        for(let i=0;i<5;i++)piece(`barrier-stripe-${i}`,'box',[1.18+i*.27,1.47,-1.83],[.12,.28,.03],'#c95743',[0,0,-.45]);
-        piece('foreground-crate','box',[-1.9,.18,-.8],[1.35,.42,.78],'#ffffff',undefined,'wood');
-      }else if(env==='room'){
-        piece('room-wall','box',[0,2.1,-3.5],[8,6,.35],'#ffffff',undefined,'wood');piece('room-window','box',[-1.8,3,-3.2],[1.8,1.7,.1],'#e7c980');piece('window-frame','box',[-1.8,3,-3.08],[1.95,1.85,.08],'#ceb892');
-        piece('bookcase','box',[2.35,1.65,-2.7],[1.35,3.4,.35],'#493a32');for(let row=0;row<4;row++){piece(`shelf-${row}`,'box',[2.35,.45+row*.78,-2.45],[1.38,.09,.38],'#a77a52');for(let col=0;col<4;col++)piece(`book-${row}-${col}`,'box',[1.88+col*.3,.71+row*.78,-2.48],[.2,.48,.22],['#b35b48','#3e6b69','#d0ac62','#536587'][(row+col)%4]);}
-        piece('desk-top','box',[0,.58,-1.25],[3.1,.16,1.1],'#ffffff',undefined,'wood');piece('desk-leg-left','box',[-1.25,-.25,-1.2],[.16,1.5,.18],'#49392e');piece('desk-leg-right','box',[1.25,-.25,-1.2],[.16,1.5,.18],'#49392e');piece('desk-lamp-base','cylinder',[.82,.75,-.85],[.32,.08,.32],'#b78e55');piece('desk-lamp-stem','cylinder',[.82,1.03,-.85],[.07,.5,.07],'#b78e55');piece('desk-lamp-shade','cone',[.82,1.33,-.85],[.35,.3,.35],'#e0b45c');
-      }else if(env==='park'){
-        piece('distant-hill','box',[0,.8,-4],[8,2.1,.2],'#658e79');
-        for(const [i,x] of [-2.8,2.7].entries()){piece(`tree-${i}-trunk`,'cylinder',[x,.3,-2.8],[.24,1.8,.24],'#75533a');piece(`tree-${i}-crown`,'sphere',[x,1.85,-2.8],[1.05,1.15,.8],i?'#57856e':'#719774');piece(`tree-${i}-crown2`,'sphere',[x-.35,2.35,-2.72],[.74,.8,.72],'#84a87d');}
-        piece('bench-seat','box',[1.55,.25,-1.3],[1.65,.16,.52],'#79523c');piece('bench-back','box',[1.55,.72,-1.52],[1.65,.68,.14],'#916044');for(const x of [.95,2.15])piece(`bench-leg-${x}`,'box',[x,-.22,-1.28],[.12,.82,.18],'#4a4239');
-      }
-      for(const entry of shot.cast){const c=characters.get(entry.character);if(!c)continue;const [x,y,z]=entry.at||[0,0,0],scale=Number(c.scale)||1,skin=hex(c.skin),shirt=hex(c.shirt),prefix=`${shot.id}-${c.id}`;
-      const action=entry.action||'idle',actionStart=Number(entry.actionAt)||0;
-      elements.push({id:`${prefix}-sprite`,type:'sprite-character',position:[x,y,z],scale:[scale,scale,scale],color:shirt,skin,mood:entry.mood||'neutral',facing:Math.sign(Math.sin((Number(entry.face)||0)*Math.PI/180)),action,actionAt:entry.travel?.startAt??actionStart,travel:entry.travel});
-    }for(const prop of shot.props||[]){const attachment={holderId:`${shot.id}-${prop.character}-model`,hand:prop.hand,releaseAt:prop.releaseAt,flightDuration:prop.flightDuration,offset:prop.offset,rotationOffset:prop.rotationOffset};if(prop.pickup)attachment.pickup={holderId:`${shot.id}-${prop.pickup.character}-model`,hand:prop.pickup.hand,startAt:prop.pickup.startAt,duration:prop.pickup.duration,offset:prop.pickup.offset,rotationOffset:prop.pickup.rotationOffset};elements.push({id:`${shot.id}-${prop.id}`,type:'box',position:prop.landing,scale:[.3,.012,.22],color:'#f0ead8',rotation:[0,0,0],attachment});}
-    const [position,target]=cameraFor(shot.camera);return {id:shot.id,title:shot.caption||shot.id,duration:shot.end-shot.start,background:backgrounds[env]||'#61727a',floorTexture:env==='street'?'stone':env==='park'?'stone':'wood',camera:{position,target},elements};})};
 }
 const running = new Map();
 async function runStage(id, stage, options = {}, signal) {
@@ -494,8 +469,9 @@ async function runStage(id, stage, options = {}, signal) {
       const engine='threejs';
       const duration=await probeDuration(audio);
       log(`Planning a 3D cartoon film with ${aiProvider}; narration is ${duration.toFixed(1)} seconds.\n`);
-      const raw=extractJson(String(await launchAgent(cartoonUssPrompt(project,{...options,audioDuration:duration}),dir,log)));
-      const assetIds=new Set(libraryIndex().byId.keys());
+      const castIndex=libraryIndex();
+      const raw=extractJson(String(await launchAgent(cartoonUssPrompt(project,{...options,audioDuration:duration},castIndex),dir,log)));
+      const assetIds=new Set(library.castMenu(castIndex,library.DIRECTOR_CAST_LIMIT).map(asset=>asset.id));
       const kit=ussEngine.validateUSS(raw,{assetIds});
       if(!kit.ok)throw new Error(`The scene plan did not match the Three.js engine contract:\n${kit.errors.slice(0,12).map(e=>`${e.path||'(root)'}: ${e.message}`).join('\n')}`);
       const uss=kit.value;
@@ -507,6 +483,8 @@ async function runStage(id, stage, options = {}, signal) {
       const flowPromptPath=path.join(dir,'flow-shot-prompts.txt');fs.writeFileSync(flowPromptPath,flowPrompts,'utf8');
       let scene;
       scene=cartoonThreeScene(uss);scene.duration=duration;scene.flow_prompt_path=flowPromptPath;
+      const selectedCast=uss.characters.filter(character=>character.asset).map(character=>`${character.name}: ${character.asset}`);
+      log(selectedCast.length?`Automatically selected character assets: ${selectedCast.join('; ')}.\n`:'No suitable catalog asset selected; using original built-in characters.\n');
       log(`Three.js scene ready: ${uss.shots.length} shots. Flow environment prompts saved to flow-shot-prompts.txt.\n`);
       fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));
       saveProject(id,{scene_json:JSON.stringify(scene),status:'Editing',export_path:''});

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import type { Element3D } from './types';
+import { sampleCharacterPath } from '../electron/core/code-character-motion.mjs';
 
 // Premade CC0 library models (KayKit/Kenney) are served by the Electron main
 // process over the czasset:// protocol. The manifest id is the URL path, for
@@ -134,16 +135,12 @@ export function createModelInstance(master: LibraryModel, item: Element3D): Mode
 export function updateModelInstance(instance: ModelInstance, item: Element3D, local: number) {
   const position = new THREE.Vector3(...item.position);
   const rotation = item.rotation || [0, 0, 0];
+  instance.wrapper.scale.set(...(item.scale || [1, 1, 1]));
   instance.wrapper.rotation.set(rotation[0], rotation[1], rotation[2]);
   if (item.travel) {
-    const destination = new THREE.Vector3(...item.travel.to);
-    const delta = destination.clone().sub(position);
-    const t = Math.max(0, Math.min(1, (local - item.travel.startAt) / item.travel.duration));
-    const eased = t * t * (3 - 2 * t);
-    instance.wrapper.position.copy(position).lerp(destination, eased);
-    if (delta.x * delta.x + delta.z * delta.z > 1e-8) {
-      instance.wrapper.rotation.y = Math.atan2(delta.x, delta.z);
-    }
+    const motion = sampleCharacterPath(item.position, item.travel, local, item.action);
+    instance.wrapper.position.set(...motion.position);
+    instance.wrapper.rotation.y = motion.heading;
   } else {
     instance.wrapper.position.copy(position);
   }

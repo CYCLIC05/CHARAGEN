@@ -1,5 +1,7 @@
 'use strict';
 
+const { getCodeBuiltCharacter, supportsCodeBuiltAction } = require('./code-built-characters.cjs');
+
 // Universal Scene Specification (USS) v1 — the engine-neutral contract between
 // the director (agent or planner) and the render engines. Everything the
 // director writes must validate here before any engine sees it. Unsupported
@@ -14,11 +16,16 @@ const STYLES = {
     moods: ['neutral', 'smile', 'worried', 'shocked'],
     // Actions are implemented by the Three.js cartoon scene adapter and kept
     // deterministic so they can be timed from spoken beats.
-    actions: ['idle', 'talk', 'walk', 'sit_down', 'jolt', 'blink', 'throw', 'pick_up'],
+    actions: ['idle', 'talk', 'walk', 'ski', 'brake', 'wave', 'sit_down', 'jolt', 'blink', 'throw', 'pick_up'],
     props: true,
     cameraPresets: ['wide', 'medium', 'close', 'two-shot'],
-    lightingPresets: ['golden-hour', 'bright-day', 'overcast', 'night'],
-    environmentKinds: ['park', 'street', 'room', 'empty'],
+    cameraPaths: true,
+    lightingPresets: ['daylight', 'night', 'snow', 'rain', 'sunset', 'moonlight', 'sunrise', 'sci-fi-blue'],
+    environmentKinds: [
+      'city-street', 'storefront', 'taxi-interior',
+      'command-center', 'spacecraft-restroom', 'spacecraft-cockpit',
+      'wwi-no-mans-land', 'wwi-trench', 'empty',
+    ],
     // Cartoon shorts cut continuously from narration; no dead gaps between shots.
     requiresContiguousShots: true,
   },
@@ -40,6 +47,8 @@ const STYLES = {
     requiresContiguousShots: true,
   },
 };
+const LEGACY_CARTOON_ENVIRONMENTS = ['park', 'street', 'room', 'alpine'];
+const LEGACY_CARTOON_LIGHTING = ['golden-hour', 'bright-day', 'overcast'];
 
 function styleKit(styleId) {
   return STYLES[styleId] || null;
@@ -54,16 +63,16 @@ function capabilities(styleId) {
     style: styleId,
     engine: kit.engine,
     characters: {
-      // The new cartoon path draws original 2D cutouts; `asset` remains
-      // optional for legacy rigged scenes and prop-contact validation.
+      // The director can select a compatible premade model; otherwise the
+      // renderer creates its original built-in character.
       fields: ['id', 'name', 'shirt', 'skin', 'scale', 'asset'],
-      constraints: 'shirt and skin are [r,g,b] in 0..1; scale 0.6..1.4; asset is optional and reserved for legacy rigged scenes',
+      constraints: 'shirt and skin are [r,g,b] in 0..1; scale 0.6..1.4; asset is an optional id from the installed cast catalog, including built-in code characters',
     },
     shots: {
       timing: 'start/end seconds; non-overlapping; contiguous for this style',
       castFields: ['character', 'at', 'face', 'mood', 'action', 'actionAt', 'travel'],
       actionAt: 'optional action start in seconds relative to shot start; range must stay within the shot',
-      travel: 'optional deterministic root travel for a walker: destination [x,y,z], shot-local startAt and duration; align actionAt with startAt',
+      travel: 'optional deterministic root travel for a walker or skier: destination [x,y,z], shot-local startAt and duration; align actionAt with startAt',
       props: 'optional paper props attached to a rigged cast member hand, released on a timed cue, and optionally picked up by another rigged cast member',
       propFields: ['id', 'kind', 'character', 'hand', 'releaseAt', 'flightDuration', 'landing', 'offset', 'rotationOffset', 'pickup'],
       propTiming: 'releaseAt, pickup.startAt, and pickup.duration are local shot seconds; landing is the resting prop world position; offsets are hand-local vectors',
@@ -72,7 +81,10 @@ function capabilities(styleId) {
       propDirection: 'When a paper handoff or drop is important to the script, add it to that shot props array and align throw/pick_up actionAt with releaseAt/pickup.startAt. Keep coordinates and timing consistent with the set and shot.',
       propExample: { id: 'paper-note', kind: 'paper', character: 'thrower-id', hand: 'right', releaseAt: 1.1, flightDuration: 0.6, landing: [0, -0.4, 0], offset: [0, 0, 0], rotationOffset: [0, 0, 0], pickup: { character: 'receiver-id', hand: 'left', startAt: 2, duration: 0.4, offset: [0, 0, 0], rotationOffset: [0, 0, 0] } },
       face: 'yaw in degrees (-180..180); camera side handled per preset',
-      camera: 'preset name, or explicit position/target plus push (0..0.15)',
+      camera: kit.cameraPaths
+        ? 'preset name or {preset?, position?, target?, move?, push?, lens?}, or {path:[{at,position,target},...],lens?}; path has 2..12 shot-local keys from at=0 through shot duration and cannot combine with move, push, preset, or explicit framing'
+        : 'preset name or {preset?, position?, target?, move?, push?, lens?}; move is push, truck, or static; push is a 0..0.15 distance fraction; lens is 20..100 mm',
+      cameraPaths: !!kit.cameraPaths,
       captions: 'not rendered in-engine; composited at export',
     },
     environments: {
@@ -191,7 +203,8 @@ function validateUSS(doc, options = {}) {
     envIds.add(env.id);
     const norm = { id: env.id };
     if (kit) {
-      if (kit.environmentKinds.includes(env.kind)) norm.kind = env.kind;
+      if (kit.environmentKinds.includes(env.kind)
+        || (styleId === '3d-cartoon-shorts' && LEGACY_CARTOON_ENVIRONMENTS.includes(env.kind))) norm.kind = env.kind;
       else bad(`${at}.kind`, `unknown kind ${JSON.stringify(env.kind)}; supported: ${kit.environmentKinds.join(', ')}`);
     }
     if (env.backdrop !== undefined) {
@@ -243,23 +256,68 @@ function validateUSS(doc, options = {}) {
       } else norm.environment = shot.environment;
 
       if (shot.lighting !== undefined) {
-        if (kit && kit.lightingPresets.includes(shot.lighting)) norm.lighting = shot.lighting;
+        if (kit && (kit.lightingPresets.includes(shot.lighting)
+          || (styleId === '3d-cartoon-shorts' && LEGACY_CARTOON_LIGHTING.includes(shot.lighting)))) norm.lighting = shot.lighting;
         else bad(`${at}.lighting`, `unknown preset ${JSON.stringify(shot.lighting)}; supported: ${kit ? kit.lightingPresets.join(', ') : ''}`);
       }
 
-      // Camera: preset, or explicit position/target with optional push.
+      // Camera: preset/framing, supported moves, or a validated timed path.
       if (shot.camera !== undefined) {
         const cam = shot.camera;
+        let cameraPush, cameraLens, cameraMove, cameraPath;
         if (typeof cam === 'string') {
           if (kit && kit.cameraPresets.includes(cam)) norm.camera = cam;
           else bad(`${at}.camera`, `unknown preset ${JSON.stringify(cam)}; supported: ${kit ? kit.cameraPresets.join(', ') : ''}`);
-        } else if (cam && typeof cam === 'object') {
+        } else if (cam && typeof cam === 'object' && !Array.isArray(cam)) {
           const hasPreset = typeof cam.preset === 'string';
+          if (cam.preset !== undefined && !hasPreset) bad(`${at}.camera.preset`, 'preset must be a string');
           if (hasPreset && kit && !kit.cameraPresets.includes(cam.preset)) {
             bad(`${at}.camera.preset`, `unknown preset ${JSON.stringify(cam.preset)}`);
           }
           const explicit = cam.position !== undefined || cam.target !== undefined;
-          if (explicit) {
+          const hasPath = cam.path !== undefined;
+          if (hasPath) {
+            if (!kit || !kit.cameraPaths) bad(`${at}.camera.path`, 'camera paths are not supported by this style');
+            if (hasPreset || explicit || cam.move !== undefined || cam.push !== undefined) {
+              bad(`${at}.camera.path`, 'path cannot be combined with preset, explicit framing, move, or push');
+            }
+            if (!Array.isArray(cam.path) || cam.path.length < 2 || cam.path.length > 12) {
+              bad(`${at}.camera.path`, 'path must contain 2..12 keyframes');
+            } else {
+              let previousAt = -Infinity;
+              cameraPath = [];
+              cam.path.forEach((key, index) => {
+                const keyAt = `${at}.camera.path[${index}]`;
+                if (!key || typeof key !== 'object' || Array.isArray(key)) {
+                  bad(keyAt, 'keyframe must be an object');
+                  return;
+                }
+                if (!isNum(key.at) || key.at < 0 || key.at > shot.end - shot.start) {
+                  bad(`${keyAt}.at`, 'at must be shot-local seconds within the shot');
+                } else {
+                  if (key.at <= previousAt) bad(`${keyAt}.at`, 'keyframe times must be strictly increasing');
+                  previousAt = key.at;
+                }
+                if (!isVec3(key.position)) bad(`${keyAt}.position`, 'position must be [x,y,z]');
+                if (!isVec3(key.target)) bad(`${keyAt}.target`, 'target must be [x,y,z]');
+                if (isVec3(key.position) && isVec3(key.target) && key.position.every((v, k) => v === key.target[k])) {
+                  bad(keyAt, 'position and target must differ');
+                }
+                for (const field of Object.keys(key)) {
+                  if (!['at', 'position', 'target'].includes(field)) bad(`${keyAt}.${field}`, 'unsupported camera path field');
+                }
+                if (isNum(key.at) && isVec3(key.position) && isVec3(key.target)) {
+                  cameraPath.push({ at: key.at, position: [...key.position], target: [...key.target] });
+                }
+              });
+              if (cameraPath.length === cam.path.length) {
+                if (Math.abs(cameraPath[0].at) > 1e-6) bad(`${at}.camera.path[0].at`, 'path must begin at shot-local time zero');
+                if (Math.abs(cameraPath[cameraPath.length - 1].at - (shot.end - shot.start)) > 1e-6) {
+                  bad(`${at}.camera.path[${cameraPath.length - 1}].at`, 'path must end at the shot duration');
+                }
+              }
+            }
+          } else if (explicit) {
             if (!isVec3(cam.position)) bad(`${at}.camera.position`, 'position must be [x,y,z]');
             if (!isVec3(cam.target)) bad(`${at}.camera.target`, 'target must be [x,y,z]');
             if (isVec3(cam.position) && isVec3(cam.target) && cam.position.every((v, k) => v === cam.target[k])) {
@@ -269,18 +327,18 @@ function validateUSS(doc, options = {}) {
             bad(`${at}.camera`, 'camera must be a preset name or {position,target}');
           }
           if (cam.push !== undefined) {
-            if (isNum(cam.push) && cam.push >= 0 && cam.push <= 0.15) norm.push = cam.push;
+            if (isNum(cam.push) && cam.push >= 0 && cam.push <= 0.15) cameraPush = cam.push;
             else bad(`${at}.camera.push`, 'push must be a number 0..0.15 (fraction of distance)');
           }
           if (cam.lens !== undefined) {
-            if (isNum(cam.lens) && cam.lens >= 20 && cam.lens <= 100) norm.lens = cam.lens;
+            if (isNum(cam.lens) && cam.lens >= 20 && cam.lens <= 100) cameraLens = cam.lens;
             else bad(`${at}.camera.lens`, 'lens must be a focal length in mm, 20..100');
           }
           if (cam.move !== undefined) {
-            if (['push', 'truck', 'static'].includes(cam.move)) norm.move = cam.move;
+            if (['push', 'truck', 'static'].includes(cam.move)) cameraMove = cam.move;
             else bad(`${at}.camera.move`, `move must be push, truck or static (got ${JSON.stringify(cam.move)})`);
           }
-          const allowed = ['preset', 'position', 'target', 'push', 'lens', 'move'];
+          const allowed = ['preset', 'position', 'target', 'push', 'lens', 'move', 'path'];
           for (const key of Object.keys(cam)) {
             if (!allowed.includes(key)) bad(`${at}.camera.${key}`, 'unsupported camera field');
           }
@@ -288,9 +346,10 @@ function validateUSS(doc, options = {}) {
             norm.camera = { ...(hasPreset ? { preset: cam.preset } : {}) };
             if (isVec3(cam.position)) norm.camera.position = [...cam.position];
             if (isVec3(cam.target)) norm.camera.target = [...cam.target];
-            if (norm.push !== undefined) norm.camera.push = norm.push;
-            if (norm.lens !== undefined) norm.camera.lens = norm.lens;
-            if (norm.move !== undefined) norm.camera.move = norm.move;
+            if (cameraPush !== undefined) norm.camera.push = cameraPush;
+            if (cameraLens !== undefined) norm.camera.lens = cameraLens;
+            if (cameraMove !== undefined) norm.camera.move = cameraMove;
+            if (cameraPath !== undefined) norm.camera.path = cameraPath;
           }
         } else bad(`${at}.camera`, 'camera must be a preset name or an object');
       } else norm.camera = 'wide';
@@ -328,9 +387,16 @@ function validateUSS(doc, options = {}) {
             if (c.action !== undefined) {
               if (kit && kit.actions.includes(c.action)) entry.action = c.action;
               else bad(`${cat}.action`, `unknown action ${JSON.stringify(c.action)}; supported: ${kit ? kit.actions.join(', ') : ''}`);
-              if (['throw', 'pick_up'].includes(c.action)) {
-                const character = value.characters.find(item => item.id === c.character);
-                if (!character || !character.asset) bad(`${cat}.action`, `${c.action} requires a rigged premade character asset`);
+              const character = value.characters.find(item => item.id === c.character);
+              const codeBuilt = getCodeBuiltCharacter(character?.asset);
+              if (['throw', 'pick_up'].includes(c.action) && (!character?.asset || codeBuilt)) {
+                bad(`${cat}.action`, `${c.action} requires a rigged premade character asset`);
+              }
+              if (['ski', 'brake', 'wave'].includes(c.action) && character?.asset && !codeBuilt) {
+                bad(`${cat}.action`, `${c.action} requires the built-in code-drawn character`);
+              }
+              if (codeBuilt && !supportsCodeBuiltAction(character.asset, c.action)) {
+                bad(`${cat}.action`, `${c.action} is not supported by code-built character ${character.asset}`);
               }
             }
             if (c.actionAt !== undefined) {
@@ -354,9 +420,10 @@ function validateUSS(doc, options = {}) {
                 if (validStart && validDuration && travel.startAt + travel.duration > shotDuration + 1e-6) {
                   bad(`${cat}.travel`, 'travel must finish within the shot');
                 }
-                if (entry.action !== 'walk') bad(`${cat}.travel`, 'root travel requires the walk action');
+                const travelAction = ['walk', 'ski'].includes(entry.action);
+                if (!travelAction) bad(`${cat}.travel`, 'root travel requires the walk or ski action');
                 if (!character) bad(`${cat}.travel`, 'root travel requires a defined cast character');
-                if (validTo && validStart && validDuration && travel.startAt + travel.duration <= shotDuration + 1e-6 && entry.action === 'walk' && character) {
+                if (validTo && validStart && validDuration && travel.startAt + travel.duration <= shotDuration + 1e-6 && travelAction && character) {
                   if (entry.actionAt !== undefined && Math.abs(entry.actionAt - travel.startAt) > 0.05) {
                     bad(`${cat}.travel.startAt`, 'travel startAt must match actionAt so the walk clip stays in sync');
                   } else {

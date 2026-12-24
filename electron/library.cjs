@@ -1,7 +1,7 @@
 'use strict';
 
-// Premade asset library (CC0 GLB packs on disk). The app-facing index is
-// <root>/manifest.json, generated from the downloaded KayKit and Kenney packs.
+// Installed model library (GLB packs on disk) plus the local code-built cast.
+// The app-facing index is <root>/manifest.json, generated from installed packs.
 // This module owns:
 //   - locating and caching the index,
 //   - a compact cast menu for the 3D Cartoon director prompt,
@@ -12,8 +12,10 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { CODE_BUILT_CHARACTERS } = require('./core/code-built-characters.cjs');
 
 const SCHEME = 'czasset';
+const DIRECTOR_CAST_LIMIT = 32;
 const CONTENT_TYPES = {
   '.glb': 'model/gltf-binary',
   '.gltf': 'model/gltf+json',
@@ -180,10 +182,11 @@ function assetFile(index, id) {
   try { return fs.statSync(file).isFile() ? file : null; } catch { return null; }
 }
 
-function castMenu(index, limit = 24) {
-  if (!index || !index.assets.length) return [];
+function castMenu(index, limit = DIRECTOR_CAST_LIMIT) {
   const preferred = /adventur|skeleton|blocky|protagonist|survivor|retro/i;
-  const candidates = index.assets.filter(asset => asset.kind === 'character' && asset.animations.length > 0);
+  const candidates = Array.isArray(index?.assets)
+    ? index.assets.filter(asset => asset.kind === 'character' && hasActionClip(asset.animations, 'idle'))
+    : [];
   candidates.sort((a, b) => {
     const pa = preferred.test(a.pack) ? 0 : 1, pb = preferred.test(b.pack) ? 0 : 1;
     if (pa !== pb) return pa - pb;
@@ -205,13 +208,16 @@ function castMenu(index, limit = 24) {
     if (menu.includes(asset)) continue;
     menu.push(asset);
   }
-  return menu;
+  return [...menu, ...CODE_BUILT_CHARACTERS];
 }
 
-function directorCatalog(index, limit = 24) {
+function directorCatalog(index, limit = DIRECTOR_CAST_LIMIT) {
   const menu = castMenu(index, limit);
   if (!menu.length) return '';
   const lines = menu.map(asset => {
+    if (asset.procedural) {
+      return `- ${asset.id} | ${asset.name} | code-built 2D character | actions: ${asset.actions.join(', ')} | controls: ${asset.controls}`;
+    }
     const supported = ['idle', 'talk', 'walk', 'sit_down', 'jolt', 'throw', 'pick_up']
       .map(action => [action, hasActionClip(asset.animations, action)])
       .filter(([, clip]) => clip)
@@ -219,8 +225,8 @@ function directorCatalog(index, limit = 24) {
     return `- ${asset.id} | ${asset.name} | ${supported.join(', ') || 'idle only'}`;
   });
   return [
-    '## Premade cast library (CC0)',
-    'The app ships a local library of rigged, animated low-poly characters. Give each character in `characters` an optional `asset` id from this menu so every shot reuses the same model instead of the primitive mannequin. A character keeps the same asset in every shot. If no entry fits the story, omit `asset` and the primitive cast is used.',
+    '## Animation cast catalog (local Creatorize and installed premade assets)',
+    'Use the narration script to automatically match each visible story character to a suitable model or code-built Creatorize character in this catalog. Put its exact id in the character `asset` field and keep it unchanged across every shot; do not ask the owner to choose. Code-built characters use the app-native 2D cutout renderer and need no external file. Only direct actions listed for each character. If none fits the role or look, omit `asset` and use the original fallback character.',
     ...lines,
   ].join('\n');
 }
@@ -311,6 +317,7 @@ function registerHandler(protocol, rootProvider) {
 
 module.exports = {
   SCHEME,
+  DIRECTOR_CAST_LIMIT,
   ACTION_CLIPS,
   defaultRoot,
   slug,

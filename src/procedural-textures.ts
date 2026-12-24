@@ -29,6 +29,25 @@ function canvasTexture(kind:string){
       ctx.fillStyle=['#52605d','#5b6662','#485653','#64716b'][(row+col*2)%4];ctx.beginPath();ctx.ellipse(x+48,y+32,50,29,0,0,Math.PI*2);ctx.fill();
       ctx.fillStyle='rgba(218,222,199,.08)';ctx.beginPath();ctx.ellipse(x+40,y+22,33,12,-.1,0,Math.PI*2);ctx.fill();
     }
+  }else if(kind.replace(/^floor-/,'')==='snow'){
+    const gradient=ctx.createLinearGradient(0,0,512,512);
+    gradient.addColorStop(0,'#f5f8fa');gradient.addColorStop(.52,'#dbe5ed');gradient.addColorStop(1,'#eef3f6');
+    ctx.fillStyle=gradient;ctx.fillRect(0,0,512,512);
+    let seed=1847;
+    for(let i=0;i<3200;i++){
+      seed=(seed*1664525+1013904223)>>>0;
+      const x=seed%512;
+      seed=(seed*1664525+1013904223)>>>0;
+      const y=seed%512;
+      const size=1+(seed%4);
+      ctx.fillStyle=i%3?'rgba(122,151,174,.08)':'rgba(255,255,255,.48)';
+      ctx.fillRect(x,y,size,size);
+    }
+    for(let row=0;row<16;row++){
+      const y=19+row*31;
+      ctx.fillStyle=row%2?'rgba(190,207,220,.12)':'rgba(255,255,255,.16)';
+      ctx.fillRect(0,y,512,2);
+    }
   }else{
     ctx.fillStyle='#687477';ctx.fillRect(0,0,512,512);
     for(let y=0;y<512;y+=3)for(let x=0;x<512;x+=3){ctx.fillStyle=(x+y)%2?'rgba(255,255,255,.025)':'rgba(0,0,0,.035)';ctx.fillRect(x,y,1,1);}

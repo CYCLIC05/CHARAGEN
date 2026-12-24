@@ -1,8 +1,40 @@
 import * as THREE from 'three';
 
 export type RenderLook={ink?:boolean;grade?:boolean;shadows?:boolean;fog?:boolean};
+type CameraPathKey={at:number;position:[number,number,number];target:[number,number,number]};
+type CameraSettings={position?:[number,number,number];target?:[number,number,number];move?:[number,number,number]|'push'|'truck'|'static';push?:number;lens?:number;path?:CameraPathKey[]};
+type ShotLighting={key:string;keyIntensity:number;hemisphere:string;ground:string;hemisphereIntensity:number};
+
+const SHOT_LIGHTING:Record<string,ShotLighting>={
+  daylight:{key:'#fff0d4',keyIntensity:2.2,hemisphere:'#ffffff',ground:'#7c796f',hemisphereIntensity:1.8},
+  night:{key:'#b5caff',keyIntensity:.8,hemisphere:'#8799bd',ground:'#1e2534',hemisphereIntensity:.9},
+  snow:{key:'#f1f8ff',keyIntensity:1.9,hemisphere:'#e5f3ff',ground:'#9eb6c5',hemisphereIntensity:1.7},
+  rain:{key:'#b6c8d0',keyIntensity:.9,hemisphere:'#8d9da4',ground:'#333d42',hemisphereIntensity:1},
+  sunset:{key:'#ffac72',keyIntensity:2,hemisphere:'#f5b69a',ground:'#674d4a',hemisphereIntensity:1.35},
+  moonlight:{key:'#a8bbef',keyIntensity:.65,hemisphere:'#7b8db9',ground:'#202837',hemisphereIntensity:.8},
+  sunrise:{key:'#ffd0a0',keyIntensity:1.8,hemisphere:'#f1c1a0',ground:'#67544d',hemisphereIntensity:1.25},
+  'sci-fi-blue':{key:'#80caff',keyIntensity:1.45,hemisphere:'#7db5d4',ground:'#152935',hemisphereIntensity:1.1},
+};
+const LEGACY_SHOT_LIGHTING:Record<string,string>={'golden-hour':'sunset','bright-day':'daylight',overcast:'rain'};
 
 export const easeInOutCubic=(t:number)=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+export function applyShotLighting(name:string|undefined,key:THREE.DirectionalLight,hemisphere:THREE.HemisphereLight){
+  const preset=name?SHOT_LIGHTING[LEGACY_SHOT_LIGHTING[name]||name]:undefined;
+  if(!preset){
+    key.color.set(0xffffff);
+    key.intensity=2.4;
+    hemisphere.color.set(0xffffff);
+    hemisphere.groundColor.set(0x8493a0);
+    hemisphere.intensity=2;
+    return;
+  }
+  key.color.set(preset.key);
+  key.intensity=preset.keyIntensity;
+  hemisphere.color.set(preset.hemisphere);
+  hemisphere.groundColor.set(preset.ground);
+  hemisphere.intensity=preset.hemisphereIntensity;
+}
 
 const targets=new WeakMap<THREE.WebGLRenderer,THREE.WebGLRenderTarget>();
 const quadMaterials=new WeakMap<THREE.WebGLRenderer,THREE.ShaderMaterial>();
@@ -55,6 +87,11 @@ export function applyElementMotion(mesh:THREE.Object3D,data:{position:[number,nu
   mesh.position.set(p[0],p[1],p[2]);mesh.rotation.set(r[0],r[1],r[2]);if(data.scale)mesh.scale.set(data.scale[0],data.scale[1],data.scale[2]);
   if(motion==='spin')mesh.rotation.y+=local*.65;
   else if(motion==='bob')mesh.position.y+=Math.sin(local*2)*.16;
+  else if(motion==='float'){
+    const t=Math.min(1,Math.max(0,local/.75)),rise=t*t*(3-2*t);
+    mesh.position.x+=rise*.14;
+    mesh.position.y+=rise*.95+Math.sin(local*3)*.035*rise;
+  }
   else if(motion==='slide')mesh.position.x+=Math.sin(local*.7)*.35;
   else if(motion==='walk-bob')mesh.position.y+=Math.abs(Math.sin(local*Math.PI*4.36))*.11;
   else if(motion==='walk-leg-left'||motion==='walk-leg-right'||motion==='walk-arm-left'||motion==='walk-arm-right'){
@@ -70,17 +107,53 @@ export function applyElementMotion(mesh:THREE.Object3D,data:{position:[number,nu
   }else if(motion==='blink'&&local>=.08&&local<=.16){mesh.scale.y=.012;}
 }
 
-export function castable(mesh:THREE.Mesh,look:RenderLook){
-  if(look.shadows){mesh.castShadow=true;mesh.receiveShadow=true;}
+export function castable(mesh:THREE.Object3D,look:RenderLook){
+  if(look.shadows)mesh.traverse(object=>{if(object instanceof THREE.Mesh){object.castShadow=true;object.receiveShadow=true;}});
 }
 
-export function cameraGlide(shot:{duration:number;camera?:{position?:[number,number,number];target?:[number,number,number];move?:[number,number,number]}},local:number,camera:THREE.PerspectiveCamera){
-  const from=new THREE.Vector3(...(shot.camera?.position||[0,3,10]));
-  const target=new THREE.Vector3(...(shot.camera?.target||[0,0,0]));
-  const to=shot.camera?.move?new THREE.Vector3(...shot.camera.move):from.clone().lerp(target,.08);
-  const t=easeInOutCubic(Math.min(1,Math.max(0,local/Math.max(.001,shot.duration||1))));
-  camera.position.lerpVectors(from,to,t);
-  camera.lookAt(target);
+function cameraPathVector(path:CameraPathKey[],time:number,field:'position'|'target'){
+  let index=1;
+  while(index<path.length-1&&path[index].at<time)index++;
+  const from=path[index-1],to=path[index],duration=to.at-from.at;
+  const u=Math.max(0,Math.min(1,(time-from.at)/duration)),u2=u*u,u3=u2*u;
+  const tangent=(a:CameraPathKey,b:CameraPathKey)=>new THREE.Vector3(...b[field]).sub(new THREE.Vector3(...a[field])).divideScalar(b.at-a.at);
+  const startTangent=index===1?new THREE.Vector3():tangent(path[index-2],to);
+  const endTangent=index===path.length-1?new THREE.Vector3():tangent(from,path[index+1]);
+  return new THREE.Vector3(...from[field]).multiplyScalar(2*u3-3*u2+1)
+    .addScaledVector(startTangent,(u3-2*u2+u)*duration)
+    .addScaledVector(new THREE.Vector3(...to[field]),-2*u3+3*u2)
+    .addScaledVector(endTangent,(u3-u2)*duration);
+}
+
+export function cameraGlide(shot:{duration:number;camera?:CameraSettings},local:number,camera:THREE.PerspectiveCamera){
+  if(shot.camera?.path?.length){
+    const path=shot.camera.path;
+    const time=Math.max(path[0].at,Math.min(path[path.length-1].at,local));
+    camera.position.copy(cameraPathVector(path,time,'position'));
+    camera.lookAt(cameraPathVector(path,time,'target'));
+  }else{
+    const from=new THREE.Vector3(...(shot.camera?.position||[0,3,10]));
+    const target=new THREE.Vector3(...(shot.camera?.target||[0,0,0]));
+    const movement=shot.camera?.move;
+    const to=Array.isArray(movement)?new THREE.Vector3(...movement):from.clone();
+    const targetEnd=target.clone();
+    if(movement==='truck'){
+      const forward=target.clone().sub(from).normalize();
+      const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0));
+      if(right.lengthSq()<1e-8)right.set(1,0,0);else right.normalize();
+      const offset=right.multiplyScalar(.35);
+      to.add(offset);targetEnd.add(offset);
+    }else if(movement!=='static'&&!Array.isArray(movement)){
+      const push=Math.max(0,Math.min(.15,shot.camera?.push??.08));
+      to.lerp(target,push);
+    }
+    const t=easeInOutCubic(Math.min(1,Math.max(0,local/Math.max(.001,shot.duration||1))));
+    camera.position.lerpVectors(from,to,t);
+    camera.lookAt(target.clone().lerp(targetEnd,t));
+  }
+  const lens=shot.camera?.lens;
+  const fov=lens?THREE.MathUtils.radToDeg(2*Math.atan(24/(2*lens))):40;
+  if(Math.abs(camera.fov-fov)>.01){camera.fov=fov;camera.updateProjectionMatrix();}
 }
 
 export function renderPolished(renderer:THREE.WebGLRenderer,world:THREE.Scene,camera:THREE.PerspectiveCamera,look:RenderLook){

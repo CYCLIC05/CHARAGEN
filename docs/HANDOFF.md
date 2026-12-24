@@ -1,12 +1,71 @@
 # Handoff
 
-## Current status — Hybrid renderer direction, 2026-12-22
+## Current status — Gravity hook render, 2026-12-24
 
-- Completed: Prototyped `nocodehack/animation-engine` in an isolated checkout and venv. The five-second code-built 3D patrol-soldier wave is at `out/animation-engine-soldier-prototype-20261222/`; no app renderer/UI was changed and no paid API/key was used. Engine doctor passed on Intel UHD Graphics 620 / OpenGL 3.3; the silent H.264 output is 540×960, 30 fps, 150 frames, and was visually inspected.
-- Direction requested: The finished app should let its agent select or recommend Three.js, Python/ModernGL, or explicit use of both for a scene. The app should validate selections against renderer capabilities and use structured scene data; this is a future target, not implemented or yet authorized for integration.
-- In progress: No renderer integration has started. The prototype is a code-built approximation, not an image-to-mesh conversion. Its source checkout is `%TEMP%\creatorize-animation-engine-prototype-20261222`.
-- Blocked/limits: Same-scene quality, render-time, and memory comparisons are not measured; only 540×960 Windows rendering is verified. macOS packaging/support and any combined-renderer composition path are untested. The engine's video check requires audio, which this silent prototype lacks.
-- Next three tasks: (1) define the shared scene description and renderer capability/selection rules; (2) render the same scene in both engines and compare visuals, time, and memory; (3) integrate only after review, then verify packaged Windows and macOS workflows.
+- Completed: Rendered the supplied 0–4 second hook for “What If Gravity Turned Off for 5 Seconds?” through the existing Three.js renderer. The standalone H.264 export with generated narration is `C:\Users\OWNER\.copilot\session-state\32d46516-dcce-47f4-975d-159f0ac59214\files\gravity-hook\gravity-hook-with-voice.mp4` (1080×1920, 30 fps, 4.364 seconds; AAC mono audio). Rendered stills were inspected, including the resting/open mug, lift, and “5 SECONDS” cut.
+- Changed: `src/procedural-props.ts` now builds an open ceramic mug with visible coffee rather than a capped cylinder. The camera angles in the temporary scene were raised to show the mug opening.
+- Scope limit: This render covers only the supplied hook line, not the advertised ~42-word/~18-second story. The hook scene and timing were manually authored; local SAPI generated the one-off WAV, so this does not prove the app’s script/voiceover-to-director flow or add SAPI to the production path.
+- Verified: `npm test` passed (113 passed, 1 skipped), `npm run typecheck`, `npm run build`, renderer completion, FFprobe stream/dimension/rate/duration checks, and `git diff --check` passed. The existing large `ScenePreview` chunk warning remains.
+- In progress: The full benchmark story and automatic in-app directing remain untested; the current scene and media are temporary files in the session folder.
+- Blocked: The remaining script beats were not provided. No packaging or commit was performed; the worktree already contains unrelated modifications that were preserved.
+- Next three tasks: (1) provide or approve the remaining script beats and voiceover direction; (2) turn the approved full script into a timed scene using the existing Three.js director/preview/export path, then inspect its frames and audio; (3) after that benchmark, decide which measured gaps need work before considering any additional renderer.
+
+## Earlier status — First Three.js interaction proof, 2026-12-24
+
+- Direction: The owner clarified the roles: Three.js can make strong animation, Blender remains appropriate for heavier shots, and the Python prototype is useful visual/design evidence. Do not treat these as competing choices or remove engine-related folders. Prove the existing Three.js path before integrating another renderer.
+- Rendered: A manually authored two-shot Teal/Stripe interaction was passed through Creatorize's actual Three.js renderer and encoded at `C:\Users\OWNER\.copilot\session-state\32d46516-dcce-47f4-975d-159f0ac59214\files\threejs-vertical-slice\picture.mp4` (H.264, 1080x1920, 30 fps, 5.4 seconds). The wave and startled reaction are visible; 9 sampled stills were inspected.
+- Visual result: Reframing kept both characters visible and thinner limbs/half-lidded eyes better suggest the supplied designs. This is still a rough prototype: the storefront/taxi props compete with the characters, some road props overlap them, and the character proportions/details are not yet a faithful match to the reference sheets. Do not present it as approved quality.
+- Scope limit: This proves the renderer can play a small authored scene, not the requested script/voiceover-to-director workflow. The scene was manually authored; no supplied narration, generated script, word timing, or live director request was used. The MP4 has no audio.
+- Verified: `npm test` passed (113 passed, 1 skipped); `npm run typecheck`, `npm run build`, focused environment/USS tests, `git diff --check`, and H.264 dimensions/duration checks passed. The existing large `ScenePreview` chunk warning remains.
+- In progress: Trace one real script and narration through the existing input, timing, USS/director, preview, and export stages; identify the first stage whose output fails before expanding engines or deleting folders.
+- Blocked: No narration input was available for this proof. No app packaging or commit was performed.
+- Next three tasks: (1) run the same short from an actual script plus owner-provided voiceover and inspect its shot plan; (2) refine the code-built characters and set staging against the sheets using rendered comparisons; (3) after the Three.js path is accepted, evaluate which specific high-intensity shots justify Blender while keeping Python work as a reference rather than a runtime dependency.
+
+## Earlier status — Code-only supplied cast and sets, 2026-12-24
+
+- Removed the rejected copied character cutouts and expression crops from the app. Teal Friend, Stripe Friend, and Sash Friend remain procedurally drawn and animated in code; only their exact catalog IDs are offered for new code-built cast selection. The original source images were not changed.
+- Added code-built city/taxi, crash-counter storefront, taxi cabin, control room, spacecraft restroom/cockpit, and WWI observation-tree/trench environments based on the supplied sheets. New USS capabilities and the director prompt expose these sets and lighting variants; preview and export apply the same shot lighting.
+- Legacy non-sheet cast/environment render paths remain only for old scene/project compatibility; existing projects and output folders were preserved.
+- Replaced the browser-incompatible CommonJS motion import that caused a blank app page with the shared ESM sampler and declaration.
+
+## Historical standalone prototype — Pineglass code-engine short, 2026-12-23
+
+- Historical output preserved; the 77/Dew/Ren cast and alpine environment are excluded from new app builds.
+
+- Completed: Replaced the rejected generic preview with an original alpine short built from the bundled engine's code presets (`skier`, `dew`, `ren`) and procedural environment builders. Timed ski path, camera shots, guide waves, snow, and sound cues are in `out/premade-assets/characters/interactions/pineglass-first-run/scene.py`.
+- Delivered: `out/premade-assets/characters/interactions/pineglass-first-run/out/draft.mp4` is H.264/AAC, 540x960, 30 fps, 20.5 seconds. The scene bundle includes its script, approximate on-screen word timings, silent voice placeholder, README, reviewed stills, and contact sheet. No narration recording or external voice service was used; the engine adds its local score and sound cues.
+- Verified: The bundled engine doctor passed on the Intel UHD 620. The final MP4 passed the engine's head/rim, camera, foot-contact, and audio checks; all five camera shots passed, with maximum foot drift 0.000038 px. The encoded video and full contact sheet were inspected.
+- Scope/limits: This is a standalone ModernGL prototype, not an in-app scene or renderer integration. The timed words are not synchronized to recorded speech. App tests were not rerun because this step changed only the standalone scene/output and handoff.
+- In progress: Await owner review of the exact-engine animation before choosing any app-adapter or integration work.
+- Next three tasks: (1) review the MP4 and decide what choreography/framing to refine; (2) provide narration or confirm a no-narration direction; (3) if approved after review, define a compatible app adapter without changing the existing UI or project data.
+
+## Current status — Timed camera paths and winter-lantern short, 2026-12-23
+
+- Completed: Added a cited `docs/visual-direction/` guide set covering hooks, shot design, camera movement, screen direction, review, and source notes. The app reads hook rules into 3D Cartoon Shorts script generation and directing rules into its USS build prompt; Windows packaging includes those runtime docs.
+- Completed: Added validated, shot-local `camera.path` keyframes for 3D Cartoon Shorts and connected the same smooth camera evaluator to preview and export. Paths are limited to 2–12 ordered keys spanning the shot and cannot be combined with preset/framing/push/truck settings. They are fixed camera paths, not automatic subject tracking.
+- Delivered: Created the original silent procedural Teal/Stripe winter-lantern short in `out/premade-assets/characters/interactions/winter-lantern-run/`, with source, renderer, README, MP4, storyboard, and sampled review frames. The tutorial was used for technical study only; no tutorial footage, characters, assets, script, or audio were reused. The clip is a standalone ModernGL prototype, not an in-app scene.
+- Verified: The animation is H.264, 540×960, 30 fps, 7.5 seconds; storyboard and sampled action/catch/reaction frames were inspected. Focused USS/camera tests pass; `npm run typecheck`, `npm run build`, and `git diff --check` pass. Full `npm test`: 98 passed, 2 failed, 1 skipped. The two failures are in pre-existing cast/library worktree changes: code-built character conversion returns a model element, and the cast-menu test finds no Creatorize entries. The production build still reports the existing large `ScenePreview` chunk warning.
+- Not run: No live LLM script/build or user voiceover was available, and the installed app was not repackaged.
+- In progress: Connect the standalone code-built characters to the app's supported asset/catalog path, then run and inspect a real script-driven scene in the UI.
+- Blocked/limits: The code-built characters remain non-selectable ModernGL bundles. Camera paths require the director to provide timed world-space keys; automatic tracking and direct pan/orbit controls remain unsupported.
+- Next three tasks: (1) resolve the existing cast-conversion and cast-menu test failures; (2) implement a compatible app adapter/catalog entry for the code-built characters; (3) generate and inspect an in-app script/voice-driven scene with action-appropriate camera paths.
+
+## Current status — Code-built cast interaction, 2026-12-23
+
+- Completed: Built all three characters from the supplied lineup as procedural 3D geometry with code-driven waving poses: Teal Friend (left, curl/tunic/badge), Stripe Friend (middle, knit/stripes), and Sash Friend (right, swept hair/navy tunic/orange sash). Each is a separate bundle in `out/premade-assets/characters/`, with scene source, renderer, metadata, preview, and reference-comparison board. The ModernGL engine source and notices are shared at `_shared-engine/`.
+- Completed: Created `code-built-cast-lineup.jpg` from rendered review frames so the three procedural characters can be inspected side by side.
+- Completed: Created a two-character procedural interaction in `out/premade-assets/characters/interactions/teal-slaps-stripe/`. It uses full-body turns, a wide establishing shot, a closer slap/reaction shot, and a low camera that follows Stripe's stylized fall.
+- Verified: Rendered and sampled the cheek contact and fall frames in the 540×960, 30 fps, 5-second H.264 preview. The final expression is not clearly readable as anger from the current framing. The supplied clips were used only to study staging and camera language; this remains an isolated ModernGL study, not a script-generated or in-app scene.
+- Verified: Rendered Teal Friend and Sash Friend from their saved scene scripts. Both clips are H.264, 540×960, 30 fps, 108 frames, 3.6 seconds. Inspected wave-pose comparisons against the corresponding left and right figures in the reference sheet; identifying colors, hair/curl, badge, and sash are represented. All three are first-pass likenesses, not final models or the three-character interaction.
+- Completed: The Stripe Friend bundle at `stripe-friend/` retains its self-contained engine source and notices; Teal Friend and Sash Friend reuse the shared source at `_shared-engine/`. These are local code/render bundles, not GLBs and not indexed in the app asset pool.
+- Completed: Implemented phase-one automatic cast selection for 3D Cartoon Shorts. The director receives the configured animated-model catalog with supported clips, matches the generated script to a model, and reuses its validated asset ID across shots; the Three.js preview/export path renders it without owner selection. Assets without a supported idle clip are excluded. The default pool has 30 eligible models.
+- Verified: The 3D Cartoon cast mapping/catalog tests pass; full `npm test` passed (88 passed, 1 skipped), and `npm run build` passed. No live model request or script-generated in-app render was run.
+- Completed: Prototyped `nocodehack/animation-engine` in an isolated checkout and venv; reviewed the owner-supplied tutorial locally and recorded original workflow/measurement lessons in `docs/ANIMATION-ENGINE-TUTORIAL-STUDY.md`. No app renderer/UI was changed and no paid API/key was used.
+- Superseded/cleaned: The earlier snowball clip animated image cutouts. The owner rejected that approach, so its test folder was removed; the original supplied images were left untouched.
+- Direction requested: No manual cast selection. Base character choice on the generated narration, use supported actions, keep identities stable, and compare code-built characters with their sheets.
+- In progress: Compare/refine proportions and details in all three bundles before adding them to the script-driven automatic cast catalog through a compatible Three.js asset/renderer adapter. The incomplete three-character ModernGL draft remains a separate useful choreography experiment.
+- Blocked/limits: The three Python/ModernGL character bundles are not GLBs and are not selectable in the app yet. Automatic selection is prompt-driven; no live LLM scene build was run. Same-scene quality/performance comparisons and macOS support remain untested.
+- Next three tasks: (1) review/refine the three likenesses in `out/premade-assets/characters/`; (2) define and implement a compatible app adapter/catalog entry for code-built character assets; (3) connect script-derived action/emotion cues to timed poses, then validate an automatic in-app interaction and export.
 
 ## Current status — Code-driven patrol wave, 2026-12-22
 

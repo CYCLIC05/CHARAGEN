@@ -20,9 +20,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const iframe=document.querySelector('iframe');let w;
  for(let i=0;i<300;i++){w=iframe.contentWindow;if(w?.creatorizeRenderReady)break;await sleep(100);}
  if(!w?.creatorizeRenderReady)throw new Error('Renderer could not start.');
- w.setCreatorizeScene(scene);w.setCreatorizeCaptions(scene.captions||[],true);
+ w.setCreatorizeScene(scene);w.setCreatorizeCaptions(scene.captions||[],true);w.setCreatorizeLook({ink:true,grade:true,shadows:true,fog:true});
  w.document.querySelector('canvas').style.cssText='width:100%;height:auto;display:block';
- const times=mode==='video'?Array.from({length:240},(_,i)=>i/30):[0,1.5,3.2,3.5,4,4.6,5.6,6.6,7.6];
+ const duration=scene.shots.reduce((sum,shot)=>sum+Number(shot.duration||0),0),fps=30,totalFrames=Math.ceil(duration*fps);
+ const times=mode==='video'?Array.from({length:totalFrames},(_,i)=>Math.min(duration-0.001,i/fps)):Array.from({length:9},(_,i)=>duration*(i+.5)/9);
  for(let i=0;i<times.length;i++){
   const time=times[i],data=await w.renderCreatorizeFrame(time,'jpeg');
   const response=await fetch('/'+token+'/frame/'+(mode==='video'?i:Math.round(time*1000)),{method:'POST',headers:{'Content-Type':'text/plain'},body:data});
@@ -54,7 +55,8 @@ const server = http.createServer(async (req, res) => {
         status.state = 'frames-ready'; console.log(JSON.stringify(status));
         if (url.searchParams.get('mode') === 'video' && !encoding) {
           encoding = true; status.state = 'encoding';
-          const child = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', '30', '-i', path.join(out, 'frames/frame-%06d.jpg'), '-frames:v', '240', '-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(out, 'picture.mp4')], { windowsHide: true });
+          const frameCount=Math.ceil(scene.shots.reduce((sum,shot)=>sum+Number(shot.duration||0),0)*30);
+          const child = spawn('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-framerate', '30', '-i', path.join(out, 'frames/frame-%06d.jpg'), '-frames:v', String(frameCount), '-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(out, 'picture.mp4')], { windowsHide: true });
           let errors = ''; child.stderr.on('data', d => { errors += d; });
           child.on('error', e => { status = { state: 'error', message: e.message }; encoding = false; });
           child.on('exit', code => { status = code === 0 ? { state: 'complete', file: path.join(out, 'picture.mp4') } : { state: 'error', message: errors }; encoding = false; console.log(JSON.stringify(status)); });

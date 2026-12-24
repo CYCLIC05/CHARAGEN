@@ -12,10 +12,10 @@ function baseDoc() {
     width: 720,
     height: 1280,
     characters: [{ id: 'nico', name: 'Nico', shirt: [0.85, 0.36, 0.26], scale: 1 }],
-    environments: [{ id: 'park', kind: 'park' }],
+    environments: [{ id: 'park', kind: 'city-street' }],
     shots: [
       {
-        id: 's01', start: 0, end: 3.5, environment: 'park', lighting: 'golden-hour',
+        id: 's01', start: 0, end: 3.5, environment: 'park', lighting: 'daylight',
         camera: { preset: 'wide', push: 0.05 },
         cast: [{ character: 'nico', at: [0.4, 0.2, 0], face: 0, mood: 'worried', action: 'idle' }],
       },
@@ -39,6 +39,147 @@ test('validates a well-formed USS document and normalizes it', () => {
   const r2 = validateUSS(doc);
   assert.ok(r2.ok, JSON.stringify(r2.errors));
   assert.strictEqual(r2.value.shots[1].camera, 'wide');
+});
+
+test('normalizes supported camera movement settings without leaking them onto the shot', () => {
+  const doc = baseDoc();
+  doc.shots[0].camera = { preset: 'wide', move: 'push', push: 0.06, lens: 50 };
+  const result = validateUSS(doc);
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.deepStrictEqual(result.value.shots[0].camera, {
+    preset: 'wide',
+    push: 0.06,
+    lens: 50,
+    move: 'push',
+  });
+  assert.strictEqual(Object.prototype.hasOwnProperty.call(result.value.shots[0], 'push'), false);
+  assert.strictEqual(Object.prototype.hasOwnProperty.call(result.value.shots[0], 'move'), false);
+});
+
+test('validates and normalizes shot-local camera paths', () => {
+  const doc = baseDoc();
+  doc.shots[0].camera = {
+    path: [
+      { at: 0, position: [0, 3, 10], target: [0, 1, 0] },
+      { at: 1.5, position: [0.6, 2.8, 8.5], target: [0.4, 1.2, 0] },
+      { at: 3.5, position: [1, 2.4, 7], target: [0.8, 1.4, 0.2] },
+    ],
+    lens: 45,
+  };
+  const result = validateUSS(doc);
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.deepStrictEqual(result.value.shots[0].camera, {
+    path: [
+      { at: 0, position: [0, 3, 10], target: [0, 1, 0] },
+      { at: 1.5, position: [0.6, 2.8, 8.5], target: [0.4, 1.2, 0] },
+      { at: 3.5, position: [1, 2.4, 7], target: [0.8, 1.4, 0.2] },
+    ],
+    lens: 45,
+  });
+  assert.strictEqual(capabilities('3d-cartoon-shorts').shots.cameraPaths, true);
+  assert.strictEqual(capabilities('3d-documentary').shots.cameraPaths, false);
+});
+
+test('accepts the supplied code-built cast and timed walk travel', () => {
+  const doc = baseDoc();
+  doc.environments[0].kind = 'city-street';
+  doc.characters[0].asset = 'creatorize/teal-friend';
+  doc.shots[0].cast[0] = {
+    character: 'nico',
+    at: [0, 0, 4],
+    mood: 'worried',
+    action: 'walk',
+    actionAt: 0.5,
+    travel: { to: [1, 0, 0], startAt: 0.5, duration: 2.5 },
+  };
+  doc.shots[1].cast[0].action = 'wave';
+  const result = validateUSS(doc, { assetIds: new Set(['creatorize/teal-friend']) });
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.strictEqual(result.value.environments[0].kind, 'city-street');
+  assert.strictEqual(result.value.shots[0].cast[0].action, 'walk');
+  assert.deepStrictEqual(result.value.shots[0].cast[0].travel, {
+    to: [1, 0, 0],
+    startAt: 0.5,
+    duration: 2.5,
+  });
+  assert.strictEqual(result.value.shots[1].cast[0].action, 'wave');
+});
+
+test('accepts legacy cartoon environment and lighting names without advertising them to new builds', () => {
+  const doc = baseDoc();
+  doc.environments[0].kind = 'park';
+  doc.shots[0].lighting = 'golden-hour';
+  const result = validateUSS(doc);
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.ok(!capabilities('3d-cartoon-shorts').vocabularies.environmentKinds.includes('park'));
+  assert.ok(!capabilities('3d-cartoon-shorts').vocabularies.lightingPresets.includes('golden-hour'));
+  assert.ok(capabilities('3d-cartoon-shorts').vocabularies.environmentKinds.includes('spacecraft-restroom'));
+  assert.ok(!capabilities('3d-cartoon-shorts').vocabularies.environmentKinds.includes('spacecraft-cabin'));
+});
+
+test('rejects code-only ski, brake, and wave actions on premade models', () => {
+  for (const action of ['ski', 'brake', 'wave']) {
+    const doc = baseDoc();
+    doc.characters[0].asset = 'kaykit/adventures/skier';
+    doc.shots[0].cast[0].action = action;
+    const result = validateUSS(doc);
+    assert.match(result.errors.map(error => error.message).join('\n'), new RegExp(`${action} requires the built-in code-drawn character`));
+  }
+});
+
+test('allows supported actions and travel for one of the supplied code-built characters', () => {
+  const doc = baseDoc();
+  doc.characters[0].asset = 'creatorize/teal-friend';
+  doc.shots[0].cast[0] = {
+    character: 'nico',
+    at: [0, 0, 4],
+    mood: 'smile',
+    action: 'walk',
+    actionAt: 0.5,
+    travel: { to: [1, 0, -1], startAt: 0.5, duration: 2.5 },
+  };
+  doc.shots[1].cast[0].action = 'wave';
+  const result = validateUSS(doc, { assetIds: new Set(['creatorize/teal-friend']) });
+
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.strictEqual(result.value.characters[0].asset, 'creatorize/teal-friend');
+  assert.strictEqual(result.value.shots[0].cast[0].action, 'walk');
+  assert.strictEqual(result.value.shots[1].cast[0].action, 'wave');
+});
+
+test('rejects camera paths with invalid timing or conflicting movement settings', () => {
+  const doc = baseDoc();
+  doc.shots[0].camera = {
+    path: [
+      { at: 0.2, position: [0, 3, 10], target: [0, 1, 0] },
+      { at: 3, position: [1, 2.4, 7], target: [0.8, 1.4, 0.2] },
+    ],
+    move: 'push',
+  };
+  const result = validateUSS(doc);
+  assert.strictEqual(result.ok, false);
+  const messages = result.errors.map(e => e.message).join('\n');
+  assert.match(messages, /path cannot be combined/);
+  assert.match(messages, /must begin at shot-local time zero/);
+  assert.match(messages, /must end at the shot duration/);
+});
+
+test('requires camera paths to be ordered and limits them to supported styles', () => {
+  const doc = baseDoc();
+  doc.shots[0].camera = {
+    path: [
+      { at: 0, position: [0, 3, 10], target: [0, 1, 0] },
+      { at: 2, position: [1, 2.5, 8], target: [0.8, 1.2, 0] },
+      { at: 1.5, position: [1.2, 2.4, 7], target: [0.9, 1.3, 0] },
+      { at: 3.5, position: [1.5, 2.2, 6], target: [1, 1.4, 0] },
+    ],
+  };
+  const unordered = validateUSS(doc);
+  assert.match(unordered.errors.map(e => e.message).join('\n'), /strictly increasing/);
+
+  doc.style = '3d-documentary';
+  const unsupported = validateUSS(doc);
+  assert.match(unsupported.errors.map(e => e.message).join('\n'), /camera paths are not supported by this style/);
 });
 
 test('rejects unknown style and duplicate ids; gap rejection is style-specific', () => {
@@ -249,12 +390,12 @@ test('validates timed root travel for a sprite walker without a rigged asset', (
   assert.strictEqual(result.value.shots[0].cast[0].actionAt, 0.4);
 });
 
-test('rejects sprite travel without a walk action or with a path beyond the shot', () => {
+test('rejects sprite travel without a travel action or with a path beyond the shot', () => {
   const doc = baseDoc();
   doc.shots[0].cast[0].travel = { to: [1, 0, 0], startAt: 0.4, duration: 2 };
   const invalidAction = validateUSS(doc);
   assert.strictEqual(invalidAction.ok, false);
-  assert.match(invalidAction.errors.map(error => error.message).join('\n'), /root travel requires the walk action/);
+  assert.match(invalidAction.errors.map(error => error.message).join('\n'), /root travel requires the walk or ski action/);
 
   doc.shots[0].cast[0].action = 'walk';
   doc.shots[0].cast[0].travel = { to: [1, 0, 0], startAt: 2, duration: 2 };

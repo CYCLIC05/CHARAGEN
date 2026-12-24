@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import type { Scene, Shot, Element3D } from './types';
 import { shotAt } from './ScenePreview';
-import { configureLook, renderPolished, cameraGlide, sceneFog, castable, applyElementMotion, type RenderLook } from './toon';
+import { configureLook, renderPolished, cameraGlide, sceneFog, castable, applyShotLighting, applyElementMotion, type RenderLook } from './toon';
 import { drawStickmanFrame } from './style-renderers/stickman';
 import { drawVoxFrame } from './style-renderers/vox';
 import { drawFlatFrame } from './style-renderers/flat';
 import { createSpriteCharacter, updateSpriteCharacter, type SpriteCharacterInstance } from './sprite-character';
 import { proceduralTexture } from './procedural-textures';
+import { createCoffeeMug } from './procedural-props';
 import { loadLibraryModel, createModelInstance, createFallbackInstance, updateModelInstance, preloadSceneModels, preparePropAttachment, updatePropAttachment, type ModelInstance, type PropAttachmentRuntime } from './model-assets';
 // Reused 2D compositing surface for the canvas styles; allocating a canvas per
 // frame stalled long exports with GC pressure.
@@ -19,34 +20,41 @@ renderer.setSize(1280,720,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 const world=new THREE.Scene(),camera=new THREE.PerspectiveCamera(40,1280/720,.1,100);
 const captionCanvas=document.createElement('canvas');captionCanvas.width=1024;captionCanvas.height=128;
 const keyLight=new THREE.DirectionalLight(0xffffff,2.4);keyLight.position.set(5,9,6);keyLight.shadow.camera.left=-20;keyLight.shadow.camera.right=20;keyLight.shadow.camera.top=20;keyLight.shadow.camera.bottom=-20;
-world.add(new THREE.HemisphereLight(0xffffff,0x8493a0,2));world.add(keyLight);
+const hemisphereLight=new THREE.HemisphereLight(0xffffff,0x8493a0,2);world.add(hemisphereLight);world.add(keyLight);
 const group=new THREE.Group();world.add(group);
 let scene:Scene={shots:[]},active=-1,objects:{mesh:THREE.Object3D;data:Element3D;model?:ModelInstance;sprite?:SpriteCharacterInstance;attachment?:PropAttachmentRuntime}[]=[],captionWords:{text:string;start:number;end:number}[]=[],captionVertical=false,look:RenderLook={};
 let shotToken=0;
 function clear(){group.traverse(obj=>{if(obj.userData?.shared)return;if(obj instanceof THREE.Mesh){obj.geometry.dispose();(obj.material as THREE.Material).dispose();}if(obj instanceof THREE.Sprite){(obj.material as THREE.SpriteMaterial).map?.dispose();(obj.material as THREE.Material).dispose();}});group.clear();objects=[];}
 async function loadShot(shot:Shot){
   const token=++shotToken;
-  clear();world.background=new THREE.Color(shot.background||'#dce8e8');world.fog=sceneFog(shot,look);
+  clear();world.background=new THREE.Color(shot.background||'#dce8e8');world.fog=sceneFog(shot,look);applyShotLighting(shot.lighting,keyLight,hemisphereLight);
   const floorMap=proceduralTexture(shot.floorTexture?`floor-${shot.floorTexture}`:undefined);
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),new THREE.MeshStandardMaterial({color:floorMap?'#ffffff':shot.background||'#dce8e8',map:floorMap,roughness:1}));
+  const floorMaterial=new THREE.MeshStandardMaterial({color:floorMap?'#ffffff':shot.floorColor||shot.background||'#dce8e8',...(floorMap?{map:floorMap}:{}),roughness:1});
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(50,50),floorMaterial);
   floor.rotation.x=-Math.PI/2;floor.position.y=-.42;floor.receiveShadow=!!look.shadows;group.add(floor);
   for(const item of shot.elements||[]){
-    if(item.type==='sprite-character'){
+    if(item.type==='sprite-character'||item.type==='code-character'){
       const sprite=createSpriteCharacter(item);
       group.add(sprite.group);objects.push({mesh:sprite.group,data:item,sprite});
       continue;
     }
     if(!item?.id||!Array.isArray(item.position)||item.type==='model')continue;
-    let geometry:THREE.BufferGeometry;
-    if(item.type==='sphere')geometry=new THREE.SphereGeometry(.7,24,16);
-    else if(item.type==='cylinder')geometry=new THREE.CylinderGeometry(.55,.55,1.4,24);
-    else if(item.type==='tapered-cylinder')geometry=new THREE.CylinderGeometry(.42,.58,1.4,24,1,false);
-    else if(item.type==='capsule')geometry=new THREE.CapsuleGeometry(.44,.48,6,16);
-    else if(item.type==='cone')geometry=new THREE.ConeGeometry(.7,1.5,24);
-    else geometry=new THREE.BoxGeometry(1.4,1.4,1.4);
-    const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:item.texture?'#ffffff':item.color||'#90adb5',map:proceduralTexture(item.texture),roughness:item.texture==='brick'?.93:.76,metalness:.04}));
+    let mesh:THREE.Object3D;
+    if(item.type==='mug')mesh=createCoffeeMug(item.color||'#f5ead7');
+    else{
+      let geometry:THREE.BufferGeometry;
+      if(item.type==='sphere')geometry=new THREE.SphereGeometry(.7,24,16);
+      else if(item.type==='cylinder')geometry=new THREE.CylinderGeometry(.55,.55,1.4,24);
+      else if(item.type==='tapered-cylinder')geometry=new THREE.CylinderGeometry(.42,.58,1.4,24,1,false);
+      else if(item.type==='capsule')geometry=new THREE.CapsuleGeometry(.44,.48,6,16);
+      else if(item.type==='cone')geometry=new THREE.ConeGeometry(.7,1.5,24);
+      else geometry=new THREE.BoxGeometry(1.4,1.4,1.4);
+      const texture=proceduralTexture(item.texture);
+      const material=new THREE.MeshStandardMaterial({color:item.texture?'#ffffff':item.color||'#90adb5',...(texture?{map:texture}:{}),roughness:item.texture==='brick'?.93:.76,metalness:.04});
+      mesh=new THREE.Mesh(geometry,material);
+    }
     mesh.position.set(...item.position);mesh.scale.set(...(item.scale||[1,1,1]));if(item.rotation)mesh.rotation.set(...item.rotation);group.add(mesh);objects.push({mesh,data:item});castable(mesh,look);
-    if(item.text){const labelCanvas=document.createElement('canvas');labelCanvas.width=1024;labelCanvas.height=256;const ctx=labelCanvas.getContext('2d')!;ctx.fillStyle='#263238';ctx.font='bold 60px Arial';ctx.textAlign='center';ctx.fillText(item.text.slice(0,42),512,135,930);const texture=new THREE.CanvasTexture(labelCanvas);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));label.position.copy(mesh.position).add(new THREE.Vector3(0,1.25,0));label.scale.set(5,1.25,1);group.add(label);}
+    if(item.text){const labelCanvas=document.createElement('canvas');labelCanvas.width=1024;labelCanvas.height=256;const ctx=labelCanvas.getContext('2d')!;ctx.fillStyle='#fff4d8';ctx.font='bold 60px Arial';ctx.textAlign='center';ctx.fillText(item.text.slice(0,42),512,155,930);const texture=new THREE.CanvasTexture(labelCanvas);const label=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));label.position.copy(mesh.position).add(new THREE.Vector3(...(item.labelOffset||[0,1.25,0])));label.scale.set(...(item.labelScale||[5,1.25]),1);group.add(label);}
   }
   const modelItems=(shot.elements||[]).filter(item=>item.type==='model'&&item.asset);
   if(modelItems.length){
@@ -74,7 +82,7 @@ window.setCreatorizeScene=(value:Scene)=>{scene=value;active=-1;shotToken++;
   renderer.setSize(1280,720,false);camera.aspect=1280/720;camera.updateProjectionMatrix();
 };
 window.measureCreatorizeFrame=()=>null;
-window.setCreatorizeLook=(value:RenderLook)=>{look=value||{};active=-1;world.children.filter(child=>child!==keyLight&&child!==group).forEach(child=>world.remove(child));configureLook(world,renderer,keyLight,look);};
+window.setCreatorizeLook=(value:RenderLook)=>{look=value||{};active=-1;world.children.filter(child=>child!==keyLight&&child!==hemisphereLight&&child!==group).forEach(child=>world.remove(child));configureLook(world,renderer,keyLight,look);};
 window.setCreatorizeCaptions=(words,vertical=false)=>{captionWords=Array.isArray(words)?words:[];captionVertical=vertical;};
 window.renderCreatorizeFrame=async (time:number,format='jpeg')=>{
   if(scene.kit==='stickman'){
