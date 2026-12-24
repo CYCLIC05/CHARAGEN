@@ -18,6 +18,7 @@ const flatAudio=require('./flat-audio.cjs');
 const extras=require('./export-extras.cjs');
 const documentary=require('./documentary-project.cjs');
 const documentarySpec=require('./documentary-spec.cjs');
+const animationEngine=require('./animation-engine.cjs');
 require('./documentary-render.cjs').enableDocumentaryFlags(app);
 const DOCUMENTARY_STYLE='Documentary Depth';
 const CARTOON_3D_STYLE='3D Cartoon Shorts';
@@ -147,8 +148,8 @@ const bundledWhisper={
 const defaultYouTubeClient='954380541527-17v5o5vvco9a2aseqkcqnccku5l2f1rj.apps.googleusercontent.com';
 function getSetting(key){const raw=db.prepare('SELECT value FROM settings WHERE key = ?').get(key)?.value;if(!raw){if(key==='youtube_client')return defaultYouTubeClient;return bundledWhisper[key]&&(fs.existsSync(bundledWhisper[key])||!String(bundledWhisper[key]).includes(path.sep))?bundledWhisper[key]:'';}if(!secretKeys.has(key))return raw;try{return safeStorage.decryptString(Buffer.from(raw,'base64'));}catch{return '';}}
 function whisperReady(){const bin=getSetting('whisper_bin'),model=getSetting('whisper_model');if(!bin||!model)return false;return fs.existsSync(bin)||!bin.includes(path.sep);}
-function setSetting(key,value){if(!/^(ai_provider|elevenlabs_key|elevenlabs_voice|fish_key|fish_voice|gemini_key|gemini_voice|fal_key|whisper_bin|whisper_model|youtube_client|youtube_secret|youtube_tokens|image_provider|voice_provider|comfyui_url|graphics_mode|blender_bin|library_root)$/.test(key))throw new Error('Unknown setting');if(key==='ai_provider'&&!['claude','codex','opencode'].includes(value))throw new Error('Choose Claude Code, Codex or OpenCode.');const stored=secretKeys.has(key)?safeStorage.encryptString(String(value)).toString('base64'):String(value);db.prepare('INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,stored);}
-function publicSettings(){const result={ai_provider:getSetting('ai_provider')||'codex'};for(const key of ['elevenlabs_key','elevenlabs_voice','fish_key','fish_voice','gemini_key','gemini_voice','fal_key','whisper_bin','whisper_model','youtube_client','youtube_secret','image_provider','voice_provider','comfyui_url','graphics_mode','library_root'])result[key]=secretKeys.has(key)?!!getSetting(key):getSetting(key);result.youtube_connected=!!getSetting('youtube_tokens');return result;}
+function setSetting(key,value){if(!/^(ai_provider|elevenlabs_key|elevenlabs_voice|fish_key|fish_voice|gemini_key|gemini_voice|fal_key|whisper_bin|whisper_model|youtube_client|youtube_secret|youtube_tokens|image_provider|voice_provider|comfyui_url|graphics_mode|blender_bin|library_root|python_bin)$/.test(key))throw new Error('Unknown setting');if(key==='ai_provider'&&!['claude','codex','opencode'].includes(value))throw new Error('Choose Claude Code, Codex or OpenCode.');const stored=secretKeys.has(key)?safeStorage.encryptString(String(value)).toString('base64'):String(value);db.prepare('INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,stored);}
+function publicSettings(){const result={ai_provider:getSetting('ai_provider')||'codex'};for(const key of ['elevenlabs_key','elevenlabs_voice','fish_key','fish_voice','gemini_key','gemini_voice','fal_key','whisper_bin','whisper_model','youtube_client','youtube_secret','image_provider','voice_provider','comfyui_url','graphics_mode','library_root','python_bin'])result[key]=secretKeys.has(key)?!!getSetting(key):getSetting(key);result.youtube_connected=!!getSetting('youtube_tokens');return result;}
 // Premade CC0 asset library location (KayKit/Kenney GLB packs). The owner's
 // library lives at ~/Assets/LIBRARY by default; Settings can override it.
 function libraryRoot(){return getSetting('library_root')||library.defaultRoot();}
@@ -328,6 +329,33 @@ async function runStage(id, stage, options = {}, signal) {
       saveProject(id,{export_path:finalFile,status:'Ready'});log(`Saved ${path.relative(dir,finalFile)}\n`);
       if(options.srt!==false&&project.timing?.words?.length)await extras.exportExtras({video:finalFile,outDir,name,scene:project.scene,words:project.timing.words,voice:project.voice_path,options:{srt:true,stems:false,uhd:!!options.uhd,clips:false},log});
       try{const check=require('./export-check.cjs').checkExport(finalFile,project.scene.duration,true);log(check.issues.length?`Export check: ${check.issues.join('; ')}\n`:'Export check passed: full length, sound, picture.\n');}catch(error){log(`Export check skipped: ${error.message}\n`);}
+    }else if(stage==='render'&&project.scene?.renderEngine==='modern-gl'){
+      const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
+      if(!audio||!fs.existsSync(audio))throw new Error('Add narration before exporting the ModernGL film.');
+      const duration=project.scene.shots.reduce((sum,shot)=>sum+Number(shot.duration||0),0);
+      log(`Rendering final ModernGL film${options.uhd?' in 4K':''}. This uses the vendored Python renderer.\n`);
+      const file=await animationEngine.exportFinal({
+        uss:project.scene.uss,
+        projectDir:dir,
+        voice:audio,
+        timing:project.timing,
+        captions:!!options.captions,
+        music:project.music_path,
+        duration,
+        uhd:!!options.uhd,
+        pythonBin:getSetting('python_bin'),
+        workspace:baseDir,
+        appRoot:app.getAppPath(),
+        log,
+        signal,
+      });
+      const outDir=path.join(dir,'out');fs.mkdirSync(outDir,{recursive:true});
+      const name=extras.safeFileName(options.fileName||project.title);
+      const finalFile=path.join(outDir,`${name}.mp4`);fs.copyFileSync(file,finalFile);
+      saveProject(id,{export_path:finalFile,status:'Ready'});
+      log(`Saved ${path.relative(dir,finalFile)}\n`);
+      await extras.exportExtras({video:finalFile,outDir,name,scene:project.scene,words:project.timing?.words||[],voice:audio,music:project.music_path,options:{srt:options.srt!==false,stems:!!options.stems,uhd:false,clips:!!options.clips},log});
+      try{const check=require('./export-check.cjs').checkExport(finalFile,duration,!!audio);log(check.issues.length?`Export check: ${check.issues.join('; ')}\n`:'Export check passed: full length, sound, picture.\n');}catch(error){log(`Export check skipped: ${error.message}\n`);}
     }else if(stage==='render'){
       const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
       if(options.captions&&!project.timing?.words?.length)throw new Error('Run Words timed before exporting burned-in captions.');
@@ -430,6 +458,21 @@ async function runStage(id, stage, options = {}, signal) {
       const updatedScene={...scene,uss:checked.value,preview_path:previewPath};
       fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(updatedScene,null,2));saveProject(id,{scene_json:JSON.stringify(updatedScene),status:'Editing',export_path:''});
       log('Blender scene updated and preview rerendered. Use Undo to restore the previous version.\n');broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:updatedScene.shots.length});
+    }else if(stage==='verify'&&project.scene?.renderEngine==='modern-gl'){
+      if(!project.scene.preview_path||!fs.existsSync(project.scene.preview_path))throw new Error('Build the ModernGL preview before reviewing it.');
+      const folder=path.join(dir,'verification');fs.mkdirSync(folder,{recursive:true});const issues=[];
+      for(let i=0;i<project.scene.shots.length;i++){
+        const shot=project.scene.shots[i],at=project.scene.shots.slice(0,i).reduce((sum,s)=>sum+s.duration,0)+shot.duration*.5;
+        const image=path.join(folder,`modern-gl-shot-${String(i+1).padStart(3,'0')}.jpg`);
+        const raw=spawnSync('ffmpeg',['-y','-v','error','-ss',String(at),'-i',project.scene.preview_path,'-vf','scale=96:160','-frames:v','1','-f','rawvideo','-pix_fmt','rgb24','pipe:1'],{windowsHide:true,maxBuffer:1024*1024});
+        if(raw.status!==0||!raw.stdout?.length){issues.push({shotId:shot.id,severity:'error',description:'Could not extract a review frame.'});continue;}
+        const stats=flatQA.frameStats(raw.stdout)[0];
+        if(!stats||stats.mean<0.04)issues.push({shotId:shot.id,severity:'warning',description:'The midpoint frame is unusually dark; inspect its lighting and framing.'});
+        const jpg=spawnSync('ffmpeg',['-y','-v','error','-ss',String(at),'-i',project.scene.preview_path,'-frames:v','1','-q:v','3',image],{windowsHide:true});
+        if(jpg.status!==0)issues.push({shotId:shot.id,severity:'warning',description:'Could not save the review still.'});
+      }
+      const review={summary:`Checked ${project.scene.shots.length} ModernGL rendered shot midpoints for missing or very dark frames. Review the saved stills and motion yourself.`,issues};
+      fs.writeFileSync(path.join(folder,'review.json'),JSON.stringify(review,null,2));log(`${review.summary}\n`);broadcast({type:'project',project:getProject(id)});output=JSON.stringify(review);
     }else if(stage==='verify'&&(isLocalStyle||isUssStyle)){
       if(!project.scene?.shots?.length)throw new Error('Build the scenes before checking the frames.');
       const frames=await renderKeyframes(project.scene,dir,()=>{},renderLook(project.style));
@@ -444,6 +487,29 @@ async function runStage(id, stage, options = {}, signal) {
       fs.writeFileSync(path.join(dir,'verification','review.json'),JSON.stringify(review,null,2));
       log(`${review.summary}\n`);
       broadcast({type:'project',project:getProject(id)});output=JSON.stringify(review);
+    }else if(stage==='fix'&&project.scene?.renderEngine==='modern-gl'){
+      const instruction=String(options.instruction||options.target||'').trim();
+      if(!instruction)throw new Error('Describe the shot change you want.');
+      const old=project.scene?.uss;
+      if(!old)throw new Error('This project has no saved ModernGL USS document.');
+      const shotId=typeof options.shotId==='string'?options.shotId:'';
+      const prompt=`Edit this Creatorize 3D Cartoon Shorts USS v1 scene plan. Return ONLY the complete USS JSON. Keep the original characters and style, preserve every shot id and exact start/end time, and change only what the request requires. Only use the schema's supported fields and vocabularies. Do not copy third-party characters or assets. Scope: ${String(options.target||'Whole video')}; selected shot: ${shotId||'none'}. Request: ${instruction.slice(0,3000)}\n\nUSS:\n${JSON.stringify(old)}`;
+      const edited=extractJson(String(await launchAgent(prompt,dir,log)));
+      const assetIds=new Set(library.castMenu(libraryIndex(),library.DIRECTOR_CAST_LIMIT).map(asset=>asset.id));
+      const checked=ussEngine.validateUSS(edited,{assetIds});
+      if(!checked.ok)throw new Error(`The edit did not match the ModernGL scene contract:\n${checked.errors.slice(0,12).map(e=>`${e.path||'(root)'}: ${e.message}`).join('\n')}`);
+      if(checked.value.shots.length!==old.shots.length||checked.value.shots.some((s,i)=>s.id!==old.shots[i].id||Math.abs(s.start-old.shots[i].start)>.001||Math.abs(s.end-old.shots[i].end)>.001))throw new Error('The edit changed the shot timeline. Ask for a visual change without changing timing.');
+      const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
+      if(!audio||!fs.existsSync(audio))throw new Error('Add narration before rerendering the ModernGL scene.');
+      const preview=await animationEngine.buildPreview({uss:checked.value,projectDir:dir,voice:audio,timing:project.timing,pythonBin:getSetting('python_bin'),workspace:baseDir,appRoot:app.getAppPath(),log,signal});
+      db.prepare('INSERT INTO scene_edits (project_id,previous_scene_json,instruction,created_at) VALUES (?,?,?,?)').run(id,JSON.stringify(project.scene),instruction.slice(0,500),new Date().toISOString());
+      const updated=animationEngine.modernGlScene(checked.value,preview);
+      updated.duration=project.scene.duration;
+      updated.flow_prompt_path=project.scene.flow_prompt_path;
+      fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(updated,null,2));
+      saveProject(id,{scene_json:JSON.stringify(updated),status:'Editing',export_path:''});
+      log('ModernGL scene updated and preview rerendered. Use Undo to restore the previous version.\n');
+      broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:updated.shots.length});
     }else if(stage==='fix'&&isLocalStyle){
       // Click-to-change: the assistant patches the scene plan inside the style's vocabulary.
       const instruction=String(options.instruction||options.target||'').trim();
@@ -466,7 +532,7 @@ async function runStage(id, stage, options = {}, signal) {
       if(!commandExists(aiProvider))throw new Error(`The ${aiProvider} CLI is not available. Install and sign in, then try again.`);
       const audio=fs.existsSync(path.join(dir,'voice-clean.wav'))?path.join(dir,'voice-clean.wav'):project.voice_path;
       if(!audio||!fs.existsSync(audio))throw new Error('Add a narration recording and clean it before building this style.');
-      const engine='threejs';
+      const engine=options.engine==='modern-gl'?'modern-gl':'threejs';
       const duration=await probeDuration(audio);
       log(`Planning a 3D cartoon film with ${aiProvider}; narration is ${duration.toFixed(1)} seconds.\n`);
       const castIndex=libraryIndex();
@@ -482,13 +548,19 @@ async function runStage(id, stage, options = {}, signal) {
       const flowPrompts=uss.environments.map(env=>{const matching=uss.shots.filter(s=>s.environment===env.id).slice(0,5);const beats=matching.map(s=>`${s.start.toFixed(1)}-${s.end.toFixed(1)}s: ${s.caption||s.id}; ${s.camera} framing, cast ${s.cast.map(c=>uss.characters.find(ch=>ch.id===c.character)?.name||c.character).join(', ')}`).join('\n');return `ENVIRONMENT: ${env.id} (${env.kind})\nCreate one original, richly detailed 3D cartoon film set for “${project.title}” about ${project.topic}. ${String(options.directions||project.directions||'').slice(0,500)}\nVisual continuity: polished stylized 3D feature-animation lighting, tactile materials, strong depth layers, vertical 9:16 composition, clear central stage for animated characters, no visible people, no writing, no logos, no watermark.\nShot beats using this set:\n${beats}`;}).join('\n\n------------------------------\n\n');
       const flowPromptPath=path.join(dir,'flow-shot-prompts.txt');fs.writeFileSync(flowPromptPath,flowPrompts,'utf8');
       let scene;
-      scene=cartoonThreeScene(uss);scene.duration=duration;scene.flow_prompt_path=flowPromptPath;
+      if(engine==='modern-gl'){
+        const preview=await animationEngine.buildPreview({uss,projectDir:dir,voice:audio,timing:project.timing,pythonBin:getSetting('python_bin'),workspace:baseDir,appRoot:app.getAppPath(),log,signal});
+        scene=animationEngine.modernGlScene(uss,preview);
+      }else{
+        scene=cartoonThreeScene(uss);
+      }
+      scene.duration=duration;scene.flow_prompt_path=flowPromptPath;
       const selectedCast=uss.characters.filter(character=>character.asset).map(character=>`${character.name}: ${character.asset}`);
       log(selectedCast.length?`Automatically selected character assets: ${selectedCast.join('; ')}.\n`:'No suitable catalog asset selected; using original built-in characters.\n');
-      log(`Three.js scene ready: ${uss.shots.length} shots. Flow environment prompts saved to flow-shot-prompts.txt.\n`);
+      log(`${engine==='modern-gl'?'ModernGL':'Three.js'} scene ready: ${uss.shots.length} shots. Flow environment prompts saved to flow-shot-prompts.txt.\n`);
       fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(scene,null,2));
       saveProject(id,{scene_json:JSON.stringify(scene),status:'Editing',export_path:''});
-      log(`Three.js scene ready: ${scene.shots.length} shots, ${duration.toFixed(1)} seconds. Review it in the editor, then export the film.\n`);
+      log(`${engine==='modern-gl'?'ModernGL':'Three.js'} scene ready: ${scene.shots.length} shots, ${duration.toFixed(1)} seconds. Review it in the editor, then export the film.\n`);
       broadcast({type:'project',project:getProject(id)});output=JSON.stringify({shots:scene.shots.length});
     } else if(stage==='build'&&isDocumentary){
       const researchFile=path.join(dir,'research.json');
@@ -798,7 +870,7 @@ app.whenReady().then(() => {
   ipcMain.handle('routines:research',(_e,id)=>{const project=getProject(id);if(!project)throw new Error('Project not found.');const file=path.join(projectDir(id),'auto-research.json');return fs.existsSync(file)?parse(fs.readFileSync(file,'utf8')):null;});
   ipcMain.handle('routines:start',(_e,projectId,options)=>startRoutine(projectId,options));
   ipcMain.handle('routines:resume',(_e,id)=>{const run=routineRow(id);if(!run||!['failed','interrupted','awaiting_voice'].includes(run.status))throw new Error('This routine cannot be resumed.');if(run.status==='awaiting_voice'&&!getProject(run.project_id)?.voice_path)throw new Error('Add voiceover before continuing the routine.');setTimeout(()=>executeRoutine(id),0);return run;});
-    ipcMain.handle('system:status', () => ({ ffmpeg:ffmpegReady(), whisper:whisperReady(), blender:!!require('./blender.cjs').resolveBlender(getSetting), claude:claudeAvailable(), codex:codexAvailable(), opencode:opencodeAvailable(), provider:getSetting('ai_provider')||'codex', workspace:baseDir, platform:process.platform }));
+    ipcMain.handle('system:status', () => ({ ffmpeg:ffmpegReady(), whisper:whisperReady(), blender:!!require('./blender.cjs').resolveBlender(getSetting), modern_gl:animationEngine.runtimeStatus(getSetting('python_bin'),baseDir), claude:claudeAvailable(), codex:codexAvailable(), opencode:opencodeAvailable(), provider:getSetting('ai_provider')||'codex', workspace:baseDir, platform:process.platform }));
   ipcMain.handle('settings:get', publicSettings);
   ipcMain.handle('settings:set', (_e,key,value) => { setSetting(key,value);if(key==='ai_provider')broadcast({type:'settings',provider:value});return publicSettings(); });
     ipcMain.handle('ai:test-provider',(_e,provider)=>testAIProvider(provider));

@@ -30,6 +30,7 @@ export default function SettingsPanel({
     ffmpeg?: boolean;
     whisper?: boolean;
     blender?: boolean;
+    modern_gl?: boolean;
     codex?: boolean;
     opencode?: boolean;
     workspace?: string;
@@ -64,6 +65,7 @@ export default function SettingsPanel({
         ffmpeg: statusRes.ffmpeg,
         whisper: statusRes.whisper,
         blender: statusRes.blender,
+        modern_gl: statusRes.modern_gl,
         codex: statusRes.codex,
         opencode: statusRes.opencode,
         workspace: statusRes.workspace,
@@ -287,6 +289,43 @@ export default function SettingsPanel({
               <h3>Blender 3D Renderer</h3>
               <p>Powers 3D Documentary plates and Blender-backed toon renders alongside Three.js.</p>
               <small>Install Blender 4.x+ if you want local EEVEE rendering.</small>
+            </div>
+
+            <div className="settings-card">
+              <div className="settings-card-head">
+                <div className="settings-icon">
+                  <Clapperboard size={17} />
+                </div>
+                <span className={status.modern_gl ? 'connection connected' : 'connection'}>
+                  <span />
+                  {status.modern_gl ? 'Ready' : 'Setup on first use'}
+                </span>
+              </div>
+              <h3>NoCodeHack ModernGL Renderer</h3>
+              <p>Runs the vendored Python/ModernGL engine alongside Three.js and Blender.</p>
+              <label>
+                Python executable
+                <input
+                  value={String(values.python_bin || '')}
+                  placeholder="Leave blank to create a managed runtime"
+                  onChange={event => setValues(previous => ({ ...previous, python_bin: event.target.value }))}
+                />
+              </label>
+              <button
+                type="button"
+                className="soft-button"
+                disabled={!desktop}
+                onClick={async () => {
+                  try {
+                    setValues(await desktop?.setSetting('python_bin', String(values.python_bin || '')) || values);
+                    setMessage('Python executable saved. Refresh checks to verify the ModernGL runtime.');
+                  } catch (e) {
+                    setMessage((e as Error).message);
+                  }
+                }}
+              >
+                Save Python path
+              </button>
             </div>
 
             <div className="settings-card">

@@ -21,7 +21,7 @@ Rename-Item (Join-Path $stage 'electron.exe') 'Orbital Desk.exe'
 Remove-Item (Join-Path $stage 'resources\default_app.asar') -Force -ErrorAction SilentlyContinue
 
 $app = Join-Path $stage 'resources\app'
-foreach ($folder in 'dist', 'styles', 'tools', 'documentary') { robocopy (Join-Path $root $folder) (Join-Path $app $folder) /E /NFL /NDL /NJH /NJS /NP | Out-Null }
+foreach ($folder in 'dist', 'styles', 'tools', 'documentary', 'vendor') { robocopy (Join-Path $root $folder) (Join-Path $app $folder) /E /NFL /NDL /NJH /NJS /NP | Out-Null }
 robocopy (Join-Path $root 'electron') (Join-Path $app 'electron') /E /XF *.test.cjs flat-e2e.cjs flat-render-test.cjs build-video.cjs /NFL /NDL /NJH /NJS /NP | Out-Null
 robocopy (Join-Path $root 'docs\visual-direction') (Join-Path $app 'docs\visual-direction') /E /NFL /NDL /NJH /NJS /NP | Out-Null
 # The bespoke-code checker (electron/bespoke-check.cjs) runs three.js in the main process.

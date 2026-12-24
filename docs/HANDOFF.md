@@ -1,5 +1,14 @@
 # Handoff
 
+## Integrated — NoCodeHack Animation Engine, 2026-12-24
+
+- Completed: Added `vendor/animation-engine/` and a repository-owned Electron/Python adapter. Three.js remains the default; ModernGL is now an explicit 3D Cartoon Shorts renderer option.
+- Runtime: The adapter validates USS, generates a trusted `scene.py`, converts narration and word timing, creates a managed Python venv when needed, and renders preview/final MP4s through the vendored engine.
+- Wired: Build, preview, verify, fix, final export, Settings Python path/status, and Windows packaging now include the ModernGL path.
+- Verified: `npm test` passed (117 passed, 1 skipped), `npm run typecheck`, `npm run build`, Python/JavaScript syntax checks, and `git diff --check` passed. A real 2-second 1080×1920 H.264/AAC preview rendered through the vendored engine and was inspected; the contact sheet shows the Teal Friend, wave pose, captions, set, and 30 fps timing. The Windows package was rebuilt and its 31 vendored files matched the repository byte-for-byte.
+- Scope: The bridge supports the three code-built friend identities and approximates environment kinds. Catalog GLBs and unsupported ModernGL features are explicitly rejected rather than silently ignored.
+- Next three tasks: (1) perform a real in-app ModernGL build/export through the UI; (2) inspect the resulting frames and audio; (3) decide whether to expand environment/action support from the measured gaps.
+
 ## Current status — Gravity hook render, 2026-12-24
 
 - Completed: Rendered the supplied 0–4 second hook for “What If Gravity Turned Off for 5 Seconds?” through the existing Three.js renderer. The standalone H.264 export with generated narration is `C:\Users\OWNER\.copilot\session-state\32d46516-dcce-47f4-975d-159f0ac59214\files\gravity-hook\gravity-hook-with-voice.mp4` (1080×1920, 30 fps, 4.364 seconds; AAC mono audio). Rendered stills were inspected, including the resting/open mug, lift, and “5 SECONDS” cut.

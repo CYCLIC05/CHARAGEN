@@ -1,5 +1,18 @@
 # Decisions
 
+## 2026-12-24 — Vendor the NoCodeHack animation engine source
+
+- Add the Python/ModernGL engine source under `vendor/animation-engine/` so a fresh clone preserves the previously ignored standalone prototype.
+- Preserve upstream commit `6f317821e63c1afcaac873d3973aebe5cab3b87d`, Apache-2.0 `LICENSE`, `NOTICE`, Fredoka OFL notice/font, and Python requirements.
+
+## 2026-12-24 — Connect ModernGL as a selectable renderer
+
+- Keep Three.js as the default and add ModernGL as an explicit 3D Cartoon Shorts renderer option.
+- The Electron adapter validates USS, generates a trusted `scene.py`, converts narration to MP3/word timing, creates a managed Python venv when needed, and invokes the vendored engine.
+- Preserve existing build, preview, verify, fix, export, and project-file behavior. ModernGL projects store their USS and preview path; final export routes through the adapter.
+- The adapter uses the vendored engine's Python API and a repository-owned export bridge because the upstream CLI's final true-peak guard rejected its own rendered proof. Keep the bridge limited to trusted generated scenes.
+- Current capability limit: ModernGL supports the three code-built friend identities and approximates the supplied environment vocabulary. Unsupported catalog GLBs and other engine features must be reported rather than silently ignored.
+
 ## 2026-12-24 — Keep the gravity benchmark scoped to the supplied hook
 
 - Use the existing Three.js preview/export path for the supplied four-second gravity-hook beat. A code-built open mug should expose its coffee surface, and the camera should show enough of the opening for the prop to read clearly.
