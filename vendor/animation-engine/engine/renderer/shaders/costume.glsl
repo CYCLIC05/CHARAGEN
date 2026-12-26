@@ -26,9 +26,9 @@ vec3 expression(vec2 p,vec3 c,float who){
         if(length((p+vec2(0.,.268))*vec2(.72,1.))<.073)c=ink;
         if(length((p+vec2(0.,.268))*vec2(.72,1.))<.055&&abs(p.y+.268)>.009&&mod(q.x+.026,.059)>.012)c=vec3(.99);
     }else if(scared||who==5.){
-        float talk=mayor?.026*cos(sec*32.):0.;
+        float mouth=talk*.026*cos(sec*32.);
         vec2 d=(p+vec2(0.,.273))*vec2(mayor?.67:1.04,1.);
-        float r=(who==5.?.04:.08)+talk;
+        float r=(who==5.?.04:.08)+mouth;
         if(length(d)<r)c=ink;
         if(length(d)<r*.86&&length(d-vec2(0.,-.039))<r*.57)c=vec3(.88,.24,.31);
     }else{
@@ -180,4 +180,55 @@ vec3 beanClothes(float who){
     }
     if(who==16.&&(Q.y<.122||Q.y>.9))base=trim;
     return base;
+}
+vec3 paintedClothes(float who){
+    vec3 shirt=palette[slot+2];
+    vec3 trim=palette[slot+3];
+    vec3 hairCol=palette[slot+4];
+    vec3 hatCol=palette[slot+5];
+    if(k==6){
+        // Hair styles vs hat styles
+        if(who==4.||who==5.||who==6.||who==12.||who==13.||who==15.)return hairCol;
+        if(who==14.||who==1.)return hatCol*(.82+.18*smoothstep(.03,.07,abs(sin(atan(Q.x,Q.z)*10.))));
+        return hatCol;
+    }
+    if(k==7){
+        if(who==14.||who==1.)return hatCol*.92;
+        if(who==7.||who==12.)return trim;
+        return hatCol*.85;
+    }
+    vec3 c=shirt;
+    // Hem shadow
+    if(Q.y<.10)c*=.72;
+    // Baker apron (Kemi, who==7)
+    if(who==7.){
+        if(Q.z>0.&&abs(Q.x)<.24&&Q.y<.86)c=trim;
+        if(Q.z>0.&&abs(Q.x)<.13&&Q.y>.22&&Q.y<.42)c=mix(trim,shirt,.18);
+        if(Q.z>0.&&abs(Q.x)<.24&&abs(Q.y-.56)<.018)c=trim*.88;
+        return c;
+    }
+    // Driver V-collar & shoulder tabs (Tunde, who==8)
+    if(who==8.){
+        if(Q.z>0.&&Q.y>.62+1.25*abs(Q.x)&&abs(Q.x)<.18)c=trim;
+        if(Q.y>.86&&abs(Q.x)>.16)c=trim;
+        return c;
+    }
+    // Knit beanie girls (Halima who==1, Lola who==14): collar placket + horizontal chest band + pocket
+    if(who==1.||who==14.){
+        if(abs(Q.y-.56)<.025)c=trim;
+        if(Q.z>0.&&abs(Q.x)<.065&&Q.y>.68)c=trim;
+        if(Q.z>0.&&abs(Q.x-.185)<.045&&abs(Q.y-.67)<.042)c=trim;
+        return c;
+    }
+    // Funmi diagonal sash (who==11)
+    if(who==11.){
+        float sash=abs(Q.x-.52*(Q.y-.56));
+        if(sash<.085&&Q.z>0.)c=trim;
+        return c;
+    }
+    // Collared shirts with front cream/tan placket & pocket (Sade 6, Bola 10, Chidi 9, Emeka 5, Yusuf 4, Segun 15)
+    if(Q.z>0.&&abs(Q.x)<.075&&Q.y>.56)c=trim;
+    if(Q.z>0.&&abs(Q.x)<.011&&Q.y>.56)c=ink;
+    if(Q.z>0.&&abs(Q.x-.185)<.045&&abs(Q.y-.67)<.042)c=trim;
+    return c;
 }

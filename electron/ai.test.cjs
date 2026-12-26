@@ -29,6 +29,7 @@ test('launches native Codex without a shell, pipes prompts, handles split and un
   assert.equal(h.calls[0][2].shell,undefined);
   assert.equal(h.calls[0][2].cwd,'C:\\Project Space');
   assert.ok(h.calls[0][1].includes('C:\\Project Space'));
+  assert.ok(h.calls[0][1].includes('--ignore-user-config'));
   assert.match(h.input(),/Write a script\./);
 });
 test('missing executable reports unavailable and rejects before spawning',async()=>{

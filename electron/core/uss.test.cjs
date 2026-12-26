@@ -41,6 +41,29 @@ test('validates a well-formed USS document and normalizes it', () => {
   assert.strictEqual(r2.value.shots[1].camera, 'wide');
 });
 
+test('allows authored Phase 1 actions, targets, and code-built props', () => {
+  const doc = baseDoc();
+  doc.characters[0].asset = 'creatorize/ember-friend';
+  doc.characters.push({ id: 'nico2', name: 'Nico 2', asset: 'creatorize/ember-friend', shirt: [0.2, 0.4, 0.6], scale: 1 });
+  doc.shots[0].cast = [
+    { character: 'nico', at: [0, 0, 0], mood: 'determined', action: 'point', actionAt: 0.5, target: [2, 1.5, 0] },
+    { character: 'nico2', at: [0, 0, 0], mood: 'surprised', action: 'throw', actionAt: 1 },
+  ];
+  doc.shots[0].props = [{
+    id: 'paper-note',
+    kind: 'paper',
+    character: 'nico2',
+    hand: 'right',
+    releaseAt: 1,
+    flightDuration: 0.8,
+    landing: [1, 0, 0],
+  }];
+  const result = validateUSS(doc);
+  assert.ok(result.ok, JSON.stringify(result.errors));
+  assert.strictEqual(result.value.shots[0].cast[0].target[0], 2);
+  assert.strictEqual(result.value.shots[0].props[0].character, 'nico2');
+});
+
 test('normalizes supported camera movement settings without leaking them onto the shot', () => {
   const doc = baseDoc();
   doc.shots[0].camera = { preset: 'wide', move: 'push', push: 0.06, lens: 50 };
@@ -260,8 +283,8 @@ test('validates colors, vectors, scale and face ranges', () => {
 test('capabilities expose the real vocabulary for director prompts', () => {
   const caps = capabilities('3d-cartoon-shorts');
   assert.strictEqual(caps.ussVersion, 1);
-  assert.strictEqual(caps.engine, 'threejs');
-  assert.deepStrictEqual(caps.vocabularies.moods, ['neutral', 'smile', 'worried', 'shocked']);
+  assert.strictEqual(caps.engine, 'modern-gl');
+  assert.deepStrictEqual(caps.vocabularies.moods, ['neutral', 'smile', 'surprised', 'squint', 'determined', 'blink', 'sad', 'worried', 'shocked']);
   assert.deepStrictEqual(caps.vocabularies.cameraPresets, ['wide', 'medium', 'close', 'two-shot']);
   assert.ok(caps.characters.fields.includes('asset'));
   assert.ok(caps.shots.propFields.includes('rotationOffset'));
@@ -332,7 +355,7 @@ test('validates and normalizes timed rigged paper release and pickup cues', () =
   });
 });
 
-test('rejects prop cues without rigged actors or valid action timing', () => {
+test('rejects prop cues without character assets or valid action timing', () => {
   const doc = baseDoc();
   doc.shots[0].cast[0].action = 'throw';
   doc.shots[0].props = [{
@@ -341,7 +364,7 @@ test('rejects prop cues without rigged actors or valid action timing', () => {
   }];
   const noAsset = validateUSS(doc);
   assert.strictEqual(noAsset.ok, false);
-  assert.match(noAsset.errors.map(error => error.message).join('\n'), /rigged premade character asset/);
+  assert.match(noAsset.errors.map(error => error.message).join('\n'), /character asset/);
 
   doc.characters[0].asset = 'kaykit/kaykit-character-pack-adventures-1-0/barbarian';
   doc.shots[0].cast[0].actionAt = 0.5;

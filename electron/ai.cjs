@@ -74,7 +74,7 @@ function runClaude(prompt,cwd,onLog=()=>{},options={}){
 
 function runCodex(prompt,cwd,onLog=()=>{},options={}){
   return new Promise((resolve,reject)=>{
-    const args=['exec','--json','--color','never','--skip-git-repo-check','--ephemeral','--sandbox','read-only','-C',cwd,'-'];
+    const args=['exec','--json','--color','never','--skip-git-repo-check','--ephemeral','--sandbox','read-only','--ignore-user-config','-C',cwd,'-'];
     const child=launch('codex',args,cwd);
     let pending='',lastMessage='',error='',failed=false;
     let settled=false;

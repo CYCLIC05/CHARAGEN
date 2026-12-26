@@ -13,16 +13,41 @@
 - The adapter uses the vendored engine's Python API and a repository-owned export bridge because the upstream CLI's final true-peak guard rejected its own rendered proof. Keep the bridge limited to trusted generated scenes.
 - Current capability limit: ModernGL supports the three code-built friend identities and approximates the supplied environment vocabulary. Unsupported catalog GLBs and other engine features must be reported rather than silently ignored.
 
+## 2026-12-24 — Phase 0 bridge proof approved
+
+- A real UI build of `3D Cartoon Shorts` selected ModernGL, produced a rendered preview, and exported an MP4 through the app. The proof scene has two shots over 4.233 seconds and uses the Teal Friend code-built identity.
+- The UI export is H.264/AAC, 1080×1920, 30 fps, 4.233 seconds. Start/middle/end frames were inspected from the exported MP4.
+- On the Intel i5-8350U / 8 GB / Intel UHD 620 machine, direct adapter measurements for the same 4.233-second scene were:
+  - draft 540×960: 50.839 seconds, 12.011 seconds per video second, 378.9 MB peak process RAM;
+  - final 1080×1920: 111.129 seconds, 26.251 seconds per video second, 472.0 MB peak process RAM.
+- Codex's unsupported user-configured `gpt-6.1-terra` model blocked the UI build. The app now invokes Codex with `--ignore-user-config`, allowing the account's supported default model to run without changing the user's global Codex config.
+- The owner approved the exported MP4 quality and timing. ModernGL is now the default renderer for 3D Cartoon Shorts; Three.js and Blender remain explicit transition options.
+
+## 2026-12-24 — Phase 1 authored-cast benchmark pending approval
+
+- Added Spec v2 character fields for head ratio, body/leg lengths, costume style, face style, accessories, and silhouette. Added six authored cast specs: Teal, Stripe, Sash, Ember, Moss, and Nova.
+- Added painted expression atlases for neutral, smile, surprised, squint, determined, blink, and sad, with identity locked by CharacterSpec. Added word-timed talking mouth control.
+- Added code-built costume/accessory geometry, numeric acting curves, planted-foot motion, joint clamps, and explicit actions for idle/talk/walk/wave/point/slap-fall/sit/pick-up/throw/look-at/head-turn/reaction/blink/jolt.
+- The 19.163-second, 4-shot benchmark uses all six characters, seven expressions, and 13 implemented actions. The final MP4 is 1080×1920, 30 fps, H.264/AAC.
+- Measured on Intel i5-8350U / 8 GB / Intel UHD 620: 644.070 seconds final render, 33.61 seconds per video second, 520.2 MB peak process RAM. QA passed: six head-ratio bands, 12 present-character/shot identity checks, 12 face checks, 51-word caption sync, and 0.000020 px maximum foot slip.
+- This is a benchmark proof, not owner approval of quality. Do not start Phase 2 until the owner watches the MP4 and approves the benchmark.
+
+## 2026-12-26 — Add Character Pack 1 to the authored cast
+
+- Integrate the 12 supplied `CharacterSpec` recipes exactly: Kemi, Tunde, Sade, Bola, Funmi, Chidi, Ngozi, Emeka, Halima, Yusuf, Lola, and Segun.
+- Preserve the existing three friends and the six-character Phase 1 cast. The app catalog now exposes 18 code-built authored identities.
+- Register all 18 ids in the ModernGL adapter. Unknown catalog assets remain explicit errors; no unknown asset silently falls back to a style.
+- Keep the supplied reference sheet as a visual guide only. Do not bundle the image or create image-backed character cutouts.
+
 ## 2026-12-24 — Keep the gravity benchmark scoped to the supplied hook
 
 - Use the existing Three.js preview/export path for the supplied four-second gravity-hook beat. A code-built open mug should expose its coffee surface, and the camera should show enough of the opening for the prop to read clearly.
 - The hook render is a manually authored visual proof with one-off local narration, not evidence that the full script-to-director workflow is complete. Keep the remaining story and production voice-provider path unclaimed until separately supplied and tested.
 
-## 2026-12-24 — Prove one Three.js animation path before expanding engines
+## Superseded 2026-12-24 — Prove one Three.js animation path before expanding engines
 
-- The owner clarified that Three.js is suitable for polished animation, Blender remains appropriate for more intensive shots, and the Python prototype demonstrated appealing code-built character design. Keep those roles distinct; do not treat them as competing choices.
-- For the next vertical-slice proof, use Creatorize's current Three.js scene/preview/export path end to end. Do not integrate another renderer or remove engine-related folders until this path has been judged from an actual rendered short.
-- The first proof should isolate one small scripted interaction, verify framing, character identity, actions, and expressions in rendered frames, and report any missing voiceover/director connection as an explicit limitation.
+- Superseded by the locked ModernGL flagship direction. The owner did not approve Three.js-first expansion or a Python-as-reference role.
+- ModernGL is the flagship renderer. Three.js remains an explicit transition option, not the production target.
 
 ## 2026-12-24 — Keep only the supplied code-built cast and build sheet-derived environments
 

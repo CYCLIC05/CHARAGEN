@@ -4,6 +4,7 @@ import json
 
 import cv2 as cv
 import numpy as np
+from PIL import ImageColor
 from scipy.spatial import cKDTree
 
 from ..camera import metrics, project
@@ -22,6 +23,55 @@ def _head(renderer, spec):
     lo, hi = spec.band
     ok = _report("head", spec.name, lo <= ratio <= hi, f"{w}/{h} = {ratio:.4f}, target {lo}-{hi}")
     return dict(width=w, height=h, ratio=ratio, band=spec.band, passed=ok)
+
+
+def _identity(renderer, frame, spec, idx):
+    rendered = renderer.draw(frame, still=True)
+    pixels = (rendered[:, :, ::-1] / 255.0).reshape(-1, 3)
+    colors = [
+        np.array(ImageColor.getrgb(spec.skin)) / 255.0,
+        np.array(ImageColor.getrgb(spec.body)) / 255.0,
+        np.array(ImageColor.getrgb(spec.clothes)) / 255.0,
+    ]
+    presence = max(
+        (np.linalg.norm(pixels - color, axis=1) < 0.35).mean() if len(pixels) else 0.0
+        for color in colors
+    )
+    ok = _report(
+        "identity",
+        spec.name,
+        presence >= 0.005,
+        f"{presence:.3f} identity-color pixels",
+    )
+    return dict(presence=presence, passed=ok)
+
+
+def _face_visible(renderer, frame, spec, idx):
+    rendered = renderer.draw(frame, still=True)
+    upper = rendered[: int(0.45 * rendered.shape[0]), :, ::-1] / 255.0
+    skin = np.array(ImageColor.getrgb(spec.skin)) / 255.0
+    count = int((np.linalg.norm(upper - skin, axis=2) < 0.35).sum())
+    ok = _report("face", spec.name, count >= 40, f"{count} visible face-region pixels")
+    return dict(pixels=count, passed=ok)
+
+
+def _caption_sync(renderer):
+    scene = renderer.scene
+    words = renderer.words
+    ordered = all(
+        isinstance(w["s"], (float, int))
+        and isinstance(w["e"], (float, int))
+        and 0 <= w["s"] <= w["e"] <= scene.length
+        for w in words
+    )
+    ordered = ordered and all(a["e"] <= b["s"] for a, b in zip(words, words[1:]))
+    ok = _report(
+        "caption",
+        "word timing",
+        ordered,
+        f"{len(words)} words, scene {scene.length:.3f}s",
+    )
+    return dict(words=len(words), scene_seconds=scene.length, passed=ok)
 
 
 def _pairs(frame, mask, idx):
@@ -147,6 +197,24 @@ def check(renderer, dest, video=None):
         if cap is not None:
             cap.release()
     data["camera"] = {}
+    data["identity"] = {}
+    data["face"] = {}
+    for shot in scene.shots:
+        times = scene.frames(shot.name)
+        if times.start not in frames:
+            continue
+        midpoint = times.start + (times.stop - times.start) // 2
+        present = {
+            scene.character_names[character_id]
+            for character_id in getattr(shot, "cast_ids", ())
+        }
+        for idx, spec in enumerate(scene.cast, 1):
+            if spec.name not in present:
+                continue
+            key = f"{shot.name}/{spec.name}"
+            data["identity"][key] = _identity(renderer, midpoint, spec, idx)
+            data["face"][key] = _face_visible(renderer, midpoint, spec, idx)
+    data["caption"] = _caption_sync(renderer)
     rows = []
     for shot in scene.shots:
         times = scene.frames(shot.name)
@@ -172,8 +240,10 @@ def check(renderer, dest, video=None):
     )
     data["feet"] = dict(max_px=peak, samples=len(rows), held=held, passed=ok)
     _save(dest / "feet.json", dict(**data["feet"], contacts=rows))
-    data["passed"] = ok and all(
-        r["passed"] for group in ("head", "rim", "camera") for r in data[group].values()
+    data["passed"] = ok and data["caption"]["passed"] and all(
+        r["passed"]
+        for group in ("head", "camera", "identity", "face")
+        for r in data[group].values()
     )
     _save(dest / "checks.json", data)
     return data

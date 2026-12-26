@@ -20,6 +20,10 @@ _STYLES = (
     "plain",
 )
 _EXPRESSIONS = ("neutral", "smile", "surprised", "squint", "determined", "blink", "sad")
+_COSTUME_STYLES = _STYLES + ("tunic", "sash", "uniform", "suit", "robe")
+_FACE_STYLES = ("legacy", "painted")
+_SILHOUETTES = ("standard", "slim", "broad", "compact")
+_ACCESSORIES = ("glasses", "beard", "helmet", "sash", "badge")
 
 
 @dataclass(frozen=True)
@@ -37,12 +41,30 @@ class CharacterSpec:
     ratio: float = 1.05
     band: tuple = (1.01, 1.09)
     expression: str = "smile"
+    head_ratio: float | None = None
+    body_length: float = 1.49
+    leg_length: float = 1.36
+    costume_style: str | None = None
+    face_style: str = "legacy"
+    accessories: tuple[str, ...] = ()
+    silhouette: str = "standard"
 
     def __post_init__(self):
         if self.style not in _STYLES or self.expression not in _EXPRESSIONS:
             raise ValueError(f"{self.name}: unknown style or expression")
         if self.ratio <= 0 or not 0 < self.band[0] < self.band[1]:
             raise ValueError("Expected a positive head ratio and a low/high target band")
+        if self.body_length <= 0 or self.leg_length <= 0:
+            raise ValueError(f"{self.name}: body and leg lengths must be positive")
+        if self.face_style not in _FACE_STYLES or self.silhouette not in _SILHOUETTES:
+            raise ValueError(f"{self.name}: unknown face style or silhouette")
+        if any(item not in _ACCESSORIES for item in self.accessories):
+            raise ValueError(f"{self.name}: unknown accessory")
+        costume = self.style if self.costume_style is None else self.costume_style
+        if costume not in _COSTUME_STYLES:
+            raise ValueError(f"{self.name}: unknown costume style")
+        object.__setattr__(self, "head_ratio", self.ratio if self.head_ratio is None else self.head_ratio)
+        object.__setattr__(self, "costume_style", costume)
 
 
 dew = CharacterSpec("Dew", "curl", "#fffaff", "#207a98", "#ff993f", ratio=1.08, band=(1.04, 1.12))

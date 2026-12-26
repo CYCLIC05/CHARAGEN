@@ -1,9 +1,11 @@
 in vec3 P,N,Q;
 flat in int k;
 flat in float seedValue;
-uniform vec3 palette[162];
+uniform vec3 palette[180];
+uniform sampler2D faceAtlas;
+uniform float talk;
 uniform bool trace;
-int slot,mood;
+int slot,mood,faceStyle;
 float v;
 out vec4 color;
 uniform vec3 pads[40];
@@ -18,6 +20,20 @@ vec3 face(vec3 V,vec3 n,float nv){
     vec2 q=vec2(abs(p.x),p.y);
     float mask=smoothstep(.27,.31,p.y+.043*p.x);
     vec3 c=mix(palette[slot+1],vec3(.788,.786,.922),mask);
+    faceStyle=int(palette[slot+9].x);
+    if(faceStyle==1){
+        c=palette[slot+1];
+        if(Q.z>.05){
+            int materialIndex=slot/10;
+            vec2 uv=vec2((materialIndex%6+(p.x/.51*.5+.5))/6.,
+                         (materialIndex/6+(1.-(p.y/.47*.5+.5)))/3.);
+            vec4 painted=texture(faceAtlas,uv);
+            c=mix(c,painted.rgb,painted.a);
+            float mouthOpen=length((p+vec2(0.,.275))*vec2(1.,.8));
+            if(talk>.01&&mouthOpen<.07)c=mix(c,palette[slot+8],talk);
+        }
+        return c;
+    }
     float alarm=mood==2?1.:0.;
     c=mix(c,palette[slot+6],.46*exp(-sq((q.x-.285)*11.)-sq((q.y+.132)*19.)));
     float e=sign(p.x);
@@ -84,9 +100,10 @@ float shadow(sampler2DShadow s,vec4 u,float spread,float bias){
     return mix(c/9.,1.,smoothstep(.425,.497,max(abs(p.x-.5),abs(p.y-.5))));
 }
 void main(){
-    slot=(k>=4&&k<=7||k==17)?9*int(seedValue):0;
+    slot=(k>=4&&k<=7||k==17)?10*int(seedValue):0;
     v=(k>=4&&k<=7)?palette[slot].x:seedValue;
     mood=int(palette[slot].y);
+    faceStyle=int(palette[slot+9].x);
     vec3 V=normalize(eye-P),n=normalize(N);
     if(k==3&&gl_FrontFacing)discard;
     if(k==20||k==21||k==25){
@@ -141,9 +158,12 @@ void main(){
                 if(abs(Q.x)<.017||abs(Q.y-.251)<.013)col=cream;
             }
         }
-        if(k>=5&&k<=7&&v>=3.)col=v>=13.?beanClothes(v):clothes(v);
+        if(k>=5&&k<=7){
+            if(faceStyle==1)col=paintedClothes(v);
+            else if(v>=3.)col=v>=13.?beanClothes(v):clothes(v);
+        }
         if(k==17)col=palette[slot+4];
-        if(k==6&&(v==1.||v==5.||v==6.||v==8.)){
+        if(faceStyle==0&&k==6&&(v==1.||v==5.||v==6.||v==8.)){
             col=v==1.?vec3(.963,.466,.102):vec3(.23,.127,.144);
             float strand=Q.y+.44*sq(Q.x+(v==1.||v==5.?-.24:.24));
             col+=vec3(.236,.15,.074)*(1.-smoothstep(.004,.012,min(abs(strand-.416),abs(strand-.452))))*smoothstep(.21,.335,Q.z);

@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2 as cv
 import moderngl as gl
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
 from scipy.ndimage import gaussian_filter1d
 
 from ..camera import project
@@ -45,6 +45,58 @@ def _load_texture(ctx, ar, mips=True):
     if mips:
         tex.build_mipmaps()
     return tex
+
+
+def _face_atlas(materials):
+    atlas = np.zeros((384, 768, 4), "u1")
+    for slot, (spec, expression) in enumerate(materials):
+        if slot >= 18:
+            break
+        panel = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(panel)
+        eyes = ImageColor.getrgb(spec.eyes)
+        mouth = ImageColor.getrgb(spec.mouth)
+        cheek = ImageColor.getrgb(spec.cheek)
+        # Soft cheek blush
+        draw.ellipse((24, 68, 42, 82), fill=(*cheek, 95))
+        draw.ellipse((86, 68, 104, 82), fill=(*cheek, 95))
+        # Brows
+        for side, x in ((-1, 45), (1, 83)):
+            if expression == "determined":
+                draw.line((x - 10, 44 - 2 * side, x + 10, 44 + 2 * side), fill=eyes, width=4)
+            elif expression == "surprised":
+                draw.arc((x - 10, 34, x + 10, 48), 190, 350, fill=eyes, width=4)
+            else:
+                draw.line((x - 9, 44, x + 9, 44), fill=eyes, width=4)
+        # Eyes
+        for x in (45, 83):
+            if expression == "blink":
+                draw.line((x - 10, 59, x + 10, 59), fill=eyes, width=5)
+            elif expression == "squint":
+                draw.line((x - 11, 56, x + 11, 61), fill=eyes, width=5)
+            else:
+                draw.ellipse((x - 9, 50, x + 9, 68), fill=(255, 255, 255))
+                draw.ellipse((x - 6, 52, x + 6, 66), fill=eyes)
+                draw.ellipse((x - 3, 54, x + 2, 59), fill=(255, 255, 255))
+                if expression in ("neutral", "determined"):
+                    draw.line((x - 9, 52, x + 9, 52), fill=eyes, width=3)
+        # Mouth
+        if expression == "surprised":
+            draw.ellipse((55, 79, 73, 99), fill=mouth)
+        elif expression == "sad":
+            draw.arc((44, 84, 84, 106), 195, 345, fill=mouth, width=5)
+        elif expression == "smile":
+            draw.chord((42, 74, 86, 102), 10, 170, fill=(255, 255, 255), outline=mouth, width=4)
+        elif expression == "determined":
+            draw.line((44, 88, 84, 87), fill=mouth, width=5)
+        elif expression == "squint":
+            draw.line((46, 89, 82, 86), fill=mouth, width=4)
+        else:
+            draw.arc((46, 80, 82, 96), 15, 165, fill=mouth, width=4)
+        x = (slot % 6) * 128
+        y = (slot // 6) * 128
+        atlas[y : y + 128, x : x + 128] = np.asarray(panel)
+    return atlas
 
 
 def _textures(ctx, signs):
@@ -113,6 +165,8 @@ void paint(inout vec3 col,int k,vec3 p,vec3 n,float nl,float a,float grit){}
         self.drops = ctx.buffer(reserve=490000, dynamic=True)
         self.spray = ctx.vertex_array(self.snow, [(self.drops, "3f 4f /i", "center", "settings")])
         self.letters, self.field, self.signs = _textures(ctx, scene.signs)
+        self.faceAtlas = ctx.texture((768, 384), 4)
+        self.faceAtlas.repeat_x = self.faceAtlas.repeat_y = False
         self.signs.use(6)
         self.letters.use(1)
         self.field.use(2)
@@ -150,6 +204,7 @@ void paint(inout vec3 col,int k,vec3 p,vec3 n,float nl,float a,float grit){}
             _set_uniform(
                 p, letters=1, field=2, shade=3, actor=4, source=5, signs=6, texel=(1 / size[0], 1 / size[1])
             )
+        _set_uniform(self.model, faceAtlas=7)
 
     def _select(self, shot):
         if shot is self.current:
@@ -199,6 +254,8 @@ void paint(inout vec3 col,int k,vec3 p,vec3 n,float nl,float a,float grit){}
             **m.uniforms,
         )
         _set_uniform(self.model, palette=_palette(m, self.scene.cast), trace=False)
+        self.faceAtlas.write(_face_atlas(m.materials))
+        self.faceAtlas.use(7)
         self.elements = i.size if geom is not None else 0
         self.dynamic.use()
         self.dynamic.clear()

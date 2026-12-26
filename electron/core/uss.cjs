@@ -12,11 +12,12 @@ const { getCodeBuiltCharacter, supportsCodeBuiltAction } = require('./code-built
 const STYLES = {
   '3d-cartoon-shorts': {
     label: '3D Cartoon Shorts',
-    engine: 'threejs',
-    moods: ['neutral', 'smile', 'worried', 'shocked'],
+    engine: 'modern-gl',
+    moods: ['neutral', 'smile', 'surprised', 'squint', 'determined', 'blink', 'sad', 'worried', 'shocked'],
     // Actions are implemented by the Three.js cartoon scene adapter and kept
     // deterministic so they can be timed from spoken beats.
-    actions: ['idle', 'talk', 'walk', 'ski', 'brake', 'wave', 'sit_down', 'jolt', 'blink', 'throw', 'pick_up'],
+    actions: ['idle', 'talk', 'walk', 'ski', 'brake', 'wave', 'point', 'slap_fall', 'sit', 'sit_down',
+      'look_at', 'head_turn', 'reaction', 'jolt', 'blink', 'throw', 'pick_up'],
     props: true,
     cameraPresets: ['wide', 'medium', 'close', 'two-shot'],
     cameraPaths: true,
@@ -70,7 +71,7 @@ function capabilities(styleId) {
     },
     shots: {
       timing: 'start/end seconds; non-overlapping; contiguous for this style',
-      castFields: ['character', 'at', 'face', 'mood', 'action', 'actionAt', 'travel'],
+      castFields: ['character', 'at', 'face', 'mood', 'action', 'actionAt', 'travel', 'target'],
       actionAt: 'optional action start in seconds relative to shot start; range must stay within the shot',
       travel: 'optional deterministic root travel for a walker or skier: destination [x,y,z], shot-local startAt and duration; align actionAt with startAt',
       props: 'optional paper props attached to a rigged cast member hand, released on a timed cue, and optionally picked up by another rigged cast member',
@@ -389,8 +390,8 @@ function validateUSS(doc, options = {}) {
               else bad(`${cat}.action`, `unknown action ${JSON.stringify(c.action)}; supported: ${kit ? kit.actions.join(', ') : ''}`);
               const character = value.characters.find(item => item.id === c.character);
               const codeBuilt = getCodeBuiltCharacter(character?.asset);
-              if (['throw', 'pick_up'].includes(c.action) && (!character?.asset || codeBuilt)) {
-                bad(`${cat}.action`, `${c.action} requires a rigged premade character asset`);
+              if (['throw', 'pick_up'].includes(c.action) && !character?.asset) {
+                bad(`${cat}.action`, `${c.action} requires a character asset`);
               }
               if (['ski', 'brake', 'wave'].includes(c.action) && character?.asset && !codeBuilt) {
                 bad(`${cat}.action`, `${c.action} requires the built-in code-drawn character`);
@@ -436,8 +437,12 @@ function validateUSS(doc, options = {}) {
                 }
               }
             }
+            if (c.target !== undefined) {
+              if (isVec3(c.target)) entry.target = [...c.target];
+              else bad(`${cat}.target`, 'target must be [x,y,z] world position');
+            }
             for (const key of Object.keys(c)) {
-              if (!['character', 'at', 'face', 'mood', 'pose', 'action', 'actionAt', 'travel'].includes(key)) bad(`${cat}.${key}`, 'unsupported cast field');
+              if (!['character', 'at', 'face', 'mood', 'pose', 'action', 'actionAt', 'travel', 'target'].includes(key)) bad(`${cat}.${key}`, 'unsupported cast field');
             }
             norm.cast.push(entry);
           });
@@ -456,7 +461,7 @@ function validateUSS(doc, options = {}) {
             if (!cast) bad(field, 'must reference a character present in this shot');
             else if (cast.action !== action) bad(field, `the character must use the ${action} action`);
             const character = value.characters.find(item => item.id === holderId);
-            if (!character || !character.asset) bad(field, 'requires a rigged premade character asset');
+            if (!character || !character.asset) bad(field, 'requires a character asset');
           };
           shot.props.forEach((prop, j) => {
             const pat = `${at}.props[${j}]`;

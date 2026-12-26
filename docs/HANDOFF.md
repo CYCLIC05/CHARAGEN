@@ -1,13 +1,44 @@
 # Handoff
 
-## Integrated — NoCodeHack Animation Engine, 2026-12-24
+## Character Pack 1 visual alignment & shader fixes — 2026-12-26
 
-- Completed: Added `vendor/animation-engine/` and a repository-owned Electron/Python adapter. Three.js remains the default; ModernGL is now an explicit 3D Cartoon Shorts renderer option.
-- Runtime: The adapter validates USS, generates a trusted `scene.py`, converts narration and word timing, creates a managed Python venv when needed, and renders preview/final MP4s through the vendored engine.
-- Wired: Build, preview, verify, fix, final export, Settings Python path/status, and Windows packaging now include the ModernGL path.
-- Verified: `npm test` passed (117 passed, 1 skipped), `npm run typecheck`, `npm run build`, Python/JavaScript syntax checks, and `git diff --check` passed. A real 2-second 1080×1920 H.264/AAC preview rendered through the vendored engine and was inspected; the contact sheet shows the Teal Friend, wave pose, captions, set, and 30 fps timing. The Windows package was rebuilt and its 31 vendored files matched the repository byte-for-byte.
-- Scope: The bridge supports the three code-built friend identities and approximates environment kinds. Catalog GLBs and unsupported ModernGL features are explicitly rejected rather than silently ignored.
-- Next three tasks: (1) perform a real in-app ModernGL build/export through the UI; (2) inspect the resulting frames and audio; (3) decide whether to expand environment/action support from the measured gaps.
+- Completed: audited all 12 `Character Pack 1` specs (`Kemi`, `Tunde`, `Sade`, `Bola`, `Funmi`, `Chidi`, `Ngozi`, `Emeka`, `Halima`, `Yusuf`, `Lola`, `Segun`) against the supplied character sheet and rendered them in ModernGL before and after fixes.
+- Fixed:
+  - `vendor/animation-engine/engine/renderer/shaders/model.frag.glsl`: fixed palette stride (`10 * int(seedValue)` instead of `9 * int(seedValue)` and `slot/10`), fixed `faceStyle == 1` UV Y-orientation and `Q.z > 0.05` front-face gating, and routed `faceStyle == 1` outfits to `paintedClothes()` instead of hardcoded ski-resort colors.
+  - `vendor/animation-engine/engine/renderer/shaders/costume.glsl`: added `paintedClothes()` using each character's `body`, `clothes`, `hair`, and `hat` palette slots (Kemi's apron, Tunde's yellow V-collar, Funmi's diagonal sash, Halima/Lola's chest stripe, and clean collared plackets + separated chest pockets).
+  - `vendor/animation-engine/engine/renderer/__init__.py`: updated `_face_atlas()` to draw transparent-backed brows, eyes, blush, and mouths so sculpted 3D skin and rim lighting read cleanly.
+  - `vendor/animation-engine/engine/characters/__init__.py`: aligned 3D geometry for `painted` characters (Halima's pom-pom beanie, Yusuf's slicked-back hair + normal shoes, Emeka's clean shirt, Sade's low hair bun, Tunde's peaked driver cap, Bola's silver-grey side hair tufts, Ngozi's short hair + yellow neck scarf).
+  - `vendor/animation-engine/engine/cast.py` & `electron/animation-engine-scene.py`: updated Bola's hair to `#b8bcc4`, gave Funmi `costume_style="sash"` + `accessories=("sash",)`, and preserved catalog `spec.skin`/`spec.body` when USS omits overrides.
+- Verified: visually inspected all 4 rendered trios in ModernGL; running `npm test` and `npm run typecheck`.
+- Next three tasks: (1) re-verify `g2_bola_funmi_chidi` if desired to confirm Funmi's diagonal sash; (2) test an end-to-end 3D Cartoon Shorts build using Character Pack 1; (3) continue Phase 1 / UI verification.
+
+## Phase 0 proof — ModernGL UI bridge, approved
+
+- Completed: A real UI build selected `3D Cartoon Shorts` → ModernGL, rendered a 2-shot preview, and exported the final MP4 through the app. The project used the Teal Friend code-built identity and a 4.233-second narration.
+- Proof: UI preview and export were H.264/AAC at 1080×1920, 30 fps, 4.233 seconds. The owner approved the quality/timing before the proof scratch folder was deleted at the owner's request.
+- Measured on Intel i5-8350U / 8 GB / Intel UHD 620:
+  - draft 540×960: 50.839 seconds, 12.011 seconds per video second, 378.9 MB peak process RAM;
+  - final 1080×1920: 111.129 seconds, 26.251 seconds per video second, 472.0 MB peak process RAM.
+- Blocker fixed: Codex's global `gpt-6.1-terra` model was unsupported with the current ChatGPT account. `electron/ai.cjs` now passes `--ignore-user-config` for Codex, so the app uses the account-supported default without changing global Codex configuration.
+- Status: The owner approved the exported MP4 quality/timing. ModernGL is now the default renderer for 3D Cartoon Shorts; Three.js and Blender remain explicit transition options.
+- Next three tasks: (1) Phase 1 is active; (2) preserve the Phase 0 proof and measured numbers as the baseline; (3) do not change set, director, or generic-layer scope before the Phase 1 gate.
+
+## Phase 1 proof — Authored cast benchmark, pending owner approval
+
+- Completed: Added six authored CharacterSpec casts, Spec v2 proportions/costume/face/accessory/silhouette fields, painted expression atlases, word-timed mouth shapes, code-built costume/accessory geometry, numeric acting curves, planted feet, joint clamps, and the Phase 1 acting vocabulary.
+- Proof: The 19.163-second, 4-shot benchmark MP4 and start/middle/end contact sheet were rendered and measured. The proof scratch folder was deleted at the owner's request, so the visual evidence is no longer available in the workspace.
+- Measured: 644.070 seconds final render, 33.61 seconds per video second, 520.2 MB peak process RAM. QA passed head ratios for all six characters, 12 present-character/shot identity and face checks, 51-word caption sync, and 0.000020 px maximum foot slip.
+- Verified: `npm test` passed (119 passed, 1 skipped), `npm run typecheck`, `npm run build`, focused Phase 1 tests, Python/JavaScript syntax checks, and `git diff --check`.
+- Status: Quality is not yet approved and the proof files were removed. Do not begin Phase 2.
+- Next three tasks: (1) recreate the Phase 1 proof only if the owner requests it; (2) watch the recreated MP4 and approve or reject quality; (3) if approved, stop and wait for a fresh Phase 2 approval.
+
+## Character Pack 1 integration — 2026-12-26
+
+- Completed: Added the 12 supplied code-built character specs to `vendor/animation-engine/engine/cast.py`, registered all 12 in `electron/core/code-built-characters.cjs`, and added every id to the ModernGL adapter's supported-asset set.
+- Exactness: The supplied `test_new_characters.py` passed 12/12. A separate comparison confirmed every supplied style, name, skin, body, clothes, hair, hat, cheek, eyes, mouth, ratio, band, and expression matches the integrated `engine.cast`.
+- Catalog: The app now exposes 18 code-built authored characters. The 12 pack identities are grouped under `Character Pack 1`; existing friend identities remain unchanged.
+- Proof: A 4-second, 15-character lineup was rendered through the adapter. The MP4 and contact sheet are in the session-state proof folder.
+- Next three tasks: (1) open the app tomorrow and verify the 18-character catalog/build path; (2) inspect the lineup proof for hat/hair/costume geometry; (3) correct only named visual mismatches before expanding any other character work.
 
 ## Current status — Gravity hook render, 2026-12-24
 

@@ -77,6 +77,10 @@ test('builds a compact cast menu with the clips each action maps to', () => {
   assert.strictEqual(new Set(models.map(asset => asset.pack)).size, 3);
   assert.deepStrictEqual(codeBuilt.map(asset => asset.id), [
     'creatorize/teal-friend', 'creatorize/stripe-friend', 'creatorize/sash-friend',
+    'creatorize/ember-friend', 'creatorize/moss-friend', 'creatorize/nova-friend',
+    'creatorize/kemi', 'creatorize/tunde', 'creatorize/sade', 'creatorize/bola',
+    'creatorize/funmi', 'creatorize/chidi', 'creatorize/ngozi', 'creatorize/emeka',
+    'creatorize/halima', 'creatorize/yusuf', 'creatorize/lola', 'creatorize/segun',
   ]);
 
   const catalog = library.directorCatalog(index, 3);
@@ -88,7 +92,9 @@ test('builds a compact cast menu with the clips each action maps to', () => {
   assert.match(catalog, /automatically match each visible story character/);
   assert.match(catalog, /do not ask the owner to choose/);
   assert.match(catalog, /creatorize\/teal-friend.*controls: mood, gaze, body\/head rotation, hand\/foot positions, root offset/);
-  assert.match(catalog, /creatorize\/teal-friend.*actions: idle, talk, walk, wave, sit_down, jolt, blink/);
+  assert.match(catalog, /creatorize\/teal-friend.*actions: idle, talk, walk, wave, point, slap_fall, sit, sit_down, pick_up, throw, look_at, head_turn, reaction, jolt, blink/);
+  assert.match(catalog, /creatorize\/kemi.*pack: Character Pack 1/);
+  assert.match(catalog, /creatorize\/segun.*pack: Character Pack 1/);
   assert.doesNotMatch(catalog, /creatorize\/(77-skier|dew|ren)/);
   assert.doesNotMatch(catalog, /kenney\/nature-kit\/tree/);
 });
@@ -144,6 +150,10 @@ test('never throws when the library root does not exist', () => {
     library.castMenu(index).filter(asset => asset.procedural).map(asset => asset.id),
     [
       'creatorize/teal-friend', 'creatorize/stripe-friend', 'creatorize/sash-friend',
+      'creatorize/ember-friend', 'creatorize/moss-friend', 'creatorize/nova-friend',
+      'creatorize/kemi', 'creatorize/tunde', 'creatorize/sade', 'creatorize/bola',
+      'creatorize/funmi', 'creatorize/chidi', 'creatorize/ngozi', 'creatorize/emeka',
+      'creatorize/halima', 'creatorize/yusuf', 'creatorize/lola', 'creatorize/segun',
     ],
   );
   assert.doesNotMatch(library.directorCatalog(index), /creatorize\/(77-skier|dew|ren)/);

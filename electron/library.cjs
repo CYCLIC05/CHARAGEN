@@ -216,7 +216,7 @@ function directorCatalog(index, limit = DIRECTOR_CAST_LIMIT) {
   if (!menu.length) return '';
   const lines = menu.map(asset => {
     if (asset.procedural) {
-      return `- ${asset.id} | ${asset.name} | code-built 2D character | actions: ${asset.actions.join(', ')} | controls: ${asset.controls}`;
+      return `- ${asset.id} | ${asset.name} | code-built 2D character | pack: ${asset.pack} | actions: ${asset.actions.join(', ')} | controls: ${asset.controls}`;
     }
     const supported = ['idle', 'talk', 'walk', 'sit_down', 'jolt', 'throw', 'pick_up']
       .map(action => [action, hasActionClip(asset.animations, action)])

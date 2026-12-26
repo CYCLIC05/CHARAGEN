@@ -9,11 +9,31 @@ const SUPPORTED_ASSETS = new Set([
   'creatorize/teal-friend',
   'creatorize/stripe-friend',
   'creatorize/sash-friend',
+  'creatorize/ember-friend',
+  'creatorize/moss-friend',
+  'creatorize/nova-friend',
+  'creatorize/kemi',
+  'creatorize/tunde',
+  'creatorize/sade',
+  'creatorize/bola',
+  'creatorize/funmi',
+  'creatorize/chidi',
+  'creatorize/ngozi',
+  'creatorize/emeka',
+  'creatorize/halima',
+  'creatorize/yusuf',
+  'creatorize/lola',
+  'creatorize/segun',
 ]);
 const SUPPORTED_ENVIRONMENTS = new Set([
   'city-street', 'storefront', 'taxi-interior', 'command-center',
   'spacecraft-restroom', 'spacecraft-cockpit', 'wwi-no-mans-land',
   'wwi-trench', 'empty', 'park', 'street', 'room', 'alpine',
+]);
+const SUPPORTED_ACTIONS = new Set([
+  'idle', 'talk', 'walk', 'ski', 'brake', 'wave', 'point', 'slap_fall',
+  'sit', 'sit_down', 'look_at', 'head_turn', 'reaction', 'jolt', 'blink',
+  'throw', 'pick_up',
 ]);
 
 function assertModernGlSupport(uss) {
@@ -29,10 +49,17 @@ function assertModernGlSupport(uss) {
     if (environment.backdrop) {
       throw new Error('ModernGL does not support imported environment backdrop plates.');
     }
-  }
-  for (const shot of uss.shots || []) {
-    if (shot.props?.length) {
-      throw new Error('ModernGL does not support timed paper props yet.');
+    for (const shot of uss.shots || []) {
+      for (const entry of shot.cast || []) {
+        if (entry.action && !SUPPORTED_ACTIONS.has(entry.action)) {
+          throw new Error(`ModernGL does not support action ${entry.action}.`);
+        }
+      }
+      for (const prop of shot.props || []) {
+        if (prop.kind !== 'paper') {
+          throw new Error(`ModernGL does not support prop kind ${prop.kind}.`);
+        }
+      }
     }
   }
 }
@@ -139,7 +166,7 @@ function pyString(value) {
   return JSON.stringify(value);
 }
 
-function sceneSource(uss) {
+function sceneSourceLegacy(uss) {
   assertModernGlSupport(uss);
   const data = pyString(JSON.stringify(uss));
   return `import json
@@ -266,6 +293,7 @@ def camera_keys(shot):
         "close": ((0, 2.1, 3.2), (0, 1.45, 0), 42),
         "two-shot": ((0, 3.2, 7), (0, 1.2, 0), 55),
     }
+
     eye, aim, fov = presets[preset]
     if camera.get("position") and camera.get("target"):
         eye = tuple(camera["position"])
@@ -304,6 +332,14 @@ scene = Scene(length=USS["shots"][-1]["end"], fps=30, shots=shots,
 `;
 }
 
+function sceneSource(uss, timing = {}) {
+  assertModernGlSupport(uss);
+  const template = fs.readFileSync(path.join(__dirname, 'animation-engine-scene.py'), 'utf8');
+  return template
+    .replace('__USS_JSON__', pyString(JSON.stringify(uss)))
+    .replace('__WORDS_JSON__', pyString(JSON.stringify(wordsForEngine(timing))));
+}
+
 function wordsForEngine(timing) {
   return (timing?.words || []).map(word => ({
     w: String(word.text || word.w || ''),
@@ -320,7 +356,7 @@ async function prepareProject({ uss, projectDir, voice, timing, captions = true,
   assertModernGlSupport(uss);
   const folder = path.join(projectDir, 'modern-gl');
   fs.mkdirSync(folder, { recursive: true });
-  fs.writeFileSync(path.join(folder, 'scene.py'), sceneSource(uss), 'utf8');
+  fs.writeFileSync(path.join(folder, 'scene.py'), sceneSource(uss, timing), 'utf8');
   fs.writeFileSync(path.join(folder, 'words.json'), JSON.stringify(captions ? wordsForEngine(timing) : [], null, 2), 'utf8');
   await convertVoice(voice, path.join(folder, 'voice.mp3'), log, signal);
   return folder;

@@ -6,7 +6,7 @@ from PIL import ImageColor
 from scipy.interpolate import PchipInterpolator
 
 from ..core import V, align, lathe, lerp, roll, rot, tilt, unit, up
-from .presets import _EXPRESSIONS, _STYLES
+from .presets import _COSTUME_STYLES, _EXPRESSIONS, _STYLES
 from .presets import CharacterSpec as CharacterSpec
 
 
@@ -24,7 +24,7 @@ def _material(m, spec, expression):
 
 
 def _palette(m, cast):
-    data = np.zeros((18, 9, 3), "f4")
+    data = np.zeros((18, 10, 3), "f4")
     if len(m.materials) > len(data):
         raise ValueError("At most 18 distinct materials in one frame")
     for j, (spec, expression) in enumerate(m.materials):
@@ -33,7 +33,7 @@ def _palette(m, cast):
             _EXPRESSIONS.index(expression),
             cast.index(spec) + 1 if spec in cast else 0,
         )
-        data[j, 1:] = [
+        data[j, 1:9] = [
             _rgb(c)
             for c in (
                 spec.skin,
@@ -45,6 +45,11 @@ def _palette(m, cast):
                 spec.eyes,
                 spec.mouth,
             )
+        ]
+        data[j, 9] = [
+            1 if spec.face_style == "painted" else 0,
+            _COSTUME_STYLES.index(spec.costume_style),
+            0,
         ]
     return data
 
@@ -79,7 +84,7 @@ def _skull(m, head, H, who, spec, slot):
     p = q + bulge[:, :, None] * across
     p[:, :, 1] += 0.019 * q[:, :, 0] * sin(who * 2 + 0.6)
 
-    p *= V(0.962 * spec.ratio / 1.05, 0.935, 0.962)
+    p *= V(0.962 * spec.head_ratio / 1.05, 0.935, 0.962)
     m.add(p @ H.T + head, 4, slot, uv=uv)
 
 
@@ -185,16 +190,21 @@ def pose(
     id=None,
     expression=None,
 ):
+    turn = float(np.clip(turn, -0.8, 0.8))
+    nod = float(np.clip(nod, -0.35, 0.35))
+    lean = float(np.clip(lean, -0.35, 0.35))
+    bank = float(np.clip(bank, -0.6, 0.6))
     who, slot = _material(m, spec, expression)
     o = np.asarray(o)
     A = rot(yaw)
     B = A @ roll(bank) @ tilt(lean)
     phase = min(who, 13)
     H = A @ rot(turn) @ roll(bank * 1.1 + 0.043 * sin(t * 4 + phase)) @ tilt(nod)
-    L = {4: 1.184, 5: 1.59, 6: 1.48}.get(who, 1.36)
+    L = spec.leg_length
     w = {4: 0.50, 5: 0.31, 7: 0.417}.get(who, 0.36)
+    w *= {"standard": 1.0, "slim": 0.86, "broad": 1.18, "compact": 0.92}[spec.silhouette]
     hip = o + A @ V(0.031 * sin(t * 4 + phase), L + 0.014 * sin(t * 6 + phase) + bob, 0)
-    head = hip + B @ V(0, 1.49, 0.082)
+    head = hip + B @ V(0, spec.body_length, 0.082)
     m.shape(
         hip,
         w * V(0.009, 0.54, 0.78, 0.953, 1.056, 1.01, 0.934, 0.87, 0.61, 0.001),
@@ -212,6 +222,29 @@ def pose(
 
     def body(x, y, z):
         return hip + B @ V(x, y, z)
+
+    if spec.costume_style == "sash":
+        m.rod(body(-0.31, 0.81, 0.18), body(0.26, 0.28, 0.18), 0.035, 32, slot, 8)
+    elif spec.costume_style == "uniform":
+        m.rod(body(-0.31, 0.92, 0.18), body(0.31, 0.92, 0.18), 0.04, 35, slot, 8)
+        m.box(body(0.0, 0.73, 0.22), (0.16, 0.11, 0.04), 57, slot, B)
+    elif spec.costume_style == "suit":
+        m.rod(body(-0.18, 0.82, 0.2), body(0.0, 0.49, 0.23), 0.018, 35, slot, 8)
+        m.rod(body(0.18, 0.82, 0.2), body(0.0, 0.49, 0.23), 0.018, 35, slot, 8)
+    elif spec.costume_style == "robe":
+        m.shape(hip, [0.23, 0.42, 0.48, 0.38, 0.24], [0.0, 0.2, 0.6, 0.9, 1.1], 6, slot, B, 35)
+    elif spec.costume_style == "tunic":
+        m.box(body(0.0, 0.72, 0.22), (0.17, 0.12, 0.04), 57, slot, B)
+
+    if "badge" in spec.accessories:
+        m.box(body(0.17, 0.72, 0.23), (0.12, 0.09, 0.04), 57, slot, B)
+    if "glasses" in spec.accessories:
+        for d in (-1, 1):
+            m.rod(h(d * 0.16, 0.17, 0.43), h(d * 0.16, 0.17, 0.56), 0.006, 35, slot, 7)
+    if "beard" in spec.accessories:
+        m.shape(head, [0.01, 0.40, 0.43, 0.38, 0.01], [0.10, 0.10, 0.18, 0.28, 0.28], 6, slot, H, 35)
+    if "helmet" in spec.accessories:
+        m.ball(h(0, 0.47, 0.0), (0.55, 0.26, 0.55), 6, slot, H)
 
     if who == 13:
         a = np.linspace(0, 1.6 * pi, 24)
@@ -254,8 +287,21 @@ def pose(
             )
     elif who == 16:
         pass
+    elif who == 1 and spec.face_style == "painted":
+        # Knit beanie with pom-pom (Halima)
+        m.shape(
+            head,
+            [0.01, 0.50, 0.48, 0.40, 0.29, 0.145, 0.01],
+            [0.19, 0.20, 0.32, 0.44, 0.50, 0.535, 0.545],
+            6, slot, H, 49,
+        )
+        m.shape(head, [0.01, 0.515, 0.518, 0.50, 0.01], [0.16, 0.16, 0.22, 0.29, 0.29], 7, slot, H, 49)
+        m.ball(h(0, 0.59, -0.02), 0.095, 7, slot, H)
     elif who <= 2:
         _winter(m, head, H, who, slot)
+    elif who == 4 and spec.face_style == "painted":
+        # Slicked-back hair (Yusuf)
+        _hair(m, head, H, who, slot)
     elif who == 4:
         m.shape(
             head,
@@ -337,8 +383,21 @@ def pose(
         )
         m.shape(head, [0.01, 0.477, 0.48, 0.01], [0.213, 0.213, 0.311, 0.311], 7, slot, H, 49)
     elif who in [5, 6, 8]:
-        _hair(m, head, H, who, slot)
-        if who in [5, 6]:
+        if who == 8 and spec.face_style == "painted":
+            # Peaked driver cap with front visor (Tunde)
+            m.shape(
+                head,
+                [0.01, 0.48, 0.52, 0.50, 0.42, 0.25, 0.01],
+                [0.21, 0.21, 0.31, 0.43, 0.52, 0.56, 0.57],
+                6, slot, H, 49,
+            )
+            m.ball(h(0, 0.21, 0.29), (0.42, 0.045, 0.28), 7, slot, H, 33)
+        else:
+            _hair(m, head, H, who, slot)
+        if who == 6 and spec.face_style == "painted":
+            # Low hair bun (Sade)
+            m.ball(h(0.32, -0.02, -0.34), 0.16, 6, slot, H)
+        elif who in [5, 6] and spec.face_style != "painted":
             for d in [-1, 1]:
                 m.ball(body(0.103 * d, 0.857, 0.288), (0.126, 0.082, 0.067), 32, R=B @ roll(d * 0.174))
             m.ball(body(0, 0.857, 0.339), 0.071, 48)
@@ -365,7 +424,7 @@ def pose(
                         n=8,
                         m=5,
                     )
-        else:
+        elif who == 8 and spec.face_style != "painted":
             m.rod(body(-0.344, 0.93, 0.199), body(0.31, 0.06, 0.24), 0.068, 35)
     else:
         if who == 9:
@@ -406,6 +465,20 @@ def pose(
                 H,
                 55,
             )
+            if spec.face_style == "painted":
+                for d in (-1, 1):
+                    m.ball(h(d * 0.43, 0.02, -0.08), (0.12, 0.15, 0.18), 17, slot, H)
+        elif who == 12 and spec.face_style == "painted":
+            # Short hair + wrapped neck scarf with hanging tails (Ngozi)
+            _hair(m, head, H, who, slot)
+            m.shape(
+                hip,
+                [0.16, 0.39, 0.43, 0.42, 0.37, 0.03],
+                [0.84, 0.87, 0.94, 1.05, 1.13, 1.15],
+                7, slot, B, 35, 0.93,
+            )
+            m.box(body(-0.07, 0.62, 0.31), (0.12, 0.34, 0.06), 7, slot, B @ roll(0.12))
+            m.box(body(0.08, 0.66, 0.29), (0.11, 0.28, 0.05), 7, slot, B @ roll(-0.15))
         else:
             m.shape(
                 head,
@@ -435,7 +508,7 @@ def pose(
             0.033 * d, 0, 0.081 + max(0.0, L - np.linalg.norm(thigh - ankle)) * 0.59
         )
         m.leg(ankle, knee, thigh, d)
-        if who == 4:
+        if who == 4 and spec.face_style != "painted":
             m.ball((foot + toe) / 2 + up * 0.089, (0.123, 0.058, 0.21), 15, 4, footA @ rot(d * 0.31), 17, 11)
             m.ball(toe + up * 0.144, 0.073, 7, slot)
             m.ball(foot + footA @ V(0.028 * d, 0.145, 0.081), (0.113, 0.041, 0.087), 7, slot, footA)

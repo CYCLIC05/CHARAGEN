@@ -95,7 +95,7 @@ export default function App(){
   const showingRenderedVideo=viewportMode==='look'&&!!(active?.export_path||active?.scene.preview_path);
   const [tools,setTools]=useState<{ffmpeg?:boolean;whisper?:boolean}>({});
   useEffect(()=>{desktop?.getStatus().then(st=>setTools({ffmpeg:st.ffmpeg,whisper:st.whisper})).catch(()=>{});},[]);
-  const [speed,setSpeed]=useState(1),[loop,setLoop]=useState(false),[muted,setMuted]=useState(false),[buildQuality,setBuildQuality]=useState('Standard'),[buildEngine,setBuildEngine]=useState('threejs');
+  const [speed,setSpeed]=useState(1),[loop,setLoop]=useState(false),[muted,setMuted]=useState(false),[buildQuality,setBuildQuality]=useState('Standard'),[buildEngine,setBuildEngine]=useState('modern-gl');
   const speedRef=useRef(1),loopRef=useRef(false);speedRef.current=speed;loopRef.current=loop;
   useEffect(()=>{if(voice.current){voice.current.playbackRate=speed;voice.current.muted=muted||showingRenderedVideo;}},[speed,muted,playing,showingRenderedVideo]);
   useEffect(()=>{voice.current?.pause();voice.current=null;if(!desktop||!active?.id||!active.voice_path)return;let url='',cancelled=false;desktop.readAudio(active.id).then(bytes=>{if(cancelled||!bytes)return;url=URL.createObjectURL(new Blob([new Uint8Array(bytes)],{type:'audio/wav'}));voice.current=new Audio(url);}).catch(()=>{});return()=>{cancelled=true;voice.current?.pause();voice.current=null;if(url)URL.revokeObjectURL(url);};},[active?.id,active?.voice_path,active?.audio_cleaned]);
