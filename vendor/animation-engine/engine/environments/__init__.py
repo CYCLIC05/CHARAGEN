@@ -263,3 +263,6 @@ def bridge(m, o):
                 m.rod(o + V(x, -11, z * 0.83), o + V(x + dx * 10, -0.66, z * 0.83), 0.42, 44)
         for x in range(-20, 21, 5):
             box(x, -1.29, z, 0.42, 2.02, 0.36, 44)
+
+
+from .registry import BUILDINGS, ENVIRONMENTS, build_environment, get_building, get_environment  # noqa: E402,F401

@@ -163,7 +163,38 @@ function runOpenCode(prompt,cwd,onLog=()=>{},options={}){
   });
 }
 
+function runBridge(prompt,cwd,onLog=()=>{},options={}){
+  const bridgeDir=process.env.ORBITAL_AGENT_BRIDGE;
+  return new Promise((resolve,reject)=>{
+    fs.mkdirSync(bridgeDir,{recursive:true});
+    const id=`${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
+    const reqFile=path.join(bridgeDir,`request-${id}.txt`);
+    const resFile=path.join(bridgeDir,`response-${id}.txt`);
+    const metaFile=path.join(bridgeDir,'latest-request.json');
+    fs.writeFileSync(reqFile,prompt,'utf8');
+    fs.writeFileSync(metaFile,JSON.stringify({id,cwd,reqFile,resFile,createdAt:new Date().toISOString()},null,2),'utf8');
+    onLog(`Agent bridge waiting on ${id}...\n`);
+    const timeoutMs=options.timeoutMs??600000;
+    const deadline=Date.now()+timeoutMs;
+    const timer=setInterval(()=>{
+      if(fs.existsSync(resFile)){
+        clearInterval(timer);
+        const text=fs.readFileSync(resFile,'utf8');
+        try{fs.unlinkSync(resFile);}catch{}
+        onLog('Agent bridge response received.\n');
+        resolve(text);
+        return;
+      }
+      if(Date.now()>deadline){
+        clearInterval(timer);
+        reject(new Error('Agent bridge timed out waiting for response.'));
+      }
+    },400);
+  });
+}
+
 function runAI(provider,prompt,cwd,onLog=()=>{},options={}){
+  if(process.env.ORBITAL_AGENT_BRIDGE)return runBridge(prompt,cwd,onLog,options);
   if(provider==='codex')return runCodex(prompt,cwd,onLog,options);
   if(provider==='claude')return runClaude(prompt,cwd,onLog,options);
   if(provider==='opencode')return runOpenCode(prompt,cwd,onLog,options);

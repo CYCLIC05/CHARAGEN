@@ -23,6 +23,7 @@ const STYLES = {
     cameraPaths: true,
     lightingPresets: ['daylight', 'night', 'snow', 'rain', 'sunset', 'moonlight', 'sunrise', 'sci-fi-blue'],
     environmentKinds: [
+      'alpine-village',
       'city-street', 'storefront', 'taxi-interior',
       'command-center', 'spacecraft-restroom', 'spacecraft-cockpit',
       'wwi-no-mans-land', 'wwi-trench', 'empty',

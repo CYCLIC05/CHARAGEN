@@ -26,9 +26,7 @@ const SUPPORTED_ASSETS = new Set([
   'creatorize/segun',
 ]);
 const SUPPORTED_ENVIRONMENTS = new Set([
-  'city-street', 'storefront', 'taxi-interior', 'command-center',
-  'spacecraft-restroom', 'spacecraft-cockpit', 'wwi-no-mans-land',
-  'wwi-trench', 'empty', 'park', 'street', 'room', 'alpine',
+  'alpine-village', 'alpine', 'city-street', 'storefront', 'street', 'park',
 ]);
 const SUPPORTED_ACTIONS = new Set([
   'idle', 'talk', 'walk', 'ski', 'brake', 'wave', 'point', 'slap_fall',
@@ -44,7 +42,7 @@ function assertModernGlSupport(uss) {
   }
   for (const environment of uss.environments || []) {
     if (!SUPPORTED_ENVIRONMENTS.has(environment.kind)) {
-      throw new Error(`ModernGL does not support environment kind ${environment.kind}.`);
+      throw new Error(`ModernGL does not support unknown or unregistered environment kind "${environment.kind}". Registered: ${Array.from(SUPPORTED_ENVIRONMENTS).join(', ')}.`);
     }
     if (environment.backdrop) {
       throw new Error('ModernGL does not support imported environment backdrop plates.');

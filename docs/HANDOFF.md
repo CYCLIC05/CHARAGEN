@@ -1,5 +1,16 @@
 # Handoff
 
+## Phase A — Building/Environment Registry, Adapter Wiring & Alpine Village — 2026-12-26
+
+- Completed:
+  - Added `vendor/animation-engine/engine/environments/registry.py` (`BUILDINGS` v1: `house`, `shop`, `tower`, `bridge`, `lantern`, `pine`, `bell`, `frost`, `bank`; `ENVIRONMENTS` v1: `alpine-village`, `alpine`, `city-street`, `storefront`, `street`, `park`; `get_building()`, `get_environment()`, `build_environment()`).
+  - Removed silent `bank()`/`pine()` substitution in `electron/animation-engine.cjs` and `electron/animation-engine-scene.py`; unknown environment IDs now fail loudly naming the unknown ID and registered options.
+  - Added `alpine-village` to `electron/core/uss.cjs` (`3d-cartoon-shorts` `environmentKinds`).
+  - Implemented `alpine_village(m, offset=0.0, snow=True)` (contoured alpine terrain + river gorge + mountain ridges, `bridge`, `tower`, `house`/`shop` rows, `lantern`, `pine`, `bank`).
+- Proof render (full-stack `animationEngine.buildPreview`, `540×960`, 30 fps, 2.0s / 60 frames, `sunset`/dusk lighting, `Kemi` & `Tunde` for scale): `45.90s` render time, `499.6 MB` peak Python RAM on `i5-8350U / 8 GB / Intel UHD 620`.
+- Verified: `npm run typecheck` passed; `npm test` = 121 passed, 1 skipped, 0 failed (including new Phase A registry/fail-loud test).
+- Status: Stopped after Phase A proof for Samuel's judgment before starting Phase B (`hotel()`).
+
 ## Character Pack 1 visual alignment & shader fixes — 2026-12-26
 
 - Completed: audited all 12 `Character Pack 1` specs (`Kemi`, `Tunde`, `Sade`, `Bola`, `Funmi`, `Chidi`, `Ngozi`, `Emeka`, `Halima`, `Yusuf`, `Lola`, `Segun`) against the supplied character sheet and rendered them in ModernGL before and after fixes.

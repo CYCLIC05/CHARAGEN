@@ -8,11 +8,11 @@ from engine.camera import Shot
 from engine.cast import get_character
 from engine.characters import CharacterSpec, pose
 from engine.core import V, ease, lerp, rot, sat
-from engine.environments import bank, house, pine, terrain
+from engine.environments import build_environment
 from engine.scene import Scene
 
-USS = json.loads(__USS_JSON__)
-WORDS = json.loads(__WORDS_JSON__)
+USS = json.loads(__USS_JSON__)  # pyrefly: ignore[unknown-name]
+WORDS = json.loads(__WORDS_JSON__)  # pyrefly: ignore[unknown-name]
 ENVIRONMENT_OFFSET = 24
 
 
@@ -47,20 +47,7 @@ def environment_offset(env_id):
 def world(m):
     for i, env in enumerate(USS["environments"]):
         offset = i * ENVIRONMENT_OFFSET
-        axis = np.linspace(offset - 12, offset + 12, 65)
-        terrain(m, axis, axis, lambda x, z: 0)
-        kind = env["kind"]
-        if kind in ("city-street", "storefront", "street"):
-            bank(m, V(offset, 0, -4), (2.8, .7, 1.2))
-            house(m, V(offset + 4, 0, -5), w=7, h=6, c=.55, shop=True)
-        elif kind in ("taxi-interior", "command-center", "spacecraft-restroom", "spacecraft-cockpit", "room"):
-            bank(m, V(offset, 0, -3), (3.2, .8, 1.1))
-        elif kind in ("wwi-no-mans-land", "wwi-trench", "alpine", "park"):
-            for x in (-6, 0, 6):
-                pine(m, V(offset + x, 0, -4), 5, phase=x)
-            bank(m, V(offset, 0, -5), (3.5, .7, 1))
-        else:
-            bank(m, V(offset, 0, -4), (2.5, .6, 1))
+        build_environment(m, env["kind"], offset=offset, snow=bool(env.get("snow", True)))
 
 
 def mood_expression(mood):

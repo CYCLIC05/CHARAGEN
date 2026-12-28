@@ -71,8 +71,15 @@ def main():
         str(partial),
     ]
     try:
+        last_shot = None
+        total_shots = len(scene.shots)
         with subprocess.Popen(command, stdin=subprocess.PIPE) as pipe:
             for frame in frames:
+                shot = scene.shot(frame)
+                if shot is not last_shot:
+                    last_shot = shot
+                    idx = scene.shots.index(shot) + 1 if shot in scene.shots else 0
+                    print(f"Rendering shot {shot.name} ({idx}/{total_shots}) - frame {frame + 1}/{len(frames)}", flush=True)
                 pipe.stdin.write(renderer.draw(frame).tobytes())
             pipe.stdin.close()
             if pipe.wait():

@@ -119,6 +119,27 @@ test('generates the 18 authored cast specs into the trusted scene contract', () 
   assert.match(source, /silhouette/);
 });
 
+test('Phase A: alpine-village uses registry and unknown environment kinds fail loudly', () => {
+  const villageUss = {
+    ...USS,
+    environments: [{ id: 'village', kind: 'alpine-village' }],
+    shots: [{ ...USS.shots[0], environment: 'village' }],
+  };
+  const source = animationEngine.sceneSource(villageUss);
+  assert.match(source, /build_environment\(/);
+  assert.match(source, /alpine-village/);
+
+  const unknownUss = {
+    ...USS,
+    environments: [{ id: 'mystery', kind: 'unknown-place' }],
+    shots: [{ ...USS.shots[0], environment: 'mystery' }],
+  };
+  assert.throws(
+    () => animationEngine.sceneSource(unknownUss),
+    /unknown-place/,
+  );
+});
+
 test('vendored engine exposes the exact 12 Character Pack 1 specs', () => {
   const code = [
     'import sys',

@@ -549,6 +549,12 @@ async function runStage(id, stage, options = {}, signal) {
       const flowPromptPath=path.join(dir,'flow-shot-prompts.txt');fs.writeFileSync(flowPromptPath,flowPrompts,'utf8');
       let scene;
       if(engine==='modern-gl'){
+        const planned=animationEngine.modernGlScene(uss,'');
+        planned.duration=duration;planned.flow_prompt_path=flowPromptPath;
+        fs.writeFileSync(path.join(dir,'scene.json'),JSON.stringify(planned,null,2));
+        saveProject(id,{scene_json:JSON.stringify(planned),status:'Building',export_path:''});
+        broadcast({type:'project',project:getProject(id)});
+        log(`Planned ${uss.shots.length} shots. Rendering ModernGL preview...\n`);
         const preview=await animationEngine.buildPreview({uss,projectDir:dir,voice:audio,timing:project.timing,pythonBin:getSetting('python_bin'),workspace:baseDir,appRoot:app.getAppPath(),log,signal});
         scene=animationEngine.modernGlScene(uss,preview);
       }else{

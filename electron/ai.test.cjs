@@ -79,3 +79,28 @@ test('provider model checks disable Claude tools and use OpenCode plan mode',asy
   assert.equal(openCode.calls[0][1][3],'--agent');
   assert.equal(openCode.calls[0][1][4],'plan');
 });
+
+test('ORBITAL_AGENT_BRIDGE writes request and resolves when response file appears',async()=>{
+  const os=require('node:os');
+  const fs=require('node:fs');
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'orbital-bridge-'));
+  process.env.ORBITAL_AGENT_BRIDGE=dir;
+  try{
+    const {runAI}=require('./ai.cjs');
+    const pending=runAI('claude','hello world',dir,()=>{},{timeoutMs:5000});
+    let meta=null;
+    for(let i=0;i<20;i++){
+      const metaPath=path.join(dir,'latest-request.json');
+      if(fs.existsSync(metaPath)){meta=JSON.parse(fs.readFileSync(metaPath,'utf8'));break;}
+      await new Promise(r=>setTimeout(r,50));
+    }
+    assert.ok(meta,'expected latest-request.json');
+    assert.equal(fs.readFileSync(meta.reqFile,'utf8'),'hello world');
+    fs.writeFileSync(meta.resFile,'bridge reply','utf8');
+    const result=await pending;
+    assert.equal(result,'bridge reply');
+  }finally{
+    delete process.env.ORBITAL_AGENT_BRIDGE;
+    fs.rmSync(dir,{recursive:true,force:true});
+  }
+});

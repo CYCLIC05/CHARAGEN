@@ -128,7 +128,6 @@
 .claim-shot-select{display:flex;align-items:center;gap:12px;color:#a8b5ae;font-size:12px;margin:8px 0}.claim-shot-select .select{width:auto;min-width:140px}
 .build-modal select option[value="blender"]{display:none}
 .build-modal label:has(select option[value="blender"]){display:none}
-.build-modal .modal-body:has(select option[value="blender"])::before{content:"3D ENGINE  ·  THREE.JS";display:block;margin:0 0 18px;padding:12px 14px;border:1px solid #35514e;border-radius:10px;background:#192624;color:#f2a094;font-size:12px;font-weight:800;letter-spacing:.08em}
 /* Creatorize production palette: charcoal surfaces, deep teal structure, restrained coral actions. */
 :root{color-scheme:dark;--studio-bg:#101313;--studio-panel:#171c1c;--studio-teal:#18302e;--studio-teal-bright:#2d7771;--studio-coral:#d86d61}
 .app-shell{background:var(--studio-bg)}
