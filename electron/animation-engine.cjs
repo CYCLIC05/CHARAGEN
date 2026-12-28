@@ -26,7 +26,7 @@ const SUPPORTED_ASSETS = new Set([
   'creatorize/segun',
 ]);
 const SUPPORTED_ENVIRONMENTS = new Set([
-  'alpine-village', 'alpine', 'city-street', 'storefront', 'street', 'park',
+  'alpine-village', 'city-street', 'park', 'open-sea',
 ]);
 const SUPPORTED_ACTIONS = new Set([
   'idle', 'talk', 'walk', 'ski', 'brake', 'wave', 'point', 'slap_fall',
@@ -373,7 +373,7 @@ async function renderFolder(python, vendor, folder, quality, log, signal, appRoo
 async function buildPreview({ uss, projectDir, voice, timing, pythonBin, workspace, appRoot, log = () => {}, signal }) {
   const python = await ensureRuntime({ pythonBin, workspace, appRoot, log, signal });
   const folder = await prepareProject({ uss, projectDir, voice, timing, captions: true, log, signal });
-  const preview = await renderFolder(python, vendorRoot(appRoot), folder, 'preview', log, signal, appRoot);
+  const preview = await renderFolder(python, vendorRoot(appRoot), folder, 'draft', log, signal, appRoot);
   if (!fs.existsSync(preview)) throw new Error('ModernGL did not produce a preview MP4.');
   return preview;
 }

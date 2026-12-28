@@ -32,22 +32,10 @@ export const sceneDuration=(scene:Scene)=>scene.shots.reduce((sum,s)=>sum+(Numbe
 export const flatLook:RenderLook={ink:true,grade:true,shadows:true,fog:true};
 const defaultLook:RenderLook=flatLook;
 
-function DocumentaryPreview({scene,time}:{scene:Scene;time:number}){
-  // The real film page, live: the timeline time is sent to it and it paints that moment.
-  const filmDir=(scene as unknown as {filmDir?:string}).filmDir;
-  const [url,setUrl]=useState<string|null>(null);
-  const frame=useRef<HTMLIFrameElement>(null),host=useRef<HTMLDivElement>(null);
-  useEffect(()=>{let live=true;setUrl(null);if(filmDir&&window.creatorize?.documentaryPreview)window.creatorize.documentaryPreview(filmDir).then(u=>{if(live)setUrl(u);}).catch(()=>{});return()=>{live=false;};},[filmDir]);
-  useEffect(()=>{frame.current?.contentWindow?.postMessage({seek:time},'*');},[time,url]);
-  return <div className="scene-preview" ref={host} style={{position:'relative',overflow:'hidden',background:'#06161b'}}>
-    {url?<iframe ref={frame} src={url} title="Documentary preview" onLoad={()=>frame.current?.contentWindow?.postMessage({seek:time},'*')} style={{position:'absolute',left:'50%',top:'50%',width:1920,height:1080,border:0,transform:'translate(-50%,-50%) scale(0.35)',pointerEvents:'none'}}/>:null}
-    <div className="preview-label">{scene.shots[0]?.title} · live preview</div></div>;
-}
-
 export default function ScenePreview(props:{scene:Scene;time:number;onSelect?:(id:string)=>void;look?:RenderLook}){
-  if(props.scene.kit==='stickman'&&props.scene.shots.length)return <StickmanPreview scene={props.scene} time={props.time}/>;
-  if((props.scene.kit==='vox-collage'||props.scene.kit==='flat-explainer')&&props.scene.shots.length)return <BoardPreview scene={props.scene} time={props.time}/>;
-  if((props.scene.kit as string)==='documentary'&&props.scene.shots.length)return <DocumentaryPreview scene={props.scene} time={props.time}/>;
+  if(['stickman','vox-collage','flat-explainer','documentary','roblox-3d','pixel-art'].includes(String(props.scene.kit||''))) {
+    return <div className="scene-preview preview-empty"><strong>Removed visual kit</strong><span>This project uses a removed visual kit ({props.scene.kit}). Only 3D Cartoon Shorts is supported.</span></div>;
+  }
   return <StandardPreview {...props}/>;
 }
 

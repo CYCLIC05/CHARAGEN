@@ -281,14 +281,14 @@ export default function SettingsPanel({
                 <div className="settings-icon">
                   <Clapperboard size={17} />
                 </div>
-                <span className={status.blender ? 'connection connected' : 'connection'}>
+                <span className="connection connected">
                   <span />
-                  {status.blender ? 'Detected' : 'Not detected'}
+                  Built-in
                 </span>
               </div>
-              <h3>Blender 3D Renderer</h3>
-              <p>Powers 3D Documentary plates and Blender-backed toon renders alongside Three.js.</p>
-              <small>Install Blender 4.x+ if you want local EEVEE rendering.</small>
+              <h3>ModernGL Cartoon Engine</h3>
+              <p>Renders 3D Cartoon Shorts locally in 540×960 draft preview and 1080×1920 final export.</p>
+              <small>Uses the managed Python + ModernGL runtime and authored Character Pack casts.</small>
             </div>
 
             <div className="settings-card">

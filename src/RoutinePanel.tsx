@@ -31,7 +31,7 @@ export default function RoutinePanel({desktop,projects,onOpen,onCreate}:{desktop
   const start=async()=>{if(!desktop||!selected)return;setError('');try{await desktop.update(selected,{quality,directions});const run=await desktop.startRoutine(selected,{quality,concurrency:2,failurePolicy:'stop'});setRuns(prev=>[run,...prev]);setShowConfig(false);}catch(e){setError((e as Error).message);}};
   const resume=async(id:number)=>{if(!desktop)return;setError('');try{await desktop.resumeRoutine(id);}catch(e){setError((e as Error).message);}};
   const findTopics=async()=>{if(!desktop||!channelUrl.trim())return;setError('');setFinding(true);try{const result=await desktop.findTopics(channelUrl.trim());setTopics(result.topics);setSource(result.channel.title);}catch(e){setError((e as Error).message);}finally{setFinding(false);}};
-  const createTopic=(topic:{title:string;angle:string})=>onCreate({title:topic.title,topic:topic.title,style:'3D Documentary',quality:'Standard',duration:5,channel:source,directions:topic.angle,script:''});
+  const createTopic=(topic:{title:string;angle:string})=>onCreate({title:topic.title,topic:topic.title,style:'3D Cartoon Shorts',quality:'Standard',duration:1,channel:source,directions:topic.angle,script:'',format:'vertical'});
   const trackedRun=(selected?runs.find(r=>r.project_id===selected):runs[0])||null;
   const activeProject=projects.find(p=>p.id===(selected||trackedRun?.project_id))||projects[0]||null;
   const doneCount=trackedRun?Math.min(trackedRun.stage_index,spaces.length):0;

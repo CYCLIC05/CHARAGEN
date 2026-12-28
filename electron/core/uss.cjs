@@ -23,7 +23,7 @@ const STYLES = {
     cameraPaths: true,
     lightingPresets: ['daylight', 'night', 'snow', 'rain', 'sunset', 'moonlight', 'sunrise', 'sci-fi-blue'],
     environmentKinds: [
-      'alpine-village',
+      'alpine-village', 'open-sea',
       'city-street', 'storefront', 'taxi-interior',
       'command-center', 'spacecraft-restroom', 'spacecraft-cockpit',
       'wwi-no-mans-land', 'wwi-trench', 'empty',
@@ -213,8 +213,16 @@ function validateUSS(doc, options = {}) {
       if (typeof env.backdrop === 'string' && /^assets\/[a-zA-Z0-9._-]+\.png$/.test(env.backdrop)) norm.backdrop = env.backdrop;
       else bad(`${at}.backdrop`, 'must be a PNG asset path inside the project assets folder');
     }
+    if (env.seaState !== undefined) {
+      if (['calm', 'swell', 'storm'].includes(env.seaState)) norm.seaState = env.seaState;
+      else bad(`${at}.seaState`, 'seaState must be calm, swell, or storm');
+    }
+    if (env.sail !== undefined) {
+      if (['furled', 'full'].includes(env.sail)) norm.sail = env.sail;
+      else bad(`${at}.sail`, 'sail must be furled or full');
+    }
     for (const key of Object.keys(env)) {
-      if (!['id', 'kind', 'backdrop'].includes(key)) bad(`${at}.${key}`, 'unsupported environment field');
+      if (!['id', 'kind', 'backdrop', 'seaState', 'sail'].includes(key)) bad(`${at}.${key}`, 'unsupported environment field');
     }
     value.environments.push(norm);
   }

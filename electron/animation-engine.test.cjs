@@ -129,6 +129,14 @@ test('Phase A: alpine-village uses registry and unknown environment kinds fail l
   assert.match(source, /build_environment\(/);
   assert.match(source, /alpine-village/);
 
+  const seaUss = {
+    ...USS,
+    environments: [{ id: 'sea', kind: 'open-sea', seaState: 'calm', sail: 'furled' }],
+    shots: [{ ...USS.shots[0], environment: 'sea' }],
+  };
+  const seaSource = animationEngine.sceneSource(seaUss);
+  assert.match(seaSource, /open-sea/);
+
   const unknownUss = {
     ...USS,
     environments: [{ id: 'mystery', kind: 'unknown-place' }],

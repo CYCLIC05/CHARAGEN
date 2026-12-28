@@ -253,7 +253,7 @@ const running = new Map();
 async function runStage(id, stage, options = {}, signal) {
   if (!stages.includes(stage)) throw new Error('Unknown stage');
   const project = getProject(id); if (!project) throw new Error('Project not found');
-  if(['Roblox story shorts','Roblox 2'].includes(project.style)&&['script','build','verify','fix'].includes(stage))throw new Error('This retired Roblox style has no active generation pipeline. Choose Roblox Shorts to use the supplied method.');
+  if (project.style !== CARTOON_3D_STYLE) throw new Error(`Visual kit "${project.style}" has been removed. Only "${CARTOON_3D_STYLE}" is supported.`);
   // Export waits for a running build or review to finish instead of failing.
   if (stage === 'render' && running.has(id)) {
     broadcast({ type:'export-progress', projectId:id, value:0, remaining:null, waiting:true });

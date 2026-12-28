@@ -255,6 +255,17 @@ void main(){
             col=mix(rock,ice,smoothstep(.42,.54,n.y+.49*(a-.5)+grit*.38));
             if(k==25)col=rock*(.65+.35*sh);
         }
+        if(k==26){
+            float chop=mix(.012,.09,v);
+            vec3 wn=normalize(n+vec3(sin(P.x*1.7+sec*1.3)+cos(P.z*2.1-sec*1.1),0.,cos(P.z*1.9+sec*1.4)-sin(P.x*1.4+sec*.9))*chop);
+            float wnl=dot(wn,light);
+            float fres=pow(1.-sat(dot(wn,V)),3.2);
+            vec3 deep=vec3(.024,.095,.195);
+            vec3 shallow=vec3(.065,.27,.39);
+            col=mix(deep,shallow,sat(.35+.45*wnl+.25*(a-.5)));
+            col+=edge*fres*(.42+.18*dawn);
+            col+=vec3(1.15,.98,.78)*pow(sat(dot(normalize(V+light),wn)),96.)*(.65+.35*dawn)*(1.-.6*storm);
+        }
         if(k==22)col=vec3(.316,.196,.235)*(.66+.39*nl);
         if(k==23)col=mix(vec3(.033,.131,.246),vec3(.085,.462,.421),sat(nl+.16)*sh);
         if(k>=30&&k<40){

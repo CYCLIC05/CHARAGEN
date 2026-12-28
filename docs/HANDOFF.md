@@ -1,5 +1,27 @@
 # Handoff
 
+## One Style Only (`3D Cartoon Shorts`) — 2026-12-28
+
+- Completed:
+  - `src/StylePicker.tsx`: Restricted `styleNames` / `styleDescriptions` / `previewImages` to **only** `3D Cartoon Shorts` (removed `Stick Stories`, `Roblox Story Shorts`, `Pixel Art`, `Vox Collage`, `Flat Explainer`, `3D Documentary` from the picker).
+  - `src/App.tsx`: `CreateModal` defaults to `3D Cartoon Shorts` + Vertical `9:16`; `Overview` quick-starts, `Build` modal (`ModernGL` default, `Three.js` fallback), and `Export` modal cleaned of Documentary/Blender/deleted-kit paths; `stageAction()` fails clearly if an old project uses a removed kit.
+  - `src/ScenePreview.tsx`: Replaced `DocumentaryPreview` / `StickmanPreview` / `BoardPreview` branches with an explicit removed-kit message.
+  - `src/RoutinePanel.tsx` & `src/SettingsPanel.tsx`: Switched `createTopic` to `3D Cartoon Shorts` (`vertical`) and replaced the Blender card with `ModernGL Cartoon Engine`.
+  - `electron/main.cjs`: `runStage()` fails loudly for any `project.style !== '3D Cartoon Shorts'` naming the removed kit, never silently converting old projects.
+- Verified: `npm run typecheck`, `npm run build`, and `npm test` (`122` passed, `1` skipped, `0` failed); packaging Windows app via `.\package-app.ps1`.
+
+## Acting + Story-Matched Environment (`ship-deck` / `open-sea`) + Draft Preview — 2026-12-28
+
+- Completed:
+  - **Fix 1 (`electron/animation-engine-scene.py`)**: Rewrote `action_pose()` with time-based motion curves for all USS actions (`idle` breathing/glance/blink, `talk` word-timed nods + arm gestures + listener tracking/nods, `wave` oscillation + head tilt, `walk`, `jolt`/`reaction` anticipation->recoil->settle, `point` raise/hold/lower, `sit_down` transition + hand brace, `look_at`/`head_turn`). Raised `close` preset target/distance.
+  - **Fix 2 (`vendor/animation-engine/engine/environments/ship.py`, `registry.py`, `model.frag.glsl`, `electron/core/uss.cjs`, `electron/animation-engine.cjs`)**: Built `ship-deck` v1 (wooden deck planks `k44`, bulwark rails, aft quarterdeck, ship wheel, cargo hatch, mast + rigging + limp/full sail, casks, crates, coiled ropes, buckets, lanterns) and `open-sea` v1 (ocean shader `k26` with `calm`/`swell`/`storm` and `furled`/`full` sail parameters). Removed silent alias fallbacks (`storefront`/`street`/`alpine`).
+  - **Fix 3 (`electron/animation-engine.cjs`)**: Switched `buildPreview()` to `draft` (`540×960`); `exportFinal()` remains `1080×1920`.
+- Proof (`103.889s` doldrums sailors script on `open-sea` / `ship-deck`, 15 beat-driven shots, `sunset` -> `night`, word-timed captions):
+  - **`540×960` draft preview**: `461.91s` (~7.7 min), `509.3 MB` peak Python RAM (`draft.mp4`).
+  - **`1080×1920` final export**: `2430.26s` (~40.5 min), `513.7 MB` peak Python RAM (`app-final.mp4`).
+- Observed in inspected frames: `ship-deck` + `open-sea` + dusk->night lighting + expressions/squall jolt read cleanly; `close` preset with `push` (`s09`, `s15`) still grazes the top of Diego's cap at the top edge (needs `z ~ 4.9` for full headroom).
+- Status: Stopped for Samuel's judgment on the doldrums proof and approval to proceed with **One Style Only: `3D Cartoon Shorts`** cleanup.
+
 ## Phase A — Building/Environment Registry, Adapter Wiring & Alpine Village — 2026-12-26
 
 - Completed:
